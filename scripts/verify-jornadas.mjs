@@ -37,17 +37,18 @@ assert.ok(app.includes('pjlite:open-arg-material')&&app.includes("setGuideTab('r
 assert.ok(!app.includes("versao: '#088 FALHO'"),'Incidente do ARG não deve aparecer no log público');
 assert.ok(argCss.includes('.pjlite-achievement-corner.is-minimal'));
 assert.ok(account.includes('setGroupMaster(group.id,true)'));
-assert.ok(account.includes('toggleDm(group)')&&account.includes('href="/?jornadas=1"'));
+assert.ok(account.includes('toggleDm(group)')&&account.includes('href="/campanhas"'));
 assert.ok(!account.includes('<JornadasPanel account={account}'),'Jornadas não deve ficar dentro de Conta e Nuvem');
 assert.ok(!account.includes('JornadasDemoPanel'),'Chave de teste não deve ficar no login da Conta Lite');
 const main=readFileSync('src/main.jsx','utf8');
 const hub=readFileSync('src/cloud/JornadasHub.jsx','utf8');
 const clean=readFileSync('src/cloud/jornadas-clean.css','utf8');
-assert.ok(main.includes("get('jornadas')==='1'")&&main.includes('<JornadasHub />'),'Jornadas precisa ter rota própria');
-assert.ok(app.includes('href="/?jornadas=1"'),'Home deve mostrar acesso direto a Jornadas');
+const routes=readFileSync('src/appRoutes.js','utf8');
+assert.ok(main.includes('render(<PJLiteApp />)')&&!main.includes('render(isJourneys')&&app.includes('<JornadasHub embedded activeTab={campaignTab}/>')&&routes.includes("campaigns:'/campanhas'"),'Campanhas precisa de rota própria integrada à aplicação única');
+assert.ok(app.includes('href="/campanhas"'),'Home deve mostrar acesso direto a Jornadas');
 
 assert.ok(app.includes('const [journeysSignedIn,setJourneysSignedIn]=useState(false)'),'Atalho Jornadas começa oculto');
-assert.ok(app.includes('journeysSignedIn&&<a href="/?jornadas=1"'),'Só mostra botão Jornadas a usuário autenticado');
+assert.ok(app.includes('journeysSignedIn&&<a href="/campanhas"'),'Só mostra botão Jornadas a usuário autenticado');
 assert.ok(app.includes('getSession().then(session=>{if(alive)setJourneysSignedIn(!!session?.user)})'),'Sessão inicial controla acesso');
 assert.ok(app.includes('onAuthStateChange(session=>{if(alive)setJourneysSignedIn(!!session?.user)})'),'Botão reage ao login e logout');
 const crisCss=readFileSync('src/cloud/jornadas-cris.css','utf8');

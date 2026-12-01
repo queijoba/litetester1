@@ -33,7 +33,9 @@ assert.ok(app.includes('OrdemLibraryModal')&&app.includes('onChoose={addFromOrde
 assert.ok(app.includes('applyOrdemLibrarySelection')&&app.includes('setData(outcome.data)'));
 assert.ok(readFileSync('src/systems/ordemParanormal/libraryActions.js','utf8').includes('origemBibliotecaControle'));
 assert.ok(editor.includes('<option>Sobrevivente</option>'));
-assert.ok(editor.includes("gestao.prestigio")&&editor.includes("pdAtual")&&editor.includes("bio.estagio"));
+const requisition=readFileSync('src/systems/ordemParanormal/components/RequisitionPanel.jsx','utf8');
+const inventory=readFileSync('src/systems/ordemParanormal/components/InventoryPreview.jsx','utf8');
+assert.ok(editor.includes('<OrdemInventory')&&inventory.includes('<RequisitionPanel')&&requisition.includes("change('prestigio'")&&editor.includes('pdAtual')&&editor.includes('bio.estagio'));
 assert.ok(!editor.includes('📚 Biblioteca</button>'),'Botões de biblioteca devem ficar na barra superior');
 assert.ok(libui.includes("['origens','Origens']")&&libui.includes("['trilhas','Trilhas']"));
 assert.ok(libui.includes('ordem-library-progression')&&libui.includes("'habilidades'"),'Trilhas dos Arquivos Secretos devem oferecer progressão opcional');
