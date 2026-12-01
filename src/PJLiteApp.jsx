@@ -1,4 +1,5 @@
 import { dndAddInventory } from './systems/dnd5e/inventory.js';
+import { normalizeDndTheme } from './systems/dnd5e/sheetThemes.js';
 import { normalizeDndSkill, dndSkillBreakdown } from './systems/dnd5e/skillAdjustments.js';
 import {orderedDragonbaneAttributes} from './systems/dragonbane/attributes.js';
 import DndCharacterEditor from './systems/dnd5e/components/CharacterEditor.jsx';
@@ -564,6 +565,7 @@ const { useState, useEffect, useRef } = React;
             const clone = JSON.parse(JSON.stringify(item));
             if (clone.system !== 'dnd5e' || clone.type !== 'pc') return clone;
             clone.bio = { ...initialDndPcData.bio, ...(clone.bio || {}) };
+            clone.dndTheme = normalizeDndTheme(clone.dndTheme);
             clone.status = { ...initialDndPcData.status, ...(clone.status || {}) };
             clone.status.inspiracao = !!clone.status.inspiracao;
             clone.status.percepcaoPassiva = clone.status.percepcaoPassiva ?? '';
@@ -3703,6 +3705,7 @@ const { useState, useEffect, useRef } = React;
                         onClose={()=>setOrdemLibraryOpen(false)}/>}
                     {isDnd && data.type === 'pc' && <DndLibraryModal
                         open={dndLibraryOpen}
+                        theme={data.dndTheme}
                         initialTab={dndLibraryTab}
                         className={data.bio?.classe || ''}
                         subclass={data.bio?.subclasse || ''}

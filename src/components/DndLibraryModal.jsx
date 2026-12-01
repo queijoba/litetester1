@@ -5,11 +5,13 @@ import {removeAbilityPreset} from './abilityPresetLibrary.js';
 import {getDndLibraryEntries,canUseDndEntry} from './dndLibraryFilters.js';
 import {featRequirementWarnings} from './dndSpeciesFeatActions.js';
 import './dndLibraryModal.css';
+import '../systems/dnd5e/dnd-sheet-themes.css';
+import { normalizeDndTheme } from '../systems/dnd5e/sheetThemes.js';
 
 const circle=value=>Math.max(0,Math.min(9,Number(String(value??'0').match(/\d+/)?.[0]||0)));
 const classNameFor=id=>DND_2024_CLASSES.find(entry=>entry.id===id)?.label||'';
 
-export default function DndLibraryModal({open,initialTab='classe',className='',subclass='',classLevel=1,attributes={},features=[],currentSpecies='',onChoose,onClose}){
+export default function DndLibraryModal({open,initialTab='classe',className='',subclass='',classLevel=1,attributes={},features=[],currentSpecies='',theme='classic',onChoose,onClose}){
  const [tab,setTab]=useState(initialTab);
  const [query,setQuery]=useState('');
  const [selected,setSelected]=useState('');
@@ -106,7 +108,7 @@ export default function DndLibraryModal({open,initialTab='classe',className='',s
         </div>);};
  if(!open||typeof document==='undefined')return null;
  return createPortal(
-  <div className="pjlite-dnd-library-backdrop" onMouseDown={event=>{if(event.target===event.currentTarget)onClose();}}>
+  <div className="pjlite-dnd-library-backdrop" data-dnd-theme={normalizeDndTheme(theme)} onMouseDown={event=>{if(event.target===event.currentTarget)onClose();}}>
    <section className="pjlite-dnd-library" role="dialog" aria-modal="true" aria-label="Biblioteca D&D 5.5e">
     <header className="pjlite-dnd-library-top">
      <div><small>PJ LITE // D&D 5.5e</small><h2>Biblioteca de D&D</h2><span className="pjlite-dnd-library-subtitle">Regras de 2024 · consulte e adicione à ficha</span></div>

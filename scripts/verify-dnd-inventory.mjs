@@ -22,3 +22,15 @@ fillDndPdf(mock,{bio:{nivel:1},atributos:attrs,pericias:[skill,{id:'percepcao',p
 assert.equal(captured.pericia_prestidigitacao,'+17');assert.equal(captured.percepcao_passiva,'16');assert.equal(captured.pericia_lidar_com_animais,'+5');
 assert.ok(readFileSync('src/PJLiteApp.jsx','utf8').includes('normalizeDndSkill(oldSkillMap.get(sk.id), sk.id)'));
 console.log('D&D perícias: atributo alternativo, base manual, bônus/penalidades, persistência e PDF OK');
+
+// V10.2: tema individual, fallback para fichas antigas e biblioteca vinculada.
+import {DND_SHEET_THEMES,normalizeDndTheme} from '../src/systems/dnd5e/sheetThemes.js';
+assert.equal(DND_SHEET_THEMES.length,5);assert.equal(new Set(DND_SHEET_THEMES.map(t=>t.id)).size,5);
+assert.equal(normalizeDndTheme(undefined),'classic');assert.equal(normalizeDndTheme('invalid'),'classic');
+const themeCSS=readFileSync('src/systems/dnd5e/dnd-sheet-themes.css','utf8');
+for(const t of DND_SHEET_THEMES){assert.equal(normalizeDndTheme(JSON.parse(JSON.stringify({dndTheme:t.id})).dndTheme),t.id);assert.ok(themeCSS.includes('[data-dnd-theme="'+t.id+'"]'));}
+assert.ok(readFileSync('src/PJLiteApp.jsx','utf8').includes('theme={data.dndTheme}'));
+assert.ok(readFileSync('src/PJLiteApp.jsx','utf8').includes('clone.dndTheme = normalizeDndTheme(clone.dndTheme)'));
+assert.ok(readFileSync('src/systems/dnd5e/components/CharacterEditor.jsx','utf8').includes("updateField('dndTheme',t.id)"));
+assert.ok(readFileSync('src/components/DndLibraryModal.jsx','utf8').includes('data-dnd-theme={normalizeDndTheme(theme)}'));
+console.log('D&D temas: 5 aparências, fallback clássico, persistência e biblioteca vinculada OK');
