@@ -1,4 +1,5 @@
 // Amostra de equipamento: dados mecânicos do Livro de Regras v1.1, pp. 28, 73–79; descrições resumidas em linguagem própria.
+import {DB_EXTRA_ITEMS} from './inventoryExtra.js';
 export const DB_ITEM_TYPES=['Arma','Escudo','Armadura','Elmo','Munição','Consumível','Ferramenta','Equipamento','Tesouro','Relíquia'];
 const source=page=>'Livro de Regras v1.1 • p. '+page;
 const weapons=[
@@ -41,6 +42,7 @@ export const DB_ITEM_CATALOG=[
  ...armor.map(([nome,valor,preco,disponibilidade,reves,descricao],i)=>({id:'db-a-'+i,nome,tipo:nome.startsWith('Elmo')?'Elmo':'Armadura',valor,preco,disponibilidade,reves,descricao,efeito:'Proteção '+valor+'. '+reves,peso:1,fonte:source(73)+' • carga ao guardar: padrão editável'})),
  ...misc.map(([nome,tipo,peso,preco,disponibilidade,descricao,page],i)=>({id:'db-e-'+i,nome,tipo,peso,preco,disponibilidade,descricao,efeito:descricao,fonte:page?source(page):'Modelo original PJLite'}))
 ];
+DB_ITEM_CATALOG.push(...DB_EXTRA_ITEMS);
 const list=x=>Array.isArray(x)?x:[];
 const qty=x=>Math.max(1,Math.min(999,Math.floor(Number(x)||1)));
 const weight=x=>Math.max(0,Number.isFinite(Number(x))?Number(x):1);

@@ -382,7 +382,7 @@ export default function DragonbaneEditor({ scope }) {
                                                   <div className="db-derived-box"><span>Dano Bônus FOR</span><input value={data.derivados?.danoBonusFor} onChange={e=>updateField('derivados.danoBonusFor',e.target.value)} /></div>
                                                   <div className="db-derived-box"><span>Dano Bônus AGL</span><input value={data.derivados?.danoBonusAgl} onChange={e=>updateField('derivados.danoBonusAgl',e.target.value)} /></div>
                                                   <div className="db-derived-box"><span>Movimento</span><input value={data.derivados?.movimento} onChange={e=>updateField('derivados.movimento',e.target.value)} /></div>
-                                                  <div className="db-derived-box"><span>Carga / limite</span><strong>{dbLoad.current} / {dbLoad.limit}</strong><small>{dbLoad.over?'Sobrecarregado':'Dentro do limite'}</small></div>
+                                                  <div className="db-derived-box"><span>Carga / limite</span><strong>{dbLoad.current} / {dbLoad.limit}</strong>{dbLoad.over&&<small>Sobrecarregado</small>}</div>
                                               </div>
                                           </div>
       
