@@ -1,3 +1,4 @@
+import CommunityForum from './cloud/CommunityForum.jsx';
 import ProjectAbout from './components/ProjectAbout.jsx';
 import JornadasHub from './cloud/JornadasHub.jsx';
 import {journeyTab,accountTab,isLitePath,navigateLite,liteLocation} from './appRoutes.js';
@@ -1271,6 +1272,7 @@ const { useState, useEffect, useRef } = React;
             const campaignTab=journeyTab(litePath,liteUrl.search);
             const onAccount=!!accountTab(litePath,liteUrl.search);
             const onAbout=['/sobre','/apoio','/suporte'].includes(litePath.replace(/\/+$/,''));
+            const onForum=litePath.replace(/\/+$/,'')==='/forum';
             useEffect(()=>{const sync=()=>setLiteRoute(liteLocation());window.addEventListener('pjlite:navigate',sync);window.addEventListener('popstate',sync);return()=>{window.removeEventListener('pjlite:navigate',sync);window.removeEventListener('popstate',sync)}},[]);
             useEffect(()=>{if(view!=='dashboard')return;const follow=e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest?.('a[href]');if(!a||a.download||a.target&&a.target!=='_self')return;const u=new URL(a.href,location.origin);if(u.origin!==location.origin||u.hash||u.search||!isLitePath(u.pathname))return;e.preventDefault();navigateLite(u.pathname)};document.addEventListener('click',follow);return()=>document.removeEventListener('click',follow)},[view]);
             const [savedChars, setSavedChars] = useState(getSavedCharacters());
@@ -2270,7 +2272,7 @@ const { useState, useEffect, useRef } = React;
                             <div className="lite-top-actions"><button type="button" onClick={()=>{setGuideTab('inicio');setShowGuideModal(true)}} title="Guias e tutoriais"><SVGIcons.HelpCircle/><span>Guias</span></button><span id="lite-account-slot" className="lite-account-slot"></span></div>
                           </div>
                           <nav className="lite-primary-nav" aria-label="Navegação principal">
-                            {[[ '/', 'Início'],['/fichas','Fichas'],['/ameacas','Ameaças'],['/campanhas','Campanhas'],['/sobre','Sobre']].map(([path,label])=><a key={path} href={path} aria-current={(litePath===path||(path==='/campanhas'&&campaignTab)||(path==='/sobre'&&onAbout))?'page':undefined}>{label}</a>)}
+                            {[[ '/', 'Início'],['/fichas','Fichas'],['/ameacas','Ameaças'],['/campanhas','Campanhas'],['/forum','Fórum'],['/sobre','Sobre']].map(([path,label])=><a key={path} href={path} aria-current={(litePath===path||(path==='/campanhas'&&campaignTab)||(path==='/sobre'&&onAbout))?'page':undefined}>{label}</a>)}
                             <a href="https://mblite.vercel.app/" target="_blank" rel="noopener noreferrer">Biblioteca MB Lite ↗</a>
                           </nav>
                         </header>
@@ -2280,7 +2282,7 @@ const { useState, useEffect, useRef } = React;
                                     <span className="text-red-500">◆</span> PJ Lite
                                 </span>
                             </div>
-                            <div className="lite-dashboard-content" hidden={!!campaignTab||onAccount||onAbout}>
+                            <div className="lite-dashboard-content" hidden={!!campaignTab||onAccount||onAbout||onForum}>
                             <div className="mb-4 flex flex-wrap items-center gap-2 no-print lite-home-controls">
                                 <div className="flex items-end gap-2 bg-gray-200 border border-gray-300 rounded px-2 py-1.5 shadow-sm">
                                     <div className="pb-1"><SVGIcons.Palette /></div>
@@ -2532,6 +2534,7 @@ const { useState, useEffect, useRef } = React;
                             </div>
                             {campaignTab&&!onAccount&&<JornadasHub embedded activeTab={campaignTab}/>}
                             {onAbout&&!onAccount&&<ProjectAbout supportFirst={litePath!=='/sobre'}/>}
+                            {onForum&&!onAccount&&<CommunityForum savedChars={savedChars}/>}
                         </div>
 
                         {}

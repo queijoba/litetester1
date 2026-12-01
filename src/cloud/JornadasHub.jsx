@@ -89,7 +89,7 @@ export default function JornadasHub({embedded=false,activeTab}={}){
  
  const account=session?.user?{
   id:session.user.id,email:session.user.email||'',
-  name:profile?.display_name||session.user.user_metadata?.full_name||session.user.user_metadata?.name||session.user.email?.split('@')[0]||'Jogador',
+  name:profile?.nickname||profile?.display_name||session.user.user_metadata?.full_name||session.user.user_metadata?.name||session.user.email?.split('@')[0]||'Jogador',
   avatar:profile?.avatar_url||session.user.user_metadata?.avatar_url||''
  }:null;
  React.useEffect(()=>{

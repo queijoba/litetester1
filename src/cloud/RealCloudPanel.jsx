@@ -1,3 +1,5 @@
+import {AchievementBadges,achievementTitle} from './AchievementBadges.jsx';
+import {saveNickname} from './communityCloud.js';
 import {createPortal} from 'react-dom';
 import {accountTab,ACCOUNT_TABS,navigateLite,safeBrowserReturn} from '../appRoutes.js';
 import * as React from 'react';
@@ -41,7 +43,7 @@ const sheetName = item => String(item?.bio?.nome || item?.nome || item?.name || 
 const systemName = item => String(item?.system || 'RPG').replace('dnd5e', 'D&D 5.5e').replace('fabulaUltima', 'Fabula Ultima').replace('3det', '3DeT Victory');
 
 const groupMemberTags = member => Array.isArray(member?.achievementTags) ? member.achievementTags : [];
-const visibleAchievement = tag => String(tag?.category||'').toUpperCase()==='EVENTO'||/rz-88|rota.zero/i.test(String(tag?.id||tag?.achievement_id||'')+' '+String(tag?.label||'')) ? 'Conquista' : String(tag?.label||'Conquista');
+const visibleAchievement = achievementTitle;
 
 const GroupMemberProfile = ({ member, currentUserId }) => {
   const tags = groupMemberTags(member);
@@ -55,7 +57,7 @@ const GroupMemberProfile = ({ member, currentUserId }) => {
       <div className="pjlite-cloud-member__name"><strong>{name}</strong>{member?.userId===currentUserId&&<em>Você</em>}</div>
       <small>{role}</small>
       <div className="pjlite-cloud-member__tags">
-        {tags.length?tags.map(tag=><span key={tag.id||tag.label} className="pjlite-cloud-member-tag" title="Conquista desbloqueada">{visibleAchievement(tag)}</span>):<span className="pjlite-cloud-member-tag is-empty">Sem conquistas</span>}
+        {tags.length?<AchievementBadges tags={tags}/>:<span className="pjlite-cloud-member-tag is-empty">Sem conquistas</span>}
       </div>
     </div>
   </div>;
@@ -71,6 +73,12 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
   const [tab, setTab] = React.useState('sync');
   const [session, setSession] = React.useState(null);
   const [profile, setProfile] = React.useState(null);
+  const [nicknameDraft,setNicknameDraft]=React.useState('');
+  const [nicknameStatus,setNicknameStatus]=React.useState('');
+  const [nicknameBusy,setNicknameBusy]=React.useState(false);
+  React.useEffect(()=>{setNicknameDraft(profile?.nickname||'')},[profile?.nickname]);
+  React.useEffect(()=>{let live=true;const refresh=()=>getProfile().then(p=>{if(live)setProfile(p)}).catch(()=>{});window.addEventListener('pjlite:profile-changed',refresh);return()=>{live=false;window.removeEventListener('pjlite:profile-changed',refresh)}},[]);
+  const saveProfileNickname=async e=>{e.preventDefault();setNicknameBusy(true);setNicknameStatus('');try{const nickname=await saveNickname(nicknameDraft);setProfile(p=>({...p,nickname}));setNicknameStatus('Apelido salvo.')}catch(err){setNicknameStatus(err.message||'Não foi possível salvar.')}finally{setNicknameBusy(false)}};
   const [status, setStatus] = React.useState('idle');
   const [lastSync, setLastSync] = React.useState('');
   const [remoteCount, setRemoteCount] = React.useState(0);
@@ -97,7 +105,7 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
   const account = session?.user ? {
     id: session.user.id,
     email: session.user.email || '',
-    name: profile?.display_name || session.user.user_metadata?.full_name || session.user.user_metadata?.name || session.user.email?.split('@')[0] || 'Jogador',
+    name: profile?.nickname || profile?.display_name || session.user.user_metadata?.full_name || session.user.user_metadata?.name || session.user.email?.split('@')[0] || 'Jogador',
     avatar: profile?.avatar_url || session.user.user_metadata?.avatar_url || session.user.user_metadata?.picture || '',
   } : null;
 
@@ -476,14 +484,11 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
   if (!isSupabaseConfigured) return null;
 
   return <>
-    {!!account&&achievements.length>0&&<button type="button" className={'pjlite-achievement-corner '+(achievementsOn?'is-full':'is-minimal')+(achievements.some(x=>x.category==='EVENTO'||String(x.achievement_id).toLowerCase()==='rz-88')?' has-event':'')} title="Suas conquistas — abrir Recebidos" onClick={()=>navigateLite('/conta/recebidos')} aria-label="Abrir conquistas e recebidos">
-      <span className="pjlite-achievement-emblem" aria-hidden="true">{achievementsOn?'◆':'🐱'}</span>{achievementsOn&&<span className="pjlite-achievement-corner-text"><strong>CONQUISTAS</strong><small>{achievements.length} {achievements.length===1?'desbloqueada':'desbloqueadas'}</small></span>}
-    </button>}
-    {accountSlot&&createPortal(<a className="lite-top-account lite-account-unified" href="/conta" onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();navigateLite('/conta')}} title={account?'Minha conta e sincronização':'Entrar na Conta Lite'}>
+    {accountSlot&&createPortal(<div className="lite-profile-header"><a className="lite-top-account lite-account-unified" href="/conta" onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();navigateLite('/conta')}} title={account?'Minha conta e sincronização':'Entrar na Conta Lite'}>
         <span className="lite-profile-avatar">{account?.avatar?<img src={account.avatar} alt=""/>:account?String(account.name||'?').charAt(0).toUpperCase():'♙'}</span>
         <span>{account?.name||'Minha conta'}{account&&<small>{status==='error'?'Erro na nuvem':status==='syncing'||status==='pending'?'Sincronizando…':'Conta Lite'}</small>}</span>
         {pendingInbox.length>0&&<span className="pjlite-cloud-notification">{pendingInbox.length}</span>}
-      </a>,accountSlot)}
+      </a>{account&&<AchievementBadges tags={achievements} minimal={!achievementsOn}/>}</div>,accountSlot)}
 
 
     {open&&<div className={"pjlite-cloud-settings-shell no-print lite-account-shell"+(directAccount?" lite-account-direct":"")} onMouseDown={e=>{if(e.target===e.currentTarget)closeAccount()}}>
@@ -508,12 +513,13 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
           </> : tab==='sync' ? <>
             <div className="pjlite-cloud-settings__account">
               <div className="pjlite-cloud-avatar">{account.avatar?<img src={account.avatar} alt="" style={{width:'100%',height:'100%',objectFit:'cover',borderRadius:'50%'}}/>:String(account.name||account.email||'?').charAt(0).toUpperCase()}</div>
-              <div className="min-w-0"><strong>{account.name}</strong><small>{account.email}</small></div>
+              <div className="min-w-0"><strong>{account.name}</strong><AchievementBadges tags={achievements} minimal={!achievementsOn}/><small>{account.email}</small></div>
               <span className={'pjlite-cloud-state pjlite-cloud-state--'+status}>{status==='syncing'?'Sincronizando…':status==='pending'?'Alterações pendentes':status==='error'?'Erro':'☁ Sincronizado'}</span>
             </div>
             <div className="pjlite-cloud-settings__stats"><div><span>Neste dispositivo</span><strong>{savedChars.length+savedThreats.length}</strong><small>fichas</small></div><div><span>Nuvem real</span><strong>{remoteCount}</strong><small>fichas</small></div><div><span>Última sincronização</span><strong>{lastSync?new Date(lastSync).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'—'}</strong><small>{lastSync?new Date(lastSync).toLocaleDateString('pt-BR'):'Ainda não'}</small></div></div>
             <div className="pjlite-cloud-settings__group"><h3>Sincronização</h3><p><strong>Excluir na Home</strong> registra uma remoção pendente: quando houver conexão, a Conta Lite a aplica também na nuvem, sem recriar a ficha ao mesclar. <strong>Sincronizar agora</strong> faz a nuvem refletir exatamente as fichas deste dispositivo e pode remover outras fichas antigas da nuvem mediante confirmação. <strong>Mesclar da nuvem</strong> reúne suas fichas restantes sem restaurar exclusões pendentes. Se a exclusão tiver falhado, uma nova sincronização tenta novamente.</p><div className="pjlite-cloud-actions"><button type="button" onClick={()=>{if(window.confirm('Sincronizar agora fará a nuvem ficar igual às fichas deste dispositivo. Fichas que existirem apenas na nuvem serão removidas. Continuar?'))syncNow(false,true)}}>☁ Sincronizar agora</button><button type="button" onClick={()=>pullAndMerge(false)}>↧ Mesclar da nuvem</button></div></div>
-            <div className="pjlite-cloud-settings__group"><h3>🏆 Conquistas</h3><p>Em ON, suas conquistas aparecem na tela. Em OFF, o selo é substituído apenas pelo gatinho 🐱 no mesmo canto, sem nomes ou notificações. A conquista continua na sua conta.</p><label className="pjlite-cloud-achievement-switch"><input type="checkbox" checked={achievementsOn} onChange={e=>toggleAchievements(e.target.checked)}/> <strong>{achievementsOn?'ON • visual completo':'OFF • somente gatinho 🐱'}</strong></label>{achievementsOn&&<div className="pjlite-cloud-achievement-list">{achievements.map(tag=><span key={tag.achievement_id} className={tag.category==='EVENTO'?'is-event':''}>◆ {visibleAchievement(tag)}</span>)}</div>}</div>
+            <div className="pjlite-cloud-settings__group"><h3>Apelido e perfil</h3><p>Seu apelido aparece no perfil e no fórum. Não altera o e-mail ou a conta usada para entrar.</p><form className="lite-forum-name" onSubmit={saveProfileNickname}><label>Apelido público<input value={nicknameDraft} minLength={2} maxLength={40} required placeholder="Escolha seu apelido" onChange={e=>setNicknameDraft(e.target.value)}/></label><button type="submit" disabled={nicknameBusy}>Salvar apelido</button></form><small role="status">{nicknameStatus}</small></div>
+            <div className="pjlite-cloud-settings__group"><h3>🏆 Conquistas</h3><p>Os selos aparecem junto do nome. Clique em uma conquista para consultar o significado. Em OFF, o cabeçalho mostra apenas o gatinho 🐱.</p><label className="pjlite-cloud-achievement-switch"><input type="checkbox" checked={achievementsOn} onChange={e=>toggleAchievements(e.target.checked)}/> <strong>{achievementsOn?'ON • visual completo':'OFF • somente gatinho 🐱'}</strong></label><div className="pjlite-cloud-achievement-list">{achievements.length?<AchievementBadges tags={achievements} full/>:<small>Nenhuma conquista desbloqueada.</small>}</div></div>
             <div className="pjlite-cloud-settings__group pjlite-cloud-settings__group--quiet"><h3>Conversas dos grupos</h3><p>O chat das campanhas também fica na aba <strong>💬 Chat</strong> da Conta Lite. Cada grupo tem sua própria conversa privada.</p><button type="button" onClick={()=>setTab('chat')}>💬 Abrir Chat</button></div>
             <div className="pjlite-cloud-settings__group pjlite-cloud-settings__group--quiet"><h3>Conta</h3><div className="pjlite-cloud-actions"><button type="button" className="secondary" onClick={handleLogout}>Sair da Conta Lite</button></div></div>
           </> : tab==='chat' ? <AccountChatPanel account={account} showToast={showToast} /> : tab==='groups' ? <>

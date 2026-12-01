@@ -77,7 +77,10 @@ export async function getProfile() {
   if (!user) return null;
   const { data, error } = await client.from('profiles').select('*').eq('id', user.id).maybeSingle();
   if (error) throw error;
-  return data || {
+  const nicknameResult=await client.from('pjlite_forum_profiles').select('nickname').eq('user_id',user.id).maybeSingle();
+  const nickname=nicknameResult.data?.nickname||'';
+  return data ? {...data,nickname} : {
+    nickname,
     id: user.id,
     email: user.email || '',
     display_name: user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split('@')[0] || 'Jogador',

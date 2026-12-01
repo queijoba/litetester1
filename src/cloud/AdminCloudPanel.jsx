@@ -1,3 +1,6 @@
+import CommunityForum from './CommunityForum.jsx';
+import {AchievementBadges} from './AchievementBadges.jsx';
+import {communityStats} from './communityCloud.js';
 import * as React from 'react';
 import { getAdminDashboard } from './supabaseCloud.js';
 import './admin.css';
@@ -31,19 +34,12 @@ const activityLabel = value => ({
 
 const tagsOf = user => Array.isArray(user?.achievementTags) ? user.achievementTags : [];
 
-const AchievementTags = ({ user, compact = false }) => {
-  const tags = tagsOf(user);
-  if (!tags.length) return <span className="pjlite-admin__no-tags">Sem conquistas</span>;
-  return <div className={'pjlite-admin__tags '+(compact?'is-compact':'')}>
-    {tags.map(tag=><span key={tag.id||tag.label} className={'pjlite-admin__achievement pjlite-admin__achievement--'+String(tag.id||'').replace(/[^a-z0-9-]/gi,'').toLowerCase()} title={(tag.name||tag.label)+(tag.unlockedAt?' • '+dateTime(tag.unlockedAt):'')}>
-      <b>{tag.label}</b>{!compact&&<small>{tag.name||'Conquista'}</small>}
-    </span>)}
-  </div>;
-};
+const AchievementTags = ({user,compact=false})=>tagsOf(user).length?<AchievementBadges tags={tagsOf(user)} full={!compact}/>:<span className="pjlite-admin__no-tags">Sem conquistas</span>;
 
 export default function AdminCloudPanel({ account, showToast }) {
   const [view, setView] = React.useState('overview');
   const [data, setData] = React.useState(null);
+  const [forumStats,setForumStats]=React.useState(null);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState('');
   const [query, setQuery] = React.useState('');
@@ -58,6 +54,7 @@ export default function AdminCloudPanel({ account, showToast }) {
     try {
       const next = await getAdminDashboard();
       setData(next);
+      communityStats().then(setForumStats).catch(()=>setForumStats(null));
       if (!silent) showToast?.('✓ Estatísticas administrativas atualizadas.');
     } catch (err) {
       console.error('Conta Lite: painel administrativo', err);
@@ -91,7 +88,7 @@ export default function AdminCloudPanel({ account, showToast }) {
       <div>
         <span className="pjlite-admin__eyebrow">ACESSO EXCLUSIVO</span>
         <h3>Painel administrativo</h3>
-        <p>Visível apenas para <strong>{ADMIN_EMAIL}</strong>. Os dados também são protegidos no servidor.</p>
+        <p>Controle da comunidade, contas, conquistas e atividade do projeto. Acesso administrativo protegido no servidor.</p>
       </div>
       <button type="button" className="secondary" onClick={()=>load(false)} disabled={loading}>
         {loading ? 'Atualizando…' : '↻ Atualizar'}
@@ -101,15 +98,16 @@ export default function AdminCloudPanel({ account, showToast }) {
     <div className="pjlite-admin__tabs" role="tablist" aria-label="Áreas administrativas">
       <button type="button" className={view==='overview'?'active':''} onClick={()=>setView('overview')}>▦ Resumo</button>
       <button type="button" className={view==='accounts'?'active':''} onClick={()=>setView('accounts')}>♙ Contas</button>
-      <button type="button" className={view==='users'?'active':''} onClick={()=>setView('users')}>◉ Usuários</button>
+      <button type="button" className={view==='users'?'active':''} onClick={()=>setView('users')}>◉ Usuários</button><button type="button" className={view==='forum'?'active':''} onClick={()=>setView('forum')}>☰ Fórum e moderação</button>
     </div>
 
+    {view==='forum'&&<CommunityForum moderation/>}
     {error && <div className="pjlite-admin__error">{error}</div>}
     {!data && loading && <div className="pjlite-admin__empty">Carregando estatísticas…</div>}
 
     {data && view==='overview' && <>
       <div className="pjlite-admin__cards">
-        <article><span>Contas cadastradas</span><strong>{overview.totalAccounts ?? 0}</strong><small>Supabase Auth</small></article>
+        <article><span>Perfis da comunidade</span><strong>{forumStats?.profiles??'—'}</strong><small>apelidos cadastrados</small></article><article><span>Tópicos do fórum</span><strong>{forumStats?.topics??'—'}</strong><small>{forumStats?.replies??'—'} respostas</small></article><article><span>Contas cadastradas</span><strong>{overview.totalAccounts ?? 0}</strong><small>Supabase Auth</small></article>
         <article><span>Login nas últimas 24h</span><strong>{overview.signedIn24h ?? 0}</strong><small>não significa online agora</small></article>
         <article><span>Login nos últimos 7 dias</span><strong>{overview.signedIn7d ?? 0}</strong><small>contas recentes</small></article>
         <article><span>Login nos últimos 30 dias</span><strong>{overview.signedIn30d ?? 0}</strong><small>contas recentes</small></article>
