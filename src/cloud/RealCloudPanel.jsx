@@ -1,4 +1,4 @@
-import {AchievementBadges,achievementTitle} from './AchievementBadges.jsx';
+import {AchievementBadges} from './AchievementBadges.jsx';
 import {saveNickname} from './communityCloud.js';
 import {createPortal} from 'react-dom';
 import {accountTab,ACCOUNT_TABS,navigateLite,safeBrowserReturn} from '../appRoutes.js';
@@ -43,7 +43,6 @@ const sheetName = item => String(item?.bio?.nome || item?.nome || item?.name || 
 const systemName = item => String(item?.system || 'RPG').replace('dnd5e', 'D&D 5.5e').replace('fabulaUltima', 'Fabula Ultima').replace('3det', '3DeT Victory');
 
 const groupMemberTags = member => Array.isArray(member?.achievementTags) ? member.achievementTags : [];
-const visibleAchievement = achievementTitle;
 
 const GroupMemberProfile = ({ member, currentUserId }) => {
   const tags = groupMemberTags(member);

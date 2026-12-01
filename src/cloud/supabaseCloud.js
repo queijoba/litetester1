@@ -286,6 +286,8 @@ export async function listGroups() {
     }));
   }
 
+  const memberIds=[...new Set(members.map(m=>m.userId||m.user_id).filter(Boolean))];
+  if(memberIds.length){const result=await client.from('pjlite_forum_profiles').select('user_id,nickname').in('user_id',memberIds);if(!result.error){const names=Object.fromEntries((result.data||[]).map(x=>[x.user_id,x.nickname]));members=members.map(m=>({...m,name:names[m.userId||m.user_id]||m.name}));}}
   return (groups || []).map(group => ({
     ...group,
     isOwner: group.owner_id === user.id,

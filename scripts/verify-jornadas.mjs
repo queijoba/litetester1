@@ -31,7 +31,7 @@ assert.ok(!account.includes('OFF • somente símbolo'),'Não usar o selo anteri
 assert.ok(account.includes('pjlite_achievements_on_v1_')&&account.includes('lite-profile-header'));
 assert.ok(account.includes('getMyAchievements()'),'Conquistas devem vir da conta, não somente do navegador');
 assert.ok(account.includes('Recompensa — Rota Zero')&&account.includes('Abrir Rota Zero no Drive'),'A recompensa desbloqueada deve identificar Rota Zero e abrir o Drive');
-assert.ok(account.includes('visibleAchievement(tag)'),'Conquistas do grupo usam rótulo genérico');
+assert.ok(account.includes('<AchievementBadges tags={tags}/>')&&readFileSync('src/cloud/AchievementBadges.jsx','utf8').includes('achievementTitle(t)'),'Conquistas do grupo exibem tags reais');
 assert.ok(!account.includes('RZ-88 • EVENTO')&&!account.includes('◆ RZ-88 — Colaborador Rota Zero'),'O perfil não deve revelar nomes secretos');
 assert.ok(app.includes('pjlite:open-arg-material')&&app.includes("setGuideTab('rotazero')"));
 assert.ok(!app.includes("versao: '#088 FALHO'"),'Incidente do ARG não deve aparecer no log público');
