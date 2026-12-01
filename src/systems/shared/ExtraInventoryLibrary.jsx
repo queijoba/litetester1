@@ -3,7 +3,7 @@ import {EXTRA_ITEM_CATALOGS,BOOK_NAMES,catalogEntry,itemQty,skyVolume} from './e
 import './extraInventory.css';
 const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 export default function ExtraInventoryLibrary({data,updateField,showToast}){
- const sys=data.system;const entries=EXTRA_ITEM_CATALOGS[sys]||[];
+ const sys=data.system==='fabula'?'fabulaUltima':data.system;const entries=EXTRA_ITEM_CATALOGS[sys]||[];
  const [open,setOpen]=useState(false),[query,setQuery]=useState(''),[category,setCategory]=useState('all'),[id,setId]=useState(''),[qty,setQty]=useState(1),[slot,setSlot]=useState('Mão dominante');
  const cats=[...new Set(entries.map(x=>x.categoria))];const visible=useMemo(()=>entries.filter(x=>(category==='all'||x.categoria===category)&&norm([x.nome,x.categoria,x.descricao].join(' ')).includes(norm(query))),[entries,category,query]);
  const item=visible.find(x=>x.id===id);const sky=sys==='skyfall',fab=sys==='fabulaUltima';const stats=sky?skyVolume(data):null;

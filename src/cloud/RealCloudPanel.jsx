@@ -64,7 +64,7 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
   const [open, setOpen] = React.useState(false);
   const directAccount = /^\/(?:y?conta)(?:\/|$)/.test(window.location.pathname);
   const goAccountTab=next=>{setTab(next);if(directAccount)window.history.replaceState({},'','/conta/'+ACCOUNT_TABS[next]);};
-  const closeAccount=()=>{setOpen(false);if(directAccount)window.history.replaceState({},'','/fichas');};
+  const closeAccount=()=>{setOpen(false);if(directAccount)window.location.assign('/fichas');};
   const [tab, setTab] = React.useState('sync');
   const [session, setSession] = React.useState(null);
   const [profile, setProfile] = React.useState(null);

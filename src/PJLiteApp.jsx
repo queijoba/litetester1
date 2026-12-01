@@ -1741,7 +1741,7 @@ const { useState, useEffect, useRef } = React;
                 const q = searchQuery.trim().toLowerCase();
                 return items.filter(item => {
                     const sys = item.system || 'dragonbane';
-                    if (systemFilter !== 'all' && sys !== systemFilter) return false;
+                    if (systemFilter !== 'all' && sys !== systemFilter && !(systemFilter==='ordemParanormal'&&['ordem','ordemparanormal'].includes(sys))) return false;
                     if (onlyFavorites && !item.meta?.favorite) return false;
                     if (!q) return true;
                     const hay = [item.bio?.nome, item.nome, item.bio?.classe, item.bio?.profissao, item.bio?.identidade, item.bio?.apelido, item.bio?.arquetipo, item.bio?.kit, item.bio?.conceito, item.conceito, item.categoria, item.papel, item.tormento?.tipo, item.reputacao?.titulo, item.meta?.campanha, sys].filter(Boolean).join(' ').toLowerCase();
@@ -2247,14 +2247,23 @@ const { useState, useEffect, useRef } = React;
             if (view === 'dashboard') {
                 return (
                     <React.Fragment>
+                        <header className="lite-site-header no-print" data-lite-theme={theme}>
+                          <div className="lite-site-top">
+                            <a className="lite-main-brand" href="/" aria-label="PJ Lite início"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 43 14 43 34 24 45 5 34 5 14Z M24 3 14 29 43 34 M5 14 34 14 24 45 M14 29 34 14 43 34 M5 34 14 29 24 45" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/></svg><span>PJ <b>Lite</b><small>FICHAS · MESAS · AVENTURAS</small></span></a>
+                            <div className="lite-top-actions"><button type="button" onClick={()=>{setGuideTab('inicio');setShowGuideModal(true)}} title="Guias e tutoriais"><SVGIcons.HelpCircle/><span>Guias</span></button><a href="/conta" className="lite-top-account"><SVGIcons.User/><span>Minha conta</span></a></div>
+                          </div>
+                          <nav className="lite-primary-nav" aria-label="Navegação principal">
+                            {[[ '/', 'Início'],['/fichas','Fichas'],['/ameacas','Ameaças'],['/campanhas','Campanhas'],['/online','Online']].map(([path,label])=><a key={path} href={path} aria-current={window.location.pathname===path?'page':undefined}>{label}</a>)}
+                            <a href="https://mblite.vercel.app/" target="_blank" rel="noopener noreferrer">Biblioteca MB Lite ↗</a>
+                          </nav>
+                        </header>
                         <div className="max-w-5xl mx-auto mt-4 md:mt-10 p-4 animate-fade-in-up relative">
-                            <div className="lite-main-nav"><a className="lite-main-brand" href="/"><span>◆</span> PJ<span>Lite</span><small>RPG • FICHAS & CAMPANHAS</small></a><nav aria-label="Navegação principal"><a href="/fichas" aria-current="page">Fichas</a><a href="/campanhas">Campanhas</a><a href="/online">Online</a><a href="/conta">Minha conta</a></nav></div>
                             <div className="mb-4 flex justify-start select-none">
                                 <span className="inline-flex items-center gap-1.5 bg-gray-900 text-white border border-gray-700 shadow px-3 py-1 rounded-full text-[10px] md:text-xs font-title font-bold tracking-wide">
                                     <span className="text-red-500">◆</span> PJ Lite
                                 </span>
                             </div>
-                            <div className="mb-4 flex flex-wrap items-center gap-2 no-print">
+                            <div className="mb-4 flex flex-wrap items-center gap-2 no-print lite-home-controls">
                                 <div className="flex items-end gap-2 bg-gray-200 border border-gray-300 rounded px-2 py-1.5 shadow-sm">
                                     <div className="pb-1"><SVGIcons.Palette /></div>
                                     <div className="flex flex-col min-w-0">
@@ -2275,10 +2284,15 @@ const { useState, useEffect, useRef } = React;
                                 <button onClick={() => { setGuideTab('inicio'); setShowGuideModal(true); }} className="flex items-center gap-1 bg-gray-200 hover:bg-gray-300 text-gray-700 px-3 py-2 rounded shadow transition-colors font-bold text-sm">
                                     <SVGIcons.HelpCircle /> Guias e Tutoriais
                                 </button>
-                                {journeysSignedIn&&<a href="/campanhas" target="_blank" rel="noopener noreferrer" className="pjlite-journeys-home-link" title="Abrir suas campanhas — disponível para contas conectadas">
+                                {journeysSignedIn&&<a href="/campanhas" className="pjlite-journeys-home-link" title="Abrir suas campanhas — disponível para contas conectadas">
                                     🗂 Campanha
                                 </a>}
                             </div>
+                            {window.location.pathname==='/'&&<section className="lite-home-hero" aria-label="Destaque PJ Lite">
+                              <div className="lite-hero-copy"><span className="lite-eyebrow">PJ LITE · INVENTORY PREVIEW</span><h1>Sua próxima aventura<br/>começa aqui.</h1><p>Crie fichas, organize personagens e ameaças e reúna sua mesa em um só lugar.</p><div className="lite-hero-actions"><button type="button" onClick={()=>{setCreateTarget('pc');setShowSystemModal(true)}}>＋ Novo personagem</button><a href="/campanhas">Minhas campanhas</a></div></div>
+                              <svg className="lite-hero-art" viewBox="0 0 460 240" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="1.2"><circle cx="320" cy="120" r="108" strokeDasharray="2 7"/><circle cx="320" cy="120" r="88"/><path d="M320 25 410 76 410 164 320 215 230 164 230 76Z M320 25 275 144 410 164 M230 76 366 76 320 215 M275 144 366 76 410 164 M230 164 275 144 320 215" strokeWidth="2.5"/><path d="M28 202 97 100 150 171 207 83 265 199M0 202H460M45 218H428" opacity=".5"/><path d="M38 56h18m-9-9v18M155 40h22m-11-11v22M426 40h14m-7-7v14M191 180h12m-6-6v12"/></g><text x="320" y="130" fill="currentColor" fontSize="27" fontFamily="Georgia" fontWeight="bold" textAnchor="middle">20</text></svg>
+                            </section>}
+                            <div className="lite-home-summary" aria-label="Resumo da coleção"><a href="/fichas"><strong>{savedChars.length}</strong><span>Personagens</span></a><a href="/ameacas"><strong>{savedThreats.length}</strong><span>Ameaças e PNJs</span></a><a href="/campanhas"><strong>◆</strong><span>Campanhas</span></a><a href="/conta"><strong>☁</strong><span>Conta e nuvem</span></a></div>
                             <div className="mb-6 rounded border-2 border-[#922610] bg-[#fdf1dc] shadow-sm overflow-hidden">
                                 <div className={`px-4 ${newsCollapsed ? 'py-2' : 'py-3'} flex items-center justify-between gap-3`}>
                                     <div className="min-w-0">
@@ -2304,25 +2318,10 @@ const { useState, useEffect, useRef } = React;
                                 </div>
                             </div>
 
-                            {/* Personagens */}
-                            <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
-                                <h1 className="text-3xl font-title font-bold text-dragon-dark border-b-4 border-red-800 pb-2">Meus Personagens</h1>
-                                <div className="flex flex-wrap gap-2 w-full md:w-auto justify-center items-center">
-                                    <button onClick={openCodeImport} className="flex justify-center items-center gap-1 bg-gray-600 hover:bg-gray-700 text-white px-3 py-2 rounded shadow transition-colors font-bold text-sm" title="Colar código texto">
-                                        <SVGIcons.Code /> Colar Código
-                                    </button>
-                                    <label className="cursor-pointer flex justify-center items-center gap-1 bg-gray-700 hover:bg-gray-800 text-white px-3 py-2 rounded shadow transition-colors font-bold text-sm">
-                                        <SVGIcons.Upload /> ZIP/JSON
-                                        <input type="file" accept=".json,.zip,application/json,application/zip,application/x-zip-compressed" className="hidden" onChange={handleImport} />
-                                    </label>
-                                    <button onClick={() => { setCreateTarget('pc'); setShowSystemModal(true); }} className="flex justify-center items-center gap-1 bg-red-800 hover:bg-red-700 text-white px-4 py-2 rounded shadow transition-colors font-bold text-sm">
-                                        <SVGIcons.Plus /> Novo Personagem
-                                    </button>
-                                </div>
+                            <div className="lite-collection-heading"><div><span className="lite-eyebrow">SUA COLEÇÃO</span><h2>{window.location.pathname==='/ameacas'?'Ameaças e Bestiário':window.location.pathname==='/fichas'?'Minhas fichas':'Fichas e recursos'}</h2></div><button type="button" onClick={()=>setOnlyFavorites(v=>!v)} aria-pressed={onlyFavorites}>★ {onlyFavorites?'Só favoritos':'Favoritos'}</button></div>
+                            <div className="lite-system-strip" aria-label="Filtrar por sistema">
+                              {[['all','Todos'],['dragonbane','Dragonbane','dragonbane'],['dnd5e','D&D 5.5e','dnd5e'],['ordemParanormal','Ordem'],['skyfall','Skyfall'],['fabula','Fábula Última','fabula'],['somdas6','Som das Seis','som6'],['3det','3D&T','3det'],...(rotaZeroUnlocked?[['rotaZero','Rota Zero']]:[])].map(([id,name,img])=><button key={id} type="button" aria-pressed={systemFilter===id} onClick={()=>setSystemFilter(id)}>{img&&<img src={'/system-icons/'+img+'.webp'} alt=""/>}<span>{name}</span></button>)}
                             </div>
-
-
-
                             <div className="mb-5 no-print">
                                 <div className="flex items-center gap-2 max-w-2xl">
                                     <input value={searchQuery} onChange={e=>setSearchQuery(e.target.value)} className="flex-1 min-w-0 border border-gray-300 rounded px-3 py-2 text-sm bg-white shadow-sm" placeholder="🔎 Buscar fichas..." />
@@ -2345,13 +2344,33 @@ const { useState, useEffect, useRef } = React;
                                 )}
                             </div>
 
+                            {/* Personagens */}
+                            <section className="lite-collection-section" hidden={window.location.pathname==='/ameacas'} id="personagens">
+                            <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4 lite-collection-title">
+                                <h1 className="text-3xl font-title font-bold text-dragon-dark border-b-4 border-red-800 pb-2">Meus Personagens</h1>
+                                <div className="flex flex-wrap gap-2 w-full md:w-auto justify-center items-center">
+                                    <button onClick={openCodeImport} className="flex justify-center items-center gap-1 bg-gray-600 hover:bg-gray-700 text-white px-3 py-2 rounded shadow transition-colors font-bold text-sm" title="Colar código texto">
+                                        <SVGIcons.Code /> Colar Código
+                                    </button>
+                                    <label className="cursor-pointer flex justify-center items-center gap-1 bg-gray-700 hover:bg-gray-800 text-white px-3 py-2 rounded shadow transition-colors font-bold text-sm">
+                                        <SVGIcons.Upload /> ZIP/JSON
+                                        <input type="file" accept=".json,.zip,application/json,application/zip,application/x-zip-compressed" className="hidden" onChange={handleImport} />
+                                    </label>
+                                    <button onClick={() => { setCreateTarget('pc'); setShowSystemModal(true); }} className="flex justify-center items-center gap-1 bg-red-800 hover:bg-red-700 text-white px-4 py-2 rounded shadow transition-colors font-bold text-sm">
+                                        <SVGIcons.Plus /> Novo Personagem
+                                    </button>
+                                </div>
+                            </div>
+
+
+
                             {filterAndSortItems(savedChars).length === 0 ? (
                                 <div style={getWindowStyle()} className="text-center py-20 bg-white rounded-lg shadow border-2 border-dashed border-gray-300">
                                     <div className="flex justify-center text-gray-400"><SVGIcons.User /></div>
                                     <p className="text-gray-500 mt-4 text-lg">{(searchQuery.trim() || systemFilter !== 'all' || onlyFavorites) ? 'Nenhum personagem corresponde à busca ou aos filtros atuais.' : 'Nenhum personagem encontrado na sua pasta.'}</p>{(searchQuery.trim() || systemFilter !== 'all' || onlyFavorites) && <button onClick={()=>{setSearchQuery('');setSystemFilter('all');setOnlyFavorites(false);}} className="mt-3 bg-gray-800 hover:bg-black text-white px-4 py-2 rounded text-xs font-bold">Limpar busca e filtros</button>}
                                 </div>
                             ) : (
-                                <div className={dashboardView==='list' ? 'grid grid-cols-1 gap-3' : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'}>
+                                <div className={dashboardView==='list' ? 'grid grid-cols-1 gap-3' : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lite-card-grid'}>
                                     {filterAndSortItems(savedChars).map(char => {
                                         const isDnd = char.system === 'dnd5e';
                                         const isFabula = char.system === 'fabula';
@@ -2398,8 +2417,10 @@ const { useState, useEffect, useRef } = React;
                                 </div>
                             )}
                             
+                            </section>
                             {/* Ameaças e PNJs */}
-                            <div className="flex flex-col md:flex-row justify-between items-center mt-12 mb-8 gap-4">
+                            <section className="lite-collection-section" hidden={window.location.pathname==='/fichas'} id="ameacas">
+                            <div className="flex flex-col md:flex-row justify-between items-center mt-12 mb-8 gap-4 lite-collection-title">
                                 <h1 className="text-3xl font-title font-bold text-dragon-dark border-b-4 border-gray-700 pb-2">Ameaças e Bestiário</h1>
                                 <div className="flex flex-wrap gap-2 w-full md:w-auto justify-center items-center">
                                     <button onClick={openCodeImport} className="flex justify-center items-center gap-1 bg-gray-600 hover:bg-gray-700 text-white px-3 py-2 rounded shadow transition-colors font-bold text-sm">
@@ -2421,7 +2442,7 @@ const { useState, useEffect, useRef } = React;
                                     <p className="text-gray-500 text-lg">{(searchQuery.trim() || systemFilter !== 'all' || onlyFavorites) ? 'Nenhuma ameaça ou PNJ corresponde à busca ou aos filtros atuais.' : 'Nenhuma ameaça ou PNJ encontrado.'}</p>{(searchQuery.trim() || systemFilter !== 'all' || onlyFavorites) && <button onClick={()=>{setSearchQuery('');setSystemFilter('all');setOnlyFavorites(false);}} className="mt-3 bg-gray-800 hover:bg-black text-white px-4 py-2 rounded text-xs font-bold">Limpar busca e filtros</button>}
                                 </div>
                             ) : (
-                                <div className={dashboardView==='list' ? 'grid grid-cols-1 gap-3' : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'}>
+                                <div className={dashboardView==='list' ? 'grid grid-cols-1 gap-3' : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lite-card-grid'}>
                                     {filterAndSortItems(savedThreats).map(threat => {
                                         const sys = threat.system || 'dragonbane';
                                         return (
@@ -2456,6 +2477,7 @@ const { useState, useEffect, useRef } = React;
                                 </div>
                             )}
                             
+                            </section>
                             {/* Sobre o Projeto */}
                             <div style={getWindowStyle()} className="mt-12 bg-white rounded-lg shadow-lg border-2 border-gray-300 overflow-hidden">
                                 <div style={getBarStyle()} className="bg-dragon-dark text-white p-3 flex justify-between items-center">

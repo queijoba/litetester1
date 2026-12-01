@@ -35,6 +35,10 @@
     {
       "source": "/yconta/:tab",
       "destination": "/index.html"
+    },
+    {
+      "source": "/ameacas",
+      "destination": "/index.html"
     }
   ]
 }
