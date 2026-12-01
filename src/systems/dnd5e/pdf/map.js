@@ -1,3 +1,4 @@
+import {dndInventoryStats} from '../inventory.js';
 import { getDndClassByLabel } from '../classPanels.js';
 
 const clean = value => String(value ?? '')
@@ -160,7 +161,7 @@ function fillInventory(form, item) {
   if (carga && typeof carga === 'object') {
     setText(form, 'carga', [carga.atual, carga.max ?? carga.capacidade].filter(hasValue).join(' / '));
   } else {
-    setText(form, 'carga', carga ?? item?.capacidadeCarga ?? '');
+    const stats=dndInventoryStats(item||{});setText(form, 'carga', carga ?? item?.capacidadeCarga ?? (stats.weight+' / '+stats.limit+' kg'));
   }
 }
 

@@ -573,7 +573,7 @@ const { useState, useEffect, useRef } = React;
             clone.idiomas = clone.idiomas || '';
             clone.armasProficiencias = clone.armasProficiencias || '';
             clone.ferramentas = clone.ferramentas || '';
-            clone.sintonizacao = Array.from({ length: 3 }, (_, i) => String(clone.sintonizacao?.[i] || ''));
+            clone.sintonizacao = Array.from({ length: Math.max(3,Math.min(20,clone.sintonizacao?.length||0),Math.min(20,Math.floor(Number(clone.dndInventario?.limiteSintonizacao)||3))) }, (_, i) => String(clone.sintonizacao?.[i] || ''));
 
             // Garante que fichas antigas sempre tenham as 18 perícias atuais,
             // preservando Proficiência/Expertise das entradas já existentes.
@@ -599,7 +599,7 @@ const { useState, useEffect, useRef } = React;
 
             clone.moedas = { ...initialDndPcData.moedas, ...(clone.moedas || {}) };
             clone.itensSincronizados = Array.isArray(clone.itensSincronizados) ? clone.itensSincronizados.map((it, idx) => ({
-                syncId: it?.syncId || `dnd-item-${clone.id || 'legacy'}-${idx}-${Math.random().toString(36).slice(2,7)}`,
+                ...(it||{}), syncId: it?.syncId || `dnd-item-${clone.id || 'legacy'}-${idx}-${Math.random().toString(36).slice(2,7)}`,
                 nome: it?.nome || '', quantidade: Number(it?.quantidade ?? 1), tipo: it?.tipo || 'Equipamento',
                 bonusAtaque: it?.bonusAtaque || '', dano: it?.dano || '', tipoDano: it?.tipoDano || '', notas: it?.notas || '',
                 sincronizarAtaque: !!it?.sincronizarAtaque
@@ -2006,10 +2006,10 @@ const { useState, useEffect, useRef } = React;
                 setData(newData);
             };
 
-            const addDndSyncedItem = () => {
+            const addDndSyncedItem = (preset,quantity=1) => {
                 const newData = JSON.parse(JSON.stringify(data));
                 if (!Array.isArray(newData.itensSincronizados)) newData.itensSincronizados = [];
-                newData.itensSincronizados.push({ syncId: `dnd-item-${Date.now()}-${Math.random().toString(36).slice(2,6)}`, nome:'', quantidade:1, tipo:'Equipamento', bonusAtaque:'', dano:'', tipoDano:'', notas:'', sincronizarAtaque:false });
+                newData.itensSincronizados.push({ ...(preset?.id?{...preset,catalogId:preset.id}:{}), syncId: `dnd-item-${Date.now()}-${Math.random().toString(36).slice(2,6)}`, nome:preset?.id?preset.nome:'', quantidade:preset?.id?Math.max(1,Math.floor(Number(quantity)||1)):1, tipo:preset?.id?preset.tipo:'Equipamento', bonusAtaque:'', dano:preset?.id?preset.dano||'':'', tipoDano:preset?.id?preset.tipoDano||'':'', notas:'', sincronizarAtaque:false, equipado:false, modificacoes:[] });
                 setData(newData);
             };
 

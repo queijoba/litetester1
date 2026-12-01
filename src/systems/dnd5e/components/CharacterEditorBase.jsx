@@ -1,3 +1,4 @@
+import InventoryPreview from './InventoryPreview.jsx';
 import '../dnd-sheet-v5.css';
 import { DND_2024_CLASSES, getDndClassByLabel } from '../classPanels.js';
 
@@ -34,7 +35,7 @@ export default function DndCharacterEditor({ scope }) {
   if (!isDnd || data.type !== 'pc') return null;
 
   const selectedClass = getDndClassByLabel(data.bio?.classe || '');
-  const requestedMainTab = ['status', 'recursos', 'magias', 'classe'].includes(mobileTab) ? mobileTab : 'status';
+  const requestedMainTab = ['status', 'recursos', 'magias', 'classe', 'inventario'].includes(mobileTab) ? mobileTab : 'status';
   const activeMainTab = requestedMainTab === 'classe' && !selectedClass ? 'status' : requestedMainTab;
   const legacyClass = data.bio?.classe && !selectedClass ? String(data.bio.classe) : '';
   const classResourceData = selectedClass ? (data.recursosClasse?.[selectedClass.id] || {}) : {};
@@ -222,8 +223,9 @@ export default function DndCharacterEditor({ scope }) {
 
   return (
     <div className="dnd-paper dnd-v3 font-dnd">
-      <div className={`dnd-v3-main-tabs dnd-v4-main-tabs dnd-v5-main-tabs sticky top-0 z-20 ${selectedClass ? 'has-class-tab' : ''}`}>
+      <div className={`dnd-v3-main-tabs dnd-v4-main-tabs dnd-v5-main-tabs dnd-inv-tabs sticky top-0 z-20 ${selectedClass ? 'has-class-tab' : ''}`}>
         <button type="button" onClick={() => setMobileTab('status')} className={activeMainTab === 'status' ? 'active' : ''}>Ficha & Combate</button>
+        <button type="button" onClick={() => setMobileTab('inventario')} className={activeMainTab === 'inventario' ? 'active' : ''}>Inventário</button>
         <button type="button" onClick={() => setMobileTab('recursos')} className={activeMainTab === 'recursos' ? 'active' : ''}>Recursos</button>
         <button type="button" onClick={() => setMobileTab('magias')} className={activeMainTab === 'magias' ? 'active' : ''}>Magias</button>
         {selectedClass && <button type="button" onClick={() => setMobileTab('classe')} className={activeMainTab === 'classe' ? 'active class-tab' : 'class-tab'}>{selectedClass.icon} {selectedClass.label}</button>}
@@ -376,28 +378,12 @@ export default function DndCharacterEditor({ scope }) {
                 </div>
               </section>
 
-              <section className="dnd-v3-section">
-                <div className="dnd-v3-section-title"><span>Equipamento & Inventário</span><button type="button" onClick={addDndSyncedItem}>+ Item</button></div>
-                <div className="dnd-v3-coins">
-                  {['pc','pp','pe','po','pl'].map(key => <label key={key}><span>{key.toUpperCase()}</span><input type="number" value={data.moedas?.[key] ?? 0} onChange={e => updateField(`moedas.${key}`, Number(e.target.value) || 0)} /></label>)}
-                </div>
-                <div className="dnd-v3-item-list">
-                  {(Array.isArray(data.itensSincronizados) ? data.itensSincronizados : []).map((item, index) => (
-                    <div key={item.syncId || index} className="dnd-v3-item-row">
-                      <input className="name" value={item.nome || ''} onChange={e => updateDndSyncedItem(index, { nome: e.target.value })} placeholder="Item" />
-                      <input type="number" min="0" value={item.quantidade ?? 1} onChange={e => updateDndSyncedItem(index, { quantidade: Number(e.target.value) })} title="Quantidade" />
-                      <select value={item.tipo || 'Equipamento'} onChange={e => updateDndSyncedItem(index, { tipo: e.target.value })}><option>Equipamento</option><option>Arma</option><option>Armadura</option><option>Escudo</option><option>Consumível</option><option>Ferramenta</option><option>Outro</option></select>
-                      {item.tipo === 'Arma' && <label className="sync"><input type="checkbox" checked={!!item.sincronizarAtaque} onChange={e => updateDndSyncedItem(index, { sincronizarAtaque: e.target.checked })} /><span>↔ Ataque</span></label>}
-                      <button type="button" onClick={() => removeDndSyncedItem(index)} title="Remover"><SVGIcons.Trash /></button>
-                    </div>
-                  ))}
-                </div>
-                <textarea rows="4" value={data.inventario || ''} onChange={e => updateField('inventario', e.target.value)} className="dnd-v3-inventory-notes" placeholder="Inventário livre, tesouros e anotações..." />
-              </section>
+              <section className="dnd-v3-section"><div className="dnd-v3-section-title"><span>Equipamento & Inventário</span><button type="button" onClick={()=>setMobileTab('inventario')}>Abrir inventário</button></div><p>{(data.itensSincronizados||[]).length} registros de equipamento.</p></section>
             </div>
           </div>
         )}
 
+        {activeMainTab === 'inventario' && <div className="dnd-v3-pane"><InventoryPreview scope={scope}/></div>}
         {activeMainTab === 'recursos' && (
           <div className="dnd-v3-pane dnd-v4-resources-page">
             <section className="dnd-v3-roleplay-grid">
@@ -455,9 +441,7 @@ export default function DndCharacterEditor({ scope }) {
               </section>
               <section className="dnd-v3-side-card dnd-v4-support-card">
                 <h4>Sintonização & Interpretação</h4>
-                <div className="dnd-v4-attunement-grid">
-                  {attunements.map((item, index) => <label key={index} className="dnd-v3-attune"><span>✦</span><input value={item} onChange={e => { const list = [...attunements]; list[index] = e.target.value; updateField('sintonizacao', list); }} placeholder={`Item sintonizado ${index + 1}`} /></label>)}
-                </div>
+                <button type="button" onClick={()=>setMobileTab('inventario')}>Gerenciar sintonização no inventário</button>
                 <details className="dnd-v3-classic-roleplay dnd-v4-classic-roleplay">
                   <summary>Detalhes clássicos de interpretação</summary>
                   <div>
