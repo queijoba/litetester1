@@ -154,7 +154,7 @@ export default function AdminCloudPanel({ account, showToast }) {
       </div>
       {selectedUser && <>
       <div className="pjlite-admin__detail">
-        <div><span>Conta selecionada</span><strong>{selectedUser.name}</strong><small>{selectedUser.email}</small>{selectedUser.originalName&&<small>Nome da conta: {selectedUser.originalName}</small></div>
+        <div><span>Conta selecionada</span><strong>{selectedUser.name}</strong><small>{selectedUser.email}</small>{selectedUser.originalName&&<small>Nome da conta: {selectedUser.originalName}</small>}</div>
         <div><span>Último login</span><strong>{dateTime(selectedUser.lastSignInAt)}</strong><small>{activityLabel(selectedUser.activity)}</small></div>
         <div><span>Fichas</span><strong>{selectedUser.sheetCount}</strong><small>na nuvem</small></div>
         <div><span>Grupos</span><strong>{selectedUser.groupCount}</strong><small>participações</small></div>
