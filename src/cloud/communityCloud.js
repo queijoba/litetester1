@@ -15,3 +15,5 @@ export async function removeForumItem(kind,id){const table=kind==='reply'?'pjlit
 export const listReports=()=>checked(client().from('pjlite_forum_reports').select('id,topic_id,reason,status,created_at,topic:pjlite_forum_topics(title)').eq('status','pending').order('created_at').limit(100));
 export async function resolveReport(id){const rows=await checked(client().from('pjlite_forum_reports').update({status:'resolved'}).eq('id',id).select('id'));if(!rows?.length)throw new Error('Sem permissão.');}
 export async function communityStats(){const tables=['pjlite_forum_profiles','pjlite_forum_topics','pjlite_forum_replies'];const counts=await Promise.all(tables.map(async t=>{const {count,error}=await client().from(t).select('*',{head:true,count:'exact'});if(error)throw error;return count||0}));return {profiles:counts[0],topics:counts[1],replies:counts[2]};}
+
+export const listCommunityProfiles=()=>checked(client().from('pjlite_forum_profiles').select('user_id,nickname').order('nickname').limit(1000));

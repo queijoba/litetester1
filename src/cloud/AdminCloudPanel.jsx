@@ -1,6 +1,6 @@
 import CommunityForum from './CommunityForum.jsx';
 import {AchievementBadges} from './AchievementBadges.jsx';
-import {communityStats} from './communityCloud.js';
+import {communityStats,listCommunityProfiles} from './communityCloud.js';
 import * as React from 'react';
 import { getAdminDashboard } from './supabaseCloud.js';
 import './admin.css';
@@ -40,6 +40,7 @@ export default function AdminCloudPanel({ account, showToast }) {
   const [view, setView] = React.useState('overview');
   const [data, setData] = React.useState(null);
   const [forumStats,setForumStats]=React.useState(null);
+  const [nicknames,setNicknames]=React.useState({});
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState('');
   const [query, setQuery] = React.useState('');
@@ -55,6 +56,7 @@ export default function AdminCloudPanel({ account, showToast }) {
       const next = await getAdminDashboard();
       setData(next);
       communityStats().then(setForumStats).catch(()=>setForumStats(null));
+      listCommunityProfiles().then(rows=>setNicknames(Object.fromEntries(rows.map(r=>[r.user_id,r.nickname])))).catch(()=>setNicknames({}));
       if (!silent) showToast?.('✓ Estatísticas administrativas atualizadas.');
     } catch (err) {
       console.error('Conta Lite: painel administrativo', err);
@@ -72,12 +74,13 @@ export default function AdminCloudPanel({ account, showToast }) {
   if (!isAdmin) return null;
 
   const overview = data?.overview || {};
-  const users = Array.isArray(data?.users) ? data.users : [];
+  const users = Array.isArray(data?.users) ? data.users.map(u=>({...u,name:nicknames[u.id]||u.name,originalName:nicknames[u.id]?u.name:null})) : [];
   const normalizedQuery = query.trim().toLowerCase();
   const filteredUsers = users.filter(user => {
     if (!normalizedQuery) return true;
     return String(user.email || '').toLowerCase().includes(normalizedQuery)
       || String(user.name || '').toLowerCase().includes(normalizedQuery)
+      || String(user.originalName || '').toLowerCase().includes(normalizedQuery)
       || String(user.provider || '').toLowerCase().includes(normalizedQuery)
       || tagsOf(user).some(tag => String(tag.label||'').toLowerCase().includes(normalizedQuery) || String(tag.name||'').toLowerCase().includes(normalizedQuery));
   });
@@ -151,7 +154,7 @@ export default function AdminCloudPanel({ account, showToast }) {
       </div>
       {selectedUser && <>
       <div className="pjlite-admin__detail">
-        <div><span>Conta selecionada</span><strong>{selectedUser.name}</strong><small>{selectedUser.email}</small></div>
+        <div><span>Conta selecionada</span><strong>{selectedUser.name}</strong><small>{selectedUser.email}</small>{selectedUser.originalName&&<small>Nome da conta: {selectedUser.originalName}</small></div>
         <div><span>Último login</span><strong>{dateTime(selectedUser.lastSignInAt)}</strong><small>{activityLabel(selectedUser.activity)}</small></div>
         <div><span>Fichas</span><strong>{selectedUser.sheetCount}</strong><small>na nuvem</small></div>
         <div><span>Grupos</span><strong>{selectedUser.groupCount}</strong><small>participações</small></div>

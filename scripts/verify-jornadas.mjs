@@ -28,7 +28,7 @@ assert.ok(chat.includes('uploadJourneyMedia'),'Chat deve suportar anexos privado
 assert.ok(account.includes('Conquistas</h3>')&&account.includes('ON • visual completo')&&account.includes('OFF • somente gatinho 🐱'));
 assert.ok(account.includes('minimal={!achievementsOn}')&&readFileSync('src/cloud/AchievementBadges.jsx','utf8').includes('🐱'),'Conquistas OFF deve mostrar o gatinho ao lado do perfil');
 assert.ok(!account.includes('OFF • somente símbolo'),'Não usar o selo anterior no modo OFF');
-assert.ok(account.includes('pjlite_achievements_on_v1_')&&account.includes('pjlite-achievement-corner'));
+assert.ok(account.includes('pjlite_achievements_on_v1_')&&account.includes('lite-profile-header'));
 assert.ok(account.includes('getMyAchievements()'),'Conquistas devem vir da conta, não somente do navegador');
 assert.ok(account.includes('Recompensa — Rota Zero')&&account.includes('Abrir Rota Zero no Drive'),'A recompensa desbloqueada deve identificar Rota Zero e abrir o Drive');
 assert.ok(account.includes('visibleAchievement(tag)'),'Conquistas do grupo usam rótulo genérico');
