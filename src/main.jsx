@@ -1,9 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import './pjlite.css';
 import PJLiteApp from './PJLiteApp.jsx';
-import {journeyTab} from './appRoutes.js';
 import './lite-navigation.css';
-import JornadasHub from './cloud/JornadasHub.jsx';
 import './mobile-polish.css';
 import './mobile-systems-v8.css';
 import './mobile-attrs-v9.css';
@@ -19,8 +17,7 @@ import { installSkyfallPdfExport } from './systems/skyfall/index.js';
 import { installOrdemPdfExport } from './systems/ordemParanormal/index.js';
 import { installRotaZeroPdfExport } from './systems/rotaZero/index.js';
 
-const isJourneys = !!journeyTab(window.location.pathname,window.location.search);
-createRoot(document.getElementById('root')).render(isJourneys ? <JornadasHub /> : <PJLiteApp />);
+createRoot(document.getElementById('root')).render(<PJLiteApp />);
 installDragonbanePdfExport();
 installDndPdfExport();
 installFabulaPdfExport();

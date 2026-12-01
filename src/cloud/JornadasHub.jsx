@@ -1,5 +1,5 @@
 import * as React from 'react';
-import {journeyTab,JOURNEY_PATHS} from '../appRoutes.js';
+import {journeyTab,JOURNEY_PATHS,navigateLite} from '../appRoutes.js';
 import JornadasPanel from './JornadasPanel.jsx';
 import AccountChatPanel from './AccountChatPanel.jsx';
 import {getSession,onAuthStateChange,getMyAchievements,getProfile,listGroups,createGroup,joinGroupByCode,rotateGroupCode,signInWithGoogle,signInWithOtp,signOut} from './supabaseCloud.js';
@@ -35,9 +35,10 @@ const TABS=['campaigns','groups','chat','account'];
 const startTab=()=>{
  try{return journeyTab(window.location.pathname,window.location.search)||'campaigns'}catch{return 'campaigns'}
 };
-export default function JornadasHub(){
- const [tab,setTab]=React.useState(startTab);
- React.useEffect(()=>{const back=()=>{const next=journeyTab(window.location.pathname,window.location.search);if(next)setTab(next);else window.location.reload()};window.addEventListener('popstate',back);return()=>window.removeEventListener('popstate',back)},[]);
+export default function JornadasHub({embedded=false,activeTab}={}){
+ const [tab,setTab]=React.useState(()=>activeTab||startTab());
+ React.useEffect(()=>{if(embedded&&activeTab)setTab(activeTab)},[embedded,activeTab]);
+ React.useEffect(()=>{if(embedded)return;const back=()=>{const next=journeyTab(window.location.pathname,window.location.search);if(next)setTab(next);else window.location.reload()};window.addEventListener('popstate',back);return()=>window.removeEventListener('popstate',back)},[embedded]);
  const [session,setSession]=React.useState(null);
  const [profile,setProfile]=React.useState(null);
  const [groups,setGroups]=React.useState([]);
@@ -105,14 +106,15 @@ export default function JornadasHub(){
  },[account?.id]);
  const navigate=React.useCallback(next=>{
   setTab(next);setError('');setNotice('');
-  try{window.history.pushState({},'',JOURNEY_PATHS[next]||'/campanhas')}catch{}
+  try{navigateLite(JOURNEY_PATHS[next]||'/campanhas')}catch{}
   window.scrollTo?.({top:0,behavior:'smooth'});
  },[]);
  React.useEffect(()=>{
+  if(embedded)return;
   document.body.classList.add('jornadas-standalone');
   document.title='Jornadas — PJ Lite 1.1.3v Alpha';
   return()=>{document.body.classList.remove('jornadas-standalone');document.title='PJ Lite'};
- },[]);
+ },[embedded]);
  React.useEffect(()=>{
   let live=true;
   getSession().then(s=>{if(live)setSession(s)}).catch(e=>{if(live)setError(e?.message||'Falha na sessão')}).finally(()=>{if(live)setChecking(false)});
@@ -149,8 +151,8 @@ export default function JornadasHub(){
   run(async()=>{await joinGroupByCode(invite);setInvite('');await refresh();navigate('campaigns')},'Você entrou no grupo. As campanhas compartilhadas aparecem abaixo.')};
  const rotate=group=>run(async()=>{await rotateGroupCode(group.id);await refresh()},'Novo código de convite criado.');
  const activeContent=tab==='campaigns'?'Minhas campanhas':tab==='groups'?'Grupos e convites':tab==='chat'?'Conversas':'Conta Lite';
- return <main className={'jornadas-site jornadas-clean '+(theme==='dark'?'jornadas-night':'jornadas-classic')+' jornadas-home-theme-'+theme} style={{...backgroundStyle,'--j-custom-accent':customAccent}}>
-  <header className="jornadas-site__topbar">
+ return <main className={'jornadas-site jornadas-clean '+(theme==='dark'?'jornadas-night':'jornadas-classic')+' jornadas-home-theme-'+theme+(embedded?' jornadas-embedded':'')} style={{...backgroundStyle,'--j-custom-accent':customAccent}}>
+  {!embedded&&<header className="jornadas-site__topbar">
    <a className="jornadas-site__brand" href="/" title="Voltar para o PJLite"><span className="jornadas-site__brandmark">◆</span><span><strong>PJ LITE</strong><small>CAMPANHAS</small></span></a>
    <nav aria-label="Atalhos principais">
     <a className="jornadas-site__home-link" href="/fichas">Fichas</a><button type="button" className={tab==='campaigns'?'is-active':''} onClick={()=>navigate('campaigns')}>Campanhas</button>
@@ -166,14 +168,14 @@ export default function JornadasHub(){
     <button type="button" className={tab==='chat'?'is-active':''} onClick={()=>navigate('chat')}>💬 Chat</button>
     {account&&<a className="lite-account-pill" href="/conta">{account.avatar?<img src={account.avatar} alt=""/>:<b>{account.name.charAt(0).toUpperCase()}</b>}<span>{account.name}<small>Conectado</small></span></a>}
    </nav>
-  </header>
+  </header>}
   <div className="jornadas-site__layout">
    <aside className="jornadas-site__side" aria-label="Áreas de Jornadas">
     <div className="jornadas-site__side-title">SUA JORNADA</div>
     <button className={tab==='campaigns'?'is-active':''} onClick={()=>navigate('campaigns')}>🧭 Campanhas</button>
     <button className={tab==='groups'?'is-active':''} onClick={()=>navigate('groups')}>♟ Grupos e convites</button>
     <button className={tab==='chat'?'is-active':''} onClick={()=>navigate('chat')}>💬 Chat</button>
-    <button className={tab==='account'?'is-active':''} onClick={()=>navigate('account')}>☁ Conta Lite</button>
+    {!embedded&&<button className={tab==='account'?'is-active':''} onClick={()=>navigate('account')}>☁ Conta Lite</button>}
     <a className="jornadas-site__sidebar-home" href="/">← Voltar à Home</a>
     <p className="jornadas-clean__sidebar-note">Campanhas reais ficam na Conta Lite e são compartilhadas apenas com membros dos grupos.</p>
    </aside>
@@ -236,13 +238,13 @@ export default function JornadasHub(){
      </>}
    </div>
   </div>
-  {account&&achievements.length>0&&<button type="button"
+  {!embedded&&account&&achievements.length>0&&<button type="button"
     className={'pjlite-achievement-corner '+(achievementsOn?'is-full':'is-minimal')}
     aria-label="Conquistas — acessar conta" title={achievementsOn?'Ver conquistas':'Conquistas minimizadas'}
     onClick={()=>navigate('account')}>
     <span className="pjlite-achievement-emblem" aria-hidden="true">{achievementsOn?'◆':'🐱'}</span>
     {achievementsOn&&<span className="pjlite-achievement-corner-text"><strong>CONQUISTAS</strong><small>{achievements.length} desbloqueada{achievements.length===1?'':'s'}</small></span>}
   </button>}
-  <footer className="jornadas-site__footer">PJ Lite 1.1.3v Alpha · Campanhas vinculadas à Conta Lite · <a href="/">Voltar à Home</a></footer>
+  {!embedded&&<footer className="jornadas-site__footer">PJ Lite · Campanhas vinculadas à Conta Lite · <a href="/">Voltar à Home</a></footer>}
  </main>;
 }

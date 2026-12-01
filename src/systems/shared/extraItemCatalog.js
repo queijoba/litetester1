@@ -606,8 +606,10 @@ export const EXTRA_ITEM_CATALOGS={
       "nome": "Armadura acolchoada",
       "preco": "T$ 5",
       "volume": 1,
-      "descritores": "Leve, Barulhenta",
-      "descricao": "Redução de dano 1. Leve, Barulhenta. Verifique proficiência."
+      "descritores": "Barulhenta",
+      "descricao": "Armadura leve. Redução de dano 1. Descritor: Barulhenta. Benefício de redução exige proficiência.",
+      "subcategoria": "Armadura leve",
+      "reducaoDano": 1
     },
     {
       "id": "skyfall-armaduras-e-escudos-228-1",
@@ -616,8 +618,10 @@ export const EXTRA_ITEM_CATALOGS={
       "nome": "Armadura de couro",
       "preco": "T$ 20",
       "volume": 2,
-      "descritores": "Leve",
-      "descricao": "Redução de dano 1. Leve. Verifique proficiência."
+      "descritores": "",
+      "descricao": "Armadura leve. Redução de dano 1. Benefício de redução exige proficiência.",
+      "subcategoria": "Armadura leve",
+      "reducaoDano": 1
     },
     {
       "id": "skyfall-armaduras-e-escudos-228-2",
@@ -626,8 +630,10 @@ export const EXTRA_ITEM_CATALOGS={
       "nome": "Armadura de couro batido",
       "preco": "T$ 45",
       "volume": 3,
-      "descritores": "Leve",
-      "descricao": "Redução de dano 2. Leve. Verifique proficiência."
+      "descritores": "",
+      "descricao": "Armadura leve. Redução de dano 2. Benefício de redução exige proficiência.",
+      "subcategoria": "Armadura leve",
+      "reducaoDano": 2
     },
     {
       "id": "skyfall-armaduras-e-escudos-228-3",
@@ -636,8 +642,10 @@ export const EXTRA_ITEM_CATALOGS={
       "nome": "Cota de malha",
       "preco": "T$ 40",
       "volume": 3,
-      "descritores": "Pesada, Barulhenta",
-      "descricao": "Redução de dano 3. Pesada, Barulhenta. Verifique proficiência."
+      "descritores": "Barulhenta",
+      "descricao": "Armadura pesada. Redução de dano 3. Descritor: Barulhenta. Benefício de redução exige proficiência.",
+      "subcategoria": "Armadura pesada",
+      "reducaoDano": 3
     },
     {
       "id": "skyfall-armaduras-e-escudos-228-4",
@@ -646,8 +654,10 @@ export const EXTRA_ITEM_CATALOGS={
       "nome": "Armadura lamelar",
       "preco": "T$ 100",
       "volume": 4,
-      "descritores": "Pesada",
-      "descricao": "Redução de dano 3. Pesada. Verifique proficiência."
+      "descritores": "",
+      "descricao": "Armadura pesada. Redução de dano 3. Benefício de redução exige proficiência.",
+      "subcategoria": "Armadura pesada",
+      "reducaoDano": 3
     },
     {
       "id": "skyfall-armaduras-e-escudos-228-5",
@@ -656,8 +666,10 @@ export const EXTRA_ITEM_CATALOGS={
       "nome": "Armadura de talas",
       "preco": "T$ 350",
       "volume": 7,
-      "descritores": "Pesada, Barulhenta",
-      "descricao": "Redução de dano 4. Pesada, Barulhenta. Verifique proficiência."
+      "descritores": "Barulhenta",
+      "descricao": "Armadura pesada. Redução de dano 4. Descritor: Barulhenta. Benefício de redução exige proficiência.",
+      "subcategoria": "Armadura pesada",
+      "reducaoDano": 4
     },
     {
       "id": "skyfall-armaduras-e-escudos-228-6",
@@ -666,8 +678,10 @@ export const EXTRA_ITEM_CATALOGS={
       "nome": "Armadura de placas",
       "preco": "T$ 1500",
       "volume": 9,
-      "descritores": "Pesada, Barulhenta",
-      "descricao": "Redução de dano 5. Pesada, Barulhenta. Verifique proficiência."
+      "descritores": "Barulhenta",
+      "descricao": "Armadura pesada. Redução de dano 5. Descritor: Barulhenta. Benefício de redução exige proficiência.",
+      "subcategoria": "Armadura pesada",
+      "reducaoDano": 5
     },
     {
       "id": "skyfall-armaduras-e-escudos-228-7",
@@ -676,8 +690,10 @@ export const EXTRA_ITEM_CATALOGS={
       "nome": "Escudo leve",
       "preco": "T$ 10",
       "volume": 2,
-      "descritores": "Escudo",
-      "descricao": "Redução de dano 1. Escudo. Verifique proficiência."
+      "descritores": "",
+      "descricao": "Escudo. Redução de dano 1. Benefício de redução exige proficiência.",
+      "subcategoria": "Escudo",
+      "reducaoDano": 1
     },
     {
       "id": "skyfall-armaduras-e-escudos-228-8",
@@ -686,8 +702,10 @@ export const EXTRA_ITEM_CATALOGS={
       "nome": "Escudo pesado",
       "preco": "T$ 20",
       "volume": 3,
-      "descritores": "Escudo",
-      "descricao": "Redução de dano 2. Escudo. Verifique proficiência."
+      "descritores": "",
+      "descricao": "Escudo. Redução de dano 2. Benefício de redução exige proficiência.",
+      "subcategoria": "Escudo",
+      "reducaoDano": 2
     },
     {
       "id": "skyfall-equipamentos-diversos-231-0",
@@ -1727,200 +1745,225 @@ export const EXTRA_ITEM_CATALOGS={
       "nome": "Camisa",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$2",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-1",
       "nome": "Calça",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$5",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-2",
       "nome": "Saia longa",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$3",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-3",
       "nome": "Ceroulas",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$0,5",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-4",
       "nome": "Chapéu",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$3",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-5",
       "nome": "Boina",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$2,5",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-6",
       "nome": "Lenço",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$1",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-7",
       "nome": "Colete",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$3",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-8",
       "nome": "Casaco",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$4",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-9",
       "nome": "Luvas",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$3",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-10",
       "nome": "Meias",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$2",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-11",
       "nome": "Botas",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$8",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-12",
       "nome": "Sapatos",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$3",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-13",
       "nome": "Vestido",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$6",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-14",
       "nome": "Corset",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$3",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-15",
       "nome": "Roupas finas",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$12",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-16",
       "nome": "Perneiras",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$2",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-17",
       "nome": "Pijamas",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$1",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-18",
       "nome": "Poncho",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$2",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-19",
       "nome": "Sombrero",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$3",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-20",
       "nome": "Óculos",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$4",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-21",
       "nome": "Maquiagem",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$4",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-22",
       "nome": "Roupa de gala",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$12",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-23",
       "nome": "Sobretudo",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$8",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Vesturio-24",
       "nome": "Leque",
       "categoria": "Vestuário",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$0,5",
+      "descricao": "Vestuário ou acessório; preço de referência da loja. Sem bônus mecânico indicado nesta tabela.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-0",
@@ -1928,7 +1971,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$1",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-1",
@@ -1936,7 +1980,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$10",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-2",
@@ -1944,7 +1989,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$3",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-3",
@@ -1952,7 +1998,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$20",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-4",
@@ -1960,7 +2007,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$2",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-5",
@@ -1968,7 +2016,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$30",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-6",
@@ -1976,7 +2025,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$20",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-7",
@@ -1984,7 +2034,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$8",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-8",
@@ -1992,7 +2043,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$10",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-9",
@@ -2000,7 +2052,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$1",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-10",
@@ -2008,7 +2061,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$10",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-11",
@@ -2016,7 +2070,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$2",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-12",
@@ -2024,7 +2079,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$1",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-13",
@@ -2032,7 +2088,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$5",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-14",
@@ -2040,7 +2097,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$10",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-15",
@@ -2048,7 +2106,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$5",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-16",
@@ -2056,7 +2115,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$25",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-17",
@@ -2064,7 +2124,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$30",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-18",
@@ -2072,7 +2133,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$0,5",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-19",
@@ -2080,7 +2142,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$1",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-20",
@@ -2088,7 +2151,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$0,10",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-21",
@@ -2096,7 +2160,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$2",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-22",
@@ -2104,7 +2169,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$3",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza. Outra tabela do livro indica $10.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-23",
@@ -2112,7 +2178,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$5",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-24",
@@ -2120,7 +2187,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$10",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-25",
@@ -2128,7 +2196,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$1",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-26",
@@ -2136,7 +2205,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$3",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-27",
@@ -2144,7 +2214,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$2",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-28",
@@ -2152,7 +2223,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$1",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-29",
@@ -2160,7 +2232,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$2",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza. Outra tabela do livro indica $0,1.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-30",
@@ -2168,7 +2241,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$3",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-31",
@@ -2176,7 +2250,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$5",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-32",
@@ -2184,7 +2259,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$10",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-42-Armazm-33",
@@ -2192,463 +2268,521 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armazém",
       "pagina": 42,
       "preco": "$0,5",
-      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza."
+      "descricao": "Item de armazém. Preço de referência da tabela do Livro Básico; usos específicos ficam a critério da Juíza.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-0",
       "nome": "Café",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$0,5",
+      "descricao": "Mercadoria do armazém; uso de acordo com a situação.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-1",
       "nome": "Bacon",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$0,10",
+      "descricao": "Mercadoria do armazém; uso de acordo com a situação.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-2",
       "nome": "Refeição",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$0,75",
+      "descricao": "Mercadoria do armazém; uso de acordo com a situação.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-3",
       "nome": "Biscoitos",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$0,30",
+      "descricao": "Mercadoria do armazém; uso de acordo com a situação.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-5",
       "nome": "Martelo",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$2",
+      "descricao": "Mercadoria do armazém; uso de acordo com a situação.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-6",
       "nome": "Prego (20)",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$1",
+      "descricao": "Mercadoria do armazém; uso de acordo com a situação.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-7",
       "nome": "Pá",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$7",
+      "descricao": "Mercadoria do armazém; uso de acordo com a situação.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-8",
       "nome": "Picareta",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$6",
+      "descricao": "Mercadoria do armazém; uso de acordo com a situação.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-9",
       "nome": "Forcado",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$3",
+      "descricao": "Mercadoria do armazém; uso de acordo com a situação.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-10",
       "nome": "Foice",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$2",
+      "descricao": "Mercadoria do armazém; uso de acordo com a situação.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-11",
       "nome": "Sabão (barra)",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$0,5",
+      "descricao": "Mercadoria do armazém; uso de acordo com a situação.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-12",
       "nome": "Escova",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$0,5",
+      "descricao": "Mercadoria do armazém; uso de acordo com a situação.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-13",
       "nome": "Violão",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$10",
+      "descricao": "Mercadoria do armazém; uso de acordo com a situação.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-14",
       "nome": "Gaita",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$3",
+      "descricao": "Mercadoria do armazém; uso de acordo com a situação.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-15",
       "nome": "Banjo",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$12",
+      "descricao": "Mercadoria do armazém; uso de acordo com a situação.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-16",
       "nome": "Tônico capilar",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$50",
+      "descricao": "Mercadoria do armazém; uso de acordo com a situação.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-17",
       "nome": "Corda (10 m)",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$10",
+      "descricao": "Mercadoria do armazém; uso de acordo com a situação.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-19",
       "nome": "Cigarros",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$0,25",
+      "descricao": "Mercadoria de consumo; preço de referência.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-20",
       "nome": "Cerveja (garrafa)",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$1",
+      "descricao": "Mercadoria de consumo; preço de referência.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-21",
       "nome": "Vinho (garrafa)",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$3",
+      "descricao": "Mercadoria de consumo; preço de referência.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-22",
       "nome": "Whisky (shot)",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$0,5",
+      "descricao": "Mercadoria de consumo; preço de referência.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-23",
       "nome": "Moonshine (garrafa)",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$4",
+      "descricao": "Mercadoria de consumo; preço de referência.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Utilidadesealimentos-24",
       "nome": "Conhaque fino",
       "categoria": "Utilidades e alimentos",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$50",
+      "descricao": "Mercadoria de consumo; preço de referência.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Montariaetransporte-0",
       "nome": "Cavalo",
       "categoria": "Montaria e transporte",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$10 a $500",
+      "descricao": "Montaria, transporte ou acessório; preço de referência.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Montariaetransporte-1",
       "nome": "Carroça",
       "categoria": "Montaria e transporte",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$60",
+      "descricao": "Montaria, transporte ou acessório; preço de referência.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Montariaetransporte-2",
       "nome": "Caravana",
       "categoria": "Montaria e transporte",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$25",
+      "descricao": "Montaria, transporte ou acessório; preço de referência.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Montariaetransporte-3",
       "nome": "Mula",
       "categoria": "Montaria e transporte",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$20",
+      "descricao": "Montaria, transporte ou acessório; preço de referência.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Montariaetransporte-4",
       "nome": "Curral (semana)",
       "categoria": "Montaria e transporte",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$10",
+      "descricao": "Montaria, transporte ou acessório; preço de referência.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Montariaetransporte-5",
       "nome": "Ticket de trem",
       "categoria": "Montaria e transporte",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$20",
+      "descricao": "Montaria, transporte ou acessório; preço de referência.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Montariaetransporte-6",
       "nome": "Sela",
       "categoria": "Montaria e transporte",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$30",
+      "descricao": "Montaria, transporte ou acessório; preço de referência.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Montariaetransporte-7",
       "nome": "Bolsa de cavalo",
       "categoria": "Montaria e transporte",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$8",
+      "descricao": "Montaria, transporte ou acessório; preço de referência.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Montariaetransporte-8",
       "nome": "Bolsa de armas",
       "categoria": "Montaria e transporte",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$10",
+      "descricao": "Montaria, transporte ou acessório; preço de referência.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Montariaetransporte-9",
       "nome": "Ração (dia)",
       "categoria": "Montaria e transporte",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$3",
+      "descricao": "Montaria, transporte ou acessório; preço de referência.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Montariaetransporte-10",
       "nome": "Canoa",
       "categoria": "Montaria e transporte",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$10",
+      "descricao": "Montaria, transporte ou acessório; preço de referência.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Montariaetransporte-11",
       "nome": "Navio (ticket)",
       "categoria": "Montaria e transporte",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$150",
+      "descricao": "Montaria, transporte ou acessório; preço de referência.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Montariaetransporte-12",
       "nome": "Balsa (ticket)",
       "categoria": "Montaria e transporte",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$20",
+      "descricao": "Montaria, transporte ou acessório; preço de referência.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Servios-0",
       "nome": "Jornal",
       "categoria": "Serviços",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$0,25",
+      "descricao": "Preço de referência do serviço; não representa equipamento permanente.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Servios-1",
       "nome": "Telégrafo",
       "categoria": "Serviços",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$1",
+      "descricao": "Preço de referência do serviço; não representa equipamento permanente.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Servios-2",
       "nome": "Carta",
       "categoria": "Serviços",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$2",
+      "descricao": "Preço de referência do serviço; não representa equipamento permanente.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Servios-3",
       "nome": "Médico",
       "categoria": "Serviços",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$6",
+      "descricao": "Preço de referência do serviço; não representa equipamento permanente.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Servios-4",
       "nome": "Barbeiro",
       "categoria": "Serviços",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$5",
+      "descricao": "Preço de referência do serviço; não representa equipamento permanente.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Servios-5",
       "nome": "Banho limpo",
       "categoria": "Serviços",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$5",
+      "descricao": "Preço de referência do serviço; não representa equipamento permanente.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Servios-6",
       "nome": "Banho usado",
       "categoria": "Serviços",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$2",
+      "descricao": "Preço de referência do serviço; não representa equipamento permanente.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Servios-7",
       "nome": "Hotel barato",
       "categoria": "Serviços",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$10",
+      "descricao": "Preço de referência do serviço; não representa equipamento permanente.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Servios-8",
       "nome": "Hotel caro",
       "categoria": "Serviços",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$75",
+      "descricao": "Preço de referência do serviço; não representa equipamento permanente.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Servios-9",
       "nome": "Entregas (kilo)",
       "categoria": "Serviços",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$2",
+      "descricao": "Preço de referência do serviço; não representa equipamento permanente.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Servios-10",
       "nome": "Penhorista (item)",
       "categoria": "Serviços",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$10",
+      "descricao": "Preço de referência do serviço; não representa equipamento permanente.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Servios-11",
       "nome": "Pianista (música)",
       "categoria": "Serviços",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$5",
+      "descricao": "Preço de referência do serviço; não representa equipamento permanente.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Servios-12",
       "nome": "Coveiro (corpo)",
       "categoria": "Serviços",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$4",
+      "descricao": "Preço de referência do serviço; não representa equipamento permanente.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Servios-13",
       "nome": "Caixão",
       "categoria": "Serviços",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$3",
+      "descricao": "Preço de referência do serviço; não representa equipamento permanente.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Servios-14",
       "nome": "Circo",
       "categoria": "Serviços",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$2",
+      "descricao": "Preço de referência do serviço; não representa equipamento permanente.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Servios-15",
       "nome": "Cinema",
       "categoria": "Serviços",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$4",
+      "descricao": "Preço de referência do serviço; não representa equipamento permanente.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Servios-16",
       "nome": "Ferreiro",
       "categoria": "Serviços",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$3 a $20",
+      "descricao": "Preço de referência do serviço; não representa equipamento permanente.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Servios-17",
       "nome": "Peleiro",
       "categoria": "Serviços",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$10",
+      "descricao": "Preço de referência do serviço; não representa equipamento permanente.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Servios-18",
       "nome": "Carpinteiro",
       "categoria": "Serviços",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$25",
+      "descricao": "Preço de referência do serviço; não representa equipamento permanente.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Servios-19",
       "nome": "Chaveiro (chave)",
       "categoria": "Serviços",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$20",
+      "descricao": "Preço de referência do serviço; não representa equipamento permanente.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-38-Servios-20",
       "nome": "Padre (enterro)",
       "categoria": "Serviços",
       "pagina": 38,
-      "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "preco": "$25",
+      "descricao": "Preço de referência do serviço; não representa equipamento permanente.",
+      "revisao": "tabela"
     },
     {
       "id": "som6-40-Armas-0",
@@ -2656,7 +2790,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armas",
       "pagina": 40,
       "preco": null,
-      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar."
+      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar.",
+      "revisao": "referencia"
     },
     {
       "id": "som6-40-Armas-1",
@@ -2664,7 +2799,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armas",
       "pagina": 40,
       "preco": null,
-      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar."
+      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar.",
+      "revisao": "referencia"
     },
     {
       "id": "som6-40-Armas-2",
@@ -2672,7 +2808,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armas",
       "pagina": 40,
       "preco": null,
-      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar."
+      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar.",
+      "revisao": "referencia"
     },
     {
       "id": "som6-40-Armas-3",
@@ -2680,7 +2817,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armas",
       "pagina": 40,
       "preco": null,
-      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar."
+      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar.",
+      "revisao": "referencia"
     },
     {
       "id": "som6-40-Armas-4",
@@ -2688,7 +2826,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armas",
       "pagina": 40,
       "preco": null,
-      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar."
+      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar.",
+      "revisao": "referencia"
     },
     {
       "id": "som6-40-Armas-5",
@@ -2696,7 +2835,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armas",
       "pagina": 40,
       "preco": null,
-      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar."
+      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar.",
+      "revisao": "referencia"
     },
     {
       "id": "som6-40-Armas-6",
@@ -2704,7 +2844,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armas",
       "pagina": 40,
       "preco": null,
-      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar."
+      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar.",
+      "revisao": "referencia"
     },
     {
       "id": "som6-40-Armas-7",
@@ -2712,7 +2853,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armas",
       "pagina": 40,
       "preco": null,
-      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar."
+      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar.",
+      "revisao": "referencia"
     },
     {
       "id": "som6-40-Armas-8",
@@ -2720,7 +2862,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armas",
       "pagina": 40,
       "preco": null,
-      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar."
+      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar.",
+      "revisao": "referencia"
     },
     {
       "id": "som6-40-Armas-9",
@@ -2728,7 +2871,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armas",
       "pagina": 40,
       "preco": null,
-      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar."
+      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar.",
+      "revisao": "referencia"
     },
     {
       "id": "som6-40-Armas-10",
@@ -2736,7 +2880,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armas",
       "pagina": 40,
       "preco": null,
-      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar."
+      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar.",
+      "revisao": "referencia"
     },
     {
       "id": "som6-40-Armas-11",
@@ -2744,7 +2889,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armas",
       "pagina": 40,
       "preco": null,
-      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar."
+      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar.",
+      "revisao": "referencia"
     },
     {
       "id": "som6-40-Armas-12",
@@ -2752,7 +2898,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Armas",
       "pagina": 40,
       "preco": null,
-      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar."
+      "descricao": "Arma do Livro Básico. Dano, munição, recarga e preço devem ser conferidos na tabela original antes de usar.",
+      "revisao": "referencia"
     },
     {
       "id": "som6-40-Acessriosdearmas-0",
@@ -2760,7 +2907,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Acessórios de armas",
       "pagina": 40,
       "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua.",
+      "revisao": "referencia"
     },
     {
       "id": "som6-40-Acessriosdearmas-1",
@@ -2768,18 +2916,20 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Acessórios de armas",
       "pagina": 40,
       "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua.",
+      "revisao": "referencia"
     },
     {
       "id": "som6-revolver",
       "nome": "Revólver",
       "categoria": "Armas",
       "pagina": 40,
-      "preco": null,
+      "preco": "$6",
       "dano": "1d6",
       "municao": 6,
       "recarga": "2 ações",
-      "descricao": "Dados de combate do modelo de personagem PJLite. Preço a conferir na tabela original."
+      "descricao": "Revólver: 6 balas, recarga de 2 ações. Dano mantido do modelo PJLite; confirmar coluna de dano no original.",
+      "revisao": "parcial"
     },
     {
       "id": "som6-41-Plantaseervas-0",
@@ -2787,7 +2937,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Plantas e ervas",
       "pagina": 41,
       "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "descricao": "Chá para febre e resfriado. Sem preço indicado no texto da planta.",
+      "revisao": "referencia"
     },
     {
       "id": "som6-41-Plantaseervas-1",
@@ -2795,7 +2946,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Plantas e ervas",
       "pagina": 41,
       "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "descricao": "Pomada para dor e tensão muscular. Sem preço indicado no texto da planta.",
+      "revisao": "referencia"
     },
     {
       "id": "som6-41-Plantaseervas-2",
@@ -2803,7 +2955,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Plantas e ervas",
       "pagina": 41,
       "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "descricao": "Chá para diarreia e vermes. Sem preço indicado no texto da planta.",
+      "revisao": "referencia"
     },
     {
       "id": "som6-41-Plantaseervas-3",
@@ -2811,7 +2964,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Plantas e ervas",
       "pagina": 41,
       "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "descricao": "Pode ser mascada para aliviar dores. Sem preço indicado no texto da planta.",
+      "revisao": "referencia"
     },
     {
       "id": "som6-41-Plantaseervas-4",
@@ -2819,7 +2973,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Plantas e ervas",
       "pagina": 41,
       "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "descricao": "Diurética; ajuda contra ressaca e veneno. Sem preço indicado no texto da planta.",
+      "revisao": "referencia"
     },
     {
       "id": "som6-41-Plantaseervas-5",
@@ -2827,7 +2982,8 @@ export const EXTRA_ITEM_CATALOGS={
       "categoria": "Plantas e ervas",
       "pagina": 41,
       "preco": null,
-      "descricao": "Referência do Livro Básico. Confirme o preço e os efeitos na tabela impressa; valores não atribuídos quando a extração de colunas é ambígua."
+      "descricao": "Chá contra febre alta e dor de cabeça. Sem preço indicado no texto da planta.",
+      "revisao": "referencia"
     },
     {
       "id": "somdas6-consum-veis-41-0",
@@ -2835,7 +2991,8 @@ export const EXTRA_ITEM_CATALOGS={
       "pagina": 41,
       "nome": "Xarope",
       "preco": null,
-      "descricao": "Efeito em jogo: Remove doença. Confira preço na página."
+      "descricao": "Efeito em jogo: Remove doença. Confira preço na página.",
+      "revisao": "referencia"
     },
     {
       "id": "somdas6-consum-veis-41-1",
@@ -2843,7 +3000,8 @@ export const EXTRA_ITEM_CATALOGS={
       "pagina": 41,
       "nome": "Unguento",
       "preco": null,
-      "descricao": "Efeito em jogo: Recupera 1d6 PV. Confira preço na página."
+      "descricao": "Efeito em jogo: Recupera 1d6 PV. Confira preço na página.",
+      "revisao": "referencia"
     },
     {
       "id": "somdas6-consum-veis-41-2",
@@ -2851,7 +3009,8 @@ export const EXTRA_ITEM_CATALOGS={
       "pagina": 41,
       "nome": "Antídoto",
       "preco": null,
-      "descricao": "Efeito em jogo: Cura efeitos de veneno. Confira preço na página."
+      "descricao": "Efeito em jogo: Cura efeitos de veneno. Confira preço na página.",
+      "revisao": "referencia"
     },
     {
       "id": "somdas6-consum-veis-41-3",
@@ -2859,7 +3018,8 @@ export const EXTRA_ITEM_CATALOGS={
       "pagina": 41,
       "nome": "Pomada para cavalos",
       "preco": null,
-      "descricao": "Efeito em jogo: Recupera 1d6 PV do cavalo. Confira preço na página."
+      "descricao": "Efeito em jogo: Recupera 1d6 PV do cavalo. Confira preço na página.",
+      "revisao": "referencia"
     }
   ]
 };
@@ -2868,8 +3028,8 @@ export const itemQty=v=>Math.max(1,Math.min(999,Math.floor(Number(v)||1)));
 export const skyVolumeLimit=score=>{const mod=Math.floor((Number(score??10)-10)/2);return mod<=0?Math.max(0,16+mod*2):16+mod*3};
 export function skyVolume(data){let total=0,unknown=0;for(const x of data.equipamentos||[]){if(!x.nome)continue;const v=x.volume;if(v===''||v==null||!Number.isFinite(Number(v))){unknown++;continue}total+=Math.max(0,Number(v))*Math.max(0,Number(x.quantidade??1)||0)}const manual=Number(data.recursos?.volume?.max)||0;return {total,unknown,limit:manual>0?manual:skyVolumeLimit(data.atributos?.for),automatic:!manual}}
 export function catalogEntry(system,item,qty,slot='Mão dominante'){
- const common={catalogId:item.id,nome:item.nome,preco:item.preco??'',fonte:BOOK_NAMES[system],pagina:item.pagina,categoria:item.categoria,descricao:item.descricao};
- if(system==='skyfall')return {...common,quantidade:itemQty(qty),volume:item.volume??'',fragmentos:'',descritores:item.descritores||'',dano:item.dano||'',alcance:item.alcance||'',equipado:false};
+ const common={catalogId:item.id,nome:item.nome,preco:item.preco??'',fonte:BOOK_NAMES[system],pagina:item.pagina,categoria:item.categoria,descricao:item.descricao,revisao:item.revisao||'tabela'};
+ if(system==='skyfall')return {...common,quantidade:itemQty(qty),volume:item.volume??'',fragmentos:'',descritores:item.descritores||'',dano:item.dano||'',alcance:item.alcance||'',subcategoria:item.subcategoria||'',reducaoDano:item.reducaoDano??'',equipado:false};
  if(system==='somdas6'&&item.categoria==='Armas')return {...common,dano:item.dano||'',municaoAtual:item.municao??'',municaoMax:item.municao??'',recarga:item.recarga||'',notas:item.descricao};
  if(system==='fabulaUltima'&&slot!=='mochila')return {...common,slot,quantidade:1,descricao:item.descricao,maos:item.maos||0,marcial:!!item.marcial};
  return {...common,quantidade:itemQty(qty),notas:item.descricao,maos:item.maos||0,marcial:!!item.marcial};

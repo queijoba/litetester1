@@ -1,4 +1,5 @@
-import {accountTab,ACCOUNT_TABS} from '../appRoutes.js';
+import {createPortal} from 'react-dom';
+import {accountTab,ACCOUNT_TABS,navigateLite} from '../appRoutes.js';
 import * as React from 'react';
 import {
   isSupabaseConfigured,
@@ -62,9 +63,11 @@ const GroupMemberProfile = ({ member, currentUserId }) => {
 
 export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars, setSavedThreats, showToast }) {
   const [open, setOpen] = React.useState(false);
-  const directAccount = /^\/(?:y?conta)(?:\/|$)/.test(window.location.pathname);
-  const goAccountTab=next=>{setTab(next);if(directAccount)window.history.replaceState({},'','/conta/'+ACCOUNT_TABS[next]);};
-  const closeAccount=()=>{setOpen(false);if(directAccount)window.location.assign('/fichas');};
+  const [directAccount,setDirectAccount]=React.useState(()=>!!accountTab(location.pathname,location.search));
+  const [accountSlot,setAccountSlot]=React.useState(null);
+  React.useEffect(()=>{setAccountSlot(document.getElementById('lite-account-slot'))},[]);
+  const goAccountTab=next=>{setTab(next);if(directAccount)navigateLite('/conta/'+ACCOUNT_TABS[next],{replace:true});};
+  const closeAccount=()=>{setOpen(false);if(directAccount)navigateLite('/fichas');};
   const [tab, setTab] = React.useState('sync');
   const [session, setSession] = React.useState(null);
   const [profile, setProfile] = React.useState(null);
@@ -234,10 +237,9 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
   const pullAndMerge=React.useCallback(async(silent=false)=>syncNow(silent,false),[syncNow]);
 
   React.useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const direct = accountTab(window.location.pathname,window.location.search);if(direct){setOpen(true);setTab(direct==='admin'?'sync':direct);}
-    } catch {}
+    const sync=()=>{const direct=accountTab(location.pathname,location.search);setDirectAccount(!!direct);setOpen(!!direct);if(direct)setTab(direct==='admin'?'sync':direct)};
+    sync();window.addEventListener('pjlite:navigate',sync);window.addEventListener('popstate',sync);
+    return()=>{window.removeEventListener('pjlite:navigate',sync);window.removeEventListener('popstate',sync)};
   }, []);
 
   React.useEffect(() => {
@@ -471,18 +473,15 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
   if (!isSupabaseConfigured) return null;
 
   return <>
-    {!!account&&achievements.length>0&&<button type="button" className={'pjlite-achievement-corner '+(achievementsOn?'is-full':'is-minimal')+(achievements.some(x=>x.category==='EVENTO'||String(x.achievement_id).toLowerCase()==='rz-88')?' has-event':'')} title="Suas conquistas — abrir Recebidos" onClick={()=>{setOpen(true);setTab('inbox')}} aria-label="Abrir conquistas e recebidos">
+    {!!account&&achievements.length>0&&<button type="button" className={'pjlite-achievement-corner '+(achievementsOn?'is-full':'is-minimal')+(achievements.some(x=>x.category==='EVENTO'||String(x.achievement_id).toLowerCase()==='rz-88')?' has-event':'')} title="Suas conquistas — abrir Recebidos" onClick={()=>navigateLite('/conta/recebidos')} aria-label="Abrir conquistas e recebidos">
       <span className="pjlite-achievement-emblem" aria-hidden="true">{achievementsOn?'◆':'🐱'}</span>{achievementsOn&&<span className="pjlite-achievement-corner-text"><strong>CONQUISTAS</strong><small>{achievements.length} {achievements.length===1?'desbloqueada':'desbloqueadas'}</small></span>}
     </button>}
-    <div className="pjlite-cloud-compact no-print">
-      <button type="button" className="pjlite-cloud-compact__button" onClick={()=>setOpen(true)} title="Conta e sincronização">
-        <span className={'pjlite-cloud-compact__dot '+(account?(status==='error'?'is-error':status==='syncing'||status==='pending'?'is-working':'is-online'):'')}></span>
-        <span className="pjlite-cloud-compact__icon lite-profile-avatar">{account?.avatar?<img src={account.avatar} alt=""/>:account?String(account.name||"?").charAt(0).toUpperCase():"☁"}</span>
-        <span className="pjlite-cloud-compact__label">{account?.name||"Conta Lite"}</span>
+    {accountSlot&&createPortal(<a className="lite-top-account lite-account-unified" href="/conta" onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();navigateLite('/conta')}} title={account?'Minha conta e sincronização':'Entrar na Conta Lite'}>
+        <span className="lite-profile-avatar">{account?.avatar?<img src={account.avatar} alt=""/>:account?String(account.name||'?').charAt(0).toUpperCase():'♙'}</span>
+        <span>{account?.name||'Minha conta'}{account&&<small>{status==='error'?'Erro na nuvem':status==='syncing'||status==='pending'?'Sincronizando…':'Conta Lite'}</small>}</span>
         {pendingInbox.length>0&&<span className="pjlite-cloud-notification">{pendingInbox.length}</span>}
-        <small>{account?(status==='syncing'?'Sincronizando…':status==='pending'?'Pendente':status==='error'?'Erro':'Ativa'):'Opcional'}</small>
-      </button>
-    </div>
+      </a>,accountSlot)}
+
 
     {open&&<div className={"pjlite-cloud-settings-shell no-print lite-account-shell"+(directAccount?" lite-account-direct":"")} onMouseDown={e=>{if(e.target===e.currentTarget)closeAccount()}}>
       <section className="pjlite-cloud-settings" role="dialog" aria-modal="true" aria-label="Conta e Nuvem">
