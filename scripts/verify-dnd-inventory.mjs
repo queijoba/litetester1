@@ -45,3 +45,9 @@ assert.ok(modelEditor.includes('dnd-constellation-portrait')&&modelEditor.includ
 assert.ok(modelEditor.includes('proficienciasResistencia.')&&modelEditor.includes('atributos.'));
 assert.ok(layoutCss.includes('grid-template-areas:"for portrait int"')&&layoutCss.includes('grid-template-areas:"portrait identity attributes"'));
 console.log('D&D modelos: 5 geometrias de atributos, composição diferenciada e edição preservada OK');
+
+// V10.4: biblioteca usa uma faixa flexível para resultados e navegação compacta em telas estreitas.
+const libCss=readFileSync('src/components/dndLibraryModal.css','utf8');const libSource=readFileSync('src/components/DndLibraryModal.jsx','utf8');
+assert.ok(libCss.includes('grid-template-rows:auto auto auto minmax(0,1fr) auto'));assert.ok(libCss.includes('.has-selection .pjlite-dnd-library-results'));assert.ok(libSource.includes('Voltar aos resultados')&&libSource.includes('pjlite-dnd-library-credits'));assert.ok(!libSource.includes('<input autoFocus type="search"'));
+assert.ok(layoutCss.includes('V10.4')&&layoutCss.includes('height:54px;max-width:70px'));assert.ok(modelEditor.includes('dnd-underdark-photo-actions'));
+console.log('D&D V10.4: estrutura de biblioteca compacta, retorno aos resultados e Umbreterra reduzida OK');

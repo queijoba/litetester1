@@ -155,12 +155,12 @@ export default function DndLibraryModal({open,initialTab='classe',className='',s
       </div>
      </>}
      <label className="pjlite-dnd-library-search"><span aria-hidden="true">⌕</span>
-      <input autoFocus type="search" value={query} onChange={e=>{setQuery(e.target.value);setSelected('');}}
+      <input type="search" aria-label="Pesquisar na biblioteca" value={query} onChange={e=>{setQuery(e.target.value);setSelected('');}}
        placeholder="Buscar nome, classe, subclasse ou efeito..."/>
      </label>
      <small className="pjlite-dnd-library-count">{entries.length} {entries.length===1?'resultado':'resultados'}</small>
     </div>
-    <div className="pjlite-dnd-library-content">
+    <div className={"pjlite-dnd-library-content"+(selectedItem?" has-selection":"")}>
      <div className="pjlite-dnd-library-results" aria-label="Resultados da biblioteca">
       {entries.map(item=>{
        const expanded=selected===item.id;
@@ -186,16 +186,16 @@ export default function DndLibraryModal({open,initialTab='classe',className='',s
        'Escolha uma subclasse na aba Classe para habilitar as opções.':
        'Nenhum modelo encontrado. Tente outra pesquisa ou salve seu próprio modelo.'}</p>}
      </div>
-     <aside className="pjlite-dnd-library-inspector" aria-label="Detalhes da opção selecionada">{selectedItem?<><div className="pjlite-dnd-inspector-title"><small>DETALHES DA OPÇÃO</small><h3>{selectedItem.name}</h3></div>{renderDetail(selectedItem)}<div className="pjlite-dnd-inspector-action"><button type="button" disabled={!allowed(selectedItem)||(tab==='especies'&&!!selectedItem.entry.escolha&&!selectedChoice)} onClick={()=>insert(selectedItem)}>{allowed(selectedItem)?"+ Adicionar à ficha":"Indisponível para esta classe"}</button></div></>:<div className="pjlite-dnd-inspector-empty"><strong>Selecione uma opção</strong><p>Veja os requisitos, a descrição e a referência antes de incluir na ficha.</p></div>}</aside>
+     <aside className="pjlite-dnd-library-inspector" aria-label="Detalhes da opção selecionada">{selectedItem?<><button type="button" className="pjlite-dnd-inspector-back" onClick={()=>{setSelected("");setSelectedChoice("");}}>‹ Voltar aos resultados</button><div className="pjlite-dnd-inspector-title"><small>DETALHES DA OPÇÃO</small><h3>{selectedItem.name}</h3></div>{renderDetail(selectedItem)}<div className="pjlite-dnd-inspector-action"><button type="button" disabled={!allowed(selectedItem)||(tab==='especies'&&!!selectedItem.entry.escolha&&!selectedChoice)} onClick={()=>insert(selectedItem)}>{allowed(selectedItem)?"+ Adicionar à ficha":"Indisponível para esta classe"}</button></div></>:<div className="pjlite-dnd-inspector-empty"><strong>Selecione uma opção</strong><p>Veja os requisitos, a descrição e a referência antes de incluir na ficha.</p></div>}</aside>
     </div>
-    <footer className="pjlite-dnd-library-footer">
+    <footer className="pjlite-dnd-library-footer"><details><summary>PJLite — projeto de fã não oficial · Créditos e licença</summary><div className="pjlite-dnd-library-credits">
      <strong>PJLite — projeto de fã não oficial.</strong> Não aprovado ou endossado pela Wizards of the Coast.
      Parte do conteúdo pertence à Wizards of the Coast LLC. ©Wizards of the Coast LLC.
      O SRD 5.2.1 segue CC BY 4.0; Aasimar e talentos exclusivos do Livro do Jogador usam somente resumos próprios de consulta.
      <a href="https://www.dndbeyond.com/srd" target="_blank" rel="noopener noreferrer"> SRD</a> ·
      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer"> Licença</a> ·
      <a href="https://company.wizards.com/pt-BR/legal/fancontentpolicy" target="_blank" rel="noopener noreferrer"> Conteúdo de fãs</a>
-    </footer>
+    </div></details></footer>
    </section>
   </div>,document.body
  );

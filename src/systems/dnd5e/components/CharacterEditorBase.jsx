@@ -239,7 +239,7 @@ export default function DndCharacterEditor({ scope }) {
   const portraitNode = (<div className="dnd-v3-portrait-wrap">
                 <div className="dnd-v3-portrait group">
                   {data.bio?.imagem ? <img src={data.bio.imagem} alt="Retrato" /> : <span>Retrato</span>}
-                  <div className={`dnd-v3-portrait-tools ${showUrlInput ? 'show' : ''}`}>
+                  {sheetModel!=='underdark'&&<div className={`dnd-v3-portrait-tools ${showUrlInput ? 'show' : ''}`}>
                     {!showUrlInput ? (
                       <React.Fragment>
                         <label>Upload<input type="file" accept="image/*" onChange={async e => { const file = e.target.files?.[0]; e.target.value = ''; if (!file) return; try { updateField('bio.imagem', await optimizeImageFile(file, 720, 0.82)); } catch (err) { console.error(err); showToast('Não foi possível usar esta imagem.'); } }} /></label>
@@ -253,8 +253,14 @@ export default function DndCharacterEditor({ scope }) {
                         <button type="button" onClick={() => { setTempUrl(''); setShowUrlInput(false); }}>Voltar</button>
                       </React.Fragment>
                     )}
-                  </div>
+                  </div>}
                 </div>
+                {sheetModel==='underdark'&&<div className="dnd-underdark-photo-actions">
+                  <label title="Enviar retrato">Foto<input type="file" accept="image/*" onChange={async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;try{updateField('bio.imagem',await optimizeImageFile(file,720,0.82));}catch{showToast('Não foi possível usar esta imagem.');}}}/></label>
+                  <button type="button" onClick={()=>setShowUrlInput(!showUrlInput)}>URL</button>
+                  {data.bio?.imagem&&<button type="button" aria-label="Remover retrato" title="Remover retrato" onClick={()=>updateField('bio.imagem','')}>×</button>}
+                  {showUrlInput&&<div className="dnd-underdark-photo-url"><input aria-label="URL do retrato" value={tempUrl} onChange={e=>setTempUrl(e.target.value)} placeholder="https://..."/><button type="button" onClick={()=>{if(tempUrl.trim())updateField('bio.imagem',tempUrl.trim());setTempUrl('');setShowUrlInput(false);}}>Aplicar</button></div>}
+                </div>}
               </div>);
   const renderAttributeBoard = () => (
     <section className="dnd-v3-section dnd-attribute-board" aria-label="Atributos e salvaguardas">

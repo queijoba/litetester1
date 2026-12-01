@@ -119,3 +119,69 @@ body .dnd-v6-wrapper[data-dnd-theme="baldurs-gate"] .dnd-model-status .dnd-v3-hp
 }
 /* A impressão do navegador não inclui seletor; o PDF oficial continua neutro. */
 @media print{.dnd-v6-wrapper[data-dnd-theme]{container-type:normal}.dnd-theme-picker{display:none!important}}
+
+/* V10.4 — densidade de jogo: menos espaço perdido, mantendo os controles. */
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-v3-sheet{padding:8px!important}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status{gap:7px!important}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status :is(.dnd-model-hero,.dnd-v3-section){padding:8px!important}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-model-hero{gap:8px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-section-title{min-height:23px;margin-bottom:5px;padding-bottom:4px;gap:5px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-section-title>span{font-size:12px!important}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-section-title small{font-size:9px!important;line-height:1.2}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-attribute-board{padding:6px!important;max-width:100%;width:100%}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-model-ability-grid{grid-template-columns:minmax(0,1fr) minmax(66px,1.15fr) minmax(0,1fr);gap:2px 5px;max-width:330px;margin:auto}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-model-ability{gap:0;padding:0!important}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-model-ability .dnd-v3-ability-label{min-height:15px;font-size:10px!important}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-ability-core{height:54px;max-width:70px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-ability-values{margin-top:-2px;gap:0}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-model-ability .dnd-v3-ability-mod{font-size:19px!important}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-ability-score input{width:26px;min-height:17px;height:17px;font-size:12px!important}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-ability-score>span{font-size:7px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-model-ability .dnd-v3-save-line{min-height:21px;padding:1px 3px;max-width:77px;gap:3px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-model-ability .dnd-v3-save-line strong{font-size:11px!important}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-constellation-portrait{gap:3px;padding:2px 0}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-constellation-portrait .dnd-v3-portrait-wrap{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-constellation-portrait .dnd-v3-portrait{width:min(100%,108px);background:var(--dnd-t-soft);color:var(--dnd-t-muted)}
+.dnd-underdark-photo-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;width:100%}
+.dnd-underdark-photo-actions :is(button,label){display:grid;place-items:center;font:600 10px/1.1 system-ui;min-height:24px;padding:3px 5px;border:1px solid var(--dnd-t-line);border-radius:4px;background:var(--dnd-t-paper);color:var(--dnd-t-ink);cursor:pointer}
+.dnd-underdark-photo-actions label input{position:absolute;width:1px;height:1px;opacity:0}
+.dnd-underdark-photo-url{display:grid;gap:3px;width:100%;min-width:0}
+.dnd-underdark-photo-url input{width:100%;min-height:24px;font-size:11px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-name{font-size:22px!important;line-height:1.1}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-bio-grid{gap:4px 8px;margin-top:5px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-bio-grid label span{font-size:9px!important;margin-bottom:0}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-bio-grid :is(input,select){min-height:26px!important;font-size:12px!important;padding:2px 1px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-combat-stats{gap:4px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-combat-stats>label{min-height:47px;padding:3px;gap:2px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-combat-stats>label>input{font-size:16px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-hp-card{margin-top:5px;padding:5px;gap:5px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-hp-main input{font-size:27px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-quick-row{gap:3px;margin-bottom:5px;grid-template-columns:minmax(0,.75fr) minmax(0,1fr) minmax(0,1fr)}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-quick-row>:is(div,label){min-height:35px;padding:3px;gap:3px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-quick-row label:last-child{grid-template-columns:minmax(0,1fr) 30px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-quick-row label:last-child input{width:30px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-quick-row span{font-size:8px!important;line-height:1.15}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-skills-grid{gap:1px 4px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-skill-row{min-height:29px;padding:3px 2px;grid-template-columns:11px 24px minmax(0,1fr) 23px;gap:2px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-skill-row span{font-size:11px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-skill-line{grid-template-columns:minmax(0,1fr) 26px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-skill-settings{min-width:26px;min-height:29px;font-size:14px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-theme-picker{padding:4px 8px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-theme-picker summary{min-height:30px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-theme-crest{height:29px;width:29px;font-size:20px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-theme-picker summary strong{font-size:14px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-v3-main-tabs.dnd-inv-tabs{padding:3px;gap:3px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-v3-main-tabs.dnd-inv-tabs button{min-height:32px;padding:4px 3px}
+@container dnd-model (min-width:660px){
+ body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-areas:"hero hero" "combat skills" "equipment skills" "attacks attacks"}
+ body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-model-hero{grid-template-columns:minmax(235px,300px) minmax(0,1fr);grid-template-areas:"attributes identity";align-items:center}
+}
+@container dnd-model (max-width:659px){
+ body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-model-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"identity" "attributes"}
+}
+@container dnd-model (max-width:580px){
+ body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-skill-row{min-height:34px}
+ body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-skill-line{grid-template-columns:minmax(0,1fr) 34px}
+ body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-skill-settings{min-width:34px;min-height:34px}
+ body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-constellation-portrait .dnd-v3-portrait{width:min(100%,90px)}
+}
