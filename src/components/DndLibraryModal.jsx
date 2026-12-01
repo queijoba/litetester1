@@ -58,12 +58,58 @@ export default function DndLibraryModal({open,initialTab='classe',className='',s
   if(item.source!=='personal'||!window.confirm('Excluir este modelo pessoal? As fichas existentes não serão alteradas.'))return;
   if(removeAbilityPreset(item.id)){setSelected('');setRevision(n=>n+1);}
  };
+ const selectedItem=entries.find(item=>item.id===selected);
+ const renderDetail=item=>{const entry=item.entry||{};return (<div className="pjlite-dnd-library-detail">
+         {tab==='antecedentes'&&<>
+          <div className="pjlite-dnd-library-metadata"><span>Atributos: {entry.atributosPt?.join(', ')}</span><span>Talento de origem: {entry.talentoNome}</span><span>Perícias: {entry.pericias?.join(', ')}</span><span>Ferramenta: {entry.ferramenta}</span><span>Equipamento: pacote do antecedente ou 50 PO</span></div>
+          <p>{entry.regraAtributos}</p>
+          <small>O talento será registrado; suas escolhas internas (como lista de magias e proficiências) precisam ser configuradas pelo jogador.</small>
+         </>}
+         {tab==='especies'&&<>
+          <div className="pjlite-dnd-library-metadata"><span>Tipo: {entry.tipoCriatura}</span><span>Tamanho: {entry.tamanho}</span><span>Deslocamento: {entry.deslocamentoMetros} m</span></div>
+          <div className="pjlite-dnd-species-traits">
+           {(entry.tracos||[]).map(trait=><details key={trait.id}><summary><b>{trait.nome}</b> — {trait.resumoPt}</summary><p>{trait.desc}</p></details>)}
+          </div>
+          {entry.escolha&&<label className="pjlite-dnd-species-choice"><strong>{entry.escolha.label} (obrigatório)</strong>
+           <select value={selectedChoice} onChange={e=>setSelectedChoice(e.target.value)}>
+            <option value="">Selecione a opção...</option>
+            {entry.escolha.options.map(x=><option key={x.name} value={x.name}>{x.name}</option>)}
+           </select>
+           {selectedChoice&&<small>{entry.escolha.options.find(x=>x.name===selectedChoice)?.desc}</small>}
+          </label>}
+          <small>Os efeitos entram na ficha, mas bônus de atributos, PV, magias e proficiências devem ser conferidos manualmente. Nos Aasimar, a transformação celestial é escolhida a cada ativação.</small>
+         </>}
+         {tab==='talentos'&&<>
+          <div className="pjlite-dnd-library-metadata"><span>{entry.categoria}</span><span>Nível {entry.nivelMinimo}+</span>{entry.requisito&&<span>Req.: {entry.requisitoPt||entry.requisito}</span>}</div>
+          <p><b>Resumo:</b> {entry.resumoPt}</p>
+          {featRequirementWarnings(entry,{level:classLevel,attributes,classId:currentClass?.id,selectedFeatures:features}).length>0&&
+            <div className="pjlite-dnd-feat-warning">⚠ {featRequirementWarnings(entry,{level:classLevel,attributes,classId:currentClass?.id,selectedFeatures:features}).join(' • ')}</div>}
+         </>}
+         <div className="pjlite-dnd-library-metadata">
+          {entry.tempo&&<span>Tempo: {entry.tempo}</span>}
+          {entry.alcance&&<span>Alcance: {entry.alcance}</span>}
+          {entry.duracao&&<span>Duração: {entry.duracao}</span>}
+          {tab==='magias'&&<><span>Componentes: {[entry.verbal?'V':'',entry.somatico?'S':'',entry.material?'M':''].filter(Boolean).join(', ')||'Não informados'}</span>{entry.materialDetalhe&&<span>Material: {entry.materialDetalhe}</span>}{entry.salvaguarda&&<span>Salvaguarda: {entry.salvaguarda}</span>}{entry.concentracao&&<span>Concentração</span>}{entry.ritual&&<span>Ritual</span>}</>}
+          {entry.dano&&<span>Efeito: {entry.dano}</span>}
+          {entry.classId&&<span>Classe: {classNameFor(entry.classId)}</span>}
+          {entry.subclasse&&<span>Subclasse: {entry.subclasse}</span>}
+          {entry.nivelMinimo!=null&&<span>Disponível no nível {entry.nivelMinimo}</span>}
+          {Array.isArray(entry.classes)&&entry.classes.length>0&&<span>Classes: {entry.classes.map(classNameFor).join(', ')}</span>}
+         </div>
+
+
+         {tab==='especies'?null:<p>{entry.desc||'Sem descrição cadastrada.'}</p>}
+         {entry.paginaLivro&&<small className="pjlite-dnd-booknote">{entry.paginaConferida?'Página impressa conferida no Livro do Jogador 2024.':'Referência por capítulo/seção do Livro do Jogador; página específica ainda não conferida.'}</small>}
+         {entry.fonteTipo==='livro-jogador-2024'&&<small className="pjlite-dnd-library-fansource">Resumo independente criado pelo PJLite; este texto não faz parte do SRD. Confira o Livro do Jogador 2024 para detalhes.</small>}
+         <small>{item.source==='personal'?'Modelo pessoal':entry.fonte||'Exemplo original do PJLite'}</small>
+         {item.source==='personal'&&<button type="button" className="pjlite-dnd-library-remove" onClick={()=>remove(item)}>Excluir modelo pessoal</button>}
+        </div>);};
  if(!open||typeof document==='undefined')return null;
  return createPortal(
   <div className="pjlite-dnd-library-backdrop" onMouseDown={event=>{if(event.target===event.currentTarget)onClose();}}>
    <section className="pjlite-dnd-library" role="dialog" aria-modal="true" aria-label="Biblioteca D&D 5.5e">
     <header className="pjlite-dnd-library-top">
-     <div><small>PJ LITE // D&D 5.5e</small><h2>Adicionar habilidades e magias</h2></div>
+     <div><small>PJ LITE // D&D 5.5e</small><h2>Biblioteca de D&D</h2><span className="pjlite-dnd-library-subtitle">Regras de 2024 · consulte e adicione à ficha</span></div>
      <button type="button" className="pjlite-dnd-library-close" aria-label="Fechar" onClick={onClose}>×</button>
     </header>
     <div className="pjlite-dnd-library-tabs" role="tablist" aria-label="Categoria">
@@ -113,15 +159,15 @@ export default function DndLibraryModal({open,initialTab='classe',className='',s
      <small className="pjlite-dnd-library-count">{entries.length} {entries.length===1?'resultado':'resultados'}</small>
     </div>
     <div className="pjlite-dnd-library-content">
-     <div className="pjlite-dnd-library-results">
+     <div className="pjlite-dnd-library-results" aria-label="Resultados da biblioteca">
       {entries.map(item=>{
        const expanded=selected===item.id;
        const entry=item.entry||{};
        return <article className={'pjlite-dnd-library-item'+(expanded?' expanded':'')} key={item.id}>
         <div className="pjlite-dnd-library-item-head">
          <button type="button" className="pjlite-dnd-library-expand" aria-expanded={expanded}
-          onClick={()=>{setSelected(expanded?'':item.id);setSelectedChoice('');}}>
-          <span className="pjlite-dnd-library-chevron">{expanded?'⌃':'⌄'}</span>
+          onClick={()=>{setSelected(item.id);setSelectedChoice('');}}>
+          <span className="pjlite-dnd-library-chevron">{expanded?'▸':'›'}</span>
           <span><strong>{item.name}</strong>{entry.paginaLivro&&<em className="pjlite-dnd-page-ref">{entry.paginaConferida?'Livro do Jogador, '+entry.paginaLivro:entry.paginaLivro}</em>}<small>{tab==='magias'
             ?(circle(entry.nivel)===0?'Truque':circle(entry.nivel)+'º círculo')+(entry.escola?' • '+entry.escola:'')
             :tab==='especies'?(entry.tamanho+' • '+entry.deslocamentoMetros+' m • '+entry.tracos?.length+' traços')
@@ -129,60 +175,16 @@ export default function DndLibraryModal({open,initialTab='classe',className='',s
             :tab==='talentos'?(entry.categoria+(entry.nivelMinimo>1?' • Nível '+entry.nivelMinimo+'+':'')+(entry.fonteTipo==='livro-jogador-2024'?' • Livro do Jogador':' • SRD'))
             :[entry.classe||classNameFor(entry.classId)||'Modelo geral',entry.subclasse,entry.nivelMinimo?'Nível '+entry.nivelMinimo:''].filter(Boolean).join(' • ')}</small></span>
          </button>
-         <button type="button" className="pjlite-dnd-library-plus" onClick={()=>insert(item)} disabled={!allowed(item)}
-          aria-label={'Adicionar '+item.name} title={allowed(item)?'Adicionar à ficha':'Disponível apenas para a classe/subclasse correspondente'}>+</button>
+         
         </div>
-        {expanded&&<div className="pjlite-dnd-library-detail">
-         {tab==='antecedentes'&&<>
-          <div className="pjlite-dnd-library-metadata"><span>Atributos: {entry.atributosPt?.join(', ')}</span><span>Talento de origem: {entry.talentoNome}</span><span>Perícias: {entry.pericias?.join(', ')}</span><span>Ferramenta: {entry.ferramenta}</span><span>Equipamento: pacote do antecedente ou 50 PO</span></div>
-          <p>{entry.regraAtributos}</p>
-          <small>O talento será registrado; suas escolhas internas (como lista de magias e proficiências) precisam ser configuradas pelo jogador.</small>
-         </>}
-         {tab==='especies'&&<>
-          <div className="pjlite-dnd-library-metadata"><span>Tipo: {entry.tipoCriatura}</span><span>Tamanho: {entry.tamanho}</span><span>Deslocamento: {entry.deslocamentoMetros} m</span></div>
-          <div className="pjlite-dnd-species-traits">
-           {(entry.tracos||[]).map(trait=><details key={trait.id}><summary><b>{trait.nome}</b> — {trait.resumoPt}</summary><p>{trait.desc}</p></details>)}
-          </div>
-          {entry.escolha&&<label className="pjlite-dnd-species-choice"><strong>{entry.escolha.label} (obrigatório)</strong>
-           <select value={selectedChoice} onChange={e=>setSelectedChoice(e.target.value)}>
-            <option value="">Selecione a opção...</option>
-            {entry.escolha.options.map(x=><option key={x.name} value={x.name}>{x.name}</option>)}
-           </select>
-           {selectedChoice&&<small>{entry.escolha.options.find(x=>x.name===selectedChoice)?.desc}</small>}
-          </label>}
-          <small>Os efeitos entram na ficha, mas bônus de atributos, PV, magias e proficiências devem ser conferidos manualmente. Nos Aasimar, a transformação celestial é escolhida a cada ativação.</small>
-         </>}
-         {tab==='talentos'&&<>
-          <div className="pjlite-dnd-library-metadata"><span>{entry.categoria}</span><span>Nível {entry.nivelMinimo}+</span>{entry.requisito&&<span>Req.: {entry.requisitoPt||entry.requisito}</span>}</div>
-          <p><b>Resumo:</b> {entry.resumoPt}</p>
-          {featRequirementWarnings(entry,{level:classLevel,attributes,classId:currentClass?.id,selectedFeatures:features}).length>0&&
-            <div className="pjlite-dnd-feat-warning">⚠ {featRequirementWarnings(entry,{level:classLevel,attributes,classId:currentClass?.id,selectedFeatures:features}).join(' • ')}</div>}
-         </>}
-         <div className="pjlite-dnd-library-metadata">
-          {entry.tempo&&<span>Tempo: {entry.tempo}</span>}
-          {entry.alcance&&<span>Alcance: {entry.alcance}</span>}
-          {entry.duracao&&<span>Duração: {entry.duracao}</span>}
-          {tab==='magias'&&<><span>Componentes: {[entry.verbal?'V':'',entry.somatico?'S':'',entry.material?'M':''].filter(Boolean).join(', ')||'Não informados'}</span>{entry.materialDetalhe&&<span>Material: {entry.materialDetalhe}</span>}{entry.salvaguarda&&<span>Salvaguarda: {entry.salvaguarda}</span>}{entry.concentracao&&<span>Concentração</span>}{entry.ritual&&<span>Ritual</span>}</>}
-          {entry.dano&&<span>Efeito: {entry.dano}</span>}
-          {entry.classId&&<span>Classe: {classNameFor(entry.classId)}</span>}
-          {entry.subclasse&&<span>Subclasse: {entry.subclasse}</span>}
-          {entry.nivelMinimo!=null&&<span>Disponível no nível {entry.nivelMinimo}</span>}
-          {Array.isArray(entry.classes)&&entry.classes.length>0&&<span>Classes: {entry.classes.map(classNameFor).join(', ')}</span>}
-         </div>
-
-
-         {tab==='especies'?null:<p>{entry.desc||'Sem descrição cadastrada.'}</p>}
-         {entry.paginaLivro&&<small className="pjlite-dnd-booknote">{entry.paginaConferida?'Página impressa conferida no Livro do Jogador 2024.':'Referência por capítulo/seção do Livro do Jogador; página específica ainda não conferida.'}</small>}
-         {entry.fonteTipo==='livro-jogador-2024'&&<small className="pjlite-dnd-library-fansource">Resumo independente criado pelo PJLite; este texto não faz parte do SRD. Confira o Livro do Jogador 2024 para detalhes.</small>}
-         <small>{item.source==='personal'?'Modelo pessoal':entry.fonte||'Exemplo original do PJLite'}</small>
-         {item.source==='personal'&&<button type="button" className="pjlite-dnd-library-remove" onClick={()=>remove(item)}>Excluir modelo pessoal</button>}
-        </div>}
+        
        </article>;
       })}
       {!entries.length&&<p className="pjlite-dnd-library-empty">{tab==='subclasse'&&!subclass&&!allClasses?
        'Escolha uma subclasse na aba Classe para habilitar as opções.':
        'Nenhum modelo encontrado. Tente outra pesquisa ou salve seu próprio modelo.'}</p>}
      </div>
+     <aside className="pjlite-dnd-library-inspector" aria-label="Detalhes da opção selecionada">{selectedItem?<><div className="pjlite-dnd-inspector-title"><small>DETALHES DA OPÇÃO</small><h3>{selectedItem.name}</h3></div>{renderDetail(selectedItem)}<div className="pjlite-dnd-inspector-action"><button type="button" disabled={!allowed(selectedItem)||(tab==='especies'&&!!selectedItem.entry.escolha&&!selectedChoice)} onClick={()=>insert(selectedItem)}>{allowed(selectedItem)?"+ Adicionar à ficha":"Indisponível para esta classe"}</button></div></>:<div className="pjlite-dnd-inspector-empty"><strong>Selecione uma opção</strong><p>Veja os requisitos, a descrição e a referência antes de incluir na ficha.</p></div>}</aside>
     </div>
     <footer className="pjlite-dnd-library-footer">
      <strong>PJLite — projeto de fã não oficial.</strong> Não aprovado ou endossado pela Wizards of the Coast.

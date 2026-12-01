@@ -243,7 +243,7 @@ export default function DndCharacterEditor({ scope }) {
 
       <div className="dnd-v3-sheet">
         {activeMainTab === 'status' && (
-          <div className="dnd-v3-pane">
+          <div className="dnd-v3-pane dnd-v10-status">
             <header className="dnd-v3-header">
               <div className="dnd-v3-portrait-wrap">
                 <div className="dnd-v3-portrait group">
@@ -283,7 +283,7 @@ export default function DndCharacterEditor({ scope }) {
             </header>
 
             <section className="dnd-v3-section">
-              <div className="dnd-v3-section-title"><span>Atributos & Salvaguardas</span><small>Salvaguarda integrada acima de cada atributo</small></div>
+              <div className="dnd-v3-section-title"><span>Atributos & Salvaguardas</span><small>Valor · modificador · salvaguarda</small></div>
               <div className="dnd-v3-ability-grid">
                 {abilities.map(([attr, label]) => {
                   const score = Number(data.atributos?.[attr] ?? 10);
@@ -306,6 +306,27 @@ export default function DndCharacterEditor({ scope }) {
             </section>
 
             <div className="dnd-v3-overview-grid">
+              <section className="dnd-v3-section dnd-v3-combat-panel">
+                <div className="dnd-v3-section-title"><span>Status & Combate</span><small>Recursos de sessão</small></div>
+                <div className="dnd-v3-combat-stats">
+                  <label className="accent"><span>CA</span><input type="number" value={data.status?.ca ?? 10} onChange={e => updateField('status.ca', Number(e.target.value) || 10)} /><small>Escudo <input type="number" min="0" value={data.status?.escudo ?? 0} onChange={e => updateField('status.escudo', Number(e.target.value) || 0)} /></small></label>
+                  <label><span>Iniciativa</span><input value={data.status?.iniciativa || ''} onChange={e => updateField('status.iniciativa', e.target.value)} placeholder="+0" /></label>
+                  <label><span>Velocidade</span><input value={data.status?.deslocamento || ''} onChange={e => updateField('status.deslocamento', e.target.value)} /></label>
+                  <label><span>Tamanho</span><input value={data.status?.tamanho || ''} onChange={e => updateField('status.tamanho', e.target.value)} /></label>
+                </div>
+
+                <div className="dnd-v3-hp-card">
+                  <div className="dnd-v3-hp-main"><span>Pontos de Vida</span><input type="number" value={data.status?.pvAtual ?? 0} onChange={e => updateField('status.pvAtual', Number(e.target.value) || 0)} /></div>
+                  <div className="dnd-v3-hp-side"><label><span>Máximo</span><input type="number" value={data.status?.pvMax ?? 0} onChange={e => updateField('status.pvMax', Number(e.target.value) || 0)} /></label><label><span>Temporários</span><input type="number" value={data.status?.pvTemp ?? 0} onChange={e => updateField('status.pvTemp', Number(e.target.value) || 0)} /></label></div>
+                </div>
+
+                <div className="dnd-v10-hp-progress"><progress aria-label="Pontos de vida atuais em relação ao máximo" max={Math.max(1,Number(data.status?.pvMax)||0)} value={Math.max(0,Math.min(Number(data.status?.pvAtual)||0,Math.max(1,Number(data.status?.pvMax)||0)))} /><span>{Number(data.status?.pvAtual)||0} / {Number(data.status?.pvMax)||0} PV</span></div>
+                <div className="dnd-v3-survival-grid">
+                  <label><span>Dados de Vida</span><input value={data.status?.dadosVida || ''} onChange={e => updateField('status.dadosVida', e.target.value)} /></label>
+                  <div className="dnd-v3-death-saves"><span>Testes de Morte</span><div><small>Sucessos</small>{[0,1,2].map(i => <input key={`s${i}`} type="checkbox" checked={!!deathSaves.sucessos[i]} onChange={e => { const list = [...deathSaves.sucessos]; list[i] = e.target.checked; updateField('testesMorte.sucessos', list); }} />)}</div><div><small>Falhas</small>{[0,1,2].map(i => <input key={`f${i}`} type="checkbox" checked={!!deathSaves.falhas[i]} onChange={e => { const list = [...deathSaves.falhas]; list[i] = e.target.checked; updateField('testesMorte.falhas', list); }} />)}</div></div>
+                </div>
+              </section>
+
               <section className="dnd-v3-section dnd-v3-skills-panel">
                 <div className="dnd-v3-section-title">
                   <span>Perícias</span>
@@ -340,29 +361,9 @@ export default function DndCharacterEditor({ scope }) {
                   })}
                 </div>
               </section>
-
-              <section className="dnd-v3-section dnd-v3-combat-panel">
-                <div className="dnd-v3-section-title"><span>Status & Combate</span><small>Valores usados com mais frequência durante a sessão</small></div>
-                <div className="dnd-v3-combat-stats">
-                  <label className="accent"><span>CA</span><input type="number" value={data.status?.ca ?? 10} onChange={e => updateField('status.ca', Number(e.target.value) || 10)} /><small>Escudo <input type="number" min="0" value={data.status?.escudo ?? 0} onChange={e => updateField('status.escudo', Number(e.target.value) || 0)} /></small></label>
-                  <label><span>Iniciativa</span><input value={data.status?.iniciativa || ''} onChange={e => updateField('status.iniciativa', e.target.value)} placeholder="+0" /></label>
-                  <label><span>Velocidade</span><input value={data.status?.deslocamento || ''} onChange={e => updateField('status.deslocamento', e.target.value)} /></label>
-                  <label><span>Tamanho</span><input value={data.status?.tamanho || ''} onChange={e => updateField('status.tamanho', e.target.value)} /></label>
-                </div>
-
-                <div className="dnd-v3-hp-card">
-                  <div className="dnd-v3-hp-main"><span>Pontos de Vida</span><input type="number" value={data.status?.pvAtual ?? 0} onChange={e => updateField('status.pvAtual', Number(e.target.value) || 0)} /></div>
-                  <div className="dnd-v3-hp-side"><label><span>Máximo</span><input type="number" value={data.status?.pvMax ?? 0} onChange={e => updateField('status.pvMax', Number(e.target.value) || 0)} /></label><label><span>Temporários</span><input type="number" value={data.status?.pvTemp ?? 0} onChange={e => updateField('status.pvTemp', Number(e.target.value) || 0)} /></label></div>
-                </div>
-
-                <div className="dnd-v3-survival-grid">
-                  <label><span>Dados de Vida</span><input value={data.status?.dadosVida || ''} onChange={e => updateField('status.dadosVida', e.target.value)} /></label>
-                  <div className="dnd-v3-death-saves"><span>Testes de Morte</span><div><small>Sucessos</small>{[0,1,2].map(i => <input key={`s${i}`} type="checkbox" checked={!!deathSaves.sucessos[i]} onChange={e => { const list = [...deathSaves.sucessos]; list[i] = e.target.checked; updateField('testesMorte.sucessos', list); }} />)}</div><div><small>Falhas</small>{[0,1,2].map(i => <input key={`f${i}`} type="checkbox" checked={!!deathSaves.falhas[i]} onChange={e => { const list = [...deathSaves.falhas]; list[i] = e.target.checked; updateField('testesMorte.falhas', list); }} />)}</div></div>
-                </div>
-              </section>
             </div>
 
-            <div className="dnd-v3-bottom-grid">
+            <div className="dnd-v3-bottom-grid dnd-v10-actions-grid">
               <section className="dnd-v3-section">
                 <div className="dnd-v3-section-title"><span>Ataques</span><button type="button" onClick={() => addToArray('ataques', { nome: '', bonus: '', dano: '', tipo: '' })}>+ Ataque</button></div>
                 <div className="dnd-v3-attack-list">
@@ -378,7 +379,7 @@ export default function DndCharacterEditor({ scope }) {
                 </div>
               </section>
 
-              <section className="dnd-v3-section"><div className="dnd-v3-section-title"><span>Equipamento & Inventário</span><button type="button" onClick={()=>setMobileTab('inventario')}>Abrir inventário</button></div><p>{(data.itensSincronizados||[]).length} registros de equipamento.</p></section>
+              <section className="dnd-v3-section"><div className="dnd-v3-section-title"><span>Equipamento & Inventário</span><button type="button" onClick={()=>setMobileTab('inventario')}>Abrir inventário</button></div><div className="dnd-v10-inv-summary"><strong>{(data.itensSincronizados||[]).length} registros</strong><span>{(data.itensSincronizados||[]).filter(item=>item.equipado).length} equipados</span></div>{(data.itensSincronizados||[]).filter(item=>item.equipado).length>0?<ul className="dnd-v10-equipped">{(data.itensSincronizados||[]).filter(item=>item.equipado).slice(0,6).map((item,index)=><li key={item.syncId||index}><b>{item.nome||"Item"}</b><small>{item.tipo}</small></li>)}</ul>:<p className="dnd-v10-empty">Nenhum equipamento em uso.</p>}</section>
             </div>
           </div>
         )}
