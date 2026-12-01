@@ -4,3 +4,21 @@ assert(DND_CATALOG.some(x=>x.nome==='Anel de Proteção'&&x.requerSintonizacao))
 assert(DND_CATALOG.filter(x=>x.material==='Livro do Mestre 2024').length>230);assert(DND_CATALOG.some(x=>x.nome==='Flechas (20)'&&x.peso===.5));const wagon=DND_CATALOG.find(x=>x.nome==='Carroça');assert.equal(dndInventoryStats(dndAddInventory(data,wagon)).weight,0);assert.equal(new Set(DND_CATALOG.map(x=>x.id)).size,DND_CATALOG.length);console.log('D&D: '+DND_CATALOG.length+' registros; LDM '+DND_CATALOG.filter(x=>x.material==='Livro do Mestre 2024').length+'; LDJ '+DND_CATALOG.filter(x=>x.material==='Livro do Jogador 2024').length+'; carga externa OK');
 
 assert(DND_CATALOG.some(x=>x.nome==='Bandura de Fochlucan'&&x.requerSintonizacao));assert(DND_CATALOG.some(x=>x.nome==='Poção de Força de Gigante — Tempestade'));assert(DND_CATALOG.some(x=>x.nome==='Jarro Alquímico'&&x.peso===6));console.log('D&D revisão: '+DND_CATALOG.length+' registros; variantes e valor de referência OK');
+
+// V10.1: ajustes de perícias persistentes e cálculo compartilhado.
+import {normalizeDndSkill,dndSkillBreakdown} from '../src/systems/dnd5e/skillAdjustments.js';
+import {fillDndPdf} from '../src/systems/dnd5e/pdf/map.js';
+import {readFileSync} from 'node:fs';
+const attrs={des:16,for:14,sab:12,car:8};
+const skill=normalizeDndSkill({id:'prestidigitacao',prof:2,bonusExtra:10,fonteExtra:'Luvas'});
+assert.equal(dndSkillBreakdown(attrs,'des',skill,2).total,17);
+assert.equal(dndSkillBreakdown(attrs,'des',{...skill,atributoBase:'for',bonusExtra:-3},2).total,3);
+assert.equal(dndSkillBreakdown(attrs,'des',{...skill,modBase:0,bonusExtra:-2},2).total,2);
+assert.equal(dndSkillBreakdown(attrs,'des',{prof:1},2).total,5);
+assert.deepEqual(normalizeDndSkill(JSON.parse(JSON.stringify(skill))),skill);
+assert.equal(normalizeDndSkill({bonusExtra:'NaN',atributoBase:'invalid'}).bonusExtra,0);
+const captured={};const mock={getTextField:k=>({setText:v=>{captured[k]=v}}),getCheckBox:()=>({check(){},uncheck(){}})};
+fillDndPdf(mock,{bio:{nivel:1},atributos:attrs,pericias:[skill,{id:'percepcao',prof:1,bonusExtra:3},{id:'lidaranimais',prof:1,bonusExtra:2}]});
+assert.equal(captured.pericia_prestidigitacao,'+17');assert.equal(captured.percepcao_passiva,'16');assert.equal(captured.pericia_lidar_com_animais,'+5');
+assert.ok(readFileSync('src/PJLiteApp.jsx','utf8').includes('normalizeDndSkill(oldSkillMap.get(sk.id), sk.id)'));
+console.log('D&D perícias: atributo alternativo, base manual, bônus/penalidades, persistência e PDF OK');

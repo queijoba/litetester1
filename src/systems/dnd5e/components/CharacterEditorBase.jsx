@@ -1,4 +1,5 @@
 import InventoryPreview from './InventoryPreview.jsx';
+import { normalizeDndSkill,dndSkillBreakdown } from '../skillAdjustments.js';
 import '../dnd-sheet-v5.css';
 import { DND_2024_CLASSES, getDndClassByLabel } from '../classPanels.js';
 
@@ -32,6 +33,7 @@ export default function DndCharacterEditor({ scope }) {
     removeDndSyncedItem
   } = scope;
 
+  const [openSkill,setOpenSkill] = React.useState('');
   if (!isDnd || data.type !== 'pc') return null;
 
   const selectedClass = getDndClassByLabel(data.bio?.classe || '');
@@ -45,6 +47,16 @@ export default function DndCharacterEditor({ scope }) {
     ['int', 'Inteligência'], ['sab', 'Sabedoria'], ['car', 'Carisma']
   ];
 
+  const skillPB = getProficiencyBonus(data.bio?.nivel || 1);
+  const skillEntry = id => (data.pericias || []).find(p=>p.id===id);
+  const patchSkill = (id,patch) => {
+    const list = [...(data.pericias || [])];
+    const index = list.findIndex(p=>p.id===id);
+    const next = normalizeDndSkill({...list[index],...patch},id);
+    if(index>=0)list[index]=next; else list.push(next);
+    updateField('pericias',list);
+  };
+  const passive = 10+dndSkillBreakdown(data.atributos,'sab',skillEntry('percepcao'),skillPB).total;
   const features = Array.isArray(data.caracteristicas) ? data.caracteristicas : [];
   const spells = Array.isArray(data.magias?.lista) ? data.magias.lista : [];
   const attunements = Array.isArray(data.sintonizacao) ? data.sintonizacao : ['', '', ''];
@@ -330,33 +342,39 @@ export default function DndCharacterEditor({ scope }) {
               <section className="dnd-v3-section dnd-v3-skills-panel">
                 <div className="dnd-v3-section-title">
                   <span>Perícias</span>
-                  <small>Toque no marcador: sem proficiência → proficiente → expertise</small>
+                  <small>Marcador: proficiência / expertise · ⚙: ajustes individuais</small>
                 </div>
                 <div className="dnd-v3-quick-row">
                   <div><b>+{getProficiencyBonus(data.bio?.nivel || 1)}</b><span>Proficiência</span></div>
                   <label><input type="checkbox" checked={!!data.status?.inspiracao} onChange={e => updateField('status.inspiracao', e.target.checked)} /><span>Inspiração Heroica</span></label>
-                  <label><span>Percepção Passiva</span><input type="number" value={data.status?.percepcaoPassiva ?? ''} onChange={e => updateField('status.percepcaoPassiva', e.target.value)} placeholder={String(10 + getDndAbilityMod(data.atributos?.sab ?? 10) + (((data.pericias || []).find(p => p.id === 'percepcao')?.prof || 0) * getProficiencyBonus(data.bio?.nivel || 1)))} /></label>
+                  <label><span>Percepção Passiva</span><input type="number" value={data.status?.percepcaoPassiva ?? ''} onChange={e => updateField('status.percepcaoPassiva', e.target.value)} placeholder={String(passive)} /></label>
                 </div>
                 <div className="dnd-v3-skills-grid">
                   {DND_SKILLS_LIST.map(skill => {
-                    const entry = (data.pericias || []).find(p => p.id === skill.id) || { prof: 0 };
-                    const attrMod = getDndAbilityMod(data.atributos?.[skill.attr] ?? 10);
-                    const profBonus = getProficiencyBonus(data.bio?.nivel || 1);
-                    const total = attrMod + (entry.prof === 1 ? profBonus : entry.prof === 2 ? profBonus * 2 : 0);
-                    const toggle = () => {
-                      const list = [...(data.pericias || [])];
-                      const index = list.findIndex(p => p.id === skill.id);
-                      if (index >= 0) list[index] = { ...list[index], prof: entry.prof === 0 ? 1 : entry.prof === 1 ? 2 : 0 };
-                      else list.push({ id: skill.id, prof: 1 });
-                      updateField('pericias', list);
-                    };
+                    const entry = normalizeDndSkill(skillEntry(skill.id),skill.id);
+                    const calc = dndSkillBreakdown(data.atributos,skill.attr,entry,skillPB);
+                    const expanded = openSkill===skill.id;
+                    const fmt = formatDndMod;
                     return (
-                      <button type="button" key={skill.id} onClick={toggle} className="dnd-v3-skill-row" title="Alternar proficiência / expertise">
-                        <i className={entry.prof === 2 ? 'expert' : entry.prof === 1 ? 'prof' : ''}></i>
-                        <b>{formatDndMod(total)}</b>
-                        <span>{skill.nome}</span>
-                        <small>{skill.attr.toUpperCase()}</small>
-                      </button>
+                      <div key={skill.id} className={'dnd-skill-item'+(expanded?' is-open':'')+(calc.custom?' is-adjusted':'')}>
+                        <div className="dnd-skill-line">
+                          <button type="button" className="dnd-v3-skill-row" onClick={()=>patchSkill(skill.id,{prof:(entry.prof+1)%3})} aria-label={skill.nome+': '+fmt(calc.total)+', '+['sem proficiência','proficiente','expertise'][entry.prof]+'. Alternar proficiência'} title="Alternar proficiência / expertise">
+                            <i className={entry.prof===2?'expert':entry.prof===1?'prof':''}></i>
+                            <b>{fmt(calc.total)}</b>
+                            <span>{skill.nome}</span>
+                            <small>{calc.attr.toUpperCase()}</small>
+                          </button>
+                          <button type="button" className="dnd-skill-settings" title="Editar atributo e bônus" aria-label={'Ajustar '+skill.nome} aria-expanded={expanded} onClick={()=>setOpenSkill(expanded?'':skill.id)}>⚙</button>
+                        </div>
+                        {expanded&&<div className="dnd-skill-adjustments">
+                          <div className="dnd-skill-formula"><span>Base <b>{fmt(calc.base)}</b></span><span>Prof. <b>{fmt(calc.proficiency)}</b></span><span>Extra <b>{fmt(calc.extra)}</b></span><strong>Total {fmt(calc.total)}</strong></div>
+                          <label>Atributo base<select value={entry.atributoBase} onChange={e=>patchSkill(skill.id,{atributoBase:e.target.value})}><option value="">Padrão ({skill.attr.toUpperCase()})</option>{abilities.map(([key,name])=><option key={key} value={key}>{name} ({key.toUpperCase()})</option>)}</select></label>
+                          <label>Modificador base manual<input type="number" step="1" value={entry.modBase} placeholder={fmt(calc.auto)} onChange={e=>patchSkill(skill.id,{modBase:e.target.value})}/><small>Vazio = cálculo automático do atributo.</small></label>
+                          <label>Bônus / penalidade extra<input type="number" step="1" value={entry.bonusExtra} onChange={e=>patchSkill(skill.id,{bonusExtra:e.target.value})}/></label>
+                          <label>Origem do ajuste<input value={entry.fonteExtra} placeholder="Item, magia, talento..." onChange={e=>patchSkill(skill.id,{fonteExtra:e.target.value})}/></label>
+                          <button type="button" className="dnd-skill-reset" onClick={()=>patchSkill(skill.id,{atributoBase:'',modBase:'',bonusExtra:0,fonteExtra:''})}>Restaurar padrão</button>
+                        </div>}
+                      </div>
                     );
                   })}
                 </div>

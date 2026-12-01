@@ -1,4 +1,5 @@
 import { dndAddInventory } from './systems/dnd5e/inventory.js';
+import { normalizeDndSkill, dndSkillBreakdown } from './systems/dnd5e/skillAdjustments.js';
 import {orderedDragonbaneAttributes} from './systems/dragonbane/attributes.js';
 import DndCharacterEditor from './systems/dnd5e/components/CharacterEditor.jsx';
 import DndLibraryModal from './components/DndLibraryModal.jsx';
@@ -580,7 +581,7 @@ const { useState, useEffect, useRef } = React;
             // preservando Proficiência/Expertise das entradas já existentes.
             const oldSkills = Array.isArray(clone.pericias) ? clone.pericias : [];
             const oldSkillMap = new Map(oldSkills.map(p => [p?.id, p]));
-            clone.pericias = DND_SKILLS_LIST.map(sk => ({ id: sk.id, prof: Math.max(0, Math.min(2, Number(oldSkillMap.get(sk.id)?.prof || 0))) }));
+            clone.pericias = DND_SKILLS_LIST.map(sk => normalizeDndSkill(oldSkillMap.get(sk.id), sk.id));
 
             clone.testesMorte = { ...initialDndPcData.testesMorte, ...(clone.testesMorte || {}) };
             clone.testesMorte.sucessos = Array.from({length:3}, (_,i) => !!clone.testesMorte?.sucessos?.[i]);
@@ -901,9 +902,9 @@ const { useState, useEffect, useRef } = React;
 
                 const trainedSkills = DND_SKILLS_LIST.map(sk => {
                     const entry = (item.pericias || []).find(p => p.id === sk.id) || { prof: 0 };
-                    if (!entry.prof) return null;
-                    const bonus = getDndAbilityMod(atr[sk.attr] ?? 10) + entry.prof * profBonus;
-                    return `${entry.prof === 2 ? '[E]' : '[T]'} ${sk.nome} ${formatDndMod(bonus)}`;
+                    const calc = dndSkillBreakdown(atr,sk.attr,entry,profBonus);
+                    if (!calc.rank && !calc.custom) return null;
+                    return `${calc.rank === 2 ? '[E]' : calc.rank === 1 ? '[T]' : '[—]'} ${sk.nome} ${formatDndMod(calc.total)}${calc.custom ? ' ('+calc.attr.toUpperCase()+', extra '+formatDndMod(calc.extra)+')' : ''}${entry.fonteExtra ? ' — '+entry.fonteExtra : ''}`;
                 }).filter(Boolean);
                 if (trainedSkills.length) {
                     text += `\n🎯 PERÍCIAS PRINCIPAIS\n\n${trainedSkills.join(' | ')}\n`;

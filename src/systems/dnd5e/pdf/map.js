@@ -1,4 +1,5 @@
 import {dndInventoryStats} from '../inventory.js';
+import {dndSkillBreakdown} from '../skillAdjustments.js';
 import { getDndClassByLabel } from '../classPanels.js';
 
 const clean = value => String(value ?? '')
@@ -89,7 +90,7 @@ const SKILLS = [
   ['intimidacao', 'car', ['intimidacao']],
   ['intuicao', 'sab', ['intuicao']],
   ['investigacao', 'int', ['investigacao']],
-  ['lidar_com_animais', 'sab', ['lidar_com_animais', 'lidar_animais', 'lidarcomanimais']],
+  ['lidar_com_animais', 'sab', ['lidar_com_animais', 'lidar_animais', 'lidarcomanimais', 'lidaranimais']],
   ['medicina', 'sab', ['medicina']],
   ['natureza', 'int', ['natureza']],
   ['percepcao', 'sab', ['percepcao']],
@@ -119,11 +120,10 @@ function skillRank(skill) {
 function fillSkills(form, item, pb) {
   SKILLS.forEach(([pdfName, attr, aliases]) => {
     const skill = findSkill(item, aliases);
-    const rank = skillRank(skill);
+    const calc = dndSkillBreakdown(item?.atributos,attr,skill,pb);
+    const rank = calc.rank;
     const explicit = skill?.total ?? skill?.valor;
-    const total = hasValue(explicit)
-      ? explicit
-      : abilityMod(item?.atributos?.[attr] ?? 10) + pb * rank;
+    const total = !calc.custom && hasValue(explicit) ? explicit : calc.total;
 
     setCheck(form, `pericia_${pdfName}_prof`, rank >= 1);
     setCheck(form, `pericia_${pdfName}_especialista`, rank >= 2);
@@ -300,10 +300,9 @@ export function fillDndPdf(form, item) {
   fillSkills(form, item, pb);
 
   const perception = findSkill(item, ['percepcao']);
-  const perceptionRank = skillRank(perception);
   const passive = hasValue(status.percepcaoPassiva)
     ? status.percepcaoPassiva
-    : 10 + abilityMod(attributes?.sab ?? 10) + pb * perceptionRank;
+    : 10 + dndSkillBreakdown(attributes,'sab',perception,pb).total;
   setText(form, 'percepcao_passiva', passive);
 
   setText(form, 'ca', status.ca ?? 10);
