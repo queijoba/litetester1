@@ -42,7 +42,7 @@ export const DB_ITEM_CATALOG=[
  ...armor.map(([nome,valor,preco,disponibilidade,reves,descricao],i)=>({id:'db-a-'+i,nome,tipo:nome.startsWith('Elmo')?'Elmo':'Armadura',valor,preco,disponibilidade,reves,descricao,efeito:'Proteção '+valor+'. '+reves,peso:1,fonte:source(73)+' • carga ao guardar: padrão editável'})),
  ...misc.map(([nome,tipo,peso,preco,disponibilidade,descricao,page],i)=>({id:'db-e-'+i,nome,tipo,peso,preco,disponibilidade,descricao,efeito:descricao,fonte:page?source(page):'Modelo original PJLite'}))
 ];
-DB_ITEM_CATALOG.push(...DB_EXTRA_ITEMS);
+DB_ITEM_CATALOG.push(...DB_EXTRA_ITEMS,{id:'db-backpack',nome:'Mochila',tipo:'Equipamento',peso:0,preco:'3 PO',disponibilidade:'Comum',descricao:'Recipiente para transporte pessoal.',efeito:'+2 capacidade; apenas uma mochila em uso.',fonte:'Livro de Regras v1.1 • pp. 28, 79',destino:'mochila'},{id:'db-rations',nome:'Ração de campo',tipo:'Consumível',peso:.25,preco:'1 PP',disponibilidade:'Comum',descricao:'Alimento para um dia de viagem.',efeito:'Uma ração diária evita fome; quatro rações equivalem a uma carga.',fonte:'Livro de Regras v1.1 • pp. 28, 77',destino:'racoes'});
 const list=x=>Array.isArray(x)?x:[];
 const qty=x=>Math.max(1,Math.min(999,Math.floor(Number(x)||1)));
 const weight=x=>Math.max(0,Number.isFinite(Number(x))?Number(x):1);
@@ -51,6 +51,8 @@ export const normalizeDbItem=x=>({...x,nome:String(x?.nome||''),tipo:DB_ITEM_TYP
 export const createDbItem=x=>normalizeDbItem({...x,id:uid(),catalogId:x?.id||'',quantidade:qty(x?.quantidade)});
 export function addDbInventory(data,item){
  const row=createDbItem(item);if(!row.nome.trim())return data;
+ if(item.destino==='racoes')return {...data,dragonbaneRations:Math.max(0,Number(data.dragonbaneRations)||0)+row.quantidade};
+ if(item.destino==='mochila')return {...data,dragonbaneBackpack:true,...(data.status?.manterDerivados?{}:{derivados:{...data.derivados,limiteSobrecarga:Math.ceil(Math.max(0,Number(data.atributos?.for?.valor)||0)/2)+Math.max(0,Math.min(99,Math.floor(Number(data.dragonbaneBackpackBonus??2)||0)))}})};
  return {...data,dragonbaneInventory:[...list(data.dragonbaneInventory),row]};
 }
 export const equipmentCount=data=>list(data.armas).filter(x=>String(x?.nome||'').trim()).length;
