@@ -59,7 +59,8 @@ const tests=[
   "scripts/verify-inventory-expansion.mjs",
   "scripts/verify-ordem-inventory-mods.mjs",
   "scripts/verify-dnd-inventory.mjs",
-  "scripts/verify-browser-navigation.mjs"
+  "scripts/verify-browser-navigation.mjs",
+  "scripts/verify-release-130.mjs"
 ];
 let failed=[],details=[];for(const file of tests){const r=spawnSync(process.execPath,[file],{encoding:'utf8',maxBuffer:4*1024*1024,timeout:60000});if(r.status===0){console.log('[REVIEW PASS] '+file)}else{failed.push(file);details.push(file+': '+String(r.stderr||r.stdout||'').split('\n').find(l=>/AssertionError|^Error:|SyntaxError/.test(l)));console.error('[REVIEW FAIL] '+file+' '+(r.error?.message||'')+'\n'+String(r.stderr||r.stdout||'').slice(0,1800));}}
 console.log('[REVIEW TOTAL] '+(tests.length-failed.length)+'/'+tests.length+' aprovados; '+failed.length+' falhas.');if(failed.length){console.error('[REVIEW FAILED FILES] '+failed.join(', '));console.error('[REVIEW DETAILS] '+details.join(' | '));process.exitCode=1;}

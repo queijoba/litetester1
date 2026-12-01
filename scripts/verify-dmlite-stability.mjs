@@ -39,6 +39,6 @@ must(workspace,/saveDmPrivateNotes\(campaignId,secret,revision\)/,'Campo privado
 must(workspace,/isDm&&<div className="campaign-workspace__box">[\s\S]*?Planejamento privado do mestre/,'Campo privado deve ficar oculto aos jogadores');
 must(workspace,/setInterval\(refresh,15\*60\*1000\)/,'Biblioteca deve renovar links temporários');
 
-must(hub,/PJ LITE · 1\.1\.3v ALPHA/,'Cabeçalho de campanhas deve refletir a versão atual');
+must(hub,/PJ LITE · 1\.3\.0v ALPHA/,'Cabeçalho de campanhas deve refletir a versão atual');
 assert.ok(!panel.includes("tormenta20:'Tormenta20'"),'Tormenta20 não deve ser habilitado nesta alteração');
 console.log('✓ Revisão DM Lite: segurança de anexos, acesso privado, concorrência, chat, biblioteca, interface e T20 preservado fora do seletor.');

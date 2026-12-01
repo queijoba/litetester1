@@ -43,6 +43,18 @@
     {
       "source": "/app",
       "destination": "/index.html"
+    },
+    {
+      "source": "/sobre",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/apoio",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/suporte",
+      "destination": "/index.html"
     }
   ]
 }
