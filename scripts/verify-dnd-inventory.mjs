@@ -34,3 +34,14 @@ assert.ok(readFileSync('src/PJLiteApp.jsx','utf8').includes('clone.dndTheme = no
 assert.ok(readFileSync('src/systems/dnd5e/components/CharacterEditor.jsx','utf8').includes("updateField('dndTheme',t.id)"));
 assert.ok(readFileSync('src/components/DndLibraryModal.jsx','utf8').includes('data-dnd-theme={normalizeDndTheme(theme)}'));
 console.log('D&D temas: 5 aparências, fallback clássico, persistência e biblioteca vinculada OK');
+
+// V10.3: cada modelo possui geometria e composição real.
+import {DND_SHEET_LAYOUTS} from '../src/systems/dnd5e/sheetThemes.js';
+assert.equal(Object.keys(DND_SHEET_LAYOUTS).length,5);assert.equal(new Set(Object.values(DND_SHEET_LAYOUTS).map(x=>x.shape)).size,5);
+const layoutCss=readFileSync('src/systems/dnd5e/dnd-sheet-layouts.css','utf8');
+const modelEditor=readFileSync('src/systems/dnd5e/components/CharacterEditorBase.jsx','utf8');
+for(const t of DND_SHEET_THEMES){assert.ok(DND_SHEET_LAYOUTS[t.id].inner);assert.ok(layoutCss.includes('[data-dnd-theme="'+t.id+'"]'));}
+assert.ok(modelEditor.includes('dnd-constellation-portrait')&&modelEditor.includes('layout.shape')&&modelEditor.includes('renderAttributeBoard()'));
+assert.ok(modelEditor.includes('proficienciasResistencia.')&&modelEditor.includes('atributos.'));
+assert.ok(layoutCss.includes('grid-template-areas:"for portrait int"')&&layoutCss.includes('grid-template-areas:"portrait identity attributes"'));
+console.log('D&D modelos: 5 geometrias de atributos, composição diferenciada e edição preservada OK');

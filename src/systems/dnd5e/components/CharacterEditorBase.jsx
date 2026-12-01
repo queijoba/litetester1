@@ -1,6 +1,7 @@
 import InventoryPreview from './InventoryPreview.jsx';
 import { normalizeDndSkill,dndSkillBreakdown } from '../skillAdjustments.js';
 import '../dnd-sheet-v5.css';
+import { normalizeDndTheme, DND_SHEET_LAYOUTS } from '../sheetThemes.js';
 import { DND_2024_CLASSES, getDndClassByLabel } from '../classPanels.js';
 
 // Editor modular de personagem D&D 5.5e / regras 2024.
@@ -233,6 +234,57 @@ export default function DndCharacterEditor({ scope }) {
     );
   };
 
+  const sheetModel = normalizeDndTheme(data.dndTheme);
+  const layout = DND_SHEET_LAYOUTS[sheetModel];
+  const portraitNode = (<div className="dnd-v3-portrait-wrap">
+                <div className="dnd-v3-portrait group">
+                  {data.bio?.imagem ? <img src={data.bio.imagem} alt="Retrato" /> : <span>Retrato</span>}
+                  <div className={`dnd-v3-portrait-tools ${showUrlInput ? 'show' : ''}`}>
+                    {!showUrlInput ? (
+                      <React.Fragment>
+                        <label>Upload<input type="file" accept="image/*" onChange={async e => { const file = e.target.files?.[0]; e.target.value = ''; if (!file) return; try { updateField('bio.imagem', await optimizeImageFile(file, 720, 0.82)); } catch (err) { console.error(err); showToast('Não foi possível usar esta imagem.'); } }} /></label>
+                        <button type="button" onClick={() => setShowUrlInput(true)}>URL</button>
+                        {data.bio?.imagem && <button type="button" onClick={() => updateField('bio.imagem', '')} className="danger">Remover</button>}
+                      </React.Fragment>
+                    ) : (
+                      <React.Fragment>
+                        <input value={tempUrl} onChange={e => setTempUrl(e.target.value)} placeholder="https://..." />
+                        <button type="button" onClick={() => { if (tempUrl.trim()) updateField('bio.imagem', tempUrl.trim()); setTempUrl(''); setShowUrlInput(false); }}>Aplicar</button>
+                        <button type="button" onClick={() => { setTempUrl(''); setShowUrlInput(false); }}>Voltar</button>
+                      </React.Fragment>
+                    )}
+                  </div>
+                </div>
+              </div>);
+  const renderAttributeBoard = () => (
+    <section className="dnd-v3-section dnd-attribute-board" aria-label="Atributos e salvaguardas">
+      <div className="dnd-v3-section-title"><span>Atributos & Salvaguardas</span><small>Modificador · valor base · salvaguarda</small></div>
+      <div className="dnd-v3-ability-grid dnd-model-ability-grid">
+        {sheetModel==='underdark'&&<div className="dnd-constellation-portrait">{portraitNode}<span className="dnd-constellation-caption">EXPLORADOR</span></div>}
+        {abilities.map(([attr,label])=>{
+          const score=Number(data.atributos?.[attr]??10);
+          const proficient=!!data.proficienciasResistencia?.[attr];
+          const mod=getDndAbilityMod(score);
+          const saveTotal=mod+(proficient?skillPB:0);
+          return <div key={attr} className="dnd-v3-ability dnd-model-ability" data-ability={attr}>
+            <div className="dnd-v3-ability-label" title={label}><span className="dnd-attr-short">{attr.toUpperCase()}</span><span className="dnd-attr-full">{label}</span></div>
+            <div className="dnd-ability-core">
+              <svg className="dnd-ability-emblem" viewBox="0 0 120 112" preserveAspectRatio="none" aria-hidden="true"><path d={layout.shape} className="dnd-ability-outline" vectorEffect="non-scaling-stroke"/><path d={layout.inner} className="dnd-ability-inlay" vectorEffect="non-scaling-stroke"/></svg>
+              <div className="dnd-ability-values">
+                <output className="dnd-v3-ability-mod" aria-label={'Modificador de '+label}>{formatDndMod(mod)}</output>
+                <label className="dnd-ability-score"><span>BASE</span><input type="number" aria-label={'Valor base de '+label} value={score} onChange={e=>updateField(`atributos.${attr}`,Number(e.target.value)||10)}/></label>
+              </div>
+            </div>
+            <label className="dnd-v3-save-line" title={`Salvaguarda de ${label}`}>
+              <input type="checkbox" aria-label={'Proficiência na salvaguarda de '+label} checked={proficient} onChange={e=>updateField(`proficienciasResistencia.${attr}`,e.target.checked)}/>
+              <span>Salv.</span><strong>{formatDndMod(saveTotal)}</strong>
+            </label>
+          </div>;
+        })}
+      </div>
+    </section>
+  );
+
   return (
     <div className="dnd-paper dnd-v3 font-dnd">
       <div className={`dnd-v3-main-tabs dnd-v4-main-tabs dnd-v5-main-tabs dnd-inv-tabs sticky top-0 z-20 ${selectedClass ? 'has-class-tab' : ''}`}>
@@ -255,28 +307,10 @@ export default function DndCharacterEditor({ scope }) {
 
       <div className="dnd-v3-sheet">
         {activeMainTab === 'status' && (
-          <div className="dnd-v3-pane dnd-v10-status">
-            <header className="dnd-v3-header">
-              <div className="dnd-v3-portrait-wrap">
-                <div className="dnd-v3-portrait group">
-                  {data.bio?.imagem ? <img src={data.bio.imagem} alt="Retrato" /> : <span>Retrato</span>}
-                  <div className={`dnd-v3-portrait-tools ${showUrlInput ? 'show' : ''}`}>
-                    {!showUrlInput ? (
-                      <React.Fragment>
-                        <label>Upload<input type="file" accept="image/*" onChange={async e => { const file = e.target.files?.[0]; e.target.value = ''; if (!file) return; try { updateField('bio.imagem', await optimizeImageFile(file, 720, 0.82)); } catch (err) { console.error(err); showToast('Não foi possível usar esta imagem.'); } }} /></label>
-                        <button type="button" onClick={() => setShowUrlInput(true)}>URL</button>
-                        {data.bio?.imagem && <button type="button" onClick={() => updateField('bio.imagem', '')} className="danger">Remover</button>}
-                      </React.Fragment>
-                    ) : (
-                      <React.Fragment>
-                        <input value={tempUrl} onChange={e => setTempUrl(e.target.value)} placeholder="https://..." />
-                        <button type="button" onClick={() => { if (tempUrl.trim()) updateField('bio.imagem', tempUrl.trim()); setTempUrl(''); setShowUrlInput(false); }}>Aplicar</button>
-                        <button type="button" onClick={() => { setTempUrl(''); setShowUrlInput(false); }}>Voltar</button>
-                      </React.Fragment>
-                    )}
-                  </div>
-                </div>
-              </div>
+          <div className="dnd-v3-pane dnd-v10-status dnd-model-status" data-dnd-layout={sheetModel}>
+            <header className="dnd-v3-header dnd-model-hero">
+              {sheetModel!=='underdark'&&portraitNode}
+
 
               <div className="dnd-v3-identity">
                 <div className="dnd-v3-brand"><span>D&D 5.5E</span><small>Regras 2024</small></div>
@@ -292,30 +326,8 @@ export default function DndCharacterEditor({ scope }) {
                   <label><span>Jogador</span><input value={data.bio?.jogador || ''} onChange={e => updateField('bio.jogador', e.target.value)} /></label>
                 </div>
               </div>
+              {renderAttributeBoard()}
             </header>
-
-            <section className="dnd-v3-section">
-              <div className="dnd-v3-section-title"><span>Atributos & Salvaguardas</span><small>Valor · modificador · salvaguarda</small></div>
-              <div className="dnd-v3-ability-grid">
-                {abilities.map(([attr, label]) => {
-                  const score = Number(data.atributos?.[attr] ?? 10);
-                  const proficient = !!data.proficienciasResistencia?.[attr];
-                  const saveTotal = getDndAbilityMod(score) + (proficient ? getProficiencyBonus(data.bio?.nivel || 1) : 0);
-                  return (
-                    <div key={attr} className="dnd-v3-ability">
-                      <label className="dnd-v3-save-line" title={`Salvaguarda de ${label}`}>
-                        <input type="checkbox" checked={proficient} onChange={e => updateField(`proficienciasResistencia.${attr}`, e.target.checked)} />
-                        <span>Salv.</span>
-                        <strong>{formatDndMod(saveTotal)}</strong>
-                      </label>
-                      <div className="dnd-v3-ability-label">{label}</div>
-                      <input type="number" value={score} onChange={e => updateField(`atributos.${attr}`, Number(e.target.value) || 10)} />
-                      <div className="dnd-v3-ability-mod">{formatDndMod(getDndAbilityMod(score))}</div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
 
             <div className="dnd-v3-overview-grid">
               <section className="dnd-v3-section dnd-v3-combat-panel">
@@ -382,7 +394,7 @@ export default function DndCharacterEditor({ scope }) {
             </div>
 
             <div className="dnd-v3-bottom-grid dnd-v10-actions-grid">
-              <section className="dnd-v3-section">
+              <section className="dnd-v3-section dnd-model-attacks">
                 <div className="dnd-v3-section-title"><span>Ataques</span><button type="button" onClick={() => addToArray('ataques', { nome: '', bonus: '', dano: '', tipo: '' })}>+ Ataque</button></div>
                 <div className="dnd-v3-attack-list">
                   {(data.ataques || []).map((attack, index) => (
@@ -397,7 +409,7 @@ export default function DndCharacterEditor({ scope }) {
                 </div>
               </section>
 
-              <section className="dnd-v3-section"><div className="dnd-v3-section-title"><span>Equipamento & Inventário</span><button type="button" onClick={()=>setMobileTab('inventario')}>Abrir inventário</button></div><div className="dnd-v10-inv-summary"><strong>{(data.itensSincronizados||[]).length} registros</strong><span>{(data.itensSincronizados||[]).filter(item=>item.equipado).length} equipados</span></div>{(data.itensSincronizados||[]).filter(item=>item.equipado).length>0?<ul className="dnd-v10-equipped">{(data.itensSincronizados||[]).filter(item=>item.equipado).slice(0,6).map((item,index)=><li key={item.syncId||index}><b>{item.nome||"Item"}</b><small>{item.tipo}</small></li>)}</ul>:<p className="dnd-v10-empty">Nenhum equipamento em uso.</p>}</section>
+              <section className="dnd-v3-section dnd-model-equipment"><div className="dnd-v3-section-title"><span>Equipamento & Inventário</span><button type="button" onClick={()=>setMobileTab('inventario')}>Abrir inventário</button></div><div className="dnd-v10-inv-summary"><strong>{(data.itensSincronizados||[]).length} registros</strong><span>{(data.itensSincronizados||[]).filter(item=>item.equipado).length} equipados</span></div>{(data.itensSincronizados||[]).filter(item=>item.equipado).length>0?<ul className="dnd-v10-equipped">{(data.itensSincronizados||[]).filter(item=>item.equipado).slice(0,6).map((item,index)=><li key={item.syncId||index}><b>{item.nome||"Item"}</b><small>{item.tipo}</small></li>)}</ul>:<p className="dnd-v10-empty">Nenhum equipamento em uso.</p>}</section>
             </div>
           </div>
         )}

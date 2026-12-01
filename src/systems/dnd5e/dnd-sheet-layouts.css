@@ -1,0 +1,121 @@
+
+/* V10.3 — modelos de ficha: geometria, composição e hierarquia próprias. */
+.dnd-v6-wrapper[data-dnd-theme]{container-name:dnd-model;container-type:inline-size}
+body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status :is(.dnd-v3-overview-grid,.dnd-v10-actions-grid){display:contents}
+.dnd-model-hero{grid-area:hero}.dnd-model-status .dnd-v3-combat-panel{grid-area:combat}.dnd-model-status .dnd-v3-skills-panel{grid-area:skills}.dnd-model-attacks{grid-area:attacks}.dnd-model-equipment{grid-area:equipment}
+body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status{grid-template-areas:"hero" "combat" "skills" "attacks" "equipment"}
+body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-model-hero{display:grid;grid-template-columns:116px minmax(0,1fr);grid-template-areas:"portrait identity" "attributes attributes";align-items:start;gap:12px;padding:14px}
+.dnd-model-hero>.dnd-v3-portrait-wrap{grid-area:portrait}.dnd-model-hero>.dnd-v3-identity{grid-area:identity}.dnd-model-hero>.dnd-attribute-board{grid-area:attributes}
+body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-attribute-board{padding:10px!important;box-shadow:none!important;outline:none;border:1px solid var(--dnd-t-line)!important;min-width:0}
+body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-model-ability-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start;gap:8px}
+body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-model-ability{display:grid;grid-template-rows:auto auto auto;gap:3px;justify-items:stretch;text-align:center;min-width:0;padding:0 2px!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-ability .dnd-v3-ability-label{display:flex;justify-content:center;align-items:center;gap:4px;min-height:20px;line-height:1.15;font-size:11px;letter-spacing:.025em}
+.dnd-attr-short{font-weight:900}.dnd-attr-full{font-size:9px;font-weight:600;color:var(--dnd-t-muted);text-transform:none}
+.dnd-ability-core{position:relative;display:grid;place-items:center;width:100%;max-width:114px;height:94px;margin:0 auto;isolation:isolate}
+.dnd-ability-emblem{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;overflow:visible}
+.dnd-ability-outline{fill:var(--dnd-t-soft);stroke:var(--dnd-t-accent);stroke-width:1.7}
+.dnd-ability-inlay{fill:none;stroke:var(--dnd-t-gold);stroke-width:.85;opacity:.85}
+.dnd-ability-values{display:grid;justify-items:center;align-content:center;gap:1px;z-index:1;width:72%;margin-top:-4px}
+body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-model-ability .dnd-v3-ability-mod{display:block;width:auto;min-width:0;margin:0;padding:0;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--dnd-t-accent)!important;font:800 27px/1 Georgia,serif!important}
+.dnd-ability-score{display:flex;align-items:center;gap:3px;justify-content:center;min-width:0}
+.dnd-ability-score>span{font:700 8px/1 system-ui;color:var(--dnd-t-muted);letter-spacing:.04em}
+body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-ability-score input{width:37px;min-width:0;min-height:27px;text-align:center;font:700 17px/1 system-ui!important;padding:0 2px;border:0!important;border-bottom:1px solid var(--dnd-t-line)!important;appearance:textfield;-moz-appearance:textfield}
+.dnd-ability-score input::-webkit-inner-spin-button,.dnd-ability-score input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-model-ability .dnd-v3-save-line{display:flex;align-items:center;justify-content:center;gap:4px;min-height:28px;margin:0;padding:3px 4px;border:1px solid var(--dnd-t-line)!important;border-radius:4px!important;font:600 10px/1 system-ui}
+.dnd-model-ability .dnd-v3-save-line input{width:14px;height:14px;margin:0}
+.dnd-model-ability .dnd-v3-save-line span{font-size:9px!important}.dnd-model-ability .dnd-v3-save-line strong{font-size:12px!important}
+body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-v3-skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-v3-attack-row{grid-template-columns:minmax(85px,1fr) 55px 65px minmax(65px,.7fr) 28px}
+body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-v3-attack-row :is(input,label){min-width:0}
+body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-v3-combat-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-v3-combat-stats>label{min-height:68px}
+.dnd-theme-mini svg{width:100%;height:22px;fill:var(--preview-paper);stroke:var(--preview-accent);stroke-width:5}
+.dnd-theme-options button[data-preview-theme="underdark"] .dnd-theme-mini{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dnd-theme-options button[data-preview-theme="underdark"] .dnd-theme-mini i{grid-column:2;grid-row:1/3;align-self:center}
+.dnd-theme-options button[data-preview-theme="underdark"] .dnd-theme-mini b{display:none}
+.dnd-theme-options button[data-preview-theme="eberron"] .dnd-theme-mini svg{height:12px}
+.dnd-theme-options button[data-preview-theme="strahd"] .dnd-theme-mini svg{height:27px}
+.dnd-theme-options button[data-preview-theme="baldurs-gate"] .dnd-theme-mini svg{height:26px}
+/* Clássico: seis brasões em faixa, perícias à esquerda e combate à direita. */
+body .dnd-v6-wrapper[data-dnd-theme="classic"] .dnd-model-status .dnd-ability-core{height:105px}
+body .dnd-v6-wrapper[data-dnd-theme="classic"] .dnd-model-status .dnd-model-hero{border-top:5px double var(--dnd-t-accent)!important}
+/* Umbreterra: seis cristais em duas colunas, retrato no núcleo. */
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-model-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"identity" "attributes"}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-model-ability-grid{grid-template-columns:minmax(0,1fr) minmax(70px,1.25fr) minmax(0,1fr);grid-template-areas:"for portrait int" "des portrait sab" "con portrait car";align-items:center;gap:4px 8px}
+.dnd-model-ability[data-ability="for"]{grid-area:auto}.dnd-model-ability[data-ability="des"]{grid-area:auto}.dnd-model-ability[data-ability="con"]{grid-area:auto}
+[data-dnd-layout="underdark"] .dnd-model-ability[data-ability="for"]{grid-area:for}[data-dnd-layout="underdark"] .dnd-model-ability[data-ability="des"]{grid-area:des}[data-dnd-layout="underdark"] .dnd-model-ability[data-ability="con"]{grid-area:con}[data-dnd-layout="underdark"] .dnd-model-ability[data-ability="int"]{grid-area:int}[data-dnd-layout="underdark"] .dnd-model-ability[data-ability="sab"]{grid-area:sab}[data-dnd-layout="underdark"] .dnd-model-ability[data-ability="car"]{grid-area:car}
+.dnd-constellation-portrait{grid-area:portrait;display:grid;justify-items:center;align-content:center;gap:8px;padding:6px 0;position:relative;isolation:isolate;min-width:0;height:100%}
+.dnd-constellation-portrait:before{content:"";position:absolute;inset:8% 4%;border:1px dashed var(--dnd-t-line);border-radius:50%;z-index:-1;pointer-events:none}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-constellation-portrait .dnd-v3-portrait{width:min(100%,144px);border:3px double var(--dnd-t-accent)!important;border-radius:50%!important}
+.dnd-constellation-caption{font:800 8px/1.2 system-ui;letter-spacing:.12em;color:var(--dnd-t-muted);text-align:center}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-ability-core{height:67px;max-width:80px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-model-ability .dnd-v3-ability-mod{font-size:22px!important}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-attr-full{display:none}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-ability-score input{font-size:13px!important;min-height:22px;width:31px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-ability-score>span{font-size:7px}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-model-ability .dnd-v3-save-line{min-height:24px;max-width:94px;width:100%;justify-self:center}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-combat-stats>label{border-radius:3px 16px!important}
+/* Strahd: medalhões em arcos góticos; retrato e biografia como ficha de arquivo. */
+body .dnd-v6-wrapper[data-dnd-theme="strahd"] .dnd-model-status .dnd-model-ability-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 8px}
+body .dnd-v6-wrapper[data-dnd-theme="strahd"] .dnd-model-status .dnd-ability-core{height:80px;max-width:98px}
+body .dnd-v6-wrapper[data-dnd-theme="strahd"] .dnd-model-status .dnd-model-ability .dnd-v3-save-line{border-radius:0 0 10px 10px!important}
+body .dnd-v6-wrapper[data-dnd-theme="strahd"] .dnd-model-status .dnd-v3-hp-card{border-radius:24px 24px 3px 3px!important}
+/* Eberron: instrumentos em duas filas de painéis horizontais. */
+body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status .dnd-model-ability-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status .dnd-model-ability{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);grid-template-rows:auto auto;align-items:center;border:1px solid var(--dnd-t-line)!important;background:var(--dnd-t-paper)!important;padding:5px!important}
+body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status .dnd-v3-ability-label{display:grid;justify-items:start;grid-column:1;grid-row:1}
+body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status .dnd-ability-core{grid-column:2;grid-row:1/3;height:65px;max-width:none}
+body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status .dnd-ability-values{display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:wrap}
+body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status .dnd-model-ability .dnd-v3-ability-mod{font:800 21px/1 system-ui!important;font-variant-numeric:tabular-nums}
+body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status .dnd-model-ability .dnd-v3-save-line{grid-column:1;grid-row:2;min-width:0;justify-content:start;gap:3px;background:transparent!important;border:0!important}
+body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status .dnd-ability-score{display:grid;gap:0;justify-items:center}
+body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status .dnd-ability-score input{font-size:13px!important;min-height:20px}
+body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status .dnd-v3-combat-stats>label{border-radius:0!important;border-left:3px solid var(--dnd-t-gold)!important}
+/* Baldur's Gate: HUD de aventureiro, escudos ornamentados e painel de combate. */
+body .dnd-v6-wrapper[data-dnd-theme="baldurs-gate"] .dnd-model-status .dnd-model-ability-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+body .dnd-v6-wrapper[data-dnd-theme="baldurs-gate"] .dnd-model-status .dnd-ability-core{height:92px}
+body .dnd-v6-wrapper[data-dnd-theme="baldurs-gate"] .dnd-model-status .dnd-model-ability .dnd-v3-ability-label{font-size:12px}
+body .dnd-v6-wrapper[data-dnd-theme="baldurs-gate"] .dnd-model-status .dnd-v3-portrait{border:4px double var(--dnd-t-gold)!important;border-radius:4px 4px 30px 30px!important}
+body .dnd-v6-wrapper[data-dnd-theme="baldurs-gate"] .dnd-model-status .dnd-v3-combat-stats>label.accent{border-radius:4px 4px 25px 25px!important}
+body .dnd-v6-wrapper[data-dnd-theme="baldurs-gate"] .dnd-model-status .dnd-v3-hp-card{border:2px solid var(--dnd-t-gold)!important}
+@container dnd-model (min-width:850px){
+ body .dnd-v6-wrapper[data-dnd-theme="classic"] .dnd-model-status{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-areas:"hero hero" "skills combat" "skills attacks" "equipment equipment"}
+ body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"hero hero" "combat skills" "equipment skills" "attacks attacks"}
+ body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-model-hero{grid-template-columns:minmax(300px,.95fr) minmax(0,1.05fr);grid-template-areas:"attributes identity";align-items:center}
+ body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-bio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body .dnd-v6-wrapper[data-dnd-theme="strahd"] .dnd-model-status{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"hero hero" "combat skills" "attacks skills" "equipment equipment"}
+ body .dnd-v6-wrapper[data-dnd-theme="strahd"] .dnd-model-status .dnd-model-hero{grid-template-columns:116px minmax(0,1fr) minmax(270px,.9fr);grid-template-areas:"portrait identity attributes";align-items:center}
+ body .dnd-v6-wrapper[data-dnd-theme="strahd"] .dnd-model-status .dnd-v3-bio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"hero hero" "combat skills" "attacks skills" "equipment skills"}
+ body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status .dnd-v3-combat-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body .dnd-v6-wrapper[data-dnd-theme="baldurs-gate"] .dnd-model-status{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);grid-template-areas:"hero hero" "combat skills" "equipment skills" "attacks attacks"}
+ body .dnd-v6-wrapper[data-dnd-theme="baldurs-gate"] .dnd-model-status .dnd-model-hero{grid-template-columns:140px minmax(0,1fr);grid-template-areas:"portrait identity" "portrait attributes";align-items:center}
+ body .dnd-v6-wrapper[data-dnd-theme="baldurs-gate"] .dnd-model-status .dnd-v3-portrait{width:136px}
+}
+@container dnd-model (max-width:849px){
+ body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-v3-attack-row{grid-template-columns:minmax(0,1fr) 54px 64px 28px}
+ body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-v3-attack-row label:nth-of-type(4){grid-column:1/4}
+ body .dnd-v6-wrapper[data-dnd-theme="classic"] .dnd-model-status .dnd-model-ability-grid,body .dnd-v6-wrapper[data-dnd-theme="baldurs-gate"] .dnd-model-status .dnd-model-ability-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container dnd-model (max-width:580px){
+ body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-model-hero{grid-template-columns:76px minmax(0,1fr);gap:8px;padding:8px}
+ body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-model-hero{grid-template-columns:1fr}
+ body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-v3-portrait{width:72px}
+ body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-v3-skills-grid{grid-template-columns:1fr}
+ body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-attr-full{display:none}
+ body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status .dnd-model-ability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status .dnd-ability-values{display:grid;gap:0}
+ body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-v3-bio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-v3-bio-grid :is(input,select){font-size:12px;min-width:0}
+ body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-constellation-portrait .dnd-v3-portrait{width:min(100%,104px)}
+}
+@container dnd-model (max-width:340px){
+ body .dnd-v6-wrapper[data-dnd-theme]:not([data-dnd-theme="underdark"]) .dnd-model-status .dnd-model-hero{grid-template-columns:1fr;grid-template-areas:"portrait" "identity" "attributes"}
+ body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-v3-attack-row{grid-template-columns:1fr 1fr}
+ body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-v3-attack-row label:nth-of-type(4){grid-column:auto}
+ body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-model-ability .dnd-v3-save-line{gap:2px;padding:2px}
+ body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-attribute-board{padding:5px!important}
+}
+/* A impressão do navegador não inclui seletor; o PDF oficial continua neutro. */
+@media print{.dnd-v6-wrapper[data-dnd-theme]{container-type:normal}.dnd-theme-picker{display:none!important}}

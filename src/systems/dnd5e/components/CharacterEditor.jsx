@@ -2,7 +2,8 @@ import CharacterEditorBase from './CharacterEditorBase.jsx';
 import { storeAbilityPreset } from '../../../components/abilityPresetLibrary.js';
 import '../dnd-sheet-v7.css';
 import '../dnd-sheet-themes.css';
-import { DND_SHEET_THEMES, normalizeDndTheme } from '../sheetThemes.js';
+import '../dnd-sheet-layouts.css';
+import { DND_SHEET_THEMES, DND_SHEET_LAYOUTS, normalizeDndTheme } from '../sheetThemes.js';
 import { getDndClassByLabel } from '../classPanels.js';
 
 const clampSpellLevel = (raw) => {
@@ -51,9 +52,9 @@ export default function DndCharacterEditor({ scope }) {
   return (
     <div className={`dnd-v6-wrapper ${customTab ? 'is-custom-tab' : ''}`} data-dnd-theme={theme}>
       <details className="dnd-theme-picker no-print">
-        <summary><span className="dnd-theme-crest" aria-hidden="true">{selectedTheme.symbol}</span><div><small>APARÊNCIA DA FICHA</small><strong>{selectedTheme.name}</strong></div><span className="dnd-theme-picker-hint">Trocar tema</span><span aria-hidden="true">⌄</span></summary>
-        <div className="dnd-theme-options" role="group" aria-label="Temas de D&D">
-          {DND_SHEET_THEMES.map(t=><button key={t.id} type="button" data-preview-theme={t.id} aria-pressed={theme===t.id} onClick={()=>updateField('dndTheme',t.id)}><span className="dnd-theme-mini" aria-hidden="true" style={{'--preview-bg':t.swatches[0],'--preview-paper':t.swatches[1],'--preview-accent':t.swatches[2]}}><i>{t.symbol}</i><b/><em/><em/><em/></span><span className="dnd-theme-option-copy"><strong>{t.name}</strong><small>{t.subtitle}</small></span>{theme===t.id&&<span className="dnd-theme-active" aria-label="Tema atual">✓</span>}</button>)}
+        <summary><span className="dnd-theme-crest" aria-hidden="true">{selectedTheme.symbol}</span><div><small>MODELO DA FICHA</small><strong>{selectedTheme.name}</strong></div><span className="dnd-theme-picker-hint">Trocar modelo</span><span aria-hidden="true">⌄</span></summary>
+        <div className="dnd-theme-options" role="group" aria-label="Modelos de ficha D&D">
+          {DND_SHEET_THEMES.map(t=><button key={t.id} type="button" data-preview-theme={t.id} aria-pressed={theme===t.id} onClick={()=>updateField('dndTheme',t.id)}><span className="dnd-theme-mini" aria-hidden="true" style={{'--preview-bg':t.swatches[0],'--preview-paper':t.swatches[1],'--preview-accent':t.swatches[2]}}><i>{t.symbol}</i><b/>{[0,1,2].map(n=><svg key={n} viewBox="0 0 120 112" aria-hidden="true"><path d={DND_SHEET_LAYOUTS[t.id].shape}/></svg>)}</span><span className="dnd-theme-option-copy"><strong>{t.name}</strong><small>{DND_SHEET_LAYOUTS[t.id].layout}</small></span>{theme===t.id&&<span className="dnd-theme-active" aria-label="Tema atual">✓</span>}</button>)}
         </div>
       </details>
       <CharacterEditorBase scope={enhancedScope} />
