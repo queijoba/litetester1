@@ -15,3 +15,20 @@ export const sizes={'Minúsculo':3.5,'Pequeno':7,'Médio':7,'Grande':13.5,'Enorm
 export const dndQty=x=>Math.max(0,Math.floor(Number(x??1)||0));
 export function dndInventoryStats(data){const rows=data.itensSincronizados||[],g=data.dndInventario||{},size=g.tamanho||'Médio',base=Math.max(0,Number(data.atributos?.for??10)||0)*(sizes[size]??7);const limit=g.limite!==''&&g.limite!=null&&Number.isFinite(Number(g.limite))?Math.max(0,Number(g.limite)):base*Math.max(0,Number(g.multiplicador??1)||0)+Math.max(0,Number(g.bonus)||0);const weight=rows.reduce((n,x)=>n+Math.max(0,Number(x.peso)||0)*dndQty(x.quantidade),0);return {weight:Math.round(weight*1000)/1000,limit,unknown:rows.filter(x=>x.nome&&(x.peso==null||x.peso==='')).length,over:weight>limit,attuneLimit:Math.max(1,Math.min(20,Math.floor(Number(g.limiteSintonizacao)||3))),attuned:(data.sintonizacao||[]).filter(x=>String(x||'').trim()).length}}
 export function dndAddInventory(data,preset={},qty=1){const item={...preset,syncId:globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random(),catalogId:preset.id||'',nome:preset.nome||'',tipo:preset.tipo||'Equipamento',quantidade:dndQty(qty),sincronizarAtaque:false,equipado:false,modificacoes:[]};return {...data,itensSincronizados:[...(data.itensSincronizados||[]),item]}}
+
+// Seleção de regras abertas 2024. SRD 5.2.1, CC BY 4.0, Wizards of the Coast LLC.
+export const DND_MAGIC_SOURCE='SRD 5.2.1';
+const magic=[
+['Bolsa de Contenção','Equipamento','Incomum',false,'Recipiente extradimensional; confira capacidade e restrições no SRD.'],
+['Capa de Proteção','Acessório','Incomum',true,'+1 à CA e salvaguardas.'],
+['Anel de Proteção','Acessório','Raro',true,'+1 à CA e salvaguardas.'],
+['Anel de Regeneração','Acessório','Muito raro',true,'Recupera 1d6 PV a cada dez minutos se tiver pelo menos 1 PV.'],
+['Varinha de Mísseis Mágicos','Equipamento','Incomum',false,'7 cargas; conjura Mísseis Mágicos com até 3 cargas por uso.'],
+['Varinha de Detecção de Magia','Equipamento','Incomum',false,'3 cargas; 1 carga para Detectar Magia.'],
+['Anel de Salto','Acessório','Incomum',true,'Conjura Salto no próprio usuário.'],
+['Anel de Invisibilidade','Acessório','Lendário',true,'Concede invisibilidade mediante ativação; consulte condições de término.'],
+['Poção de Cura Maior','Consumível','Incomum',false,'Recupera 4d4+4 PV.'],
+['Poção de Cura Superior','Consumível','Raro',false,'Recupera 8d4+8 PV.'],
+['Poção de Cura Suprema','Consumível','Muito raro',false,'Recupera 10d4+20 PV.']
+];
+DND_CATALOG.push(...magic.map(([nome,tipo,raridade,requerSintonizacao,desc],i)=>({id:'dnd-magic-'+i,nome,tipo,raridade,requerSintonizacao,peso:null,preco:'A definir',desc,material:DND_MAGIC_SOURCE,fonte:'SRD 5.2.1 • Magic Items A–Z • CC BY 4.0',referencia:true})));

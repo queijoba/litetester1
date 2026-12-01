@@ -1,3 +1,4 @@
+import { dndAddInventory } from './systems/dnd5e/inventory.js';
 import {orderedDragonbaneAttributes} from './systems/dragonbane/attributes.js';
 import DndCharacterEditor from './systems/dnd5e/components/CharacterEditor.jsx';
 import DndLibraryModal from './components/DndLibraryModal.jsx';
@@ -2007,10 +2008,7 @@ const { useState, useEffect, useRef } = React;
             };
 
             const addDndSyncedItem = (preset,quantity=1) => {
-                const newData = JSON.parse(JSON.stringify(data));
-                if (!Array.isArray(newData.itensSincronizados)) newData.itensSincronizados = [];
-                newData.itensSincronizados.push({ ...(preset?.id?{...preset,catalogId:preset.id}:{}), syncId: `dnd-item-${Date.now()}-${Math.random().toString(36).slice(2,6)}`, nome:preset?.id?preset.nome:'', quantidade:preset?.id?Math.max(1,Math.floor(Number(quantity)||1)):1, tipo:preset?.id?preset.tipo:'Equipamento', bonusAtaque:'', dano:preset?.id?preset.dano||'':'', tipoDano:preset?.id?preset.tipoDano||'':'', notas:'', sincronizarAtaque:false, equipado:false, modificacoes:[] });
-                setData(newData);
+                setData(prev=>dndAddInventory(prev,preset?.id?preset:{},quantity));
             };
 
             const updateDndSyncedItem = (index, patch) => {
