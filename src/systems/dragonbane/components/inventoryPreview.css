@@ -80,3 +80,5 @@ body.theme-custom .db-inventory-preview .db-inv-library-btn,body.theme-custom .d
 .db-inv-item-details dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0}.db-inv-item-details dl>div{border:1px solid var(--inv-rule);border-radius:5px 2px 5px 2px;padding:5px}.db-inv-item-details dt{font-size:9px;text-transform:uppercase;color:var(--inv-muted);font-weight:800}.db-inv-item-details dd{font-weight:850;font-size:12px;margin:2px 0 0}
 .db-inv-item-details b{font:900 11px Georgia,serif;color:var(--inv-green)}.db-inv-item-details p{font-size:12px;line-height:1.5;white-space:pre-wrap;margin:3px 0}.db-inv-selection .db-inv-heading label{max-width:90px}.db-inv-expanded>button{justify-self:end}.db-inv-expanded .db-inv-edit{padding:6px 0 0}
 @media(max-width:480px){.db-inv-item-details dl{grid-template-columns:repeat(2,minmax(0,1fr))}.db-inv-bonus-label{grid-template-columns:1fr}.db-inv-bonus-label input{max-width:100%}}
+
+.db-inventory-preview .db-inv-slot-name{padding:0;border:0;background:transparent;text-align:left;font:900 13px/1.3 Georgia,serif;color:var(--inv-green);overflow-wrap:anywhere;min-height:28px}
