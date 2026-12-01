@@ -1,7 +1,7 @@
 import React,{useState,useMemo} from 'react';
 import {EXTRA_ITEM_CATALOGS,BOOK_NAMES,catalogEntry,itemQty,skyVolume} from './extraItemCatalog.js';
 import './extraInventory.css';
-const norm=v=>String(v??'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 export default function ExtraInventoryLibrary({data,updateField,showToast}){
  const sys=data.system;const entries=EXTRA_ITEM_CATALOGS[sys]||[];
  const [open,setOpen]=useState(false),[query,setQuery]=useState(''),[category,setCategory]=useState('all'),[id,setId]=useState(''),[qty,setQty]=useState(1),[slot,setSlot]=useState('Mão dominante');

@@ -62,7 +62,7 @@ const GroupMemberProfile = ({ member, currentUserId }) => {
 
 export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars, setSavedThreats, showToast }) {
   const [open, setOpen] = React.useState(false);
-  const directAccount = /^\\/(?:y?conta)(?:\\/|$)/.test(window.location.pathname);
+  const directAccount = /^\/(?:y?conta)(?:\/|$)/.test(window.location.pathname);
   const goAccountTab=next=>{setTab(next);if(directAccount)window.history.replaceState({},'','/conta/'+ACCOUNT_TABS[next]);};
   const closeAccount=()=>{setOpen(false);if(directAccount)window.history.replaceState({},'','/fichas');};
   const [tab, setTab] = React.useState('sync');
