@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {DB_ITEM_CATALOG,addDbInventory,equipDbInventory,stashDbEquipment,consumeDbItem,equipmentCount} from '../src/systems/dragonbane/inventory.js';
+import {dragonbaneLoad} from '../src/systems/dragonbane/abilities.js';
+const original={atributos:{for:{valor:13}},dragonbaneBackpack:true,dragonbaneInventory:[],dragonbaneRations:4,moedas:{ouro:100},armas:[],defesa:{armadura:{nome:'',valor:'',reves:''},elmo:{nome:'',valor:'',reves:''}},inventario:'nota antiga',itensMiudos:'anel antigo'};
+assert.equal(dragonbaneLoad(original).limit,9);assert.equal(dragonbaneLoad(original).current,2);
+let d=addDbInventory(original,DB_ITEM_CATALOG[0]);assert.equal(original.dragonbaneInventory.length,0);assert.equal(dragonbaneLoad(d).current,3);
+d=equipDbInventory(d,0).data;assert.equal(equipmentCount(d),1);assert.equal(dragonbaneLoad(d).current,2);assert.equal(d.armas[0].dano,'D8');
+d=stashDbEquipment(d,'arma',0);assert.equal(equipmentCount(d),0);assert.equal(dragonbaneLoad(d).current,3);assert.equal(d.dragonbaneInventory[0].nome,'Adaga');
+const three={...d,armas:[{nome:'1'},{nome:'2'},{nome:'3'}]};assert(equipDbInventory(three,0).error);assert.equal(equipDbInventory(three,0).data,three);
+const armor=DB_ITEM_CATALOG.find(x=>x.tipo==='Armadura');let a=addDbInventory(original,armor);a=equipDbInventory(a,0).data;assert.equal(a.defesa.armadura.nome,armor.nome);assert.equal(dragonbaneLoad(a).current,2);a=stashDbEquipment(a,'armadura');assert.equal(a.defesa.armadura.nome,'');assert.equal(dragonbaneLoad(a).current,3);
+let c=addDbInventory(original,{nome:'Tocha',tipo:'Consumível',peso:1});assert.equal(consumeDbItem(c,0).dragonbaneInventory.length,0);assert.equal(c.inventario,'nota antiga');
+let tiny=addDbInventory(original,{nome:'Gema',tipo:'Tesouro',peso:0});assert.equal(dragonbaneLoad(tiny).current,2);
+console.log('Dragonbane inventário: carga, mochila, equipamentos, limites, consumo e notas preservados; '+DB_ITEM_CATALOG.length+' modelos.');

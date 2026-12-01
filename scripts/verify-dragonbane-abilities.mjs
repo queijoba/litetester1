@@ -101,7 +101,7 @@ assert.ok(editor.includes('db-paper db-sheet')&&editor.includes('db-brand'), 'Pr
 assert.ok(editor.includes("dragonbanePage==='status'")&&editor.includes("dragonbanePage==='habilidades'")&&editor.includes("dragonbanePage==='magias'"),'Abas navegáveis');
 assert.ok(editor.includes('Status e atributos')&&editor.includes('Feitiços e truques'),'Rótulos de navegação claros');
 assert.ok(editor.includes('db-skills-pair')&&editor.includes('db-combat-mobile-slot')&&editor.includes("dragonbanePage==='inventario'"), 'Combate e inventário devem continuar acessíveis');
-assert.ok(editor.includes('updateField(\'inventario\'')&&editor.includes('updateField(\'moedas.ouro\''), 'Inventário da ficha continua editável');
+assert.ok(editor.includes('<InventoryPreview')&&readFileSync('src/systems/dragonbane/components/InventoryPreview.jsx','utf8').includes("updateField('inventario'"),'Inventário da ficha continua editável');
 assert.ok(preview.includes('dragonbaneAbilityList')&&preview.includes('DRAGONBANE_MAGIC_SCHOOLS'),'Habilidades e magias devem ser separadas pelo tipo');
 assert.ok(preview.includes("createDragonbaneAbility('inata'")&&preview.includes('dragonbaneInnateSuggestions'),'Habilidades inatas opcionais mantidas');
 assert.ok(preview.includes("addToArray('habilidadesFeiticos'")&&preview.includes("updateArrayField('habilidadesFeiticos'")&&preview.includes("removeFromArray('habilidadesFeiticos'"),'Reusar a lista salva original');
