@@ -2270,7 +2270,7 @@ const { useState, useEffect, useRef } = React;
                             <div className="lite-top-actions"><button type="button" onClick={()=>{setGuideTab('inicio');setShowGuideModal(true)}} title="Guias e tutoriais"><SVGIcons.HelpCircle/><span>Guias</span></button><span id="lite-account-slot" className="lite-account-slot"></span></div>
                           </div>
                           <nav className="lite-primary-nav" aria-label="Navegação principal">
-                            {[[ '/', 'Início'],['/fichas','Fichas'],['/ameacas','Ameaças'],['/campanhas','Campanhas'],['/sobre','Sobre'],['/apoio','Apoio']].map(([path,label])=><a key={path} href={path} aria-current={(litePath===path||(path==='/campanhas'&&campaignTab))?'page':undefined}>{label}</a>)}
+                            {[[ '/', 'Início'],['/fichas','Fichas'],['/ameacas','Ameaças'],['/campanhas','Campanhas'],['/sobre','Sobre']].map(([path,label])=><a key={path} href={path} aria-current={(litePath===path||(path==='/campanhas'&&campaignTab)||(path==='/sobre'&&onAbout))?'page':undefined}>{label}</a>)}
                             <a href="https://mblite.vercel.app/" target="_blank" rel="noopener noreferrer">Biblioteca MB Lite ↗</a>
                           </nav>
                         </header>
