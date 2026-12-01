@@ -63,6 +63,7 @@ const GroupMemberProfile = ({ member, currentUserId }) => {
 export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars, setSavedThreats, showToast }) {
   const [open, setOpen] = React.useState(false);
   const directAccount = /^\\/(?:y?conta)(?:\\/|$)/.test(window.location.pathname);
+  const goAccountTab=next=>{setTab(next);if(directAccount)window.history.replaceState({},'','/conta/'+ACCOUNT_TABS[next]);};
   const closeAccount=()=>{setOpen(false);if(directAccount)window.history.replaceState({},'','/fichas');};
   const [tab, setTab] = React.useState('sync');
   const [session, setSession] = React.useState(null);
@@ -490,11 +491,11 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
           <button type="button" className="pjlite-cloud-settings__close" onClick={closeAccount} aria-label="Fechar">×</button>
         </header>
         <div className="pjlite-cloud-settings__tabs">
-          <button type="button" className={tab==='sync'?'active':''} onClick={()=>setTab('sync')}>☁ Sincronização</button>
-          <button type="button" className={tab==='groups'?'active':''} onClick={()=>setTab('groups')}>♟ Grupos</button>
-          <button type="button" className={tab==='chat'?'active':''} onClick={()=>setTab('chat')}>💬 Chat</button>
-          <button type="button" className={tab==='inbox'?'active':''} onClick={()=>setTab('inbox')}>✉ Recebidos {pendingInbox.length>0&&<span className="pjlite-cloud-tab-badge">{pendingInbox.length}</span>}</button>
-          {isAdmin&&<button type="button" className={tab==='admin'?'active':''} onClick={()=>setTab('admin')}>⚙ Administração</button>}
+          <button type="button" className={tab==='sync'?'active':''} onClick={()=>goAccountTab('sync')}>☁ Sincronização</button>
+          <button type="button" className={tab==='groups'?'active':''} onClick={()=>goAccountTab('groups')}>♟ Grupos</button>
+          <button type="button" className={tab==='chat'?'active':''} onClick={()=>goAccountTab('chat')}>💬 Chat</button>
+          <button type="button" className={tab==='inbox'?'active':''} onClick={()=>goAccountTab('inbox')}>✉ Recebidos {pendingInbox.length>0&&<span className="pjlite-cloud-tab-badge">{pendingInbox.length}</span>}</button>
+          {isAdmin&&<button type="button" className={tab==='admin'?'active':''} onClick={()=>goAccountTab('admin')}>⚙ Administração</button>}
         </div>
         <div className="pjlite-cloud-settings__content">
           {!account ? <>

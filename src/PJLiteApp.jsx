@@ -2248,7 +2248,7 @@ const { useState, useEffect, useRef } = React;
                 return (
                     <React.Fragment>
                         <div className="max-w-5xl mx-auto mt-4 md:mt-10 p-4 animate-fade-in-up relative">
-                            <div className="lite-main-nav"><a className="lite-main-brand" href="/"><span>◆</span> PJ<span>Lite</span><small>RPG • FICHAS & CAMPANHAS</small></a><nav aria-label="Navegação principal"><a href="/fichas" aria-current="page">Fichas</a><a href="/campanhas">Campanhas</a><a href="/online">Online</a><a href="/conta">Minha conta</a></nav></div><div className="mb-4 flex justify-start select-none lite-old-brand">
+                            <div className="lite-main-nav"><a className="lite-main-brand" href="/"><span>◆</span> PJ<span>Lite</span><small>RPG • FICHAS & CAMPANHAS</small></a><nav aria-label="Navegação principal"><a href="/fichas" aria-current="page">Fichas</a><a href="/campanhas">Campanhas</a><a href="/online">Online</a><a href="/conta">Minha conta</a></nav></div><div className="mb-4 flex justify-start select-none">
                                 <span className="inline-flex items-center gap-1.5 bg-gray-900 text-white border border-gray-700 shadow px-3 py-1 rounded-full text-[10px] md:text-xs font-title font-bold tracking-wide">
                                     <span className="text-red-500">◆</span> PJ Lite
                                 </span>
