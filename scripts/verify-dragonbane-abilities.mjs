@@ -191,7 +191,8 @@ assert.ok(editor.includes("updateField('dragonbaneShowMagic',!showDragonbaneMagi
 assert.ok(editor.includes("showDragonbaneMagic&&dragonbanePage==='magias'"));
 assert.ok(editor.includes('db-skills-pair')&&editor.includes('md:grid-cols-2'));
 assert.ok(editor.includes("dragonbanePage==='inventario'"));
-assert.equal(editor.split("updateField('inventario'").length-1,1);
+const invPreview=readFileSync("src/systems/dragonbane/components/InventoryPreview.jsx","utf8");
+assert.equal(invPreview.split("updateField('inventario'").length-1,1);
 
 const {DRAGONBANE_LIBRARY,dragonbaneSpellGrade,dragonbaneSpellGroups,dragonbanePreparedLimit,insertDragonbaneLibraryEntry}=await import('../src/systems/dragonbane/abilities.js');
 assert.equal(DRAGONBANE_LIBRARY.filter(x=>x.tipo==='heroica').length,46);
@@ -221,10 +222,10 @@ assert.equal(cat.habilidadesFeiticos[0].nome,'Sete Vidas');assert.equal(cat.habi
 const duck=syncDragonbaneInnates(cat,'Marreco');assert.equal(duck.habilidadesFeiticos.length,2);assert.ok(duck.habilidadesFeiticos.every(x=>x.autoAncestralidade==='marreco'));
 assert.equal(syncDragonbaneInnates({...cat,habilidadesFeiticos:[{...cat.habilidadesFeiticos[0],desc:'Personalizada'}]},'Marreco').habilidadesFeiticos.length,3);
 assert.deepEqual(dragonbaneLoad({atributos:{for:{valor:13}},dragonbaneBackpack:true,dragonbaneRations:5,dragonbaneInventory:[{nome:'Corda',peso:2,quantidade:2}],dragonbaneLegacyWeight:1}),{base:9,limit:9,current:7,over:false});
-assert.ok(editor.includes('Feitiços')&&editor.includes('dbPreparedMax')&&editor.includes('db-load-panel')&&editor.includes('db-threat-tabs'));
+assert.ok(editor.includes('Feitiços')&&editor.includes('dbPreparedMax')&&invPreview.includes('db-inv-summary')&&editor.includes('db-threat-tabs'));
 
 assert.equal(dragonbaneLoad({atributos:{for:{valor:10}},moedas:{ouro:50,prata:49,cobre:1}}).current,1);
 assert.equal(dragonbaneLoad({atributos:{for:{valor:10}},moedas:{ouro:50,prata:49,cobre:0}}).current,0);
 assert.equal(dragonbaneLoad({atributos:{for:{valor:10}},dragonbaneCarryingPerson:true}).over,true);
 assert.equal(dragonbaneLoad({atributos:{for:{valor:10}},status:{manterDerivados:true},derivados:{limiteSobrecarga:''}}).limit,5);
-assert.ok(editor.includes('onSelectAncestry')&&editor.includes('dragonbaneCarryingPerson'));
+assert.ok(editor.includes('onSelectAncestry')&&invPreview.includes('dragonbaneCarryingPerson'));
