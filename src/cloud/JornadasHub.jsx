@@ -1,4 +1,5 @@
 import * as React from 'react';
+import {journeyTab,JOURNEY_PATHS} from '../appRoutes.js';
 import JornadasPanel from './JornadasPanel.jsx';
 import AccountChatPanel from './AccountChatPanel.jsx';
 import {getSession,onAuthStateChange,getMyAchievements,getProfile,listGroups,createGroup,joinGroupByCode,rotateGroupCode,signInWithGoogle,signInWithOtp,signOut} from './supabaseCloud.js';
@@ -32,10 +33,11 @@ const compressBackground=file=>new Promise((resolve,reject)=>{
 
 const TABS=['campaigns','groups','chat','account'];
 const startTab=()=>{
- try{const t=new URLSearchParams(window.location.search).get('tab');return TABS.includes(t)?t:'campaigns'}catch{return 'campaigns'}
+ try{return journeyTab(window.location.pathname,window.location.search)||'campaigns'}catch{return 'campaigns'}
 };
 export default function JornadasHub(){
  const [tab,setTab]=React.useState(startTab);
+ React.useEffect(()=>{const back=()=>{const next=journeyTab(window.location.pathname,window.location.search);if(next)setTab(next);else window.location.reload()};window.addEventListener('popstate',back);return()=>window.removeEventListener('popstate',back)},[]);
  const [session,setSession]=React.useState(null);
  const [profile,setProfile]=React.useState(null);
  const [groups,setGroups]=React.useState([]);
@@ -103,7 +105,7 @@ export default function JornadasHub(){
  },[account?.id]);
  const navigate=React.useCallback(next=>{
   setTab(next);setError('');setNotice('');
-  try{const u=new URL(window.location.href);u.searchParams.set('jornadas','1');u.searchParams.set('tab',next);window.history.replaceState({},'',u.pathname+u.search)}catch{}
+  try{window.history.pushState({},'',JOURNEY_PATHS[next]||'/campanhas')}catch{}
   window.scrollTo?.({top:0,behavior:'smooth'});
  },[]);
  React.useEffect(()=>{
@@ -151,7 +153,7 @@ export default function JornadasHub(){
   <header className="jornadas-site__topbar">
    <a className="jornadas-site__brand" href="/" title="Voltar para o PJLite"><span className="jornadas-site__brandmark">◆</span><span><strong>PJ LITE</strong><small>CAMPANHAS</small></span></a>
    <nav aria-label="Atalhos principais">
-    <a className="jornadas-site__home-link" href="/">← Home</a>
+    <a className="jornadas-site__home-link" href="/fichas">Fichas</a><button type="button" className={tab==='campaigns'?'is-active':''} onClick={()=>navigate('campaigns')}>Campanhas</button>
     <label className="jornadas-theme-picker">◐ <span>Tema</span>
       <select aria-label="Tema de Campanhas — igual à Home" value={theme}
         onChange={event=>setJornadasTheme(event.target.value)}>
@@ -162,7 +164,7 @@ export default function JornadasHub(){
     <button type="button" onClick={()=>setShowBg(v=>!v)} aria-expanded={showBg}>🖼 Fundo</button>
     <button type="button" className={tab==='account'?'is-active':''} onClick={()=>navigate('account')}>☁ Conta Lite</button>
     <button type="button" className={tab==='chat'?'is-active':''} onClick={()=>navigate('chat')}>💬 Chat</button>
-    {account&&<span className="jornadas-site__user" title={account.email}>● {account.name}</span>}
+    {account&&<a className="lite-account-pill" href="/conta">{account.avatar?<img src={account.avatar} alt=""/>:<b>{account.name.charAt(0).toUpperCase()}</b>}<span>{account.name}<small>Conectado</small></span></a>}
    </nav>
   </header>
   <div className="jornadas-site__layout">
@@ -228,7 +230,7 @@ export default function JornadasHub(){
           </label>
           <small>Essa configuração vale também para a Home e não altera nenhuma conquista.</small>
         </div>
-        <div className="jornadas-clean__account-actions"><button type="button" onClick={()=>navigate('campaigns')}>🧭 Minhas campanhas</button><button type="button" onClick={()=>navigate('groups')}>♟ Meus grupos</button><button type="button" onClick={()=>navigate('chat')}>💬 Abrir Chat</button><a href="/?openAccount=1">☁ Configurações e sincronização →</a></div>
+        <div className="jornadas-clean__account-actions"><button type="button" onClick={()=>navigate('campaigns')}>🧭 Minhas campanhas</button><button type="button" onClick={()=>navigate('groups')}>♟ Meus grupos</button><button type="button" onClick={()=>navigate('chat')}>💬 Abrir Chat</button><a href="/conta">☁ Configurações e sincronização →</a></div>
         <button type="button" className="jornadas-clean__logout" disabled={loading} onClick={logout}>Sair da Conta Lite</button>
        </div>}
      </>}

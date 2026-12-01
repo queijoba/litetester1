@@ -1,3 +1,4 @@
+import {accountTab,ACCOUNT_TABS} from '../appRoutes.js';
 import * as React from 'react';
 import {
   isSupabaseConfigured,
@@ -61,6 +62,8 @@ const GroupMemberProfile = ({ member, currentUserId }) => {
 
 export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars, setSavedThreats, showToast }) {
   const [open, setOpen] = React.useState(false);
+  const directAccount = /^\\/(?:y?conta)(?:\\/|$)/.test(window.location.pathname);
+  const closeAccount=()=>{setOpen(false);if(directAccount)window.history.replaceState({},'','/fichas');};
   const [tab, setTab] = React.useState('sync');
   const [session, setSession] = React.useState(null);
   const [profile, setProfile] = React.useState(null);
@@ -232,7 +235,7 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
   React.useEffect(() => {
     try {
       const params = new URLSearchParams(window.location.search);
-      if (params.get('openAccount') === '1') { setOpen(true); if (['chat','groups','inbox','sync'].includes(params.get('accountTab')))setTab(params.get('accountTab')); }
+      const direct = accountTab(window.location.pathname,window.location.search);if(direct){setOpen(true);setTab(direct==='admin'?'sync':direct);}
     } catch {}
   }, []);
 
@@ -473,18 +476,18 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
     <div className="pjlite-cloud-compact no-print">
       <button type="button" className="pjlite-cloud-compact__button" onClick={()=>setOpen(true)} title="Conta e sincronização">
         <span className={'pjlite-cloud-compact__dot '+(account?(status==='error'?'is-error':status==='syncing'||status==='pending'?'is-working':'is-online'):'')}></span>
-        <span className="pjlite-cloud-compact__icon">☁</span>
-        <span className="pjlite-cloud-compact__label">Conta & Nuvem</span>
+        <span className="pjlite-cloud-compact__icon lite-profile-avatar">{account?.avatar?<img src={account.avatar} alt=""/>:account?String(account.name||"?").charAt(0).toUpperCase():"☁"}</span>
+        <span className="pjlite-cloud-compact__label">{account?.name||"Conta Lite"}</span>
         {pendingInbox.length>0&&<span className="pjlite-cloud-notification">{pendingInbox.length}</span>}
         <small>{account?(status==='syncing'?'Sincronizando…':status==='pending'?'Pendente':status==='error'?'Erro':'Ativa'):'Opcional'}</small>
       </button>
     </div>
 
-    {open&&<div className="pjlite-cloud-settings-shell no-print" onMouseDown={e=>{if(e.target===e.currentTarget)setOpen(false)}}>
+    {open&&<div className={"pjlite-cloud-settings-shell no-print lite-account-shell"+(directAccount?" lite-account-direct":"")} onMouseDown={e=>{if(e.target===e.currentTarget)closeAccount()}}>
       <section className="pjlite-cloud-settings" role="dialog" aria-modal="true" aria-label="Conta e Nuvem">
         <header className="pjlite-cloud-settings__header">
-          <div><span className="pjlite-cloud-settings__eyebrow">CONTA LITE</span><h2>Conta & Nuvem</h2></div>
-          <button type="button" className="pjlite-cloud-settings__close" onClick={()=>setOpen(false)} aria-label="Fechar">×</button>
+          <div><span className="pjlite-cloud-settings__eyebrow">PJ LITE · PERFIL ONLINE</span><h2>Minha conta</h2></div><a className="lite-account-campaign-link" href="/campanhas">Campanhas ↗</a>
+          <button type="button" className="pjlite-cloud-settings__close" onClick={closeAccount} aria-label="Fechar">×</button>
         </header>
         <div className="pjlite-cloud-settings__tabs">
           <button type="button" className={tab==='sync'?'active':''} onClick={()=>setTab('sync')}>☁ Sincronização</button>

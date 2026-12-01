@@ -1396,7 +1396,7 @@ const { useState, useEffect, useRef } = React;
             const leaveCloudEditor=()=>{
                 const hasChanges=cloudEditing&&data&&JSON.stringify(data)!==cloudLastSavedRef.current;
                 if((hasChanges||saveStatus==='saving'||saveStatus==='error')&&!window.confirm('Sair sem salvar as alterações na campanha?'))return;
-                window.location.assign('/?jornadas=1&tab=campaigns');
+                window.location.assign('/campanhas');
             };
             const [pendingJourney,setPendingJourney]=useState(null);
             useEffect(()=>{
@@ -2248,7 +2248,7 @@ const { useState, useEffect, useRef } = React;
                 return (
                     <React.Fragment>
                         <div className="max-w-5xl mx-auto mt-4 md:mt-10 p-4 animate-fade-in-up relative">
-                            <div className="mb-4 flex justify-start select-none">
+                            <div className="lite-main-nav"><a className="lite-main-brand" href="/"><span>◆</span> PJ<span>Lite</span><small>RPG • FICHAS & CAMPANHAS</small></a><nav aria-label="Navegação principal"><a href="/fichas" aria-current="page">Fichas</a><a href="/campanhas">Campanhas</a><a href="/online">Online</a><a href="/conta">Minha conta</a></nav></div><div className="mb-4 flex justify-start select-none lite-old-brand">
                                 <span className="inline-flex items-center gap-1.5 bg-gray-900 text-white border border-gray-700 shadow px-3 py-1 rounded-full text-[10px] md:text-xs font-title font-bold tracking-wide">
                                     <span className="text-red-500">◆</span> PJ Lite
                                 </span>
@@ -2274,7 +2274,7 @@ const { useState, useEffect, useRef } = React;
                                 <button onClick={() => { setGuideTab('inicio'); setShowGuideModal(true); }} className="flex items-center gap-1 bg-gray-200 hover:bg-gray-300 text-gray-700 px-3 py-2 rounded shadow transition-colors font-bold text-sm">
                                     <SVGIcons.HelpCircle /> Guias e Tutoriais
                                 </button>
-                                {journeysSignedIn&&<a href="/?jornadas=1" target="_blank" rel="noopener noreferrer" className="pjlite-journeys-home-link" title="Abrir suas campanhas — disponível para contas conectadas">
+                                {journeysSignedIn&&<a href="/campanhas" target="_blank" rel="noopener noreferrer" className="pjlite-journeys-home-link" title="Abrir suas campanhas — disponível para contas conectadas">
                                     🗂 Campanha
                                 </a>}
                             </div>
