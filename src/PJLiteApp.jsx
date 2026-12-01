@@ -1279,6 +1279,7 @@ const { useState, useEffect, useRef } = React;
             const cloudLatestSnapshotRef=useRef('');
             
             const [theme, setTheme] = useState(() => { try { return localStorage.getItem(THEME_PREF_KEY) || 'default'; } catch { return 'default'; } });
+            useEffect(()=>{const syncTheme=()=>{try{setTheme(localStorage.getItem(THEME_PREF_KEY)||'default')}catch{}};window.addEventListener('pjlite:theme-changed',syncTheme);const onStorage=e=>{if(e.key===THEME_PREF_KEY)syncTheme()};window.addEventListener('storage',onStorage);return()=>{window.removeEventListener('pjlite:theme-changed',syncTheme);window.removeEventListener('storage',onStorage)}},[]);
             const [rotaZeroUnlocked, setRotaZeroUnlocked] = useState(() => { try { return localStorage.getItem('pjlite_rz_theme_unlocked_v1') === '1'; } catch { return false; } });
             const [customBgUrl, setCustomBgUrl] = useState(() => { try { return localStorage.getItem(CUSTOM_BG_KEY) || ''; } catch { return ''; } });
             const [customBgLink, setCustomBgLink] = useState('');
@@ -1405,7 +1406,11 @@ const { useState, useEffect, useRef } = React;
             const leaveCloudEditor=()=>{
                 const hasChanges=cloudEditing&&data&&JSON.stringify(data)!==cloudLastSavedRef.current;
                 if((hasChanges||saveStatus==='saving'||saveStatus==='error')&&!window.confirm('Sair sem salvar as alterações na campanha?'))return;
-                window.location.assign('/campanhas');
+                setCloudEditing(null);
+                setCloudEditorLoading(false);
+                setData(null);
+                setView('dashboard');
+                navigateLite('/campanhas');
             };
             const [pendingJourney,setPendingJourney]=useState(null);
             useEffect(()=>{

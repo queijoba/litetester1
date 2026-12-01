@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import './pjlite.css';
 import PJLiteApp from './PJLiteApp.jsx';
+import {normalizeBrowserEntry} from './appRoutes.js';
 import './lite-navigation.css';
 import './mobile-polish.css';
 import './mobile-systems-v8.css';
@@ -17,6 +18,7 @@ import { installSkyfallPdfExport } from './systems/skyfall/index.js';
 import { installOrdemPdfExport } from './systems/ordemParanormal/index.js';
 import { installRotaZeroPdfExport } from './systems/rotaZero/index.js';
 
+normalizeBrowserEntry();
 createRoot(document.getElementById('root')).render(<PJLiteApp />);
 installDragonbanePdfExport();
 installDndPdfExport();

@@ -6,4 +6,9 @@ export function accountTab(path,search=''){const p=clean(path),legacy=new URLSea
 
 export function liteLocation(){return window.location.pathname+window.location.search}
 export function isLitePath(path){return ['/','/fichas','/ameacas','/campanhas','/grupos','/chat','/online','/conta','/yconta'].includes(clean(path))||!!accountTab(path)}
-export function navigateLite(path,{replace=false}={}){const target=new URL(path,window.location.origin);if(target.origin!==window.location.origin||!isLitePath(target.pathname))return false;const next=target.pathname+target.search;if(next!==liteLocation()){window.history[replace?'replaceState':'pushState']({},'',next);window.dispatchEvent(new Event('pjlite:navigate'));window.scrollTo(0,0)}return true}
+export function navigateLite(path,{replace=false}={}){const target=new URL(path,window.location.origin);target.pathname=browserPath(target.pathname);if(target.origin!==window.location.origin||!isLitePath(target.pathname))return false;const next=target.pathname+target.search;if(next!==liteLocation()){window.history[replace?'replaceState':'pushState']({},'',next);window.dispatchEvent(new Event('pjlite:navigate'));window.scrollTo(0,0)}return true}
+
+// /app é apenas um endereço legado do site, nunca um destino de redirecionamento por dispositivo.
+export function browserPath(path){return clean(path)==='/app'?'/':path}
+export function safeBrowserReturn(value,origin){try{if(typeof value!=='string'||!value.startsWith('/')||value.startsWith('//'))return null;const url=new URL(value,origin);if(url.origin!==origin)return null;const path=browserPath(url.pathname);if(!isLitePath(path))return null;return path+url.search+url.hash}catch{return null}}
+export function normalizeBrowserEntry(){const path=browserPath(window.location.pathname);if(path!==window.location.pathname)window.history.replaceState(window.history.state,'',path+window.location.search+window.location.hash)}

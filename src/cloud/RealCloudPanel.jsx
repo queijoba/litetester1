@@ -1,5 +1,5 @@
 import {createPortal} from 'react-dom';
-import {accountTab,ACCOUNT_TABS,navigateLite} from '../appRoutes.js';
+import {accountTab,ACCOUNT_TABS,navigateLite,safeBrowserReturn} from '../appRoutes.js';
 import * as React from 'react';
 import {
   isSupabaseConfigured,
@@ -246,9 +246,11 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
     if (!session?.user) return;
     let returnTo = '';
     try { returnTo = String(localStorage.getItem('pjlite_auth_return_v1') || ''); } catch {}
-    if (!returnTo || !returnTo.startsWith('/')) return;
+    if (!returnTo) return;
     try { localStorage.removeItem('pjlite_auth_return_v1'); } catch {}
-    const timer = setTimeout(() => window.location.replace(returnTo), 220);
+    const destination=safeBrowserReturn(returnTo,window.location.origin);
+    if(!destination)return;
+    const timer = setTimeout(() => window.location.replace(destination), 220);
     return () => clearTimeout(timer);
   }, [session?.user?.id]);
 
