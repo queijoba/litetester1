@@ -79,9 +79,13 @@ assert.ok(!editor.includes('AbilityPresetPicker'),'Não exibir biblioteca dentro
 assert.ok(!editor.includes('📚'),'Sem botão de biblioteca dentro dos cartões D&D');
 assert.ok(editor.includes('saveSpellModel')&&editor.includes('saveFeatureModel'),'Salvamento de modelos mantido');
 assert.ok(picker.includes("['classe','Classe']")&&picker.includes("['subclasse','Subclasse']")&&picker.includes("['magias','Magias']"));
-assert.ok(picker.includes('aria-expanded={expanded}')&&picker.includes('pjlite-dnd-library-plus'));
+assert.ok(picker.includes('aria-expanded={expanded}')&&picker.includes('pjlite-dnd-library-inspector')&&picker.includes('insert(selectedItem)'),'Painel de consulta e inclusão preservados');
 assert.ok(picker.includes('Buscar nome, classe, subclasse ou efeito'));
-assert.ok(css.includes('height:min(75dvh'));
+assert.ok(css.includes('height:94dvh')&&css.includes('pjlite-dnd-library-inspector'),'Biblioteca responsiva e painel de consulta');
+const inventoryUI=readFileSync('src/systems/dnd5e/components/InventoryPreview.jsx','utf8');
+const sheetUI=readFileSync('src/systems/dnd5e/components/CharacterEditorBase.jsx','utf8');
+assert.ok(inventoryUI.includes('dnd-inv-inspector')&&inventoryUI.includes('addDndSyncedItem(selected,qty)')&&inventoryUI.includes('removeDndSyncedItem(i)'),'Consulta, inclusão e remoção do inventário');
+assert.ok(sheetUI.includes('dnd-v10-hp-progress')&&sheetUI.includes('dnd-v10-equipped'),'Resumo de vida e equipamentos');
 assert.ok(script.includes('>📚</button>')&&!script.includes('>📚 Biblioteca</button>'));
 
 console.log('✓ D&D 5.5e: toolbar externa, filtros por classe/subclasse e magias, pesquisa e prevenção de mistura validados.');
