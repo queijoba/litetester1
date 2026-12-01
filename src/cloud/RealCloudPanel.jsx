@@ -237,7 +237,7 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
   const pullAndMerge=React.useCallback(async(silent=false)=>syncNow(silent,false),[syncNow]);
 
   React.useEffect(() => {
-    const sync=()=>{const direct=accountTab(location.pathname,location.search);setDirectAccount(!!direct);setOpen(!!direct);if(direct)setTab(direct==='admin'?'sync':direct)};
+    const sync=()=>{const direct=accountTab(location.pathname,location.search);setDirectAccount(!!direct);setOpen(!!direct);if(direct)setTab(direct)};
     sync();window.addEventListener('pjlite:navigate',sync);window.addEventListener('popstate',sync);
     return()=>{window.removeEventListener('pjlite:navigate',sync);window.removeEventListener('popstate',sync)};
   }, []);
@@ -345,7 +345,8 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
     try {
       await signOut();
       setSession(null);
-      setOpen(false);
+      setTab('sync');
+      if(directAccount)navigateLite('/conta',{replace:true});else setOpen(false);
       showToast('Conta Lite desconectada. Suas fichas locais foram mantidas.');
     } catch (error) {
       console.error('Conta Lite: logout', error);
