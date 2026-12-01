@@ -128,7 +128,7 @@ export default function JornadasHub({embedded=false,activeTab}={}){
   if(result[1].status==='fulfilled')setGroups(result[1].value||[]);
   else setError(result[1].reason?.message||'Não foi possível carregar os grupos.');
  },[session?.user?.id]);
- React.useEffect(()=>{if(session?.user)refresh();else{setProfile(null);setGroups([])}},[refresh,session?.user?.id]);
+ React.useEffect(()=>{if(session?.user)refresh();else{setProfile(null);setGroups([])};window.addEventListener('pjlite:profile-changed',refresh);return()=>window.removeEventListener('pjlite:profile-changed',refresh)},[refresh,session?.user?.id]);
  const run=async(action,success)=>{
   if(loading)return;
   setLoading(true);setError('');setNotice('');

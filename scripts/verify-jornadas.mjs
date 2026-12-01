@@ -16,7 +16,7 @@ const chat=readFileSync('src/cloud/AccountChatPanel.jsx','utf8');
 const hubCss=readFileSync('src/cloud/jornadas-hub.css','utf8');
 const indexHtml=readFileSync('index.html','utf8');
 assert.ok(app.includes("versao: '1.3.0v Alpha'"),'A versão atual deve aparecer no log');
-assert.ok(app.includes('✨ 1.3.0v Alpha — Inventários, fichas e campanhas integradas')&&app.includes('newsCollapsed'), 'A Home deve preservar a barra clássica de novidades');
+assert.ok(app.includes('✨ 1.3.0v Alpha — Inventários, fichas e campanhas integradas')&&app.includes('newsCollapsed'), 'A Home deve integrar as novidades ao banner principal');
 assert.ok(app.includes('Log de Atualizações')&&app.includes('UPDATE_LOG.slice(0, 6)'), 'O histórico deve continuar em Sobre o Projeto');
 assert.ok(app.includes('Conquistas:</strong>')&&!app.includes('Chat e Rota Zero</span>'), 'Novidades devem mencionar apenas conquistas, sem destacar Rota Zero');
 assert.ok(indexHtml.includes('1.3.0v Alpha'),'Metadados devem mostrar a versão 1.1.3');

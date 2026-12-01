@@ -115,8 +115,10 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
   const achievementKey='pjlite_achievements_on_v1_'+(account?.id||'anonymous');
   React.useEffect(()=>{if(!account){setAchievements([]);return;}let active=true;
    try{setAchievementsOn(localStorage.getItem(achievementKey)!=='0')}catch{setAchievementsOn(true)}
-   getMyAchievements().then(rows=>{if(active)setAchievements(rows||[])}).catch(err=>console.error('Conta Lite: conquistas',err));
-   return()=>{active=false};
+   const refreshTags=()=>getMyAchievements().then(rows=>{if(active)setAchievements(rows||[])}).catch(err=>console.error('Conta Lite: conquistas',err));
+   refreshTags();const syncVisibility=e=>{if(e.key===achievementKey)try{setAchievementsOn(localStorage.getItem(achievementKey)!=='0')}catch{}};
+   window.addEventListener('focus',refreshTags);window.addEventListener('storage',syncVisibility);
+   return()=>{active=false;window.removeEventListener('focus',refreshTags);window.removeEventListener('storage',syncVisibility)};
   },[account?.id]);
   const toggleAchievements=next=>{
    setAchievementsOn(next);

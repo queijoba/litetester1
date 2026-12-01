@@ -80,6 +80,7 @@ const { useState, useEffect, useRef } = React;
         const SCHEMA_VERSION = 6;
 
         const UPDATE_LOG = [
+            { versao: '1.3.0v Alpha · Comunidade', descricao: 'Fórum com tópicos e respostas, apelidos e conquistas no perfil, painel administrativo, novidades no banner e revisão de campanhas e chat.' },
             { versao: '1.3.0v Alpha', descricao: 'Nova Home com navegação integrada, conta única e campanhas no mesmo site. Bibliotecas de equipamentos em seis sistemas, rework da ficha de D&D 5.5e com cinco modelos e ajustes de perícias, Dragonbane e Ordem com inventários revisados. Acesso mobile pelo navegador, guias atualizados e novas áreas Sobre, Suporte e Apoio.' },
             { versao: '1.1.9v Alpha', descricao: 'Dragonbane: ancestralidades com inatas automáticas, carga, grimório e bestiário ampliados. D&D 5.5e: 330 perfis do SRD 5.2.1 com pesquisa, categorias e ND. Fabula Ultima e Skyfall: busca e 14 exemplos originais editáveis. Temas, guias e tutoriais revisados. Fichas mecânicas de referência dos três livros, com páginas e importação particular de fichas completas.' },
             { versao: '1.1.3v Alpha', descricao: 'Escudo do Mestre com referências ampliadas por sistema, acesso aos PDFs no Drive e correção de nomes alternativos de sistema; minifichas de Campanhas corrigidas, mesmo quando campos opcionais estão vazios; cards de ameaças PNG sem cortes e modos térmicos 58/80 mm; ficha Rota Zero aberta a todos sem liberar a conquista secreta; temas sincronizados entre Home e Campanhas, guia e interface revisados; ajuste posterior: Escudo sem contadores/rolagem duplicados, ameaças de Rota Zero com editor e cards PNG, correção de exclusões persistentes na Conta Lite; revisão da sincronização bidirecional de todas as fichas, comparando versões, retomando após renovação de sessão e protegendo exclusões entre dispositivos. Novo catálogo de ameaças: mini-bestiário e NPCs do Rota Zero v0.5, fichas de referência do Manual 3DeT Victory e filtros pesquisáveis, sem ativar Tormenta20. Som das Seis: oito PDJs e doze animais do livro; Dragonbane: 63 criaturas do Bestiário com PNJs e tabelas D6, selecionáveis nos catálogos.' },
@@ -2310,34 +2311,10 @@ const { useState, useEffect, useRef } = React;
                             </div>
                             {litePath==='/'&&<section className="lite-home-hero" aria-label="Destaque PJ Lite">
                               <div className="lite-hero-copy"><span className="lite-eyebrow">PJ LITE · 1.3.0v ALPHA</span><h1>Sua próxima aventura<br/>começa aqui.</h1><p>Crie fichas, organize personagens e ameaças e reúna sua mesa em um só lugar.</p><div className="lite-hero-actions"><button type="button" onClick={()=>{setCreateTarget('pc');setShowSystemModal(true)}}>＋ Novo personagem</button><a href="/campanhas">Minhas campanhas</a></div></div>
+                              <aside className="lite-hero-news"><div className="lite-hero-news-title"><span>✦ NOVIDADES</span><button type="button" onClick={()=>setNewsCollapsed(v=>!v)} aria-expanded={!newsCollapsed} aria-label={newsCollapsed?"Expandir novidades":"Minimizar novidades"}>{newsCollapsed?"＋":"−"}</button></div><strong>✨ 1.3.0v Alpha — Inventários, fichas e campanhas integradas</strong>{!newsCollapsed&&<><p>Novos apelidos e conquistas no perfil, painel administrativo e fórum da comunidade. Inventários em seis sistemas e cinco modelos de D&D.</p><div className="lite-hero-news-links"><a href="/forum">Conhecer o fórum →</a><a href="/sobre">Sobre o projeto</a><a href="https://t.me/boost/Baianoviado" target="_blank" rel="noopener noreferrer">Anúncios ↗</a></div></>}</aside>
                               <svg className="lite-hero-art" viewBox="0 0 460 240" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="1.2"><circle cx="320" cy="120" r="108" strokeDasharray="2 7"/><circle cx="320" cy="120" r="88"/><path d="M320 25 410 76 410 164 320 215 230 164 230 76Z M320 25 275 144 410 164 M230 76 366 76 320 215 M275 144 366 76 410 164 M230 164 275 144 320 215" strokeWidth="2.5"/><path d="M28 202 97 100 150 171 207 83 265 199M0 202H460M45 218H428" opacity=".5"/><path d="M38 56h18m-9-9v18M155 40h22m-11-11v22M426 40h14m-7-7v14M191 180h12m-6-6v12"/></g><text x="320" y="130" fill="currentColor" fontSize="27" fontFamily="Georgia" fontWeight="bold" textAnchor="middle">20</text></svg>
                             </section>}
                             <div className="lite-home-summary" aria-label="Resumo da coleção"><a href="/fichas"><strong>{savedChars.length}</strong><span>Personagens</span></a><a href="/ameacas"><strong>{savedThreats.length}</strong><span>Ameaças e PNJs</span></a><a href="/campanhas"><strong>◆</strong><span>Campanhas</span></a></div>
-                            <div className="mb-6 rounded border-2 border-[#922610] bg-[#fdf1dc] shadow-sm overflow-hidden">
-                                <div className={`px-4 ${newsCollapsed ? 'py-2' : 'py-3'} flex items-center justify-between gap-3`}>
-                                    <div className="min-w-0">
-                                        <div className="font-title font-bold text-[#922610] flex items-center gap-2">
-                                            <span>✨ 1.3.0v Alpha — Inventários, fichas e campanhas integradas</span>
-                                            {newsCollapsed && <span className="hidden sm:inline text-[10px] font-body font-bold uppercase tracking-widest text-[#922610]/70">minimizado</span>}
-                                        </div>
-                                        {!newsCollapsed && (
-                                            <div className="mt-1 space-y-2">
-                                                <div className="text-xs text-gray-700 space-y-1.5"><p><strong>1.3.0v Alpha:</strong> Nova Home com navegação integrada, conta única e campanhas no mesmo site. Bibliotecas de equipamentos em seis sistemas, rework da ficha de D&D 5.5e com cinco modelos e ajustes de perícias, Dragonbane e Ordem com inventários revisados. Acesso mobile pelo navegador, guias atualizados e novas áreas Sobre, Suporte e Apoio.</p><p><strong>Nota:</strong> alguns registros de equipamentos são referências parciais; consulte a edição do livro indicada. 3D&amp;T e Rota Zero mantêm seus inventários anteriores.</p></div>
-                                                <a href="https://t.me/boost/Baianoviado" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-bold text-sky-700 hover:text-sky-900 bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-full px-3 py-1.5 shadow-sm transition-colors">
-                                                    <span>✈</span> Acompanhe anúncios e próximas novidades no Telegram ↗
-                                                </a>
-                                            </div>
-                                        )}
-                                    </div>
-                                    <div className="flex items-center gap-2 shrink-0">
-                                        {!newsCollapsed && <span className="hidden md:inline bg-[#922610] text-white px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest">1.3.0v • alpha</span>}
-                                        <button onClick={() => setNewsCollapsed(v => !v)} className="bg-white/80 hover:bg-white text-[#922610] border border-[#c46b58] rounded px-2.5 py-1 text-xs font-bold shadow-sm" title={newsCollapsed ? 'Expandir novidades' : 'Minimizar novidades'} aria-label={newsCollapsed ? 'Expandir novidades' : 'Minimizar novidades'}>
-                                            {newsCollapsed ? '＋' : '−'}
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-
                             <div className="lite-collection-heading"><div><span className="lite-eyebrow">SUA COLEÇÃO</span><h2>{litePath==='/ameacas'?'Ameaças e Bestiário':litePath==='/fichas'?'Minhas fichas':'Fichas e recursos'}</h2></div><button type="button" onClick={()=>setOnlyFavorites(v=>!v)} aria-pressed={onlyFavorites}>★ {onlyFavorites?'Só favoritos':'Favoritos'}</button></div>
                             <div className="mb-5 no-print">
                                 <div className="flex items-center gap-2 max-w-2xl">
