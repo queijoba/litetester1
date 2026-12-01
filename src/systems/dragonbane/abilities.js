@@ -152,8 +152,9 @@ export function syncDragonbaneInnates(data,ancestry=data?.bio?.ancestralidade){
  if(retained.length===entries.length&&retained.every((x,i)=>x===entries[i]))return data;
  return {...data,habilidadesFeiticos:retained};
 }
+export function dragonbaneBackpackBonus(data){const value=data?.dragonbaneBackpackBonus;return value===null||value===undefined||value===''||!Number.isFinite(Number(value))?2:Math.max(0,Math.min(99,Math.floor(Number(value))));}
 export function dragonbaneLoad(data){
- const base=Math.ceil(Math.max(0,Number(data?.atributos?.for?.valor)||0)/2)+(data?.dragonbaneBackpack?2:0);
+ const base=Math.ceil(Math.max(0,Number(data?.atributos?.for?.valor)||0)/2)+(data?.dragonbaneBackpack?dragonbaneBackpackBonus(data):0);
  const rows=Array.isArray(data?.dragonbaneInventory)?data.dragonbaneInventory:[];
  const coinWeight=Math.floor(['ouro','prata','cobre'].reduce((n,k)=>n+Math.max(0,Math.floor(Number(data?.moedas?.[k])||0)),0)/100);
  const current=coinWeight+rows.reduce((sum,item)=>sum+(item?.nome?.trim()?Math.max(0,Number(item.quantidade)||0)*Math.max(0,Number(item.peso)||0):0),0)+Math.max(0,Number(data?.dragonbaneLegacyWeight)||0)+Math.ceil(Math.max(0,Number(data?.dragonbaneRations)||0)/4);

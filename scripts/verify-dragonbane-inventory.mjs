@@ -11,3 +11,13 @@ const armor=DB_ITEM_CATALOG.find(x=>x.tipo==='Armadura');let a=addDbInventory(or
 let c=addDbInventory(original,{nome:'Tocha',tipo:'Consumível',peso:1});assert.equal(consumeDbItem(c,0).dragonbaneInventory.length,0);assert.equal(c.inventario,'nota antiga');
 let tiny=addDbInventory(original,{nome:'Gema',tipo:'Tesouro',peso:0});assert.equal(dragonbaneLoad(tiny).current,2);
 console.log('Dragonbane inventário: carga, mochila, equipamentos, limites, consumo e notas preservados; '+DB_ITEM_CATALOG.length+' modelos.');
+
+assert.equal(dragonbaneLoad({...original,dragonbaneBackpackBonus:5}).limit,12);
+assert.equal(dragonbaneLoad({...original,dragonbaneBackpackBonus:0}).limit,7);
+assert.equal(dragonbaneLoad({...original,dragonbaneBackpack:false,dragonbaneBackpackBonus:5}).limit,7);
+assert.equal(dragonbaneLoad({...original,dragonbaneBackpackBonus:'invalid'}).limit,9);
+assert.equal(dragonbaneLoad({...original,status:{manterDerivados:true},derivados:{limiteSobrecarga:20},dragonbaneBackpackBonus:5}).limit,20);
+assert(DB_ITEM_CATALOG.every(x=>x.descricao&&x.efeito&&x.fonte&&x.disponibilidade));
+assert(DB_ITEM_CATALOG.filter(x=>x.disponibilidade!=='Modelo').every(x=>x.preco));
+let many=addDbInventory(original,{...DB_ITEM_CATALOG[0],quantidade:3});assert.equal(many.dragonbaneInventory[0].quantidade,3);assert.equal(dragonbaneLoad(many).current,5);let equipped=equipDbInventory(many,0).data;assert.equal(equipped.dragonbaneInventory[0].quantidade,2);assert.equal(equipped.armas[0].descricao,DB_ITEM_CATALOG[0].descricao);
+console.log('Mochila configurável, quantidades e metadados de itens: OK');

@@ -1,26 +1,52 @@
-// Prévia PJLite. Exemplos selecionados do Livro de Regras v1.1, pp. 28, 73–74.
-// Modelos de exploração são editáveis; não são uma reprodução do catálogo comercial.
+// Amostra de equipamento: dados mecânicos do Livro de Regras v1.1, pp. 28, 73–79; descrições resumidas em linguagem própria.
 export const DB_ITEM_TYPES=['Arma','Escudo','Armadura','Elmo','Munição','Consumível','Ferramenta','Equipamento','Tesouro','Relíquia'];
+const source=page=>'Livro de Regras v1.1 • p. '+page;
 const weapons=[
- ['Adaga','1M','FOR','D8','9','1 PO','Cortante, perfurante, sutil, arremesso'],
- ['Espada curta','1M','2','D10','12','8 PO','Cortante, perfurante'],
- ['Espada larga','1M','2','2D6','15','12 PO','Cortante, perfurante'],
- ['Cajado','2M','2','D8','9','2 PP','Contundente, derrubada'],
- ['Machadinha','1M','FOR','2D6','9','2 PO','Cortante, derrubada, arremesso'],
- ['Escudo pequeno','1M','2','D8','15','4 PO','Contundente'],
- ['Escudo grande','1M','2','D8','18','12 PO','Contundente']
+ ['Adaga','1M','—','FOR','D8','9','1 PO','Comum','Cortante, perfurante, sutil, arremesso','Lâmina pequena, própria para ataques precisos e arremessos.'],
+ ['Espada curta','1M','7','2','D10','12','8 PO','Comum','Cortante, perfurante','Espada de uma mão para golpes de corte ou estocadas.'],
+ ['Espada larga','1M','10','2','2D6','15','12 PO','Comum','Cortante, perfurante','Lâmina robusta para combate próximo.'],
+ ['Cajado','2M','7','2','D8','9','2 PP','Comum','Contundente, derrubada','Bastão longo de duas mãos, útil para derrubar adversários.'],
+ ['Machadinha','1M','7','FOR','2D6','9','2 PO','Comum','Cortante, derrubada, arremesso','Machado compacto que também serve como arma de arremesso.'],
+ ['Escudo pequeno','1M','7','2','D8','15','4 PO','Comum','Contundente','Escudo para aparar e golpear; conta como arma à mão.'],
+ ['Escudo grande','1M','13','2','D8','18','12 PO','Comum','Contundente','Escudo robusto; exige mais FOR e ocupa um espaço de arma à mão.'],
+ ['Arco curto','2M','7','30','D10','3','25 PO','Comum','Perfurante; requer aljava','Arma de disparo de duas mãos; precisa de uma aljava.'],
+ ['Arco longo','2M','13','100','D12','6','50 PO','Incomum','Perfurante; requer aljava','Arco de maior alcance, com requisito de FOR elevado.']
+];
+const armor=[
+ ['Couro','1','2 PO','Comum','Sem revés específico','Proteção leve de couro.'],
+ ['Couro rebitado','2','10 PO','Incomum','Revés em Furtividade','Couro reforçado; atrapalha movimentos furtivos.'],
+ ['Cota de malha','4','50 PO','Incomum','Revés em Evasão e Furtividade','Proteção de anéis metálicos; restringe esquivas e discrição.'],
+ ['Elmo aberto','+1','12 PO','Incomum','Revés em Percepção','Proteção adicional para a cabeça; limita a percepção.'],
+ ['Armadura de placas','6','500 PO','Rara','Revés em Acrobatismo, Evasão e Furtividade','Armadura rígida de proteção elevada.'],
+ ['Elmo grande','+2','100 PO','Raro','Revés em Percepção e ataques à distância','Elmo fechado que limita a visão.']
+];
+const misc=[
+ ['Aljava de flechas com ponta de ferro','Munição',1,'2 PO','Comum','Permite usar arcos e bestas; uma aljava representa a reserva de flechas.','76'],
+ ['Tocha','Consumível',1,'5 PC','Comum','Luz em raio de 10 m. Dura até um período; D6 após cada entretempo ou ataque com a tocha: 1 apaga a chama.','78'],
+ ['Lanterna','Equipamento',1,'10 PO','Comum','Luz em raio de 10 m por até um período. D8 após cada entretempo: 1 exige óleo e reacender com uma ação.','78'],
+ ['Corda de cânhamo (10 m)','Equipamento',1,'1 PO','Comum','Se presa a um apoio, concede dádiva em Acrobatismo para escalada.','76'],
+ ['Kit de reparos','Ferramenta',1,'','Modelo','Modelo autoral; defina ferramentas e usos de Manufatura.',''],
+ ['Gema pequena','Tesouro',0,'','Modelo','Exemplo autoral de tesouro minúsculo; preço depende da avaliação.',''],
+ ['Relíquia misteriosa','Relíquia',1,'','Modelo','Exemplo autoral: registre a origem, ativação, efeito e riscos.',''],
+ ['Óleo de lâmpada','Consumível',1,'3 PP','Comum','Frasco com 10 doses; cada dose abastece uma fonte de luz por até um período. Consumir uma unidade remove o frasco inteiro; registre doses nas notas.','78'],
+ ['Aljava de flechas com ponta de madeira','Munição',1,'5 PP','Comum','Permite disparar arcos e bestas; a proteção da armadura do alvo vale o dobro.','76'],
+ ['Corda de seda (10 m)','Equipamento',0,'10 PO','Incomum','Item minúsculo; dádiva em Acrobatismo para escalada quando fixada.','76'],
+ ['Pederneira e isqueiro','Ferramenta',0,'5 PP','Comum','Permite acender fontes de luz e fogueiras.','78'],
+ ['Poção de cura (dose)','Consumível',1,'50 PO','Raro','Recupera 2D6 PV imediatamente; a ficha não rola nem aplica a cura automaticamente.','79'],
+ ['Ferramentas de ferraria','Ferramenta',1,'20 PO','Incomum','Equipamento para testes de Manufatura ligados à ferraria.','78'],
+ ['Mapa','Equipamento',0,'5 PO','Incomum','Evita revés em Sobrevivência ao guiar uma jornada.','77']
 ];
 export const DB_ITEM_CATALOG=[
- ...weapons.map(([nome,empunhadura,alcance,dano,durabilidade,preco,tracos],i)=>({id:'db-w-'+i,nome,tipo:nome.startsWith('Escudo')?'Escudo':'Arma',empunhadura,alcance,dano,durabilidade,preco,tracos,peso:1,fonte:'Livro de Regras v1.1 • p. 74'})),
- ...[['Couro','1','2 PO',''],['Couro rebitado','2','10 PO','Revés em Furtividade'],['Cota de malha','4','50 PO','Revés em Evasão e Furtividade'],['Elmo aberto','+1','12 PO','Revés em Percepção']].map(([nome,valor,preco,reves],i)=>({id:'db-a-'+i,nome,tipo:i===3?'Elmo':'Armadura',valor,preco,reves,peso:1,fonte:'Livro de Regras v1.1 • p. 73; confirme carga quando guardado'})),
- ...[['Aljava','Munição',1,'Munição de arco; cada aljava ocupa um item.'],['Tocha','Consumível',1,'Fonte de iluminação.'],['Lanterna','Equipamento',1,'Fonte de iluminação recarregável.'],['Corda','Equipamento',1,'Modelo para exploração.'],['Kit de reparos','Ferramenta',1,'Modelo para manutenção.'],['Gema pequena','Tesouro',0,'Modelo de item minúsculo.'],['Relíquia misteriosa','Relíquia',1,'Modelo original; defina efeito e condições.'],['Óleo de lâmpada','Consumível',1,'Modelo de suprimento.']].map(([nome,tipo,peso,descricao],i)=>({id:'db-e-'+i,nome,tipo,peso,descricao,fonte:i<3?'Livro de Regras v1.1 • p. 28':'Modelo editável PJLite'}))
+ ...weapons.map(([nome,empunhadura,forMin,alcance,dano,durabilidade,preco,disponibilidade,tracos,descricao],i)=>({id:'db-w-'+i,nome,tipo:nome.startsWith('Escudo')?'Escudo':'Arma',empunhadura,forMin,alcance,dano,durabilidade,preco,disponibilidade,tracos,descricao,efeito:tracos,peso:1,fonte:source(i>=7?75:74)})),
+ ...armor.map(([nome,valor,preco,disponibilidade,reves,descricao],i)=>({id:'db-a-'+i,nome,tipo:nome.startsWith('Elmo')?'Elmo':'Armadura',valor,preco,disponibilidade,reves,descricao,efeito:'Proteção '+valor+'. '+reves,peso:1,fonte:source(73)+' • carga ao guardar: padrão editável'})),
+ ...misc.map(([nome,tipo,peso,preco,disponibilidade,descricao,page],i)=>({id:'db-e-'+i,nome,tipo,peso,preco,disponibilidade,descricao,efeito:descricao,fonte:page?source(page):'Modelo original PJLite'}))
 ];
 const list=x=>Array.isArray(x)?x:[];
 const qty=x=>Math.max(1,Math.min(999,Math.floor(Number(x)||1)));
 const weight=x=>Math.max(0,Number.isFinite(Number(x))?Number(x):1);
 const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2);
 export const normalizeDbItem=x=>({...x,nome:String(x?.nome||''),tipo:DB_ITEM_TYPES.includes(x?.tipo)?x.tipo:'Equipamento',quantidade:qty(x?.quantidade),peso:weight(x?.peso??1),descricao:String(x?.descricao||''),modificacoes:list(x?.modificacoes).map(m=>({...m}))});
-export const createDbItem=x=>normalizeDbItem({...x,id:uid(),catalogId:x?.id||'',quantidade:1});
+export const createDbItem=x=>normalizeDbItem({...x,id:uid(),catalogId:x?.id||'',quantidade:qty(x?.quantidade)});
 export function addDbInventory(data,item){
  const row=createDbItem(item);if(!row.nome.trim())return data;
  return {...data,dragonbaneInventory:[...list(data.dragonbaneInventory),row]};
