@@ -12,7 +12,6 @@ import {
   getMyAchievements,
   pushSheets,
   pullSheets,
-  mirrorSheets,
   deleteRemoteSheets,
   fetchDeletedSheetIds,
   listGroups,
@@ -30,7 +29,7 @@ import AdminCloudPanel from './AdminCloudPanel.jsx';
 import AccountChatPanel from './AccountChatPanel.jsx';
 import './account-achievements.css';
 import {rememberCloudOwner,getPendingSheetDeletions,clearPendingSheetDeletions,withoutPendingDeletions,getLastCloudOwner} from './cloudSheetDeletions.js';
-import {mergeSheetsByRevision,filterSheetsByIds,sameSheetList,localSheetStamp,cloudSheetStamp} from './sheetSyncMerge.js';
+import {reconcileSheetSync,filterSheetsByIds,sameSheetList,localSheetStamp,cloudSheetStamp} from './sheetSyncMerge.js';
 import {setGroupMaster} from './jornadasCloud.js';
 
 const STORAGE_KEY = 'dragonbane_saved_characters';
@@ -156,7 +155,7 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
     return [safe(STORAGE_KEY,savedChars),safe(THREAT_STORAGE_KEY,savedThreats)];
   };
 
-  const syncNow=React.useCallback(async(silent=false,exact=false)=>{
+  const syncNow=React.useCallback(async(silent=false,applyDeletions=false)=>{
     const ownerId=session?.user?.id;
     if(!ownerId)return false;
     return runSerialized(async()=>{
@@ -167,52 +166,37 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
         const lastOwner=getLastCloudOwner();
         if(lastOwner&&lastOwner!==ownerId)throw new Error('cloud_owner_mismatch');
         rememberCloudOwner(ownerId);
-        const queuedDeletedCount=await flushDeletions();
+        // O ciclo automático só acrescenta/atualiza. Exclusões só são
+        // aplicadas por Mesclar da nuvem com confirmação explícita.
+        const deletedCount=applyDeletions?await flushDeletions():0;
         const remoteDeleted=await fetchDeletedSheetIds();
+        const before=await pullSheets();
+        if(currentOwnerRef.current!==ownerId)return false;
         const blocked=[...remoteDeleted,...getPendingSheetDeletions(ownerId)];
-        let rows=[];
-        let deletedCount=queuedDeletedCount;
-        if(exact){
-          // Só o comando com confirmação explícita pode excluir fichas que
-          // existam somente na nuvem; nunca usar mirror no login automático.
-          const [nowChars,nowThreats]=readCurrentLocal();
-          const result=await mirrorSheets(
-            filterSheetsByIds(nowChars,blocked),
-            filterSheetsByIds(nowThreats,blocked));
-          rows=result?.rows||[];
-          deletedCount+=Number(result?.deletedCount||0);
-        }else{
-          // Reconciliar em ambas as direções a cada salvamento e ao recuperar foco.
-          const before=await pullSheets();
-          if(currentOwnerRef.current!==ownerId)return false;
-          const [nowChars,nowThreats]=readCurrentLocal();
-          const mergedChars=mergeSheetsByRevision(nowChars,before.filter(r=>r.sheet_type==='pc'),blocked);
-          const mergedThreats=mergeSheetsByRevision(nowThreats,before.filter(r=>r.sheet_type!=='pc'),blocked);
-          // Atualizar state somente quando algo realmente mudou.
-          if(!sameSheetList(nowChars,mergedChars)){
-            localStorage.setItem(STORAGE_KEY,JSON.stringify(mergedChars));
-            setSavedChars(mergedChars);
-          }
-          if(!sameSheetList(nowThreats,mergedThreats)){
-            localStorage.setItem(THREAT_STORAGE_KEY,JSON.stringify(mergedThreats));
-            setSavedThreats(mergedThreats);
-          }
-          await pushSheets(mergedChars,mergedThreats);
-          rows=await pullSheets();
-          // Uma edição pode ser salva DURANTE a chamada de rede. Reler dados
-          // atuais antes de gravar o resultado, evitando perda dessa edição.
-          if(currentOwnerRef.current!==ownerId)return false;
-          const [latestChars,latestThreats]=readCurrentLocal();
-          const finalChars=mergeSheetsByRevision(latestChars,rows.filter(r=>r.sheet_type==='pc'),blocked);
-          const finalThreats=mergeSheetsByRevision(latestThreats,rows.filter(r=>r.sheet_type!=='pc'),blocked);
-          if(!sameSheetList(latestChars,finalChars)){
-            localStorage.setItem(STORAGE_KEY,JSON.stringify(finalChars));
-            setSavedChars(finalChars);
-          }
-          if(!sameSheetList(latestThreats,finalThreats)){
-            localStorage.setItem(THREAT_STORAGE_KEY,JSON.stringify(finalThreats));
-            setSavedThreats(finalThreats);
-          }
+        const [nowChars,nowThreats]=readCurrentLocal();
+        const mergedChars=reconcileSheetSync(nowChars,before.filter(r=>r.sheet_type==='pc'),blocked,applyDeletions);
+        const mergedThreats=reconcileSheetSync(nowThreats,before.filter(r=>r.sheet_type!=='pc'),blocked,applyDeletions);
+        // Não escrever snapshot antigo após um await. As próximas gravações
+        // sempre partem do armazenamento atual, inclusive importações.
+        if(!sameSheetList(nowChars,mergedChars)){
+          localStorage.setItem(STORAGE_KEY,JSON.stringify(mergedChars));setSavedChars(mergedChars);
+        }
+        if(!sameSheetList(nowThreats,mergedThreats)){
+          localStorage.setItem(THREAT_STORAGE_KEY,JSON.stringify(mergedThreats));setSavedThreats(mergedThreats);
+        }
+        await pushSheets(filterSheetsByIds(mergedChars,blocked),filterSheetsByIds(mergedThreats,blocked));
+        const rows=await pullSheets();
+        if(currentOwnerRef.current!==ownerId)return false;
+        const finalBlocked=[...blocked,...getPendingSheetDeletions(ownerId)];
+        const [latestChars,latestThreats]=readCurrentLocal();
+        // Importações feitas durante upload também ficam preservadas.
+        const finalChars=reconcileSheetSync(latestChars,rows.filter(r=>r.sheet_type==='pc'),finalBlocked,applyDeletions);
+        const finalThreats=reconcileSheetSync(latestThreats,rows.filter(r=>r.sheet_type!=='pc'),finalBlocked,applyDeletions);
+        if(!sameSheetList(latestChars,finalChars)){
+          localStorage.setItem(STORAGE_KEY,JSON.stringify(finalChars));setSavedChars(finalChars);
+        }
+        if(!sameSheetList(latestThreats,finalThreats)){
+          localStorage.setItem(THREAT_STORAGE_KEY,JSON.stringify(finalThreats));setSavedThreats(finalThreats);
         }
         if(currentOwnerRef.current!==ownerId)return false;
         setRemoteCount(rows.length);
@@ -225,12 +209,14 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
           const row=remoteById.get(String(item.id));
           return !row || localSheetStamp(item)>cloudSheetStamp(row);
         });
-        setStatus(pending?'pending':'synced');
+        const deletionPending=getPendingSheetDeletions(ownerId).length>0||[...checkChars,...checkThreats].some(item=>finalBlocked.includes(String(item.id)));
+        setStatus(deletionPending?'merge-needed':pending?'pending':'synced');
         initializedRef.current=true;
         if(!silent){
-          if(pending)toastRef.current('Alterações locais pendentes; a próxima sincronização tentará novamente.');
+          if(deletionPending)toastRef.current('Fichas locais preservadas. Use Mesclar da nuvem para revisar exclusões pendentes.');
+          else if(pending)toastRef.current('Alterações locais pendentes; a próxima sincronização tentará novamente.');
           else if(deletedCount)toastRef.current('☁️ '+deletedCount+' exclusão(ões) confirmada(s) na nuvem.');
-          else toastRef.current(exact?'☁️ Nuvem atualizada conforme suas fichas deste dispositivo.':'☁️ Todas as fichas verificadas e sincronizadas.');
+          else toastRef.current('☁️ Fichas verificadas e sincronizadas.');
         }
         return true;
       }catch(error){
@@ -244,7 +230,9 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
     });
   },[session?.user?.id,flushDeletions,runSerialized,setSavedChars,setSavedThreats]);
 
-  const pullAndMerge=React.useCallback(async(silent=false)=>syncNow(silent,false),[syncNow]);
+  const pullAndMerge=React.useCallback(()=>{
+    if(window.confirm('Mesclar também aplicará exclusões registradas explicitamente em outros dispositivos. Fichas novas/importadas e fichas sem registro de exclusão serão preservadas. Continuar?'))return syncNow(false,true);
+  },[syncNow]);
 
   React.useEffect(() => {
     const sync=()=>{const direct=accountTab(location.pathname,location.search);setDirectAccount(!!direct);setOpen(!!direct);if(direct)setTab(direct)};
@@ -487,14 +475,14 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
 
   if (!isSupabaseConfigured) return null;
 
-  if(editorOpen)return editorSlot&&createPortal(<span className="text-[11px] text-white" role="status">{account?(status==='synced'?'☁ Nuvem atualizada':status==='error'?'☁ Erro na nuvem':status==='pending'?'☁ Pendente':'☁ Sincronizando…'):'Local • entre na Conta Lite'} {account&&<button type="button" onClick={()=>syncNow(false,false)} className="underline">Sincronizar</button>}</span>,editorSlot);
+  if(editorOpen)return editorSlot&&createPortal(<span className="text-[11px] text-white" role="status">{account?(status==='synced'?'☁ Nuvem atualizada':status==='error'?'☁ Erro na nuvem':status==='merge-needed'?'☁ Revisar exclusões na Conta Lite':status==='pending'?'☁ Pendente':'☁ Sincronizando…'):'Local • entre na Conta Lite'} {account&&<button type="button" onClick={()=>syncNow(false,false)} className="underline">Sincronizar</button>}</span>,editorSlot);
   return <>
     {!!account&&achievements.length>0&&<button type="button" className={'pjlite-achievement-corner '+(achievementsOn?'is-full':'is-minimal')+(achievements.some(x=>x.category==='EVENTO'||String(x.achievement_id).toLowerCase()==='rz-88')?' has-event':'')} title="Suas conquistas — abrir Recebidos" onClick={()=>navigateLite('/conta/recebidos')} aria-label="Abrir conquistas e recebidos">
       <span className="pjlite-achievement-emblem" aria-hidden="true">{achievementsOn?'◆':'🐱'}</span>{achievementsOn&&<span className="pjlite-achievement-corner-text"><strong>CONQUISTAS</strong><small>{achievements.length} {achievements.length===1?'desbloqueada':'desbloqueadas'}</small></span>}
     </button>}
     {accountSlot&&createPortal(<a className="lite-top-account lite-account-unified" href="/conta" onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();navigateLite('/conta')}} title={account?'Minha conta e sincronização':'Entrar na Conta Lite'}>
         <span className="lite-profile-avatar">{account?.avatar?<img src={account.avatar} alt=""/>:account?String(account.name||'?').charAt(0).toUpperCase():'♙'}</span>
-        <span>{account?.name||'Minha conta'}{account&&<small>{status==='error'?'Erro na nuvem':status==='syncing'||status==='pending'?'Sincronizando…':'Conta Lite'}</small>}</span>
+        <span>{account?.name||'Minha conta'}{account&&<small>{status==='error'?'Erro na nuvem':status==='merge-needed'?'Revisar exclusões':status==='syncing'||status==='pending'?'Sincronizando…':'Conta Lite'}</small>}</span>
         {pendingInbox.length>0&&<span className="pjlite-cloud-notification">{pendingInbox.length}</span>}
       </a>,accountSlot)}
 
@@ -522,10 +510,10 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
             <div className="pjlite-cloud-settings__account">
               <div className="pjlite-cloud-avatar">{account.avatar?<img src={account.avatar} alt="" style={{width:'100%',height:'100%',objectFit:'cover',borderRadius:'50%'}}/>:String(account.name||account.email||'?').charAt(0).toUpperCase()}</div>
               <div className="min-w-0"><strong>{account.name}</strong><small>{account.email}</small></div>
-              <span className={'pjlite-cloud-state pjlite-cloud-state--'+status}>{status==='syncing'?'Sincronizando…':status==='pending'?'Alterações pendentes':status==='error'?'Erro':status==='synced'?'☁ Sincronizado':'Aguardando sincronização'}</span>
+              <span className={'pjlite-cloud-state pjlite-cloud-state--'+status}>{status==='syncing'?'Sincronizando…':status==='merge-needed'?'Exclusões aguardam mesclagem':status==='pending'?'Alterações pendentes':status==='error'?'Erro':status==='synced'?'☁ Sincronizado':'Aguardando sincronização'}</span>
             </div>
             <div className="pjlite-cloud-settings__stats"><div><span>Neste dispositivo</span><strong>{savedChars.length+savedThreats.length}</strong><small>fichas</small></div><div><span>Nuvem real</span><strong>{remoteCount}</strong><small>fichas</small></div><div><span>Última sincronização</span><strong>{lastSync?new Date(lastSync).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'—'}</strong><small>{lastSync?new Date(lastSync).toLocaleDateString('pt-BR'):'Ainda não'}</small></div></div>
-            <div className="pjlite-cloud-settings__group"><h3>Sincronização</h3><p><strong>Excluir na Home</strong> registra uma remoção pendente: quando houver conexão, a Conta Lite a aplica também na nuvem, sem recriar a ficha ao mesclar. <strong>Sincronizar agora</strong> envia e recebe as versões mais recentes sem apagar fichas exclusivas de outro dispositivo. Apenas exclusões explícitas na Home são propagadas. Se a exclusão tiver falhado, uma nova sincronização tenta novamente.</p><div className="pjlite-cloud-actions"><button type="button" onClick={()=>syncNow(false,false)}>☁ Sincronizar agora</button><button type="button" onClick={()=>pullAndMerge(false)}>↧ Mesclar da nuvem</button></div></div>
+            <div className="pjlite-cloud-settings__group"><h3>Sincronização</h3><p><strong>Sincronização automática e Sincronizar agora</strong> enviam e recebem fichas novas e alterações, sem apagar nenhuma ficha. <strong>Mesclar da nuvem</strong> é a única ação que aplica exclusões já registradas, mediante confirmação. ZIPs e códigos importados são fichas independentes e protegidas de exclusões antigas.</p><div className="pjlite-cloud-actions"><button type="button" onClick={()=>syncNow(false,false)}>☁ Sincronizar agora</button><button type="button" onClick={pullAndMerge}>↧ Mesclar da nuvem</button></div></div>
             <div className="pjlite-cloud-settings__group"><h3>🏆 Conquistas</h3><p>Em ON, suas conquistas aparecem na tela. Em OFF, o selo é substituído apenas pelo gatinho 🐱 no mesmo canto, sem nomes ou notificações. A conquista continua na sua conta.</p><label className="pjlite-cloud-achievement-switch"><input type="checkbox" checked={achievementsOn} onChange={e=>toggleAchievements(e.target.checked)}/> <strong>{achievementsOn?'ON • visual completo':'OFF • somente gatinho 🐱'}</strong></label>{achievementsOn&&<div className="pjlite-cloud-achievement-list">{achievements.map(tag=><span key={tag.achievement_id} className={tag.category==='EVENTO'?'is-event':''}>◆ {visibleAchievement(tag)}</span>)}</div>}</div>
             <div className="pjlite-cloud-settings__group pjlite-cloud-settings__group--quiet"><h3>Conversas dos grupos</h3><p>O chat das campanhas também fica na aba <strong>💬 Chat</strong> da Conta Lite. Cada grupo tem sua própria conversa privada.</p><button type="button" onClick={()=>setTab('chat')}>💬 Abrir Chat</button></div>
             <div className="pjlite-cloud-settings__group pjlite-cloud-settings__group--quiet"><h3>Conta</h3><div className="pjlite-cloud-actions"><button type="button" className="secondary" onClick={handleLogout}>Sair da Conta Lite</button></div></div>

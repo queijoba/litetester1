@@ -67,3 +67,23 @@ export function mergeEditorDraft(base,draft,latest){
  value.meta={...value.meta,createdAt:latest.meta?.createdAt||draft.meta?.createdAt||'',updatedAt:latest.meta?.updatedAt||''};
  return {value,conflicts};
 }
+
+/* Sincronização automática nunca elimina uma ficha local. Tombstones
+   bloqueiam apenas o recebimento e envio da identidade antiga. */
+export function reconcileSheetSync(local=[],rows=[],deletedIds=[],applyDeletions=false){
+ const blocked=new Set([...deletedIds].map(String));
+ const allowed=rows.filter(row=>!blocked.has(String(row.local_id||sheetId(row.payload))));
+ return applyDeletions
+  ? mergeSheetsByRevision(local,allowed,[...blocked])
+  : mergeSheetsByRevision(local,allowed);
+}
+/* Um arquivo compartilhado é uma nova ficha, não a identidade do dono
+   anterior. ID independente também evita tombstones de exportações antigas. */
+export function freshImportedSheetIdentity(item,existingIds=[],idFactory=()=>globalThis.crypto?.randomUUID?.()||'import-'+Date.now()+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2)){
+ const used=new Set(existingIds.map(String));
+ if(item?.id!=null)used.add(String(item.id));
+ let id;
+ do{id=String(idFactory())}while(!id||used.has(id));
+ const now=new Date().toISOString();
+ return {...item,id,meta:{...(item.meta||{}),createdAt:now,updatedAt:now}};
+}

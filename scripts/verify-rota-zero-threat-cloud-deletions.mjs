@@ -63,7 +63,7 @@ assert.ok(store.includes(".eq('owner_id',user.id)")&&store.includes('export asyn
 assert.ok(store.includes('getPendingSheetDeletions(user.id)'),'Não enviar pendentes por upload');
 const pull=store.slice(store.indexOf('export async function pullSheets'),store.indexOf('export async function mirrorSheets'));
 assert.ok(pull.includes(".eq('owner_id',user.id)"),'Importar da nuvem apenas fichas próprias, nunca compartilhadas de outros usuários');
-assert.ok(account.includes('await flushDeletions();'),'Excluir da nuvem antes de sincronizar');
+assert.ok(account.includes('applyDeletions?await flushDeletions():0'),'Excluir da nuvem antes de sincronizar');
 assert.ok(account.includes('readCurrentLocal()'),'Capturar as fichas locais atualizadas para evitar render obsoleto');
-assert.ok(account.includes('mergeSheetsByRevision(nowChars')&&account.includes('const blocked=['),'Não restaurar exclusões na reconciliação bidirecional');
+assert.ok(account.includes('reconcileSheetSync(nowChars')&&account.includes('const blocked=['),'Não restaurar exclusões na reconciliação bidirecional');
 console.log('✓ Rota Zero ameaça, card PNG, escudo compacto e exclusões persistentes sem restauração de fichas.');

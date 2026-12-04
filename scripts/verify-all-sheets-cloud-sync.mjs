@@ -53,9 +53,9 @@ assert.ok(panel.includes('window.addEventListener(\'focus\',refresh)'), 'Sincron
 assert.ok(panel.includes('document.addEventListener(\'visibilitychange\',refresh)'),'Sincronizar ao voltar à aba');
 assert.ok(panel.includes('window.setInterval(refresh,10000)'), 'Consultar atualizações entre dispositivos');
 assert.ok(panel.includes('const [latestChars,latestThreats]=readCurrentLocal()'),'Não sobrescrever edições feitas durante chamada de rede');
-assert.ok(panel.includes('filterSheetsByIds(nowChars,blocked)'),'Não restaurar exclusões ao enviar nuvem');
-assert.ok(panel.includes('mergeSheetsByRevision'),'Todos os sistemas usam a mesma regra de revisão');
-assert.ok(panel.includes('if(exact){'),'Excluir cloud-only somente com confirmação');
+assert.ok(panel.includes('filterSheetsByIds(mergedChars,blocked)'),'Não restaurar exclusões ao enviar nuvem');
+assert.ok(panel.includes('reconcileSheetSync'),'Todos os sistemas usam a mesma regra de revisão');
+assert.ok(panel.includes('applyDeletions?await flushDeletions():0'),'Excluir somente ao mesclar explicitamente');
 const app=text('src/PJLiteApp.jsx');
 assert.ok(app.includes('favorite: !x.meta?.favorite, updatedAt: new Date().toISOString()'),
  'Favoritos alteram timestamp para sincronizar dispositivos');
@@ -78,3 +78,22 @@ assert.equal((app.match(/<RealCloudPanel key="cloud-sync"/g)||[]).length,2);
 assert(app.includes('editorBaseRef.current=latest')&&app.includes('Salvo localmente'));
 assert(panel.includes("onClick={()=>syncNow(false,false)}")&&!panel.includes("if(window.confirm('Sincronizar agora"));
 console.log('Dragonbane: PC → celular → PC, revisão sem edição, alterações independentes e painel persistente.');
+
+import {reconcileSheetSync,freshImportedSheetIdentity} from '../src/cloud/sheetSyncMerge.js';
+const oldZip={...db,id:'deleted-legacy'};
+const ids=['deleted-legacy','existing','new-zip','new-code'];
+const importedZip=freshImportedSheetIdentity(oldZip,['existing'],()=>ids.shift());
+const importedCode=freshImportedSheetIdentity(oldZip,[],()=>ids.shift());
+assert.equal(importedZip.id,'new-zip');assert.equal(importedCode.id,'new-code');
+assert.deepEqual(importedZip.status,oldZip.status);
+const deletedIds=['deleted-legacy'];
+const rows=[{local_id:oldZip.id,payload:oldZip,client_updated_at:iso(now+5000)}];
+assert.deepEqual(reconcileSheetSync([oldZip,importedZip,importedCode],rows,deletedIds),[oldZip,importedZip,importedCode],'Automático nunca remove local, mesmo tombstone');
+assert.deepEqual(reconcileSheetSync([oldZip,importedZip,importedCode],rows,deletedIds,true),[importedZip,importedCode],'Mesclar só remove identidade com exclusão registrada');
+assert.deepEqual(reconcileSheetSync([importedZip],[],[]),[importedZip],'Resposta vazia preserva nova ficha');
+const later=structuredClone(importedZip);later.status.pv.atual=2;later.meta.updatedAt=new Date(Date.parse(importedZip.meta.updatedAt)+1000).toISOString();
+assert.deepEqual(reconcileSheetSync([importedZip,importedCode],[{local_id:later.id,payload:later,client_updated_at:later.meta.updatedAt}],[]),[later,importedCode],'Alterações em outro aparelho e imports extras coexistem');
+assert.equal((app.match(/editorBaseRef.current=persisted/g)||[]).length,2,'ZIP e código abrem versão local efetivamente persistida');
+assert(app.includes('freshImportedSheetIdentity(clone,allIds)'));
+assert(!backend.slice(backend.indexOf('export async function mirrorSheets'),backend.indexOf('export async function deleteRemoteSheet(')).includes('deleteRemoteSheets('),'Espelhamento sem exclusão por ausência');
+console.log('Importação ZIP/código: identidade nova, tombstones antigos, sincronização automática sem exclusão e mesclagem explícita.');

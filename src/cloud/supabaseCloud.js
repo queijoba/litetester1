@@ -203,34 +203,10 @@ export async function deleteRemoteSheets(localIds=[]){
  return ids.length;
 }
 
+// Compatibilidade: espelhar não significa apagar fichas que só estão na nuvem.
 export async function mirrorSheets(characters = [], threats = []) {
-  const client = requireClient();
-  const {data:{user},error:userError}=await client.auth.getUser();
-  if(userError)throw userError;
-  if(!user)throw new Error('not_authenticated');
-  const deleted=await fetchDeletedSheetIds();
-  await pushSheets(characters, threats);
-
-  const localIds = new Set([
-    ...(Array.isArray(characters) ? characters : []),
-    ...(Array.isArray(threats) ? threats : []),
-  ].map(cleanLocalId).filter(id=>id&&!deleted.has(id)));
-
-  const { data: remoteBefore, error: remoteError } = await client
-    .from('sheets')
-    .select('local_id').eq('owner_id',user.id);
-  if (remoteError) throw remoteError;
-
-  const staleIds = (remoteBefore || [])
-    .map(row => String(row?.local_id || '').trim())
-    .filter(id => id && !localIds.has(id));
-
-  if (staleIds.length) {
-    await deleteRemoteSheets(staleIds);
-  }
-
-  const rows = await pullSheets();
-  return { rows, deletedCount: staleIds.length };
+ await pushSheets(characters, threats);
+ return {rows:await pullSheets(),deletedCount:0};
 }
 
 export async function deleteRemoteSheet(localId) {
