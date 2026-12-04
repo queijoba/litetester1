@@ -32,3 +32,38 @@ export function filterSheetsByIds(items=[],removed=[]){
  });
 }
 export const sameSheetList=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+
+/* Conteúdo e revisão são distintos: abrir uma ficha não conta como edição. */
+function canonical(value){
+ if(Array.isArray(value))return value.map(canonical);
+ if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])]));
+ return value;
+}
+export function sheetContentSignature(item){
+ if(!item)return '';
+ const {meta,...rest}=item;
+ const {updatedAt,createdAt,...fields}=meta||{};
+ return JSON.stringify(canonical({...rest,meta:fields}));
+}
+const eq=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));
+const object=v=>v&&typeof v==='object'&&!Array.isArray(v);
+export function mergeEditorDraft(base,draft,latest){
+ const conflicts=[];
+ function reconcile(b,d,l,path){
+  if(eq(b,d))return l;
+  if(eq(b,l)||eq(d,l))return d;
+  if(object(b)&&object(d)&&object(l)){
+   const out={};
+   for(const key of new Set([...Object.keys(b),...Object.keys(d),...Object.keys(l)])){
+    const v=reconcile(b[key],d[key],l[key],path?path+'.'+key:key);
+    if(v!==undefined)out[key]=v;
+   }
+   return out;
+  }
+  conflicts.push(path);return d;
+ }
+ const cleaned=item=>{const {updatedAt,createdAt,...meta}=item.meta||{};return {...item,meta};};
+ const value=reconcile(cleaned(base),cleaned(draft),cleaned(latest),'');
+ value.meta={...value.meta,createdAt:latest.meta?.createdAt||draft.meta?.createdAt||'',updatedAt:latest.meta?.updatedAt||''};
+ return {value,conflicts};
+}

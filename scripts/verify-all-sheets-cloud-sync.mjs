@@ -51,7 +51,7 @@ assert.ok(panel.includes('currentOwnerRef.current!==nextId'),'Renovação de tok
 assert.ok(panel.includes('syncQueueRef.current.then(job,job)'),'Operações em série');
 assert.ok(panel.includes('window.addEventListener(\'focus\',refresh)'), 'Sincronizar ao voltar ao navegador');
 assert.ok(panel.includes('document.addEventListener(\'visibilitychange\',refresh)'),'Sincronizar ao voltar à aba');
-assert.ok(panel.includes('window.setInterval(refresh,60000)'), 'Consultar atualizações entre dispositivos');
+assert.ok(panel.includes('window.setInterval(refresh,10000)'), 'Consultar atualizações entre dispositivos');
 assert.ok(panel.includes('const [latestChars,latestThreats]=readCurrentLocal()'),'Não sobrescrever edições feitas durante chamada de rede');
 assert.ok(panel.includes('filterSheetsByIds(nowChars,blocked)'),'Não restaurar exclusões ao enviar nuvem');
 assert.ok(panel.includes('mergeSheetsByRevision'),'Todos os sistemas usam a mesma regra de revisão');
@@ -63,3 +63,18 @@ const journey=text('src/cloud/jornadasCloud.js');
 assert.ok(journey.includes('saveJourneySheet(sheetId,payload)')&&journey.includes('client_updated_at:now'),
  'Fichas editadas pelo DM também marcam revisão');
 console.log('✓ Sincronização: 27 casos de PJ/NPC/ameaça e 9 sistemas, versionamento, tombstones, autenticação, foco, concorrência e Campanhas.');
+
+import {sheetContentSignature,mergeEditorDraft} from '../src/cloud/sheetSyncMerge.js';
+const db={id:'yvu-test',system:'dragonbane',type:'pc',bio:{nome:'Teste'},status:{pv:{atual:10,max:12},pd:{atual:9,max:10}},inventario:[{nome:'Adaga',quantidade:1}],meta:{updatedAt:iso(now)}};
+const pc=structuredClone(db);pc.status.pv.atual=8;pc.meta.updatedAt=iso(now+1000);
+const mobile=structuredClone(pc);mobile.inventario.push({nome:'Tocha',quantidade:2});mobile.meta.updatedAt=iso(now+2000);
+assert.deepEqual(mergeSheetsByRevision([db],[{local_id:pc.id,payload:pc,client_updated_at:pc.meta.updatedAt}]),[pc]);
+assert.deepEqual(mergeSheetsByRevision([pc],[{local_id:mobile.id,payload:mobile,client_updated_at:mobile.meta.updatedAt}]),[mobile]);
+assert.equal(sheetContentSignature(db),sheetContentSignature({...db,meta:{updatedAt:iso(now+100)}}));
+const offline=structuredClone(db);offline.status.pd.atual=4;
+const concurrent=mergeEditorDraft(db,offline,pc);
+assert.equal(concurrent.value.status.pv.atual,8);assert.equal(concurrent.value.status.pd.atual,4);assert.deepEqual(concurrent.conflicts,[]);
+assert.equal((app.match(/<RealCloudPanel key="cloud-sync"/g)||[]).length,2);
+assert(app.includes('editorBaseRef.current=latest')&&app.includes('Salvo localmente'));
+assert(panel.includes("onClick={()=>syncNow(false,false)}")&&!panel.includes("if(window.confirm('Sincronizar agora"));
+console.log('Dragonbane: PC → celular → PC, revisão sem edição, alterações independentes e painel persistente.');

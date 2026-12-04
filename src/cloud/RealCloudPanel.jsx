@@ -30,7 +30,7 @@ import AdminCloudPanel from './AdminCloudPanel.jsx';
 import AccountChatPanel from './AccountChatPanel.jsx';
 import './account-achievements.css';
 import {rememberCloudOwner,getPendingSheetDeletions,clearPendingSheetDeletions,withoutPendingDeletions,getLastCloudOwner} from './cloudSheetDeletions.js';
-import {mergeSheetsByRevision,filterSheetsByIds,sameSheetList} from './sheetSyncMerge.js';
+import {mergeSheetsByRevision,filterSheetsByIds,sameSheetList,localSheetStamp,cloudSheetStamp} from './sheetSyncMerge.js';
 import {setGroupMaster} from './jornadasCloud.js';
 
 const STORAGE_KEY = 'dragonbane_saved_characters';
@@ -61,11 +61,14 @@ const GroupMemberProfile = ({ member, currentUserId }) => {
   </div>;
 };
 
-export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars, setSavedThreats, showToast }) {
+export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars, setSavedThreats, showToast, editorOpen=false }) {
   const [open, setOpen] = React.useState(false);
   const [directAccount,setDirectAccount]=React.useState(()=>!!accountTab(location.pathname,location.search));
   const [accountSlot,setAccountSlot]=React.useState(null);
-  React.useEffect(()=>{setAccountSlot(document.getElementById('lite-account-slot'))},[]);
+  const [editorSlot,setEditorSlot]=React.useState(null);
+  React.useEffect(()=>{setAccountSlot(document.getElementById('lite-account-slot'));setEditorSlot(document.getElementById('lite-editor-sync-slot'))},[editorOpen]);
+  const toastRef=React.useRef(showToast);
+  toastRef.current=showToast;
   const goAccountTab=next=>{setTab(next);if(directAccount)navigateLite('/conta/'+ACCOUNT_TABS[next],{replace:true});};
   const closeAccount=()=>{setOpen(false);if(directAccount)navigateLite('/fichas');};
   const [tab, setTab] = React.useState('sync');
@@ -216,23 +219,30 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
         const now=new Date().toISOString();
         setLastSync(now);
         lastNetworkRef.current=Date.now();
-        setStatus('synced');
+        const [checkChars,checkThreats]=readCurrentLocal();
+        const remoteById=new Map(rows.map(row=>[String(row.local_id),row]));
+        const pending=[...checkChars,...checkThreats].some(item=>{
+          const row=remoteById.get(String(item.id));
+          return !row || localSheetStamp(item)>cloudSheetStamp(row);
+        });
+        setStatus(pending?'pending':'synced');
         initializedRef.current=true;
         if(!silent){
-          if(deletedCount)showToast('☁️ '+deletedCount+' exclusão(ões) confirmada(s) na nuvem.');
-          else showToast(exact?'☁️ Nuvem atualizada conforme suas fichas deste dispositivo.':'☁️ Todas as fichas verificadas e sincronizadas.');
+          if(pending)toastRef.current('Alterações locais pendentes; a próxima sincronização tentará novamente.');
+          else if(deletedCount)toastRef.current('☁️ '+deletedCount+' exclusão(ões) confirmada(s) na nuvem.');
+          else toastRef.current(exact?'☁️ Nuvem atualizada conforme suas fichas deste dispositivo.':'☁️ Todas as fichas verificadas e sincronizadas.');
         }
         return true;
       }catch(error){
         console.error('Conta Lite: falha ao reconciliar fichas',error);
         if(currentOwnerRef.current===ownerId)setStatus('error');
-        if(!silent)showToast(error?.message==='cloud_owner_mismatch'
+        if(!silent)toastRef.current(error?.message==='cloud_owner_mismatch'
           ?'Outra Conta Lite foi usada neste dispositivo. Faça backup antes de trocar de conta para não misturar fichas.'
           :'Falha ao sincronizar fichas; as alterações locais foram preservadas. Tente novamente.');
         return false;
       }
     });
-  },[session?.user?.id,savedChars,savedThreats,showToast,flushDeletions,runSerialized,setSavedChars,setSavedThreats]);
+  },[session?.user?.id,flushDeletions,runSerialized,setSavedChars,setSavedThreats]);
 
   const pullAndMerge=React.useCallback(async(silent=false)=>syncNow(silent,false),[syncNow]);
 
@@ -309,14 +319,16 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
     if(!session?.user)return;
     const refresh=()=>{
       if(document.visibilityState==='hidden')return;
-      if(Date.now()-lastNetworkRef.current<15000)return;
+      if(Date.now()-lastNetworkRef.current<3000)return;
       void syncNow(true,false);
     };
     window.addEventListener('focus',refresh);
+    window.addEventListener('online',refresh);
     document.addEventListener('visibilitychange',refresh);
-    const interval=window.setInterval(refresh,60000);
+    const interval=window.setInterval(refresh,10000);
     return ()=>{
       window.removeEventListener('focus',refresh);
+      window.removeEventListener('online',refresh);
       document.removeEventListener('visibilitychange',refresh);
       window.clearInterval(interval);
     };
@@ -326,20 +338,20 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
     try { await signInWithGoogle(); }
     catch (error) {
       console.error('Conta Lite: Google OAuth', error);
-      showToast(error?.message?.includes('provider') ? 'Login Google ainda precisa ser ativado no Supabase.' : 'Não foi possível abrir o login Google.');
+      toastRef.current(error?.message?.includes('provider') ? 'Login Google ainda precisa ser ativado no Supabase.' : 'Não foi possível abrir o login Google.');
     }
   };
 
   const handleEmail = async () => {
     const email = String(emailDraft || '').trim().toLowerCase();
-    if (!email.includes('@')) return showToast('Digite um e-mail válido.');
+    if (!email.includes('@')) return toastRef.current('Digite um e-mail válido.');
     try {
       await signInWithOtp(email);
-      showToast('✉️ Link de acesso enviado para o seu e-mail.');
+      toastRef.current('✉️ Link de acesso enviado para o seu e-mail.');
       setEmailDraft('');
     } catch (error) {
       console.error('Conta Lite: magic link', error);
-      showToast('Não foi possível enviar o link de acesso.');
+      toastRef.current('Não foi possível enviar o link de acesso.');
     }
   };
 
@@ -349,10 +361,10 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
       setSession(null);
       setTab('sync');
       if(directAccount)navigateLite('/conta',{replace:true});else setOpen(false);
-      showToast('Conta Lite desconectada. Suas fichas locais foram mantidas.');
+      toastRef.current('Conta Lite desconectada. Suas fichas locais foram mantidas.');
     } catch (error) {
       console.error('Conta Lite: logout', error);
-      showToast('Não foi possível sair da Conta Lite.');
+      toastRef.current('Não foi possível sair da Conta Lite.');
     }
   };
 
@@ -360,35 +372,35 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
     try{
       await setGroupMaster(group.id,!group.is_dm);
       await refreshSocial();
-      showToast(group.is_dm?'Modo DM desativado.':'Modo DM ativado. Este grupo pode criar Jornadas.');
-    }catch(error){console.error('Modo DM:',error);showToast('Não foi possível modificar o modo DM.');}
+      toastRef.current(group.is_dm?'Modo DM desativado.':'Modo DM ativado. Este grupo pode criar Jornadas.');
+    }catch(error){console.error('Modo DM:',error);toastRef.current('Não foi possível modificar o modo DM.');}
   };
 
     const handleCreateGroup = async () => {
-    if (!groupName.trim()) return showToast('Dê um nome ao grupo.');
+    if (!groupName.trim()) return toastRef.current('Dê um nome ao grupo.');
     try {
       const group = await createGroup(groupName);
       if(createAsDm)await setGroupMaster(group.id,true);
       setGroupName('');
       setCreateAsDm(false);
       await refreshSocial();
-      showToast('Grupo criado. Código: ' + group.invite_code);
+      toastRef.current('Grupo criado. Código: ' + group.invite_code);
     } catch (error) {
       console.error('Conta Lite: criar grupo', error);
-      showToast('Não foi possível criar o grupo.');
+      toastRef.current('Não foi possível criar o grupo.');
     }
   };
 
   const handleJoin = async () => {
-    if (!inviteCode.trim()) return showToast('Digite o código do grupo.');
+    if (!inviteCode.trim()) return toastRef.current('Digite o código do grupo.');
     try {
       const joined = await joinGroupByCode(inviteCode);
       setInviteCode('');
       await refreshSocial();
-      showToast('✓ Você entrou em ' + (joined?.group_name || 'um grupo') + '.');
+      toastRef.current('✓ Você entrou em ' + (joined?.group_name || 'um grupo') + '.');
     } catch (error) {
       console.error('Conta Lite: entrar no grupo', error);
-      showToast('Código inválido ou grupo indisponível.');
+      toastRef.current('Código inválido ou grupo indisponível.');
     }
   };
 
@@ -397,10 +409,10 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
     try {
       const code = await rotateGroupCode(group.id);
       await refreshSocial();
-      showToast('Novo código: ' + code);
+      toastRef.current('Novo código: ' + code);
     } catch (error) {
       console.error('Conta Lite: novo código', error);
-      showToast('Não foi possível gerar um novo código.');
+      toastRef.current('Não foi possível gerar um novo código.');
     }
   };
 
@@ -409,32 +421,32 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
     try {
       await deleteGroup(group.id);
       await refreshSocial();
-      showToast('Grupo removido.');
+      toastRef.current('Grupo removido.');
     } catch (error) {
       console.error('Conta Lite: excluir grupo', error);
-      showToast('Não foi possível remover o grupo.');
+      toastRef.current('Não foi possível remover o grupo.');
     }
   };
 
   const handleShare = async () => {
     const entry = allSheets.find(x => x.key === shareDraft.sheetId);
-    if (!entry) return showToast('Escolha uma ficha.');
+    if (!entry) return toastRef.current('Escolha uma ficha.');
     try {
       await syncNow(true);
       if (shareDraft.groupId) {
         const count = await shareSheetToGroup(entry.item.id, shareDraft.groupId);
-        showToast('📨 Ficha enviada para ' + count + (count === 1 ? ' pessoa.' : ' pessoas.'));
+        toastRef.current('📨 Ficha enviada para ' + count + (count === 1 ? ' pessoa.' : ' pessoas.'));
       } else {
-        if (!String(shareDraft.email).includes('@')) return showToast('Informe o e-mail do destinatário.');
+        if (!String(shareDraft.email).includes('@')) return toastRef.current('Informe o e-mail do destinatário.');
         await shareSheetToEmail(entry.item.id, shareDraft.email);
-        showToast('📨 Ficha compartilhada.');
+        toastRef.current('📨 Ficha compartilhada.');
       }
       setShareDraft(v => ({ ...v, email: '' }));
       await refreshSocial();
     } catch (error) {
       console.error('Conta Lite: compartilhar', error);
-      if (String(error?.message || '').includes('recipient_not_found')) showToast('Essa pessoa ainda não possui uma Conta Lite.');
-      else showToast('Não foi possível compartilhar a ficha.');
+      if (String(error?.message || '').includes('recipient_not_found')) toastRef.current('Essa pessoa ainda não possui uma Conta Lite.');
+      else toastRef.current('Não foi possível compartilhar a ficha.');
     }
   };
 
@@ -455,10 +467,10 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
       }
       await markShareImported(packet.id);
       await refreshSocial();
-      showToast('✓ Ficha incluída nas suas fichas.');
+      toastRef.current('✓ Ficha incluída nas suas fichas.');
     } catch (error) {
       console.error('Conta Lite: importar recebida', error);
-      showToast('Não foi possível incluir a ficha.');
+      toastRef.current('Não foi possível incluir a ficha.');
     }
   };
 
@@ -466,15 +478,16 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
     try {
       await dismissShare(packet.id);
       await refreshSocial();
-      showToast('Compartilhamento descartado.');
+      toastRef.current('Compartilhamento descartado.');
     } catch (error) {
       console.error('Conta Lite: descartar recebida', error);
-      showToast('Não foi possível descartar o compartilhamento.');
+      toastRef.current('Não foi possível descartar o compartilhamento.');
     }
   };
 
   if (!isSupabaseConfigured) return null;
 
+  if(editorOpen)return editorSlot&&createPortal(<span className="text-[11px] text-white" role="status">{account?(status==='synced'?'☁ Nuvem atualizada':status==='error'?'☁ Erro na nuvem':status==='pending'?'☁ Pendente':'☁ Sincronizando…'):'Local • entre na Conta Lite'} {account&&<button type="button" onClick={()=>syncNow(false,false)} className="underline">Sincronizar</button>}</span>,editorSlot);
   return <>
     {!!account&&achievements.length>0&&<button type="button" className={'pjlite-achievement-corner '+(achievementsOn?'is-full':'is-minimal')+(achievements.some(x=>x.category==='EVENTO'||String(x.achievement_id).toLowerCase()==='rz-88')?' has-event':'')} title="Suas conquistas — abrir Recebidos" onClick={()=>navigateLite('/conta/recebidos')} aria-label="Abrir conquistas e recebidos">
       <span className="pjlite-achievement-emblem" aria-hidden="true">{achievementsOn?'◆':'🐱'}</span>{achievementsOn&&<span className="pjlite-achievement-corner-text"><strong>CONQUISTAS</strong><small>{achievements.length} {achievements.length===1?'desbloqueada':'desbloqueadas'}</small></span>}
@@ -509,17 +522,17 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
             <div className="pjlite-cloud-settings__account">
               <div className="pjlite-cloud-avatar">{account.avatar?<img src={account.avatar} alt="" style={{width:'100%',height:'100%',objectFit:'cover',borderRadius:'50%'}}/>:String(account.name||account.email||'?').charAt(0).toUpperCase()}</div>
               <div className="min-w-0"><strong>{account.name}</strong><small>{account.email}</small></div>
-              <span className={'pjlite-cloud-state pjlite-cloud-state--'+status}>{status==='syncing'?'Sincronizando…':status==='pending'?'Alterações pendentes':status==='error'?'Erro':'☁ Sincronizado'}</span>
+              <span className={'pjlite-cloud-state pjlite-cloud-state--'+status}>{status==='syncing'?'Sincronizando…':status==='pending'?'Alterações pendentes':status==='error'?'Erro':status==='synced'?'☁ Sincronizado':'Aguardando sincronização'}</span>
             </div>
             <div className="pjlite-cloud-settings__stats"><div><span>Neste dispositivo</span><strong>{savedChars.length+savedThreats.length}</strong><small>fichas</small></div><div><span>Nuvem real</span><strong>{remoteCount}</strong><small>fichas</small></div><div><span>Última sincronização</span><strong>{lastSync?new Date(lastSync).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'—'}</strong><small>{lastSync?new Date(lastSync).toLocaleDateString('pt-BR'):'Ainda não'}</small></div></div>
-            <div className="pjlite-cloud-settings__group"><h3>Sincronização</h3><p><strong>Excluir na Home</strong> registra uma remoção pendente: quando houver conexão, a Conta Lite a aplica também na nuvem, sem recriar a ficha ao mesclar. <strong>Sincronizar agora</strong> faz a nuvem refletir exatamente as fichas deste dispositivo e pode remover outras fichas antigas da nuvem mediante confirmação. <strong>Mesclar da nuvem</strong> reúne suas fichas restantes sem restaurar exclusões pendentes. Se a exclusão tiver falhado, uma nova sincronização tenta novamente.</p><div className="pjlite-cloud-actions"><button type="button" onClick={()=>{if(window.confirm('Sincronizar agora fará a nuvem ficar igual às fichas deste dispositivo. Fichas que existirem apenas na nuvem serão removidas. Continuar?'))syncNow(false,true)}}>☁ Sincronizar agora</button><button type="button" onClick={()=>pullAndMerge(false)}>↧ Mesclar da nuvem</button></div></div>
+            <div className="pjlite-cloud-settings__group"><h3>Sincronização</h3><p><strong>Excluir na Home</strong> registra uma remoção pendente: quando houver conexão, a Conta Lite a aplica também na nuvem, sem recriar a ficha ao mesclar. <strong>Sincronizar agora</strong> envia e recebe as versões mais recentes sem apagar fichas exclusivas de outro dispositivo. Apenas exclusões explícitas na Home são propagadas. Se a exclusão tiver falhado, uma nova sincronização tenta novamente.</p><div className="pjlite-cloud-actions"><button type="button" onClick={()=>syncNow(false,false)}>☁ Sincronizar agora</button><button type="button" onClick={()=>pullAndMerge(false)}>↧ Mesclar da nuvem</button></div></div>
             <div className="pjlite-cloud-settings__group"><h3>🏆 Conquistas</h3><p>Em ON, suas conquistas aparecem na tela. Em OFF, o selo é substituído apenas pelo gatinho 🐱 no mesmo canto, sem nomes ou notificações. A conquista continua na sua conta.</p><label className="pjlite-cloud-achievement-switch"><input type="checkbox" checked={achievementsOn} onChange={e=>toggleAchievements(e.target.checked)}/> <strong>{achievementsOn?'ON • visual completo':'OFF • somente gatinho 🐱'}</strong></label>{achievementsOn&&<div className="pjlite-cloud-achievement-list">{achievements.map(tag=><span key={tag.achievement_id} className={tag.category==='EVENTO'?'is-event':''}>◆ {visibleAchievement(tag)}</span>)}</div>}</div>
             <div className="pjlite-cloud-settings__group pjlite-cloud-settings__group--quiet"><h3>Conversas dos grupos</h3><p>O chat das campanhas também fica na aba <strong>💬 Chat</strong> da Conta Lite. Cada grupo tem sua própria conversa privada.</p><button type="button" onClick={()=>setTab('chat')}>💬 Abrir Chat</button></div>
             <div className="pjlite-cloud-settings__group pjlite-cloud-settings__group--quiet"><h3>Conta</h3><div className="pjlite-cloud-actions"><button type="button" className="secondary" onClick={handleLogout}>Sair da Conta Lite</button></div></div>
           </> : tab==='chat' ? <AccountChatPanel account={account} showToast={showToast} /> : tab==='groups' ? <>
             <div className="pjlite-cloud-settings__group"><h3>Compartilhar ficha</h3><p>Envie uma cópia para uma pessoa que já tenha Conta Lite ou para um grupo inteiro.</p><div className="pjlite-cloud-form-stack"><label><span>Ficha</span><select value={shareDraft.sheetId} onChange={e=>setShareDraft(v=>({...v,sheetId:e.target.value}))}><option value="">Escolha uma ficha…</option>{allSheets.map(entry=><option key={entry.key} value={entry.key}>{sheetName(entry.item)} • {systemName(entry.item)}</option>)}</select></label><div className="pjlite-cloud-form-split"><label><span>Grupo</span><select value={shareDraft.groupId} onChange={e=>setShareDraft(v=>({...v,groupId:e.target.value,email:e.target.value?'':v.email}))}><option value="">Nenhum grupo</option>{groups.map(group=><option key={group.id} value={group.id}>{group.name} ({group.members?.length||0})</option>)}</select></label><label><span>Ou enviar para</span><input type="email" disabled={!!shareDraft.groupId} value={shareDraft.email} onChange={e=>setShareDraft(v=>({...v,email:e.target.value,groupId:''}))} placeholder="jogador@gmail.com"/></label></div><button type="button" className="pjlite-cloud-primary" onClick={handleShare}>Enviar cópia da ficha</button></div></div>
             <div className="pjlite-cloud-settings__group"><h3>Entrar em um grupo</h3><p>Digite o código recebido do mestre ou de outro jogador.</p><div className="pjlite-cloud-invite-join"><input value={inviteCode} onChange={e=>setInviteCode(e.target.value.toUpperCase())} placeholder="LITE-XXXXXX" maxLength={11}/><button type="button" className="pjlite-cloud-primary" onClick={handleJoin}>Entrar</button></div></div>
-            <div className="pjlite-cloud-settings__group"><h3>Meus grupos</h3><div className="pjlite-cloud-form-stack"><label><span>Nome do grupo</span><input value={groupName} onChange={e=>setGroupName(e.target.value)} placeholder="Ex.: Mesa de sexta"/></label><label className="pjlite-cloud-achievement-switch"><input type="checkbox" checked={createAsDm} onChange={e=>setCreateAsDm(e.target.checked)}/><strong>DM — este grupo terá um mestre e poderá criar Jornadas</strong></label><button type="button" className="secondary" onClick={handleCreateGroup}>+ Criar grupo</button></div><div className="pjlite-cloud-groups-list">{groups.length===0?<div className="pjlite-cloud-empty">Nenhum grupo ainda.</div>:groups.map(group=><article key={group.id} className="pjlite-cloud-group-card"><div className="pjlite-cloud-group-card__head"><div><strong>{group.name}</strong><span>{group.isOwner?'Você criou este grupo':'Você participa deste grupo'} {group.is_dm?'• 🎲 DM':''}</span></div><small>{group.members?.length||0} {(group.members?.length||0)===1?'membro':'membros'}</small></div><div className="pjlite-cloud-group-members"><div className="pjlite-cloud-group-members__title"><span>PERFIS DO GRUPO</span><small>Conquistas públicas da Conta Lite</small></div><div className="pjlite-cloud-group-members__grid">{(group.members||[]).map(member=><GroupMemberProfile key={member.userId||member.user_id} member={member} currentUserId={account?.id}/>)}</div></div><div className="pjlite-cloud-invite"><div><span>Código de convite</span><code>{group.invite_code}</code></div><div className="pjlite-cloud-invite-actions"><button type="button" onClick={()=>navigator.clipboard?.writeText(group.invite_code).then(()=>showToast('Código copiado.'))}>Copiar</button>{group.isOwner&&<button type="button" onClick={()=>handleRotate(group)}>↻ Novo código</button>}</div></div><div className="pjlite-cloud-group-master-actions">{group.isOwner&&<button type="button" className="secondary" onClick={()=>toggleDm(group)}>{group.is_dm?'✓ DM ativo • Desativar':'🎲 Ativar DM'}</button>}{group.is_dm&&<a href="/campanhas" className="pjlite-cloud-primary" style={{display:'inline-flex',alignItems:'center',textDecoration:'none'}}>🧭 Abrir Jornadas ↗</a>}{group.isOwner&&<button type="button" className="pjlite-cloud-icon-action" onClick={()=>handleDeleteGroup(group)} title="Remover grupo">×</button>}</div></article>)}</div></div>
+            <div className="pjlite-cloud-settings__group"><h3>Meus grupos</h3><div className="pjlite-cloud-form-stack"><label><span>Nome do grupo</span><input value={groupName} onChange={e=>setGroupName(e.target.value)} placeholder="Ex.: Mesa de sexta"/></label><label className="pjlite-cloud-achievement-switch"><input type="checkbox" checked={createAsDm} onChange={e=>setCreateAsDm(e.target.checked)}/><strong>DM — este grupo terá um mestre e poderá criar Jornadas</strong></label><button type="button" className="secondary" onClick={handleCreateGroup}>+ Criar grupo</button></div><div className="pjlite-cloud-groups-list">{groups.length===0?<div className="pjlite-cloud-empty">Nenhum grupo ainda.</div>:groups.map(group=><article key={group.id} className="pjlite-cloud-group-card"><div className="pjlite-cloud-group-card__head"><div><strong>{group.name}</strong><span>{group.isOwner?'Você criou este grupo':'Você participa deste grupo'} {group.is_dm?'• 🎲 DM':''}</span></div><small>{group.members?.length||0} {(group.members?.length||0)===1?'membro':'membros'}</small></div><div className="pjlite-cloud-group-members"><div className="pjlite-cloud-group-members__title"><span>PERFIS DO GRUPO</span><small>Conquistas públicas da Conta Lite</small></div><div className="pjlite-cloud-group-members__grid">{(group.members||[]).map(member=><GroupMemberProfile key={member.userId||member.user_id} member={member} currentUserId={account?.id}/>)}</div></div><div className="pjlite-cloud-invite"><div><span>Código de convite</span><code>{group.invite_code}</code></div><div className="pjlite-cloud-invite-actions"><button type="button" onClick={()=>navigator.clipboard?.writeText(group.invite_code).then(()=>toastRef.current('Código copiado.'))}>Copiar</button>{group.isOwner&&<button type="button" onClick={()=>handleRotate(group)}>↻ Novo código</button>}</div></div><div className="pjlite-cloud-group-master-actions">{group.isOwner&&<button type="button" className="secondary" onClick={()=>toggleDm(group)}>{group.is_dm?'✓ DM ativo • Desativar':'🎲 Ativar DM'}</button>}{group.is_dm&&<a href="/campanhas" className="pjlite-cloud-primary" style={{display:'inline-flex',alignItems:'center',textDecoration:'none'}}>🧭 Abrir Jornadas ↗</a>}{group.isOwner&&<button type="button" className="pjlite-cloud-icon-action" onClick={()=>handleDeleteGroup(group)} title="Remover grupo">×</button>}</div></article>)}</div></div>
           </> : tab==='admin'&&isAdmin ? <AdminCloudPanel account={account} showToast={showToast} /> : <>
             {argUnlocked&&<div className="pjlite-cloud-settings__group pjlite-cloud-arg-material"><h3>◆ Recompensa — Rota Zero</h3><p>Acesse os materiais do projeto Rota Zero disponíveis no Google Drive. O acesso depende das permissões da pasta.</p><a className="pjlite-cloud-primary" href={ROTA_ZERO_DRIVE_URL} target="_blank" rel="noopener noreferrer" aria-label="Abrir pasta Rota Zero no Google Drive">📁 Abrir Rota Zero no Drive ↗</a></div>}
             <div className="pjlite-cloud-settings__group"><h3>Fichas recebidas</h3><p>As fichas compartilhadas aparecem aqui antes de serem incluídas na sua biblioteca.</p><div className="pjlite-cloud-inbox">{pendingInbox.length===0?<div className="pjlite-cloud-empty"><strong>Nenhuma ficha nova.</strong><span>Novos compartilhamentos aparecerão aqui.</span></div>:pendingInbox.map(packet=><article key={packet.id} className="pjlite-cloud-inbox-card is-new"><div className="pjlite-cloud-inbox-icon">✉</div><div className="pjlite-cloud-inbox-main"><strong>{packet.name||sheetName(packet.payload)}</strong><span>{packet.system||systemName(packet.payload)}</span><small>Recebida em {new Date(packet.sent_at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</small><div className="pjlite-cloud-inbox-actions"><button type="button" className="pjlite-cloud-primary" onClick={()=>handleImport(packet)}>Incluir nas fichas</button><button type="button" className="secondary" onClick={()=>handleDismiss(packet)}>Descartar</button></div></div></article>)}</div></div>
