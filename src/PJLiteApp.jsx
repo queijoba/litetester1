@@ -2266,7 +2266,7 @@ const { useState, useEffect, useRef } = React;
                     <React.Fragment>
                         <header className="lite-site-header no-print" data-lite-theme={theme}>
                           <div className="lite-site-top">
-                            <a className="lite-main-brand" href="/" aria-label="PJ Lite início"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 43 14 43 34 24 45 5 34 5 14Z M24 3 14 29 43 34 M5 14 34 14 24 45 M14 29 34 14 43 34 M5 34 14 29 24 45" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/></svg><span>PJ <b>Lite</b><small>FICHAS · MESAS · AVENTURAS</small></span></a>
+                            <a className="lite-main-brand" href="/" onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();navigateLite("/");window.scrollTo(0,0)}} aria-label="PJ Lite início"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 43 14 43 34 24 45 5 34 5 14Z M24 3 14 29 43 34 M5 14 34 14 24 45 M14 29 34 14 43 34 M5 34 14 29 24 45" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/></svg><span>PJ <b>Lite</b><small>FICHAS · MESAS · AVENTURAS</small></span></a>
                             <div className="lite-top-actions"><button type="button" onClick={()=>{setGuideTab('inicio');setShowGuideModal(true)}} title="Guias e tutoriais"><SVGIcons.HelpCircle/><span>Guias</span></button><span id="lite-account-slot" className="lite-account-slot"></span></div>
                           </div>
                           <nav className="lite-primary-nav" aria-label="Navegação principal">
@@ -2311,7 +2311,7 @@ const { useState, useEffect, useRef } = React;
                               <svg className="lite-hero-art" viewBox="0 0 460 240" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="1.2"><circle cx="320" cy="120" r="108" strokeDasharray="2 7"/><circle cx="320" cy="120" r="88"/><path d="M320 25 410 76 410 164 320 215 230 164 230 76Z M320 25 275 144 410 164 M230 76 366 76 320 215 M275 144 366 76 410 164 M230 164 275 144 320 215" strokeWidth="2.5"/><path d="M28 202 97 100 150 171 207 83 265 199M0 202H460M45 218H428" opacity=".5"/><path d="M38 56h18m-9-9v18M155 40h22m-11-11v22M426 40h14m-7-7v14M191 180h12m-6-6v12"/></g><text x="320" y="130" fill="currentColor" fontSize="27" fontFamily="Georgia" fontWeight="bold" textAnchor="middle">20</text></svg>
                             </section>}
                             <div className="lite-home-summary" aria-label="Resumo da coleção"><a href="/fichas"><strong>{savedChars.length}</strong><span>Personagens</span></a><a href="/ameacas"><strong>{savedThreats.length}</strong><span>Ameaças e PNJs</span></a><a href="/campanhas"><strong>◆</strong><span>Campanhas</span></a></div>
-                            <div className="mb-6 rounded border-2 border-[#922610] bg-[#fdf1dc] shadow-sm overflow-hidden">
+                            <div className="lite-news-card mb-6 rounded border-2 border-[#922610] bg-[#fdf1dc] shadow-sm overflow-hidden">
                                 <div className={`px-4 ${newsCollapsed ? 'py-2' : 'py-3'} flex items-center justify-between gap-3`}>
                                     <div className="min-w-0">
                                         <div className="font-title font-bold text-[#922610] flex items-center gap-2">
@@ -2329,8 +2329,8 @@ const { useState, useEffect, useRef } = React;
                                     </div>
                                     <div className="flex items-center gap-2 shrink-0">
                                         {!newsCollapsed && <span className="hidden md:inline bg-[#922610] text-white px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest">1.3.0v • alpha</span>}
-                                        <button onClick={() => setNewsCollapsed(v => !v)} className="bg-white/80 hover:bg-white text-[#922610] border border-[#c46b58] rounded px-2.5 py-1 text-xs font-bold shadow-sm" title={newsCollapsed ? 'Expandir novidades' : 'Minimizar novidades'} aria-label={newsCollapsed ? 'Expandir novidades' : 'Minimizar novidades'}>
-                                            {newsCollapsed ? '＋' : '−'}
+                                        <button type="button" aria-expanded={!newsCollapsed} onClick={() => setNewsCollapsed(v => !v)} className="lite-news-toggle bg-white/80 hover:bg-white text-[#922610] border border-[#c46b58] rounded px-2.5 py-1 text-xs font-bold shadow-sm" title={newsCollapsed ? 'Expandir novidades' : 'Minimizar novidades'} aria-label={newsCollapsed ? 'Expandir novidades' : 'Minimizar novidades'}>
+                                            {newsCollapsed ? '＋' : '−'}<span className="lite-news-toggle-label">{newsCollapsed?'Expandir':'Recolher'}</span>
                                         </button>
                                     </div>
                                 </div>
@@ -2532,6 +2532,7 @@ const { useState, useEffect, useRef } = React;
                             </div>
                             {campaignTab&&!onAccount&&<JornadasHub embedded activeTab={campaignTab}/>}
                             {onAbout&&!onAccount&&<ProjectAbout supportFirst={litePath!=='/sobre'}/>}
+                            {onAccount&&<div id="lite-account-content-slot"/>}
                         </div>
 
                         {}
@@ -3653,17 +3654,17 @@ const { useState, useEffect, useRef } = React;
             };
 
             return (
-                <div style={getWindowStyle()} className={`${isRotaZero ? 'max-w-6xl rz-shell' : (!isDnd && !isFabula && !isSom6 && !is3Det && data.type === 'pc') ? 'max-w-[90rem]' : 'max-w-6xl'} mx-auto bg-white rounded-sm shadow-xl border-2 ${isDnd ? 'border-[#922610]' : isFabula ? 'border-teal-700' : isSom6 ? 'border-red-900' : is3Det ? 'border-amber-500' : isRotaZero ? 'border-[#53685c]' : 'border-gray-500'} transition-all duration-300`}>
-                    <div style={(isDnd || isFabula || isSom6 || is3Det || isRotaZero) ? {} : getBarStyle()} className={`no-print p-3 flex flex-wrap justify-between items-center rounded-t-sm gap-2 text-white ${topBarColor}`}>
+                <div style={getWindowStyle()} className={`${isRotaZero ? 'max-w-6xl rz-shell' : (!isDnd && !isFabula && !isSom6 && !is3Det && data.type === 'pc') ? 'max-w-[90rem]' : 'max-w-6xl'} lite-editor-shell mx-auto bg-white rounded-sm shadow-xl border-2 ${isDnd ? 'border-[#922610]' : isFabula ? 'border-teal-700' : isSom6 ? 'border-red-900' : is3Det ? 'border-amber-500' : isRotaZero ? 'border-[#53685c]' : 'border-gray-500'} transition-all duration-300`}>
+                    <div style={(isDnd || isFabula || isSom6 || is3Det || isRotaZero) ? {} : getBarStyle()} className={`lite-editor-toolbar no-print p-3 flex flex-wrap justify-between items-center rounded-t-sm gap-2 text-white ${topBarColor}`}>
                         <div className="flex items-center gap-4">
-                            <button onClick={returnToDashboard} className="flex items-center gap-1 transition-colors text-sm font-bold text-gray-300 hover:text-white">
+                            <button type="button" aria-label="Voltar para fichas" onClick={returnToDashboard} className="flex items-center gap-1 transition-colors text-sm font-bold text-gray-300 hover:text-white">
                                 <SVGIcons.ArrowLeft /> <span className="hidden sm:inline">Voltar</span>
                             </button>
                             <span className="font-title font-bold text-lg md:text-xl tracking-wider uppercase">
                                 {isDnd ? (data.type === 'pc' ? 'D&D 5.5e / 2024 - Personagem' : 'D&D 5.5e / 2024 - Bestiário') : isFabula ? (data.type === 'pc' ? 'FABULA ULTIMA • PERSONAGEM • INTEGRADO' : 'FABULA ULTIMA • AMEAÇA / PNJ • INTEGRADO') : isSom6 ? (data.type === 'pc' ? 'O SOM DAS SEIS • PERSONAGEM • INTEGRADO' : 'O SOM DAS SEIS • PDJ • INTEGRADO') : is3Det ? '3DeT VICTORY • PERSONAGEM • PRÉVIA' : isRotaZero ? (data.type==='pc'?'ROTA ZERO • FUNCIONÁRIO':'ROTA ZERO • AMEAÇA / NPC') : data.system==='skyfall' ? (data.type==='pc'?'SKYFALL RPG • PERSONAGEM':'SKYFALL RPG • AMEAÇA') : ['ordem','ordemParanormal'].includes(data.system) ? (data.type==='pc'?'ORDEM PARANORMAL • AGENTE':'ORDEM PARANORMAL • AMEAÇA') : (data.type === 'pc' ? 'DRAGONBANE' : data.type === 'pnj' ? 'PNJ (DB)' : 'AMEAÇA (DB)')}
                             </span>
                         </div>
-                        <div className="flex flex-wrap gap-2 w-full sm:w-auto justify-end items-center">
+                        <div className="lite-editor-actions flex flex-wrap gap-2 w-full sm:w-auto justify-end items-center">
                             <div className="flex items-center gap-1">
                               {campaignOptions.length>0&&<select aria-label="Vincular a uma Jornada" title="Selecionar Jornada do seu grupo" className="w-32 md:w-40 px-2 py-1 rounded text-xs text-gray-900 bg-white/90 border border-white/30" value={data.meta?.campaignId||''} onChange={e=>{const chosen=campaignOptions.find(c=>c.id===e.target.value);setData(prev=>({...prev,meta:{...(prev.meta||{}),campaignId:chosen?.id||'',campanha:chosen?.name||''}}));}}>
                                 <option value="">📁 Nome manual</option>{campaignOptions.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}

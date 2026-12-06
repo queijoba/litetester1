@@ -264,6 +264,7 @@ export default function DragonbaneEditor({ scope }) {
   // A navegação pertence à interface; os dados permanecem no formato original da ficha.
   const [requestedDragonbanePage,setDragonbanePage]=useState('status');
   const [dbThreatTab,setDbThreatTab]=useState('combate');
+  const [portraitToolsOpen,setPortraitToolsOpen]=useState(false);
   const openDragonbaneLibrary=(filter={})=>setDragonbaneLibraryFilter(filter);
   const addDragonbaneLibraryEntry=entry=>{
    setData(prev=>insertDragonbaneLibraryEntry(prev,entry));
@@ -329,7 +330,7 @@ export default function DragonbaneEditor({ scope }) {
                                                   <div className="db-portrait w-36 h-36 md:w-40 md:h-40 shrink-0 relative group overflow-hidden flex flex-col items-center justify-center">
                                                       {data.bio?.imagem ? ( <img src={data.bio.imagem} alt="Avatar" className="w-full h-full object-cover" /> ) : ( <span className="text-gray-400 text-sm font-bold uppercase text-center px-4">Retrato</span> )}
                                                       
-                                                      <div className={`absolute inset-0 bg-black/80 backdrop-blur-sm flex flex-col items-center justify-center gap-3 transition-opacity ${showUrlInput ? 'opacity-100' : 'opacity-0 lg:group-hover:opacity-100 active:opacity-100'}`}>
+                                                      <div className={`db-portrait-tools ${portraitToolsOpen||showUrlInput?'is-open':''} absolute inset-0 bg-black/80 backdrop-blur-sm flex flex-col items-center justify-center gap-3 transition-opacity ${showUrlInput ? 'opacity-100' : 'opacity-0 lg:group-hover:opacity-100 active:opacity-100'}`}>
                                                           {!showUrlInput ? (
                                                               <React.Fragment>
                                                                   <label className="cursor-pointer bg-white text-black px-4 py-2 rounded text-sm font-bold hover:bg-gray-200 w-28 text-center shadow-lg">Upload<input type="file" accept="image/*" className="hidden" onChange={updateDragonbanePortrait} /></label>
@@ -347,6 +348,7 @@ export default function DragonbaneEditor({ scope }) {
                                                           )}
                                                       </div>
                                                   </div>
+                                                  <button type="button" className="db-mobile-portrait-toggle" aria-expanded={portraitToolsOpen||showUrlInput} onClick={()=>{if(portraitToolsOpen||showUrlInput){setShowUrlInput(false);setTempUrl("");setPortraitToolsOpen(false)}else setPortraitToolsOpen(true)}}>{portraitToolsOpen||showUrlInput?"Recolher retrato":"Alterar retrato"}</button>
                                                   <label className="db-rework-portrait-upload cursor-pointer">Alterar retrato
                                                     <input type="file" accept="image/*" className="sr-only" onChange={updateDragonbanePortrait}/>
                                                   </label>

@@ -64,6 +64,8 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
   const [open, setOpen] = React.useState(false);
   const [directAccount,setDirectAccount]=React.useState(()=>!!accountTab(location.pathname,location.search));
   const [accountSlot,setAccountSlot]=React.useState(null);
+  const [accountContentSlot,setAccountContentSlot]=React.useState(null);
+  React.useEffect(()=>{const find=()=>setAccountContentSlot(document.getElementById("lite-account-content-slot"));find();const observer=new MutationObserver(find);observer.observe(document.body,{childList:true,subtree:true});return()=>observer.disconnect()},[]);
   const [editorSlot,setEditorSlot]=React.useState(null);
   React.useEffect(()=>{setAccountSlot(document.getElementById('lite-account-slot'));setEditorSlot(document.getElementById('lite-editor-sync-slot'))},[editorOpen]);
   const toastRef=React.useRef(showToast);
@@ -487,11 +489,11 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
       </a>,accountSlot)}
 
 
-    {open&&<div className={"pjlite-cloud-settings-shell no-print lite-account-shell"+(directAccount?" lite-account-direct":"")} onMouseDown={e=>{if(e.target===e.currentTarget)closeAccount()}}>
+    {open&&(!directAccount||accountContentSlot)&&createPortal(<div className={"pjlite-cloud-settings-shell no-print lite-account-shell"+(directAccount?" lite-account-direct":"")} onMouseDown={e=>{if(e.target===e.currentTarget)closeAccount()}}>
       <section className="pjlite-cloud-settings" role="dialog" aria-modal="true" aria-label="Conta e Nuvem">
         <header className="pjlite-cloud-settings__header">
           <div><span className="pjlite-cloud-settings__eyebrow">PJ LITE · PERFIL ONLINE</span><h2>Minha conta</h2></div><a className="lite-account-campaign-link" href="/campanhas">Campanhas ↗</a>
-          <button type="button" className="pjlite-cloud-settings__close" onClick={closeAccount} aria-label="Fechar">×</button>
+          <button type="button" className="pjlite-cloud-settings__close" onClick={closeAccount} aria-label="Fechar conta e voltar para fichas" title="Voltar para fichas"><span aria-hidden="true">×</span></button>
         </header>
         <div className="pjlite-cloud-settings__tabs">
           <button type="button" className={tab==='sync'?'active':''} onClick={()=>goAccountTab('sync')}>☁ Sincronização</button>
@@ -527,6 +529,6 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
           </>}
         </div>
       </section>
-    </div>}
+    </div>,directAccount?accountContentSlot:document.body)}
   </>;
 }

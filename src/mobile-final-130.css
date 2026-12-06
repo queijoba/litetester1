@@ -1,0 +1,70 @@
+/* 1.3.0 mobile: scoped controls, no changes to sheet or cloud data. */
+.lite-news-toggle-label{display:none}
+.db-mobile-portrait-toggle{display:none}
+body .lite-account-shell .pjlite-cloud-settings__header .pjlite-cloud-settings__close{display:grid!important;place-items:center;flex:0 0 40px;width:40px!important;height:40px!important;padding:0!important;border:1px solid currentColor!important;background:transparent!important;color:var(--lite-bar-ink,#fff)!important;font:700 26px/1 system-ui!important;opacity:1!important;cursor:pointer}
+.lite-main-brand{position:relative;z-index:2;touch-action:manipulation;cursor:pointer}
+@media(max-width:767px){
+ body .lite-editor-shell{width:100%!important;max-width:100%!important;margin:0!important;min-width:0!important}
+ body:has(.lite-editor-shell){padding:5px!important}
+ .lite-editor-toolbar{padding:7px 8px!important;gap:5px!important}
+ .lite-editor-toolbar>div:first-child{gap:7px!important;min-width:0}
+ .lite-editor-toolbar>div:first-child>span{font-size:15px!important;line-height:1.25!important;overflow-wrap:anywhere}
+ .lite-editor-toolbar .lite-editor-actions{justify-content:flex-start!important;gap:4px!important;min-width:0}
+ body .lite-editor-toolbar .lite-editor-actions :is(button,select,input){font-size:12px!important;min-height:36px!important;padding:5px 7px!important;max-width:100%;line-height:1.2!important}
+ .lite-editor-toolbar .lite-editor-actions button svg{width:17px!important;height:17px!important}
+ .lite-editor-toolbar #lite-editor-sync-slot{min-width:0;flex:1 1 130px;line-height:1.25}
+ .lite-editor-toolbar #lite-editor-sync-slot button{min-height:32px!important}
+ body .lite-collection-heading h2{font-size:21px!important}
+ .lite-collection-title>div{justify-content:flex-start!important;gap:5px!important}
+ body .lite-collection-title :is(button,label){min-height:40px!important;padding:6px 8px!important;font-size:11px!important}
+ body .lite-collection-section .lite-card-grid{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+ body .lite-collection-section .pj-card-compact{min-width:0!important;max-width:100%!important}
+ body .lite-collection-section .pj-card-compact>.h-28{height:auto!important;min-height:104px!important;align-items:stretch!important}
+ body .lite-collection-section .pj-card-compact>.h-28>.w-28{width:80px!important;position:relative;min-height:104px}
+ body .lite-collection-section .pj-card-compact>.h-28>.w-28>img{position:absolute;inset:0;object-fit:cover}
+ body .lite-collection-section .pj-card-compact>.h-28>.flex-1{min-width:0!important;padding:24px 8px 7px!important;gap:3px!important;overflow:visible!important;justify-content:flex-start!important}
+ body .lite-collection-section .pj-card-compact>.h-28>.flex-1 :is(h3,p){height:auto!important;min-height:0!important;max-height:none!important;line-height:1.25!important;margin:0!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important}
+ body .lite-collection-section .pj-card-compact>.h-28>.flex-1 h3{font-size:15px!important}
+ body .lite-collection-section .pj-card-compact>.h-28>.flex-1 p{font-size:11px!important}
+ body .lite-collection-section .pj-card-compact>.h-28>.flex-1 p:last-child{font-size:10px!important}
+ body .lite-collection-section .pj-card-compact>.bg-gray-100{padding:4px 6px!important;gap:4px!important}
+ body .lite-collection-section .pj-card-compact>.bg-gray-100 button{min-height:36px!important;min-width:36px!important;padding:4px!important}
+ .lite-news-card>div{padding:8px!important;align-items:flex-start!important;gap:5px!important}
+ .lite-news-card .font-title{font-size:13px!important;line-height:1.35!important;overflow-wrap:anywhere}
+ body .lite-news-card .lite-news-toggle{min-width:40px!important;min-height:40px!important;padding:4px 5px!important;font-size:16px!important;line-height:1!important}
+ .lite-news-toggle-label{display:block;font:600 9px/1.1 system-ui;margin-top:2px}
+ body .lite-account-shell .pjlite-cloud-settings__header{padding:8px 10px!important;gap:6px!important}
+ body .lite-account-shell .pjlite-cloud-settings__header h2{font-size:20px!important;line-height:1.2!important}
+ body .lite-account-shell .pjlite-cloud-settings__tabs{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;gap:4px!important;padding:5px!important}
+ body .lite-account-shell .pjlite-cloud-settings__tabs button{min-width:0!important;flex:1 1 95px!important;font-size:11px!important;min-height:36px!important;padding:4px 5px!important;white-space:normal!important}
+ body .lite-account-shell .pjlite-cloud-settings__content{padding:8px!important}
+ body .lite-account-shell .pjlite-cloud-settings__stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
+ body .lite-account-shell .pjlite-cloud-settings__stats>div{min-width:0!important;padding:7px 5px!important;overflow-wrap:anywhere}
+ body .lite-account-shell .pjlite-cloud-settings__stats strong{font-size:17px!important}
+ body .lite-account-shell .pjlite-cloud-settings__stats :is(span,small){font-size:10px!important}
+ body .lite-account-shell .pjlite-cloud-settings__group{padding:10px!important}
+ body .lite-account-shell .pjlite-cloud-settings__account{padding:8px!important;gap:6px!important}
+ body .lite-account-shell .pjlite-cloud-actions{flex-wrap:wrap!important;gap:5px!important}
+ body .lite-account-shell .pjlite-cloud-actions button{min-width:0!important;flex:1 1 120px!important;font-size:11px!important;padding:7px!important}
+ body .pjlite-achievement-corner.is-full{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;display:grid!important;place-items:center!important;border-radius:50%!important}
+ body .pjlite-achievement-corner.is-full .pjlite-achievement-corner-text{display:none!important}
+ body .pjlite-achievement-corner{bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;left:8px!important}
+ body .db-sheet.db-paper{padding:7px!important}
+ body .db-sheet .db-brand{margin-bottom:5px!important}
+ body .db-sheet .db-logo{font-size:1.8rem!important;line-height:.9!important}
+ body .db-sheet .db-brand-sub{font-size:8px!important;margin-top:4px!important}
+ body .db-sheet .db-unified-tabs{gap:3px!important;padding:3px!important}
+ body .db-sheet .db-unified-tabs .db-rework-tab{min-height:38px!important;padding:4px 2px!important}
+ body .db-sheet .db-unified-tabs .db-rework-tab strong{font-size:12px!important;line-height:1.15!important}
+ body .db-sheet .db-magic-tab-control{margin:4px 0!important;font-size:11px!important}
+ body .db-sheet .db-bio{padding:7px!important;gap:8px!important}
+ body .db-sheet .db-bio .db-portrait{width:min(120px,36vw)!important;gap:4px!important}
+ body .db-sheet .db-bio .db-portrait:has(.db-portrait-tools.is-open){width:min(220px,100%)!important}
+ body .db-sheet .db-bio .db-portrait>.db-portrait-tools:not(.is-open){display:none!important}
+ body .db-sheet .db-bio .db-portrait>.db-portrait-tools.is-open{display:grid!important}
+ body .db-sheet .db-mobile-portrait-toggle{display:block!important;min-height:36px!important;border:1px solid #225f53;border-radius:5px;background:#f7f2df;color:#225f53;font-size:12px!important;padding:5px 9px!important}
+ body .db-sheet .db-rework-portrait-upload{display:none!important}
+ body .db-sheet .db-bio>.flex-1{gap:6px!important}
+ body .db-sheet .db-attributes-strip{gap:5px!important}
+}
+@media print{.db-mobile-portrait-toggle,.db-portrait-tools{display:none!important}}
