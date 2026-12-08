@@ -14,3 +14,57 @@
 @media(max-width:640px){.cpr-banner{min-height:145px}.cpr-banner-copy{padding:13px;max-width:85%}.cpr-banner h2{font-size:26px}.cpr-sheet{padding:7px;gap:7px}.cpr-header{padding:9px;align-items:flex-start}.cpr-header h1{font-size:23px}.cpr-header select{max-width:105px;font-size:11px}.cpr-vitals{grid-template-columns:repeat(2,minmax(0,1fr))}.cpr-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.cpr-panel{padding:8px}.cpr-profile{grid-template-columns:85px minmax(0,1fr);gap:7px}.cpr-profile .cpr-fields{grid-template-columns:1fr}.cpr-stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.cpr-stats small{font-size:8px;overflow-wrap:anywhere}.cpr-stats label{padding:3px}.cpr-skill-list{grid-template-columns:1fr}.cpr-sheet :is(input,textarea,select){font-size:16px}.cpr-sheet button{min-height:36px}.cpr-resource input{padding:4px}.cpr-resource button{padding:4px!important}}
 @media(prefers-reduced-motion:reduce){.cpr-banner-media img{display:none}}
 @media print{.cpr-sheet{background:white!important;color:black!important;--cpr-bg:white;--cpr-panel:white;--cpr-text:black;--cpr-line:#ccc;--cpr-red:#a11}.cpr-sheet button,.cpr-tabs,.cpr-footer,.cpr-upload{display:none!important}.cpr-header{background:white;color:black}.cpr-header h1{color:black}}
+
+/* Prévia 02 — um destaque editorial rotativo inspirado no MBLite. */
+.lite-feature-carousel{position:relative;isolation:isolate;overflow:hidden;margin:0 0 14px;border:1px solid var(--lite-line,#34404e);border-radius:8px;background:var(--lite-bar,#151821)}
+.lite-feature-slide{animation:lite-feature-enter .25s ease-out;min-width:0}
+@keyframes lite-feature-enter{from{opacity:.45}to{opacity:1}}
+.lite-feature-carousel .lite-home-hero,.lite-feature-carousel .cpr-banner,.lite-feature-campaign{position:relative;min-height:256px;margin:0!important;border:0!important;border-radius:0!important;padding:28px 62px 42px!important;display:flex;align-items:center;overflow:hidden}
+.lite-feature-carousel .cpr-banner-copy{padding:0;max-width:min(60%,510px)}
+.lite-feature-carousel .cpr-banner-media img{object-position:80% center;opacity:1}
+.lite-feature-carousel .cpr-banner:before{background:linear-gradient(90deg,#0b0e15 1%,#0b0e15f0 25%,#0b0e15b0 47%,#0b0e150a 88%),repeating-linear-gradient(0deg,transparent 0 3px,#0001 4px 5px)}
+.lite-feature-carousel .cpr-banner h2{font:1000 italic clamp(27px,4.5vw,52px)/.94 system-ui;letter-spacing:-.065em;color:#f3ff4e;text-shadow:2px 2px #c02c4b;margin:12px 0 8px}
+.lite-feature-carousel .cpr-banner h2 b{color:#ff405e;text-shadow:1px 1px #10141b}
+.cpr-banner-tag{font:800 11px monospace!important;letter-spacing:.18em;color:#4de5eb!important}
+.lite-feature-carousel .cpr-banner-copy button{background:#e8f74e;border:0;border-radius:0;clip-path:polygon(0 0,100% 0,100% 74%,92% 100%,0 100%);padding:10px 18px;font-size:11px;letter-spacing:.07em}
+.lite-feature-carousel .cpr-banner-copy button span{margin-left:8px}
+.cpr-gif-credit{position:absolute;right:58px;bottom:8px;font:10px system-ui;color:white!important;text-decoration:none!important;background:#10131baf;padding:2px 5px}
+.lite-feature-campaign{background:linear-gradient(100deg,var(--lite-bar,#202a35),color-mix(in srgb,var(--lite-bar,#202a35) 60%,var(--lite-accent,#7f1d1d)));color:var(--lite-bar-ink,#fff);isolation:isolate}
+.lite-feature-campaign h2{font:800 clamp(28px,3.4vw,43px)/1.1 Georgia,serif;margin:8px 0;color:var(--lite-bar-ink,#fff)}
+.lite-feature-campaign .lite-eyebrow{color:var(--lite-art,#e8c3ae)}
+.lite-feature-campaign p{font-size:13px;margin:0 0 12px}
+.lite-feature-campaign-art{position:absolute;inset:0 0 0 auto;width:45%;z-index:-1;color:var(--lite-art,#e8c3ae);opacity:.5;display:grid;place-items:center;pointer-events:none}
+.lite-feature-campaign-art svg{width:100%;height:85%}
+.lite-feature-arrow,.lite-feature-pause,.lite-feature-dots button{appearance:none;cursor:pointer;position:absolute;z-index:5;color:#fff;background:#111827dc;border:1px solid #aab3c185}
+.lite-feature-arrow{top:50%;transform:translateY(-50%);width:38px;height:38px;display:grid;place-items:center;font:28px/1 system-ui;border-radius:50%;padding:0}
+.lite-feature-prev{left:12px}.lite-feature-next{right:12px}.lite-feature-arrow:hover,.lite-feature-pause:hover{background:#364255}
+.lite-feature-dots{display:flex;gap:7px;position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:6}
+.lite-feature-dots button{position:static;border-radius:6px;width:9px;height:9px;padding:0;background:#b3bdc680}
+.lite-feature-dots button[aria-current=true]{width:24px;background:#e8f74e;border-color:#e8f74e}
+.lite-feature-pause{right:12px;bottom:8px;padding:2px 8px;border-radius:4px;font-size:12px}
+.lite-feature-carousel :is(button,a):focus-visible{outline:2px solid #e8f74e;outline-offset:3px}
+/* Night City: terminal contrast, compact beveled panels and HUD meters. */
+.cpr-sheet:not(.cpr-classic){--cpr-bg:#090e16;--cpr-panel:#101a25;--cpr-text:#dcecf0;--cpr-line:#2d4656;--cpr-red:#ff4b64;--cpr-accent:#e9f84d;background-image:linear-gradient(#263b4827 1px,transparent 1px),linear-gradient(90deg,#263b4827 1px,transparent 1px);background-size:24px 24px}
+.cpr-sheet:not(.cpr-classic) .cpr-header{position:relative;background:linear-gradient(115deg,#101a24 40%,#341525);border:1px solid #41616e;border-left:4px solid #ff405e;border-bottom:2px solid #e9f84d;padding:15px}
+.cpr-sheet:not(.cpr-classic) .cpr-header h1{font-style:italic;letter-spacing:-.06em;color:#e9f84d;text-shadow:2px 2px #a62b48;font-size:clamp(25px,5vw,48px)}
+.cpr-id-strip{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:9px;font:700 11px/1.3 monospace;color:#e3f1ef}
+.cpr-id-strip b{color:#57e2e8;text-transform:uppercase;overflow-wrap:anywhere}
+.cpr-sheet:not(.cpr-classic) .cpr-panel{border-radius:0;border-left:3px solid #f5415e;border-top:1px solid #3e6572;box-shadow:inset 0 1px #4fdfe51a}
+.cpr-sheet:not(.cpr-classic) .cpr-panel h3{color:#ff6379;letter-spacing:.08em}
+.cpr-sheet:not(.cpr-classic) .cpr-field>span,.cpr-sheet:not(.cpr-classic) .cpr-stats small{color:#98c9d2}
+.cpr-sheet:not(.cpr-classic) .cpr-stats strong{color:#57e2e8}
+.cpr-sheet:not(.cpr-classic) .cpr-stats label{border-top:2px solid #3d7683;border-radius:0}
+.cpr-sheet:not(.cpr-classic) :is(input,textarea,select){border-radius:0;border-bottom-color:#46828d}
+.cpr-sheet:not(.cpr-classic) :is(input,textarea,select):focus{outline:1px solid #58e3e6;outline-offset:1px}
+.cpr-sheet:not(.cpr-classic) .cpr-tabs button{border-radius:0;display:flex;flex-direction:column;gap:2px;align-items:flex-start;padding:6px 8px;text-align:left}
+.cpr-tabs button small{font:9px monospace;opacity:.7;display:block}
+.cpr-sheet:not(.cpr-classic) .cpr-tabs button[aria-pressed=true]{background:#422131;color:#fff;border-color:#ff4b64;box-shadow:inset 0 -2px #ff4b64}
+.cpr-sheet:not(.cpr-classic) button:not(.cpr-tabs button):not(.cpr-danger){border-radius:0}
+.cpr-meter{height:5px;background:var(--cpr-line);overflow:hidden}
+.cpr-meter i{display:block;height:100%;background:#51dce2;transition:width .15s}
+.cpr-resource:first-child .cpr-meter i{background:var(--cpr-red)}
+.cpr-resource:nth-child(3) .cpr-meter i{background:var(--cpr-accent)}
+.cpr-sheet:not(.cpr-classic) .cpr-resource{border-radius:0;border-top:2px solid #57a9af}
+.cpr-sheet:not(.cpr-classic) .cpr-resource>span{color:#a7d7d9}
+@media(max-width:760px){.lite-feature-carousel .lite-home-hero,.lite-feature-carousel .cpr-banner,.lite-feature-campaign{min-height:225px;padding:20px 39px 34px!important}.lite-feature-carousel .cpr-banner-copy{max-width:86%}.lite-feature-carousel .cpr-banner h2{font-size:clamp(25px,7vw,38px)}.lite-feature-arrow{width:27px;height:33px;border-radius:5px;font-size:23px}.lite-feature-prev{left:5px}.lite-feature-next{right:5px}.lite-feature-pause{right:5px}.cpr-gif-credit{right:35px;font-size:8px}.lite-feature-carousel .cpr-banner:before{background:linear-gradient(90deg,#0b0e15f2 0%,#0b0e15cf 43%,#0b0e153d 100%)}.lite-feature-carousel .cpr-banner p{font-size:11px}.cpr-sheet:not(.cpr-classic) .cpr-header{padding:9px}.cpr-id-strip{font-size:10px}.cpr-sheet:not(.cpr-classic) .cpr-tabs button{padding:4px 6px}.cpr-sheet:not(.cpr-classic) .cpr-panel{padding:8px}}
+@media(prefers-reduced-motion:reduce){.lite-feature-slide{animation:none}.cpr-meter i{transition:none}}

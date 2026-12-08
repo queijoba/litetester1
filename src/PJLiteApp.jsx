@@ -2309,11 +2309,10 @@ const { useState, useEffect, useRef } = React;
                                     🗂 Campanha
                                 </a>}
                             </div>
-                            {litePath==='/'&&<section className="lite-home-hero" aria-label="Destaque PJ Lite">
+                            {litePath==='/'&&<CyberpunkBanner onCreate={()=>loadTemplate(createCyberpunkSheet('pc'))}><section className="lite-home-hero" aria-label="Destaque PJ Lite">
                               <div className="lite-hero-copy"><span className="lite-eyebrow">PJ LITE · 1.3.0v ALPHA</span><h1>Sua próxima aventura<br/>começa aqui.</h1><p>Crie fichas, organize personagens e ameaças e reúna sua mesa em um só lugar.</p><div className="lite-hero-actions"><button type="button" onClick={()=>{setCreateTarget('pc');setShowSystemModal(true)}}>＋ Novo personagem</button><a href="/campanhas">Minhas campanhas</a></div></div>
                               <svg className="lite-hero-art" viewBox="0 0 460 240" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="1.2"><circle cx="320" cy="120" r="108" strokeDasharray="2 7"/><circle cx="320" cy="120" r="88"/><path d="M320 25 410 76 410 164 320 215 230 164 230 76Z M320 25 275 144 410 164 M230 76 366 76 320 215 M275 144 366 76 410 164 M230 164 275 144 320 215" strokeWidth="2.5"/><path d="M28 202 97 100 150 171 207 83 265 199M0 202H460M45 218H428" opacity=".5"/><path d="M38 56h18m-9-9v18M155 40h22m-11-11v22M426 40h14m-7-7v14M191 180h12m-6-6v12"/></g><text x="320" y="130" fill="currentColor" fontSize="27" fontFamily="Georgia" fontWeight="bold" textAnchor="middle">20</text></svg>
-                            </section>}
-                            {litePath==='/'&&<CyberpunkBanner onCreate={()=>loadTemplate(createCyberpunkSheet('pc'))}/>}
+                            </section></CyberpunkBanner>}
                             <div className="lite-home-summary" aria-label="Resumo da coleção"><a href="/fichas"><strong>{savedChars.length}</strong><span>Personagens</span></a><a href="/ameacas"><strong>{savedThreats.length}</strong><span>Ameaças e PNJs</span></a><a href="/campanhas"><strong>◆</strong><span>Campanhas</span></a></div>
                             <div className="lite-news-card mb-6 rounded border-2 border-[#922610] bg-[#fdf1dc] shadow-sm overflow-hidden">
                                 <div className={`px-4 ${newsCollapsed ? 'py-2' : 'py-3'} flex items-center justify-between gap-3`}>
