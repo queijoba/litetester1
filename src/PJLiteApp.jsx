@@ -2319,7 +2319,7 @@ const { useState, useEffect, useRef } = React;
                                 <div className={`px-4 ${newsCollapsed ? 'py-2' : 'py-3'} flex items-center justify-between gap-3`}>
                                     <div className="min-w-0">
                                         <div className="font-title font-bold text-[#922610] flex items-center gap-2">
-                                            <span>✨ 1.3.0v Alpha — Cyberpunk RED (prévia), inventários e campanhas</span>
+                                            <span>✨ 1.3.0v Alpha — Inventários, fichas e campanhas integradas · Cyberpunk RED (prévia)</span>
                                             {newsCollapsed && <span className="hidden sm:inline text-[10px] font-body font-bold uppercase tracking-widest text-[#922610]/70">minimizado</span>}
                                         </div>
                                         {!newsCollapsed && (
