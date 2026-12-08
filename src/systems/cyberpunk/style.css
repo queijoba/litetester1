@@ -68,3 +68,33 @@
 .cpr-sheet:not(.cpr-classic) .cpr-resource>span{color:#a7d7d9}
 @media(max-width:760px){.lite-feature-carousel .lite-home-hero,.lite-feature-carousel .cpr-banner,.lite-feature-campaign{min-height:225px;padding:20px 39px 34px!important}.lite-feature-carousel .cpr-banner-copy{max-width:86%}.lite-feature-carousel .cpr-banner h2{font-size:clamp(25px,7vw,38px)}.lite-feature-arrow{width:27px;height:33px;border-radius:5px;font-size:23px}.lite-feature-prev{left:5px}.lite-feature-next{right:5px}.lite-feature-pause{right:5px}.cpr-gif-credit{right:35px;font-size:8px}.lite-feature-carousel .cpr-banner:before{background:linear-gradient(90deg,#0b0e15f2 0%,#0b0e15cf 43%,#0b0e153d 100%)}.lite-feature-carousel .cpr-banner p{font-size:11px}.cpr-sheet:not(.cpr-classic) .cpr-header{padding:9px}.cpr-id-strip{font-size:10px}.cpr-sheet:not(.cpr-classic) .cpr-tabs button{padding:4px 6px}.cpr-sheet:not(.cpr-classic) .cpr-panel{padding:8px}}
 @media(prefers-reduced-motion:reduce){.lite-feature-slide{animation:none}.cpr-meter i{transition:none}}
+
+/* Prévia 03: controles em fluxo próprio; não competem com CTA ou imagem. */
+body .lite-feature-carousel .lite-feature-slide{position:relative;min-width:0}
+body .lite-feature-carousel .lite-home-hero,body .lite-feature-carousel .cpr-banner,body .lite-feature-carousel .lite-feature-campaign{min-height:230px;padding:22px 28px!important;box-sizing:border-box}
+body .lite-feature-carousel .cpr-banner-copy{max-width:min(65%,520px);min-width:0}
+body .lite-feature-carousel .cpr-banner h2{line-height:1.05;overflow-wrap:normal}
+body .lite-feature-carousel .cpr-banner h2 b{display:inline-block;margin-left:.1em}
+body .lite-feature-carousel .cpr-banner-copy button{max-width:100%;min-height:40px!important;white-space:normal;line-height:1.25;position:relative}
+body .lite-feature-carousel .lite-feature-controls{position:relative;display:grid;grid-template-columns:minmax(44px,1fr) auto minmax(44px,1fr);align-items:center;gap:4px;padding:3px 8px;background:#111821;border-top:1px solid #52616e;color:#e5e7eb;min-width:0}
+body .lite-feature-carousel .lite-feature-navigation{display:flex;align-items:center;gap:5px}
+body .lite-feature-carousel .lite-feature-source{min-width:0}
+body .lite-feature-carousel .cpr-gif-credit{position:static!important;display:inline-block;background:none!important;padding:4px 0;font-size:10px!important;white-space:nowrap}
+body .lite-feature-carousel .lite-feature-dots{position:static!important;transform:none!important;display:flex;align-items:center;gap:1px}
+body .lite-feature-carousel .lite-feature-controls button{position:static!important;transform:none!important;margin:0!important;box-sizing:border-box!important;min-height:34px!important;height:34px!important;max-height:34px!important;min-width:0!important;padding:0!important;display:grid!important;place-items:center!important;flex:none!important}
+body .lite-feature-carousel .lite-feature-controls .lite-feature-arrow,body .lite-feature-carousel .lite-feature-controls .lite-feature-pause{width:34px!important;border:1px solid #52616e!important;border-radius:5px!important;background:#212d3b!important;color:#fff!important}
+body .lite-feature-carousel .lite-feature-controls .lite-feature-arrow{font:24px/1 system-ui!important}
+body .lite-feature-carousel .lite-feature-controls .lite-feature-pause{justify-self:end;font:14px/1 system-ui!important}
+body .lite-feature-carousel .lite-feature-dots button{width:25px!important;max-width:25px!important;background:transparent!important;border:0!important;border-radius:4px!important}
+body .lite-feature-carousel .lite-feature-dots button::after{content:"";display:block;width:7px;height:7px;border-radius:5px;background:#7c8c9e}
+body .lite-feature-carousel .lite-feature-dots button[aria-current=true]::after{width:18px;background:#e9f84d}
+body .lite-feature-carousel .lite-feature-controls button:focus-visible{outline-offset:-2px}
+body .cpr-sheet .cpr-tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px}
+body .cpr-sheet .cpr-tabs button{min-width:0!important;align-items:center!important;text-align:center!important;padding:6px 2px!important;white-space:normal;font-size:12px!important;min-height:42px!important}
+.cpr-disclosure{border:1px solid var(--cpr-line);background:var(--cpr-panel);min-width:0}
+body .cpr-sheet .cpr-disclosure-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px!important;text-align:left;padding:8px 10px!important;background:var(--cpr-panel)!important;color:var(--cpr-text)!important;border:0!important;border-left:3px solid var(--cpr-red)!important}
+.cpr-disclosure-toggle span{min-width:0;overflow-wrap:anywhere}.cpr-disclosure-toggle strong,.cpr-disclosure-toggle small{display:block}.cpr-disclosure-toggle strong{font:800 14px monospace;color:var(--cpr-red)}.cpr-disclosure-toggle small{font:11px system-ui;opacity:.85;margin-top:3px}.cpr-disclosure-toggle b{font:22px/1 monospace;color:var(--cpr-red)}
+.cpr-disclosure-content{padding:6px;display:grid;gap:6px}.cpr-disclosure-content[hidden]{display:none!important}
+.cpr-inventory-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.cpr-inventory-overview>span{border:1px solid var(--cpr-line);background:var(--cpr-panel);padding:7px;min-width:0;overflow-wrap:anywhere}.cpr-inventory-overview small,.cpr-inventory-overview strong{display:block}.cpr-inventory-overview small{font:10px monospace;opacity:.8}.cpr-inventory-overview strong{font:800 16px monospace;color:var(--cpr-red)}
+@media(max-width:760px){body .lite-feature-carousel .lite-home-hero,body .lite-feature-carousel .cpr-banner,body .lite-feature-carousel .lite-feature-campaign{min-height:192px;padding:16px 14px!important}body .lite-feature-carousel .cpr-banner-copy{max-width:90%}body .lite-feature-carousel .cpr-banner h2{font-size:clamp(25px,7vw,36px);margin:8px 0 4px}body .lite-feature-carousel .cpr-banner-copy p{margin:4px 0 8px}body .lite-feature-carousel .cpr-banner-copy button{font-size:11px!important;padding:8px 13px!important}body .lite-feature-carousel .lite-feature-controls{padding:3px 6px;gap:2px}body .lite-feature-carousel .lite-feature-navigation{gap:3px}body .cpr-sheet .cpr-tabs button{font-size:11px!important}body .cpr-sheet .cpr-tabs button small{font-size:8px}}
+@media(max-width:330px){body .lite-feature-carousel .lite-feature-controls{grid-template-columns:minmax(37px,1fr) auto minmax(37px,1fr)}body .lite-feature-carousel .cpr-gif-credit{font-size:8px!important}body .lite-feature-carousel .lite-feature-dots button{width:22px!important}}
