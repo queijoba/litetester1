@@ -51,6 +51,8 @@ import { MODELOS_3DET_NPCS, MODELOS_3DET_CRIATURAS } from './systems/3det/threat
 import { generate3DetChatText } from './systems/3det/chat.js';
 import { generate3DetThreatChatText } from './systems/3det/threatChat.js';
 import DragonbaneEditor from './systems/dragonbane/components/Editor.jsx';
+import CyberpunkEditor,{CyberpunkBanner} from './systems/cyberpunk/Editor.jsx';
+import {createCyberpunkSheet,cyberpunkChat} from './systems/cyberpunk/model.js';
 import {DRAGONBANE_ABILITY_KINDS,dragonbaneAbilityList,dragonbaneMagicSchool,dragonbaneAbilityKind,syncDragonbaneInnates,dragonbaneLoad} from './systems/dragonbane/abilities.js';
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
@@ -79,7 +81,7 @@ const { useState, useEffect, useRef } = React;
         const SCHEMA_VERSION = 6;
 
         const UPDATE_LOG = [
-            { versao: '1.3.0v Alpha', descricao: 'Nova Home com navegação integrada, conta única e campanhas no mesmo site. Bibliotecas de equipamentos em seis sistemas, rework da ficha de D&D 5.5e com cinco modelos e ajustes de perícias, Dragonbane e Ordem com inventários revisados. Acesso mobile pelo navegador, guias atualizados e novas áreas Sobre, Suporte e Apoio.' },
+            { versao: '1.3.0v Alpha', descricao: 'Prévia Cyberpunk RED: ficha de Edgerunner e NPC, atributos, testes, combate, implantes, inventário e registro de Netrunning. Nova Home com navegação integrada, conta única e campanhas no mesmo site. Bibliotecas de equipamentos em seis sistemas, rework da ficha de D&D 5.5e com cinco modelos e ajustes de perícias, Dragonbane e Ordem com inventários revisados. Acesso mobile pelo navegador, guias atualizados e novas áreas Sobre, Suporte e Apoio.' },
             { versao: '1.1.9v Alpha', descricao: 'Dragonbane: ancestralidades com inatas automáticas, carga, grimório e bestiário ampliados. D&D 5.5e: 330 perfis do SRD 5.2.1 com pesquisa, categorias e ND. Fabula Ultima e Skyfall: busca e 14 exemplos originais editáveis. Temas, guias e tutoriais revisados. Fichas mecânicas de referência dos três livros, com páginas e importação particular de fichas completas.' },
             { versao: '1.1.3v Alpha', descricao: 'Escudo do Mestre com referências ampliadas por sistema, acesso aos PDFs no Drive e correção de nomes alternativos de sistema; minifichas de Campanhas corrigidas, mesmo quando campos opcionais estão vazios; cards de ameaças PNG sem cortes e modos térmicos 58/80 mm; ficha Rota Zero aberta a todos sem liberar a conquista secreta; temas sincronizados entre Home e Campanhas, guia e interface revisados; ajuste posterior: Escudo sem contadores/rolagem duplicados, ameaças de Rota Zero com editor e cards PNG, correção de exclusões persistentes na Conta Lite; revisão da sincronização bidirecional de todas as fichas, comparando versões, retomando após renovação de sessão e protegendo exclusões entre dispositivos. Novo catálogo de ameaças: mini-bestiário e NPCs do Rota Zero v0.5, fichas de referência do Manual 3DeT Victory e filtros pesquisáveis, sem ativar Tormenta20. Som das Seis: oito PDJs e doze animais do livro; Dragonbane: 63 criaturas do Bestiário com PNJs e tabelas D6, selecionáveis nos catálogos.' },
             { versao: '1.1.0v Alpha', descricao: 'Jornadas se tornou uma área independente da Home, com retorno visível, criação de campanha e orientação para iniciantes. O chat privado das campanhas ganhou uma aba própria na Conta Lite. A barra clássica de novidades foi preservada, e o Log de Atualizações continua em Sobre o Projeto. Conquistas ON/OFF permanece disponível na Conta Lite.' },
@@ -737,6 +739,7 @@ const { useState, useEffect, useRef } = React;
         });
 
         const generateChatText = (item) => {
+            if(item.system==='cyberpunkRed')return cyberpunkChat(item);
             const sys = item.system || 'dragonbane';
             const safe = (value, fallback = '-') => value !== undefined && value !== null && value !== '' ? value : fallback;
             const hasText = (value) => value !== undefined && value !== null && String(value).trim() !== '';
@@ -2310,12 +2313,13 @@ const { useState, useEffect, useRef } = React;
                               <div className="lite-hero-copy"><span className="lite-eyebrow">PJ LITE · 1.3.0v ALPHA</span><h1>Sua próxima aventura<br/>começa aqui.</h1><p>Crie fichas, organize personagens e ameaças e reúna sua mesa em um só lugar.</p><div className="lite-hero-actions"><button type="button" onClick={()=>{setCreateTarget('pc');setShowSystemModal(true)}}>＋ Novo personagem</button><a href="/campanhas">Minhas campanhas</a></div></div>
                               <svg className="lite-hero-art" viewBox="0 0 460 240" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="1.2"><circle cx="320" cy="120" r="108" strokeDasharray="2 7"/><circle cx="320" cy="120" r="88"/><path d="M320 25 410 76 410 164 320 215 230 164 230 76Z M320 25 275 144 410 164 M230 76 366 76 320 215 M275 144 366 76 410 164 M230 164 275 144 320 215" strokeWidth="2.5"/><path d="M28 202 97 100 150 171 207 83 265 199M0 202H460M45 218H428" opacity=".5"/><path d="M38 56h18m-9-9v18M155 40h22m-11-11v22M426 40h14m-7-7v14M191 180h12m-6-6v12"/></g><text x="320" y="130" fill="currentColor" fontSize="27" fontFamily="Georgia" fontWeight="bold" textAnchor="middle">20</text></svg>
                             </section>}
+                            {litePath==='/'&&<CyberpunkBanner onCreate={()=>loadTemplate(createCyberpunkSheet('pc'))}/>}
                             <div className="lite-home-summary" aria-label="Resumo da coleção"><a href="/fichas"><strong>{savedChars.length}</strong><span>Personagens</span></a><a href="/ameacas"><strong>{savedThreats.length}</strong><span>Ameaças e PNJs</span></a><a href="/campanhas"><strong>◆</strong><span>Campanhas</span></a></div>
                             <div className="lite-news-card mb-6 rounded border-2 border-[#922610] bg-[#fdf1dc] shadow-sm overflow-hidden">
                                 <div className={`px-4 ${newsCollapsed ? 'py-2' : 'py-3'} flex items-center justify-between gap-3`}>
                                     <div className="min-w-0">
                                         <div className="font-title font-bold text-[#922610] flex items-center gap-2">
-                                            <span>✨ 1.3.0v Alpha — Inventários, fichas e campanhas integradas</span>
+                                            <span>✨ 1.3.0v Alpha — Cyberpunk RED (prévia), inventários e campanhas</span>
                                             {newsCollapsed && <span className="hidden sm:inline text-[10px] font-body font-bold uppercase tracking-widest text-[#922610]/70">minimizado</span>}
                                         </div>
                                         {!newsCollapsed && (
@@ -2349,7 +2353,7 @@ const { useState, useEffect, useRef } = React;
                                 {showFilters && (
                                     <div style={getWindowStyle()} className="mt-2 max-w-2xl bg-white border border-gray-200 rounded-lg shadow-sm p-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
                                         <select value={systemFilter} onChange={e=>setSystemFilter(e.target.value)} className="border rounded px-2 py-2 text-xs bg-white">
-                                            <option value="all">Todos os sistemas</option><option value="dragonbane">Dragonbane</option><option value="dnd5e">D&D 5.5e</option><option value="ordemParanormal">Ordem Paranormal</option><option value="skyfall">Skyfall</option><option value="fabula">Fabula Ultima</option><option value="somdas6">O Som das Seis</option><option value="3det">3DeT Victory</option><option value="rotaZero">Rota Zero</option>
+                                            <option value="all">Todos os sistemas</option><option value="cyberpunkRed">Cyberpunk RED</option><option value="dragonbane">Dragonbane</option><option value="dnd5e">D&D 5.5e</option><option value="ordemParanormal">Ordem Paranormal</option><option value="skyfall">Skyfall</option><option value="fabula">Fabula Ultima</option><option value="somdas6">O Som das Seis</option><option value="3det">3DeT Victory</option><option value="rotaZero">Rota Zero</option>
                                         </select>
                                         <select value={sortMode} onChange={e=>setSortMode(e.target.value)} className="border rounded px-2 py-2 text-xs bg-white">
                                             <option value="recent">Mais recentes</option><option value="name">Nome A–Z</option><option value="system">Por sistema</option>
@@ -2392,10 +2396,11 @@ const { useState, useEffect, useRef } = React;
                                         const isSom6 = char.system === 'somdas6';
                                         const is3Det = char.system === '3det';
                                         const isRotaZero = char.system === 'rotaZero';
+                                        const isCyberpunk=char.system==='cyberpunkRed';
                                         return (
-                                        <div key={char.id} style={getWindowStyle()} className={`pj-card-compact ${isRotaZero?'rz-dashboard-card ':''}bg-white rounded-md shadow-lg border-2 ${isDnd ? 'border-[#922610]' : isFabula ? 'border-teal-700' : isSom6 ? 'border-red-900' : is3Det ? 'border-amber-500' : isRotaZero ? 'border-[#506055]' : 'border-dragon-dark'} overflow-hidden flex ${dashboardView==='list'?'flex-row items-stretch':'flex-col'} relative`}>
+                                        <div key={char.id} style={getWindowStyle()} className={`pj-card-compact ${isCyberpunk?'cpr-collection-card ':''}${isRotaZero?'rz-dashboard-card ':''}bg-white rounded-md shadow-lg border-2 ${isDnd ? 'border-[#922610]' : isFabula ? 'border-teal-700' : isSom6 ? 'border-red-900' : is3Det ? 'border-amber-500' : isRotaZero ? 'border-[#506055]' : 'border-dragon-dark'} overflow-hidden flex ${dashboardView==='list'?'flex-row items-stretch':'flex-col'} relative`}>
                                             <div className={`absolute top-0 right-0 text-white text-[9px] font-bold uppercase px-2 py-0.5 rounded-bl shadow-sm z-10 ${isDnd ? 'bg-[#922610]' : isFabula ? 'bg-teal-700' : isSom6 ? 'bg-red-900' : is3Det ? 'bg-zinc-950' : isRotaZero ? 'bg-[#18201c]' : 'bg-dragon-dark'}`}>
-                                                {isDnd ? 'D&D 5.5e' : isFabula ? 'Fabula Ultima' : isSom6 ? 'O Som das Seis' : is3Det ? '3DeT Victory' : isRotaZero ? 'ROTA ZERO' : 'Dragonbane'}
+                                                {isCyberpunk?'Cyberpunk RED':isDnd ? 'D&D 5.5e' : isFabula ? 'Fabula Ultima' : isSom6 ? 'O Som das Seis' : is3Det ? '3DeT Victory' : isRotaZero ? 'ROTA ZERO' : 'Dragonbane'}
                                             </div>
                                             <div className={`${dashboardView==='list'?'flex flex-1 min-w-0 h-24 border-r':'flex h-28 border-b'} ${isRotaZero?'rz-card-main ':''}border-gray-300 cursor-pointer hover:bg-gray-50 transition-colors`} onClick={() => loadCharacter(char.id)}>
                                                 <div className={`w-28 shrink-0 bg-gray-200 border-r border-gray-300 ${isRotaZero?'rz-card-media':''}`}>
@@ -2408,9 +2413,9 @@ const { useState, useEffect, useRef } = React;
                                                 <div className="p-3 flex-1 overflow-hidden flex flex-col justify-center">
                                                     <h3 className={`font-title font-bold text-lg truncate ${isRotaZero?'rz-card-id ':''}${isDnd ? 'text-[#922610]' : isFabula ? 'text-teal-800' : isSom6 ? 'text-red-900' : is3Det ? 'text-amber-700' : isRotaZero ? 'text-[#35483b]' : 'text-red-900'}`}>{char.bio?.nome || 'Sem Nome'}</h3>
                                                     <p className="text-xs text-gray-600 font-bold uppercase mt-1 truncate">
-                                                        {isDnd ? `${char.bio?.linhagem || '?'} • ${char.bio?.classe || '?'}` : isFabula ? `${char.bio?.identidade || 'Sem identidade'} • ${char.bio?.tema || 'Sem tema'}` : isSom6 ? `${char.bio?.apelido || 'Sem apelido'} • ${char.tormento?.tipo || 'Sem tormento'}` : is3Det ? `${char.bio?.arquetipo || 'Sem arquétipo'}${char.bio?.kit ? ` • ${char.bio.kit}` : char.bio?.conceito ? ` • ${char.bio.conceito}` : ''}` : isRotaZero ? `${char.bio?.kit || 'Funcionário'} • ${char.bio?.conceito || 'Sem conceito'}` : `${char.bio?.ancestralidade || '?'} • ${char.bio?.profissao || '?'}`}
+                                                        {isCyberpunk?`${char.bio?.profissao||'Edgerunner'} • ${char.cpr?.rank??4}º grau`:isDnd ? `${char.bio?.linhagem || '?'} • ${char.bio?.classe || '?'}` : isFabula ? `${char.bio?.identidade || 'Sem identidade'} • ${char.bio?.tema || 'Sem tema'}` : isSom6 ? `${char.bio?.apelido || 'Sem apelido'} • ${char.tormento?.tipo || 'Sem tormento'}` : is3Det ? `${char.bio?.arquetipo || 'Sem arquétipo'}${char.bio?.kit ? ` • ${char.bio.kit}` : char.bio?.conceito ? ` • ${char.bio.conceito}` : ''}` : isRotaZero ? `${char.bio?.kit || 'Funcionário'} • ${char.bio?.conceito || 'Sem conceito'}` : `${char.bio?.ancestralidade || '?'} • ${char.bio?.profissao || '?'}`}
                                                     </p>
-                                                    <p className={`text-[10px] text-gray-500 mt-2 truncate italic ${isRotaZero?'rz-card-stat':''}`}>{is3Det ? `Pontos ${char.pontos ?? 0} • XP ${char.xp ?? 0}` : isRotaZero ? `P${char.atributos?.pulso ?? 1} • T${char.atributos?.tecnica ?? 1} • F${char.atributos?.firmeza ?? 1}${char.veiculoAtivo?' • VEÍCULO ON':''}` : `Nível ${isFabula ? (char.nivel || 5) : isSom6 ? (char.nivel || 1) : (char.bio?.nivel || 1)}`}</p>
+                                                    <p className={`text-[10px] text-gray-500 mt-2 truncate italic ${isRotaZero?'rz-card-stat':''}`}>{isCyberpunk?`PV ${char.cpr?.hp??35} • €$ ${char.cpr?.money??0}`:is3Det ? `Pontos ${char.pontos ?? 0} • XP ${char.xp ?? 0}` : isRotaZero ? `P${char.atributos?.pulso ?? 1} • T${char.atributos?.tecnica ?? 1} • F${char.atributos?.firmeza ?? 1}${char.veiculoAtivo?' • VEÍCULO ON':''}` : `Nível ${isFabula ? (char.nivel || 5) : isSom6 ? (char.nivel || 1) : (char.bio?.nivel || 1)}`}</p>
                                                     {char.meta?.campanha && <p className="text-[10px] text-indigo-600 mt-1 truncate font-bold">📁 {char.meta.campanha}</p>}
                                                     {char.meta?.updatedAt && <p className="text-[9px] text-gray-400 mt-1">Editado: {new Date(char.meta.updatedAt).toLocaleString('pt-BR')}</p>}
                                                 </div>
@@ -2463,13 +2468,13 @@ const { useState, useEffect, useRef } = React;
                                         return (
                                         <div key={threat.id} style={getWindowStyle()} className={`pj-card-compact bg-white rounded-md shadow-lg border-2 ${sys === 'dnd5e' ? 'border-[#922610]' : sys === 'fabula' ? 'border-teal-700' : sys === 'somdas6' ? 'border-red-900' : sys === '3det' ? 'border-amber-500' : 'border-gray-500'} overflow-hidden flex ${dashboardView==='list'?'flex-row items-stretch':'flex-col'} relative`}>
                                             <div className={`absolute top-0 right-0 text-white text-[9px] font-bold uppercase px-2 py-0.5 rounded-bl shadow-sm z-10 ${sys === 'dnd5e' ? 'bg-[#922610]' : sys === 'fabula' ? 'bg-teal-700' : sys === 'somdas6' ? 'bg-red-900' : sys === '3det' ? 'bg-zinc-950' : threat.type === 'pnj' ? 'bg-blue-800' : 'bg-red-900'}`}>
-                                                {sys === 'dnd5e' ? 'D&D 5.5e (Stat Block)' : sys === 'fabula' ? 'Fabula Ultima' : sys === 'somdas6' ? 'O Som das Seis • PDJ' : sys === '3det' ? '3DeT Victory • Ameaça' : threat.type === 'pnj' ? 'PNJ (DB)' : 'Monstro (DB)'}
+                                                {sys==='cyberpunkRed'?'Cyberpunk RED • NPC':sys === 'dnd5e' ? 'D&D 5.5e (Stat Block)' : sys === 'fabula' ? 'Fabula Ultima' : sys === 'somdas6' ? 'O Som das Seis • PDJ' : sys === '3det' ? '3DeT Victory • Ameaça' : threat.type === 'pnj' ? 'PNJ (DB)' : 'Monstro (DB)'}
                                             </div>
                                             <div className={`${dashboardView==='list'?'flex flex-1 min-w-0 h-24 border-r':'flex h-24 border-b'} border-gray-300 cursor-pointer hover:bg-gray-50 transition-colors`} onClick={() => loadThreat(threat.id)}>
                                                 <div className="p-3 flex-1 overflow-hidden flex flex-col justify-center">
                                                     <h3 className={`font-title font-bold text-lg truncate ${sys === 'dnd5e' ? 'text-[#7a200d]' : sys === 'fabula' ? 'text-teal-800' : sys === 'somdas6' ? 'text-red-900' : sys === '3det' ? 'text-amber-800' : 'text-gray-900'}`}>{threat.nome || 'Sem Nome'}</h3>
                                                     <p className="text-xs text-gray-600 font-bold uppercase mt-1 truncate">
-                                                        {sys === 'dnd5e' ? `${threat.tamanho} ${threat.tipo}` : sys === 'fabula' ? `Nível ${threat.nivel || 5} • ${threat.patente || 'Soldado'} • ${threat.especie || '?'}` : sys === 'somdas6' ? `NP ${threat.np || 1} • ${threat.tipoPdj || 'Comum'} • ${threat.status?.acoes || 1} ação(ões)` : sys === '3det' ? `${threat.categoria || 'Criatura'} • ${threat.papel || 'Comum'} • ${threat.pontos || 0} pts` : threat.type === 'pnj' ? `${threat.ancestralidade || '?'} • ${threat.profissao || '?'}` : `Ferocidade ${threat.ferocidade} • ${threat.tamanho}`}
+                                                        {sys==='cyberpunkRed'?`${threat.bio?.profissao||'NPC'} • PV ${threat.cpr?.hp??35}`:sys === 'dnd5e' ? `${threat.tamanho} ${threat.tipo}` : sys === 'fabula' ? `Nível ${threat.nivel || 5} • ${threat.patente || 'Soldado'} • ${threat.especie || '?'}` : sys === 'somdas6' ? `NP ${threat.np || 1} • ${threat.tipoPdj || 'Comum'} • ${threat.status?.acoes || 1} ação(ões)` : sys === '3det' ? `${threat.categoria || 'Criatura'} • ${threat.papel || 'Comum'} • ${threat.pontos || 0} pts` : threat.type === 'pnj' ? `${threat.ancestralidade || '?'} • ${threat.profissao || '?'}` : `Ferocidade ${threat.ferocidade} • ${threat.tamanho}`}
                                                     </p>
                                                     {threat.meta?.campanha && <p className="text-[10px] text-indigo-600 mt-1 truncate font-bold">📁 {threat.meta.campanha}</p>}
                                                     {threat.meta?.updatedAt && <p className="text-[9px] text-gray-400 mt-1">Editado: {new Date(threat.meta.updatedAt).toLocaleString('pt-BR')}</p>}
@@ -2544,6 +2549,7 @@ const { useState, useEffect, useRef } = React;
                                         <button onClick={() => { setShowSystemModal(false); setCreateTarget(null); }} className="text-gray-400 hover:text-white text-2xl font-bold px-2 leading-none">&times;</button>
                                     </div>
                                     <div className="p-4 bg-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto min-h-0">
+                                        <button type="button" className="cpr-picker" onClick={()=>{setShowSystemModal(false);loadTemplate(createCyberpunkSheet(createTarget==='pc'?'pc':'pnj'))}}><b>RED</b><span><strong>Cyberpunk RED</strong><small>{createTarget==='pc'?'Edgerunner • ficha inicial editável':'NPC • ficha inicial editável'} · Prévia</small></span></button>
                                         <div onClick={() => { 
                                             setShowSystemModal(false); 
                                             if (createTarget === 'pc') { setShowDbModelModal(true); }
@@ -3392,7 +3398,8 @@ const { useState, useEffect, useRef } = React;
             const isSom6 = data.system === 'somdas6';
             const is3Det = data.system === '3det';
             const isRotaZero = data.system === 'rotaZero';
-            const topBarColor = isDnd ? 'bg-[#922610]' : isFabula ? 'bg-teal-800' : isSom6 ? 'bg-red-950' : is3Det ? 'bg-zinc-950' : isRotaZero ? 'bg-[#111615]' : (data.type === 'pnj' ? 'bg-blue-900' : data.type === 'ameaca' ? 'bg-red-900' : 'bg-dragon-dark');
+            const isCyberpunk=data.system==='cyberpunkRed';
+            const topBarColor = isCyberpunk?'bg-[#14141c]':isDnd ? 'bg-[#922610]' : isFabula ? 'bg-teal-800' : isSom6 ? 'bg-red-950' : is3Det ? 'bg-zinc-950' : isRotaZero ? 'bg-[#111615]' : (data.type === 'pnj' ? 'bg-blue-900' : data.type === 'ameaca' ? 'bg-red-900' : 'bg-dragon-dark');
             // Escopo de compatibilidade dos editores modularizados.
             // Será reduzido conforme modelos e lógica forem migrados para cada sistema.
             const systemEditorScope = {
@@ -3661,7 +3668,7 @@ const { useState, useEffect, useRef } = React;
                                 <SVGIcons.ArrowLeft /> <span className="hidden sm:inline">Voltar</span>
                             </button>
                             <span className="font-title font-bold text-lg md:text-xl tracking-wider uppercase">
-                                {isDnd ? (data.type === 'pc' ? 'D&D 5.5e / 2024 - Personagem' : 'D&D 5.5e / 2024 - Bestiário') : isFabula ? (data.type === 'pc' ? 'FABULA ULTIMA • PERSONAGEM • INTEGRADO' : 'FABULA ULTIMA • AMEAÇA / PNJ • INTEGRADO') : isSom6 ? (data.type === 'pc' ? 'O SOM DAS SEIS • PERSONAGEM • INTEGRADO' : 'O SOM DAS SEIS • PDJ • INTEGRADO') : is3Det ? '3DeT VICTORY • PERSONAGEM • PRÉVIA' : isRotaZero ? (data.type==='pc'?'ROTA ZERO • FUNCIONÁRIO':'ROTA ZERO • AMEAÇA / NPC') : data.system==='skyfall' ? (data.type==='pc'?'SKYFALL RPG • PERSONAGEM':'SKYFALL RPG • AMEAÇA') : ['ordem','ordemParanormal'].includes(data.system) ? (data.type==='pc'?'ORDEM PARANORMAL • AGENTE':'ORDEM PARANORMAL • AMEAÇA') : (data.type === 'pc' ? 'DRAGONBANE' : data.type === 'pnj' ? 'PNJ (DB)' : 'AMEAÇA (DB)')}
+                                {isCyberpunk?'CYBERPUNK RED • '+(data.type==='pc'?'EDGERUNNER':'NPC'):isDnd ? (data.type === 'pc' ? 'D&D 5.5e / 2024 - Personagem' : 'D&D 5.5e / 2024 - Bestiário') : isFabula ? (data.type === 'pc' ? 'FABULA ULTIMA • PERSONAGEM • INTEGRADO' : 'FABULA ULTIMA • AMEAÇA / PNJ • INTEGRADO') : isSom6 ? (data.type === 'pc' ? 'O SOM DAS SEIS • PERSONAGEM • INTEGRADO' : 'O SOM DAS SEIS • PDJ • INTEGRADO') : is3Det ? '3DeT VICTORY • PERSONAGEM • PRÉVIA' : isRotaZero ? (data.type==='pc'?'ROTA ZERO • FUNCIONÁRIO':'ROTA ZERO • AMEAÇA / NPC') : data.system==='skyfall' ? (data.type==='pc'?'SKYFALL RPG • PERSONAGEM':'SKYFALL RPG • AMEAÇA') : ['ordem','ordemParanormal'].includes(data.system) ? (data.type==='pc'?'ORDEM PARANORMAL • AGENTE':'ORDEM PARANORMAL • AMEAÇA') : (data.type === 'pc' ? 'DRAGONBANE' : data.type === 'pnj' ? 'PNJ (DB)' : 'AMEAÇA (DB)')}
                             </span>
                         </div>
                         <div className="lite-editor-actions flex flex-wrap gap-2 w-full sm:w-auto justify-end items-center">
@@ -3679,7 +3686,7 @@ const { useState, useEffect, useRef } = React;
                                 aria-label={'Biblioteca '+(data.system==='3det'?'3DeT Victory':'O Som das Seis')}>📚</button>}
                             {data.system === 'fabula' && data.type === 'pc' && <button type="button" onClick={()=>setFabulaLibraryOpen(true)}
                                 className="pjlite-toolbar-library" aria-label="Biblioteca de Fábula Última" title="Biblioteca: classes, poderes e feitiços">📚</button>}
-                            {data.type !== 'pc' && <button type="button" onClick={()=>setThreatCardOpen(true)}
+                            {data.type !== 'pc' && !isCyberpunk && <button type="button" onClick={()=>setThreatCardOpen(true)}
                                 className="pjlite-toolbar-library" aria-label="Visualizar card da ameaça" title="Visualizar e baixar PNG do card da ameaça">🃏</button>}
                             {data.system === 'skyfall' && data.type === 'pc' && <button type="button" onClick={()=>setSkyfallLibraryOpen(true)}
                                 className="pjlite-toolbar-library" title="Biblioteca Skyfall: legados, classes, trilhas e magias"
@@ -3722,7 +3729,7 @@ const { useState, useEffect, useRef } = React;
                     {data.system === 'fabula' && data.type === 'pc' && <FabulaLibraryModal
                         open={fabulaLibraryOpen} data={data}
                         onChoose={addFromFabulaLibrary} onClose={()=>setFabulaLibraryOpen(false)}/>}
-                    {data.type !== 'pc' && <ThreatCardModal
+                    {data.type !== 'pc' && !isCyberpunk && <ThreatCardModal
                         open={threatCardOpen} data={data} onClose={()=>setThreatCardOpen(false)}/>}
                     {data.system === 'skyfall' && data.type === 'pc' && <SkyfallLibraryModal
                         open={skyfallLibraryOpen} bio={data.bio||{}}
@@ -3759,6 +3766,7 @@ const { useState, useEffect, useRef } = React;
                         )}
 
 
+                    {isCyberpunk?<CyberpunkEditor key={data.id} data={data} setData={setData} showToast={showToast}/>:<>
                     {/* Editor Fabula Ultima — compatibilidade consolidada */}
                     <FabulaCharacterEditor scope={systemEditorScope} />
 
@@ -3797,6 +3805,7 @@ const { useState, useEffect, useRef } = React;
                     <ThreatCardWorkspace data={data} enabled={data.system==='dragonbane' && data.type!=='pc'} onOpen={()=>setThreatCardOpen(true)}>
                         <DragonbaneEditor scope={systemEditorScope} />
                     </ThreatCardWorkspace>
+                    </>}
                 </div>
             );
         }

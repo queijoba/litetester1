@@ -37,7 +37,7 @@ const THREAT_STORAGE_KEY = 'dragonbane_saved_threats';
 const ROTA_ZERO_DRIVE_URL='https://drive.google.com/drive/folders/1MVLTsPPATBGd910JWD5j1zYd3A779ytu?usp=drive_link';
 
 const sheetName = item => String(item?.bio?.nome || item?.nome || item?.name || 'Ficha sem nome').trim() || 'Ficha sem nome';
-const systemName = item => String(item?.system || 'RPG').replace('dnd5e', 'D&D 5.5e').replace('fabulaUltima', 'Fabula Ultima').replace('3det', '3DeT Victory');
+const systemName = item => String(item?.system || 'RPG').replace('dnd5e', 'D&D 5.5e').replace('fabulaUltima', 'Fabula Ultima').replace('3det', '3DeT Victory').replace('cyberpunkRed','Cyberpunk RED');
 
 const groupMemberTags = member => Array.isArray(member?.achievementTags) ? member.achievementTags : [];
 const visibleAchievement = tag => String(tag?.category||'').toUpperCase()==='EVENTO'||/rz-88|rota.zero/i.test(String(tag?.id||tag?.achievement_id||'')+' '+String(tag?.label||'')) ? 'Conquista' : String(tag?.label||'Conquista');
