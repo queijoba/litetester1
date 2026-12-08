@@ -3399,7 +3399,7 @@ const { useState, useEffect, useRef } = React;
             const is3Det = data.system === '3det';
             const isRotaZero = data.system === 'rotaZero';
             const isCyberpunk=data.system==='cyberpunkRed';
-            const topBarColor = isCyberpunk?'bg-[#14141c]':isDnd ? 'bg-[#922610]' : isFabula ? 'bg-teal-800' : isSom6 ? 'bg-red-950' : is3Det ? 'bg-zinc-950' : isRotaZero ? 'bg-[#111615]' : (data.type === 'pnj' ? 'bg-blue-900' : data.type === 'ameaca' ? 'bg-red-900' : 'bg-dragon-dark');
+            const topBarColor = isDnd ? 'bg-[#922610]' : isFabula ? 'bg-teal-800' : isSom6 ? 'bg-red-950' : is3Det ? 'bg-zinc-950' : isRotaZero ? 'bg-[#111615]' : (data.type === 'pnj' ? 'bg-blue-900' : data.type === 'ameaca' ? 'bg-red-900' : 'bg-dragon-dark');
             // Escopo de compatibilidade dos editores modularizados.
             // Será reduzido conforme modelos e lógica forem migrados para cada sistema.
             const systemEditorScope = {
@@ -3766,7 +3766,6 @@ const { useState, useEffect, useRef } = React;
                         )}
 
 
-                    {isCyberpunk?<CyberpunkEditor key={data.id} data={data} setData={setData} showToast={showToast}/>:<>
                     {/* Editor Fabula Ultima — compatibilidade consolidada */}
                     <FabulaCharacterEditor scope={systemEditorScope} />
 
@@ -3805,7 +3804,6 @@ const { useState, useEffect, useRef } = React;
                     <ThreatCardWorkspace data={data} enabled={data.system==='dragonbane' && data.type!=='pc'} onOpen={()=>setThreatCardOpen(true)}>
                         <DragonbaneEditor scope={systemEditorScope} />
                     </ThreatCardWorkspace>
-                    </>}
                 </div>
             );
         }
