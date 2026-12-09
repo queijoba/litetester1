@@ -1,0 +1,18 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+const path='src/PJLiteApp.jsx';let app=readFileSync(path,'utf8');
+if(!app.includes('NEW_RPG_FINAL_PATCH')){
+const rep=(a,b)=>{if(!app.includes(a))throw Error('New RPG anchor: '+a);app=app.replace(a,b)};
+rep("import CyberpunkEditor,{CyberpunkBanner} from './systems/cyberpunk/Editor.jsx';","import CyberpunkEditor,{CyberpunkBanner} from './systems/cyberpunk/Editor.jsx';\nimport NewRpgEditor from './systems/newRpg/Editor.jsx';\nimport {names as NEW_SYSTEMS,createNewSheet,newSheetChat} from './systems/newRpg/model.js';");
+rep("if(item.system==='cyberpunkRed')return cyberpunkChat(item);","if(NEW_SYSTEMS[item.system])return newSheetChat(item);\n            if(item.system==='cyberpunkRed')return cyberpunkChat(item);");
+rep("const isCyberpunk=data.system==='cyberpunkRed';","const isCyberpunk=data.system==='cyberpunkRed';\n            const isNewRpg=!!NEW_SYSTEMS[data.system];");
+rep("const topBarColor = isCyberpunk?","const topBarColor = isNewRpg?(data.system==='morkBorg'?'bg-black':'bg-[#422421]'):isCyberpunk?");
+rep("{isCyberpunk?'CYBERPUNK RED","{isNewRpg?NEW_SYSTEMS[data.system]:isCyberpunk?'CYBERPUNK RED");
+rep("{isCyberpunk?<CyberpunkEditor","{/* NEW_RPG_FINAL_PATCH */}\n                    {isNewRpg?<NewRpgEditor key={data.id} data={data} setData={setData} showToast={showToast}/>:isCyberpunk?<CyberpunkEditor");
+app=app.replaceAll("data.type !== 'pc' && !isCyberpunk &&","data.type !== 'pc' && !isCyberpunk && !isNewRpg &&");
+rep('<option value="cyberpunkRed">Cyberpunk RED</option>','<option value="cyberpunkRed">Cyberpunk RED</option><option value="morkBorg">MÖRK BORG</option><option value="pathfinder2e">Pathfinder 2e</option>');
+rep("const isCyberpunk=char.system==='cyberpunkRed';","const isCyberpunk=char.system==='cyberpunkRed';\n                                        const newRpgName=NEW_SYSTEMS[char.system];");
+rep("{isCyberpunk?'Cyberpunk RED':","{newRpgName?newRpgName:isCyberpunk?'Cyberpunk RED':");
+rep("{sys==='cyberpunkRed'?'Cyberpunk RED • NPC':","{NEW_SYSTEMS[sys]?NEW_SYSTEMS[sys]+' • NPC':sys==='cyberpunkRed'?'Cyberpunk RED • NPC':");
+rep('<button type="button" className="cpr-picker"','{Object.entries(NEW_SYSTEMS).map(([key,name])=><button key={key} type="button" className={"nr-picker "+(key==="morkBorg"?"mork":"")} onClick={()=>{setShowSystemModal(false);loadTemplate(createNewSheet(key,createTarget==="pc"?"pc":"pnj"))}}><b>{key==="morkBorg"?"MB":"PF2"}</b><span><strong>{name}</strong><small>{createTarget==="pc"?"Personagem":"NPC / ameaça"} · Prévia</small></span></button>)}\n                                        <button type="button" className="cpr-picker"');
+writeFileSync(path,app,'utf8');
+}
