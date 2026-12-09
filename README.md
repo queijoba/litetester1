@@ -1,6 +1,12 @@
 # LiteTester1 — PJ Lite React Preview
 
-**Versão atual da prévia:** 1.1.9v Alpha
+**Versão atual:** 1.3.4v Alpha
+
+### Cyberpunk RED — Night City Update
+
+Cyberpunk RED chega ao PJLite: ficha em quatro abas, estilos RED Clássico e Night City, Ripperdoc com scanner corporal interativo de 12 regiões, 88 referências de equipamentos, armas, implantes e programas NET, 10 PNJs do manual básico, compra e instalação separadas, Humanidade e PDFs editáveis em A4 paisagem. Banner animado com GIF da Capri e carrossel a cada cinco segundos; guias, histórico e interface mobile revisados. Conta Lite mantém a sincronização bidirecional sem exclusões automáticas. MÖRK BORG, Pathfinder 2e e 3D&T Alpha permanecem experimentais, sem expansão nesta versão.
+
+Guias disponíveis no menu de ajuda. Modelos PDF editáveis em `public/pdfs/`. Consulte o manual para regras especiais e registros incompletos.
 
 Ambiente isolado para evoluir e validar o PJ Lite antes de qualquer migração do `pjlite.vercel.app` definitivo.
 
