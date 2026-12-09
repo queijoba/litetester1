@@ -11,7 +11,7 @@ import {
 import './jornadas.css';
 import {CampaignLibrary,CampaignMindmap,CampaignRecords,CampaignNotes,CampaignShield,CampaignSectionBoundary} from './CampaignWorkspace.jsx';
 
-const systemLabel={dragonbane:'Dragonbane',dnd5e:'D&D 5.5e',fabula:'Fábula Última',ordemParanormal:'Ordem Paranormal',skyfall:'Skyfall',somdas6:'O Som das Seis','3det':'3D&T Victory',rotaZero:'Rota Zero'};
+const systemLabel={cyberpunkRed:'Cyberpunk RED',dragonbane:'Dragonbane',dnd5e:'D&D 5.5e',fabula:'Fábula Última',ordemParanormal:'Ordem Paranormal',skyfall:'Skyfall',somdas6:'O Som das Seis','3det':'3D&T Victory',rotaZero:'Rota Zero'};
 const cleanBoard=v=>({round:1,initiative:[],encounter:'',...(v&&typeof v==='object'&&!Array.isArray(v)?v:{})});
 const validHttp=value=>{try{return new URL(value).protocol==='https:'}catch{return false}};
 const sheetName=s=>s?.name||s?.payload?.bio?.nome||s?.payload?.nome||'Ficha sem nome';
@@ -21,7 +21,7 @@ const mergeChatMessages=(previous,incoming,campaignId)=>{
  for(const item of [...previous,...incoming])if(item?.campaign_id===campaignId)byId.set(item.id,item);
  return [...byId.values()].sort((a,b)=>a.created_at.localeCompare(b.created_at)||a.id.localeCompare(b.id));
 };
-const levels={fabula:'Crise = metade do PV máximo; pontos de Fabula/Ultima dependem da criatura.',dragonbane:'Ferocidade indica quantas ações do monstro ocorrem por rodada. Na tabela de ataques, role 1d6.',dnd5e:'A iniciativa determina a ordem dos turnos; cada rodada reúne os turnos de todos os participantes.',ordemParanormal:'Compare Defesa e os testes de ataque; acompanhe PV e condições.',skyfall:'Acompanhe os recursos do personagem e efeitos narrativos da Sombra.',somdas6:'Acompanhe a iniciativa, a munição e as ações do turno.','3det':'Calcule FA e FD de acordo com o sistema; acompanhe PV, PM e PA.'};
+const levels={cyberpunkRed:'Iniciativa: REF + 1d10. Acompanhe PV, SP, ferimentos, munição e Humanidade; consulte o manual para efeitos especiais.',fabula:'Crise = metade do PV máximo; pontos de Fabula/Ultima dependem da criatura.',dragonbane:'Ferocidade indica quantas ações do monstro ocorrem por rodada. Na tabela de ataques, role 1d6.',dnd5e:'A iniciativa determina a ordem dos turnos; cada rodada reúne os turnos de todos os participantes.',ordemParanormal:'Compare Defesa e os testes de ataque; acompanhe PV e condições.',skyfall:'Acompanhe os recursos do personagem e efeitos narrativos da Sombra.',somdas6:'Acompanhe a iniciativa, a munição e as ações do turno.','3det':'Calcule FA e FD de acordo com o sistema; acompanhe PV, PM e PA.'};
 export default function JornadasPanel({account,groups,showToast,onCreateThreat,onRequestGroups,onRefreshGroups}){
  const [journeys,setJourneys]=React.useState([]),[active,setActive]=React.useState(''),[tab,setTab]=React.useState('fichas');
  const [campaignName,setCampaignName]=React.useState(''),[groupId,setGroupId]=React.useState(''),[system,setSystem]=React.useState('dragonbane'),[busy,setBusy]=React.useState(false);

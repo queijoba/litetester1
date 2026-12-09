@@ -3095,7 +3095,7 @@ const { useState, useEffect, useRef } = React;
                                         {guideTab === 'ameacas_db' && (
                                             <div className="space-y-5">
                                                 <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-xs space-y-2">
-                                                    <h3 className="font-bold text-amber-950">🖨 Cards de ameaças em PNG • 1.3.0v Alpha</h3>
+                                                    <h3 className="font-bold text-amber-950">🖨 Cards de ameaças em PNG • {UPDATE_LOG[0].versao}</h3>
                                                     <p>Abra uma ameaça, clique em <strong>Ampliar card</strong>, escolha <strong>Card normal</strong>, <strong>Térmica 80 mm (576 px)</strong> ou <strong>Térmica 58 mm (384 px)</strong> e clique em <strong>Baixar PNG</strong>. A imagem é capturada fora da janela de prévia para não cortar nomes, estatísticas ou ataques.</p>
                                                     <p>Para impressoras térmicas, o PNG tem fundo branco, letras escuras e formato vertical contínuo. Imprima com largura real correspondente ao rolo, sem margens adicionais; o driver da impressora pode variar. Se a criatura tiver texto demais, divida a ficha para conservar a legibilidade.</p>
                                                 </div>
