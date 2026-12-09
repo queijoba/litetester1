@@ -3,3 +3,5 @@ import assert from 'node:assert/strict';import {readFileSync as read} from 'node
 assert(!app.includes("['/apoio','Apoio']"));assert(app.includes("['/sobre','Sobre']"));assert(about.includes('Sobre, suporte e colaboração'));console.log('Menu Sobre unificado; rotas antigas preservadas');
 
 assert(!about.includes('Provedor de materiais autorizados')&&!about.includes('contribuindo com materiais autorizados'));console.log('Opção de provedor removida; suporte e doação preservados');
+
+const log=app.match(/const UPDATE_LOG = \[([\s\S]*?)\n        \];/);assert(log,'Histórico presente');const versions=[...log[1].matchAll(/versao:\s*'(\d+)\.(\d+)\.(\d+)/g)].map(m=>m.slice(1).map(Number));assert.deepEqual(versions[0],[1,3,0]);assert(versions.length>=6);for(let i=1;i<versions.length;i++){const a=versions[i-1],b=versions[i];assert((a[0]-b[0]||a[1]-b[1]||a[2]-b[2])>=0,'Log fora de ordem');}assert(app.includes('{UPDATE_LOG[0].versao}:</strong> {UPDATE_LOG[0].descricao}'));assert(log[1].includes('Cyberpunk RED')&&log[1].includes('quatro abas'));console.log('Sobre e novidades usam a mesma versão e descrição; histórico antigo preservado.');
