@@ -1,7 +1,29 @@
 // Selected reference records; original summaries, not reproductions of the book.
 const gear=(id,name,category,cost,notes,page=351,extra={})=>({id,name,category,cost,notes,page,dest:'gear',...extra});
 const ware=(id,name,category,cost,loss,dice,notes,page,extra={})=>({id,name,category,cost,loss,dice,notes,page,dest:'cyberware',...extra});
+const weapon=(id,name,cost,damage,capacity,rof,notes,page=341)=>({id,name,category:'Armas',cost,damage,capacity,rof,notes,page,dest:'weapons'});
+const program=(id,name,cost,type,atk,def,rez,notes,page=369)=>({id,name,category:'Programas NET',cost,type,atk,def,rez,notes,page,dest:'programs'});
 export const catalog=[
+ weapon('medium-pistol','Pistola média',50,'2d6',12,2,'Arma de mão de qualidade padrão.'),
+ weapon('heavy-pistol','Pistola pesada',100,'3d6',8,2,'Arma de mão de qualidade padrão.'),
+ weapon('vh-pistol','Pistola muito pesada',100,'4d6',8,1,'Arma de mão de qualidade padrão.'),
+ weapon('smg','SMG',100,'2d6',30,1,'Arma de fogo padrão, com opções de autofire.'),
+ weapon('heavy-smg','SMG pesada',100,'3d6',40,1,'Arma de fogo padrão, com opções de autofire.'),
+ weapon('shotgun','Espingarda',500,'5d6',4,1,'Arma de ombro de qualidade padrão.'),
+ weapon('assault','Rifle de assalto',500,'5d6',25,1,'Arma de ombro de qualidade padrão.'),
+ weapon('melee-medium','Arma corpo a corpo média',50,'2d6',0,2,'Categoria genérica de arma branca.',340),
+ weapon('melee-heavy','Arma corpo a corpo pesada',100,'3d6',0,2,'Categoria genérica de arma branca.',340),
+ weapon('melee-vh','Arma corpo a corpo muito pesada',500,'4d6',0,1,'Categoria genérica de arma branca.',340),
+ gear('mediumarmor','Medium Armorjack','Armaduras',100,'SP 12; penalidade de −2 em REF, DEX e MOVE.',350,{sp:12}),
+ gear('heavyarmor','Heavy Armorjack','Armaduras',500,'SP 13; penalidade de −2 em REF, DEX e MOVE.',350,{sp:13}),
+ gear('flak','Flak','Armaduras',500,'SP 15; penalidade de −4 em REF, DEX e MOVE.',350,{sp:15}),
+ gear('metalgear','Metalgear','Armaduras',5000,'SP 18; penalidade de −4 em REF, DEX e MOVE.',350,{sp:18}),
+ program('netarmor','Armor (NET)',50,'Defensor',0,0,7,'Reduz dano cerebral enquanto ativo. Consulte limites de uso.'),
+ program('netflak','Flak (NET)',50,'Defensor',0,0,7,'Defesa contra programas atacantes comuns.'),
+ program('netshield','Shield (NET)',20,'Defensor',0,0,7,'Proteção contra o primeiro efeito aplicável de dano cerebral.'),
+ program('banhammer','Banhammer',50,'Antiprograma',1,0,0,'Ataque contra programas.'),
+ program('sword','Sword (Espada)',50,'Antiprograma',1,0,0,'Ataque contra programas, especialmente Black ICE.'),
+
  gear('agent','Agente','Eletrônicos',100,'Dispositivo pessoal para comunicação e organização.',351),
  gear('flashlight','Lanterna','Exploração',20,'Fonte portátil de iluminação.',351),
  gear('binoculars','Binóculos','Exploração',50,'Observação à distância.',351),
@@ -36,11 +58,13 @@ const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 export function searchCatalog(query='',category='Todas',scope='all'){const q=normalize(query).trim();return catalog.filter(x=>(scope==='all'||x.dest===scope)&&(category==='Todas'||x.category===category)&&normalize([x.name,x.category,x.notes,x.requires].join(' ')).includes(q))}
 export function installWarnings(c,item){if(!item?.requiresId)return [];return (c.cyberware||[]).some(x=>x.installed===true&&x.catalogId===item.requiresId)?[]:['Confirme o implante-base instalado: '+item.requires+' (registros manuais antigos podem não estar identificados).']}
 export function addCatalogItem(c,item,{buy=false,uid}={}){
- if(!item||!['gear','cyberware'].includes(item.dest))return {error:'Registro inválido.'};
+ if(!item||!['gear','cyberware','weapons','programs'].includes(item.dest))return {error:'Registro inválido.'};
  const funds=Number(c.money)||0;
  if(buy&&funds<item.cost)return {error:'Eurodólares insuficientes.'};
  const row={id:uid,catalogId:item.id,name:item.name,cost:item.cost,notes:item.notes,source:'Cyberpunk RED · p. '+item.page};
  if(item.dest==='gear')Object.assign(row,{quantity:1,...(item.sp?{sp:item.sp}:{})});
+ else if(item.dest==='weapons')Object.assign(row,{damage:item.damage,capacity:item.capacity,ammo:0,rof:item.rof});
+ else if(item.dest==='programs')Object.assign(row,{type:item.type,atk:item.atk,def:item.def,rez:item.rez});
  else Object.assign(row,{slot:item.category,loss:0,installed:false,lossDice:item.dice,lossEstimate:item.loss,maxLoss:item.maxLoss??2,requires:item.requires||''});
  return {value:{...c,money:buy?funds-item.cost:c.money,[item.dest]:[...(c[item.dest]||[]),row]}};
 }
