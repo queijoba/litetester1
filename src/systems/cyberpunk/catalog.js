@@ -4,6 +4,26 @@ const ware=(id,name,category,cost,loss,dice,notes,page,extra={})=>({id,name,cate
 const weapon=(id,name,cost,damage,capacity,rof,notes,page=341)=>({id,name,category:'Armas',cost,damage,capacity,rof,notes,page,dest:'weapons'});
 const program=(id,name,cost,type,atk,def,rez,notes,page=369)=>({id,name,category:'Programas NET',cost,type,atk,def,rez,notes,page,dest:'programs'});
 export const catalog=[
+ ware('light-tattoo','Light Tattoo','Fashionware',100,0,'—','Tatuagem luminosa.',358,{maxLoss:0,install:'Shopping'}),
+ ware('shift-tacts','Shift Tacts','Fashionware',100,0,'—','Lentes cosméticas.',358,{maxLoss:0,install:'Shopping'}),
+ ware('anti-dazzle','Anti-Dazzle','Cyberoptics',100,2,'1d6/2','Proteção contra flashes; exige par de olhos.',360,{requires:'Cybereye (par)',requiresId:'eye',install:'Shopping'}),
+ ware('chyron','Chyron','Cyberoptics',100,2,'1d6/2','Subtela no campo visual.',360,{requires:'Cybereye',requiresId:'eye',install:'Shopping'}),
+ ware('eye-color','Color Shift','Cyberoptics',100,2,'1d6/2','Muda cor e padrão do olho.',360,{requires:'Cybereye',requiresId:'eye',install:'Shopping'}),
+ ware('microoptics','MicroOptics','Cyberoptics',100,2,'1d6/2','Ampliação microscópica.',361,{requires:'Cybereye',requiresId:'eye',install:'Clínica'}),
+ ware('scratchers','Scratchers','Cyberlimbs',100,2,'1d6/2','Arma branca leve.',366,{limb:'arm',install:'Shopping'}),
+ ware('shoulder-cam','Shoulder Cam','Cyberlimbs',500,7,'2d6','Câmera no ombro; ocupa dois slots.',366,{limb:'arm',requires:'Cyberarm',requiresId:'arm',install:'Clínica'}),
+ ware('slice-dice','Slice N Dice','Cyberlimbs',500,3,'1d6','Arma branca média.',366,{limb:'arm',install:'Clínica'}),
+ ware('techscanner','Techscanner','Cyberlimbs',500,7,'2d6','Auxílio a perícias técnicas; dois slots.',366,{limb:'arm',requires:'Cyberarm',requiresId:'arm',install:'Clínica'}),
+ ware('toolhand','Tool Hand','Cyberlimbs',100,3,'1d6','Ferramentas integradas aos dedos.',366,{limb:'arm',install:'Clínica'}),
+ ware('wolvers','Wolvers','Cyberlimbs',500,7,'2d6','Arma branca pesada.',366,{limb:'arm',install:'Clínica'}),
+ ware('grip-foot','Grip Foot','Cyberlimbs',500,3,'1d6','Auxílio a escalada; exige par.',366,{limb:'leg',requires:'Cyberleg (par)',requiresId:'leg',install:'Clínica'}),
+ ware('jump-booster','Jump Booster','Cyberlimbs',500,3,'1d6','Auxílio a saltos; dois slots por perna, exige par.',366,{limb:'leg',requires:'Cyberleg (par)',requiresId:'leg',install:'Clínica'}),
+ ware('skate-foot','Skate Foot','Cyberlimbs',500,3,'1d6','Auxílio a corrida; exige par.',366,{limb:'leg',requires:'Cyberleg (par)',requiresId:'leg',install:'Clínica'}),
+ ware('web-foot','Web Foot','Cyberlimbs',500,3,'1d6','Auxílio a natação; exige par.',367,{limb:'leg',requires:'Cyberleg (par)',requiresId:'leg',install:'Clínica'}),
+ ware('plastic-cover','Plastic Covering','Cyberlimbs',100,0,'—','Revestimento plástico; sem slot de opção.',367,{maxLoss:0,requires:'Cyberarm ou Cyberleg',install:'Shopping'}),
+ ware('realskinn','Realskinn','Cyberlimbs',500,0,'—','Revestimento de pele artificial; sem slot de opção.',367,{maxLoss:0,requires:'Cyberarm ou Cyberleg',install:'Shopping'}),
+ ware('superchrome','Superchrome','Cyberlimbs',1000,0,'—','Revestimento metálico; sem slot de opção.',367,{maxLoss:0,requires:'Cyberarm ou Cyberleg',install:'Shopping'}),
+
  weapon('melee-light','Arma corpo a corpo leve',50,'1d6',0,2,'Categoria de arma branca.',340),
  weapon('sniper','Rifle de precisão',500,'5d6',4,1,'Arma de ombro.',341),
  weapon('bow','Arco / besta',100,'4d6',0,1,'Usa flechas.',341),

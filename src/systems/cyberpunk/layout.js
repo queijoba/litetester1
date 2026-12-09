@@ -4,7 +4,7 @@ export const regionById=id=>regions.find(r=>r[0]===id);
 export function eligibleRegions(item){
  if(!item)return regions;
  const category=item.category||item.slot;
- return regions.filter(r=>r[2]===category&&(category!=='Cyberlimbs'||(!['arm','leg'].includes(item.id)||r[0].startsWith(item.id+'-'))));
+ return regions.filter(r=>r[2]===category&&(category!=='Cyberlimbs'||(!(item.limb||['arm','leg'].includes(item.id))||r[0].startsWith((item.limb||item.id)+'-'))));
 }
 export function regionOptions(row,item){const options=eligibleRegions(item||row);return options.length?options:regions}
 export function regionRows(rows,region){return (rows||[]).filter(r=>r.region===region)}
