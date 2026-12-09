@@ -55,9 +55,9 @@ export const catalog=[
 export const categories=['Todas',...new Set(catalog.map(x=>x.category))];
 export const byId=id=>catalog.find(x=>x.id===id);
 const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-export function searchCatalog(query='',category='Todas',scope='all'){const q=normalize(query).trim();return catalog.filter(x=>(scope==='all'||x.dest===scope)&&(category==='Todas'||x.category===category)&&normalize([x.name,x.category,x.notes,x.requires].join(' ')).includes(q))}
+export function searchCatalog(query='',category='Todas',scope='all'){const q=normalize(query).trim();return catalog.filter(x=>(scope==='all'||(scope==='normal'?x.dest!=='cyberware':x.dest===scope))&&(category==='Todas'||x.category===category)&&normalize([x.name,x.category,x.notes,x.requires].join(' ')).includes(q))}
 export function installWarnings(c,item){if(!item?.requiresId)return [];return (c.cyberware||[]).some(x=>x.installed===true&&x.catalogId===item.requiresId)?[]:['Confirme o implante-base instalado: '+item.requires+' (registros manuais antigos podem não estar identificados).']}
-export function addCatalogItem(c,item,{buy=false,uid}={}){
+export function addCatalogItem(c,item,{buy=false,uid,region=''}={}){
  if(!item||!['gear','cyberware','weapons','programs'].includes(item.dest))return {error:'Registro inválido.'};
  const funds=Number(c.money)||0;
  if(buy&&funds<item.cost)return {error:'Eurodólares insuficientes.'};
@@ -65,10 +65,10 @@ export function addCatalogItem(c,item,{buy=false,uid}={}){
  if(item.dest==='gear')Object.assign(row,{quantity:1,...(item.sp?{sp:item.sp}:{})});
  else if(item.dest==='weapons')Object.assign(row,{damage:item.damage,capacity:item.capacity,ammo:0,rof:item.rof});
  else if(item.dest==='programs')Object.assign(row,{type:item.type,atk:item.atk,def:item.def,rez:item.rez});
- else Object.assign(row,{slot:item.category,loss:0,installed:false,lossDice:item.dice,lossEstimate:item.loss,maxLoss:item.maxLoss??2,requires:item.requires||''});
+ else Object.assign(row,{slot:item.category,region,loss:0,installed:false,lossDice:item.dice,lossEstimate:item.loss,maxLoss:item.maxLoss??2,requires:item.requires||''});
  return {value:{...c,money:buy?funds-item.cost:c.money,[item.dest]:[...(c[item.dest]||[]),row]}};
 }
-export function changeInstallation(c,id,loss,apply){
+export function changeInstallation(c,id,loss,apply,region){
  const row=(c.cyberware||[]).find(x=>x.id===id);
  if(!row||!row.catalogId||row.installed===true)return {error:'Implante não disponível ou já instalado.'};
  const item=byId(row.catalogId);if(!item)return {error:'Referência não localizada.'};
@@ -79,5 +79,5 @@ export function changeInstallation(c,id,loss,apply){
  // Never apply twice, and do not recalculate legacy implants.
  const nextMax=apply?Math.max(0,max-maxReduction):max;
  const nextHum=apply?Math.min(nextMax,hum-amount):hum;
- return {value:{...c,humanityMax:nextMax,humanity:nextHum,cyberware:c.cyberware.map(x=>x.id===id?{...x,installed:true,loss:amount,humanityApplied:!!apply}:x)}};
+ return {value:{...c,humanityMax:nextMax,humanity:nextHum,cyberware:c.cyberware.map(x=>x.id===id?{...x,region:region||x.region||'',installed:true,loss:amount,humanityApplied:!!apply,installedAt:new Date().toISOString()}:x)}};
 }
