@@ -1,7 +1,9 @@
 import React,{useState} from 'react';
 import {names,mbStats,pfStats,skills,ranks,n,die,prof,mod,mbMod,check,derived,createNewSheet} from './model.js';
 import './style.css';
-export default function NewRpgEditor({data,setData,showToast}){
+import AlphaEditor from '../alpha/Editor.jsx';
+export default function NewRpgEditor(props){return props.data.system==='alpha3det'?<AlphaEditor {...props}/>:<OtherRpgEditor {...props}/>}
+function OtherRpgEditor({data,setData,showToast}){
 const mb=data.system==='morkBorg',pc=data.type==='pc',defaults=createNewSheet(data.system,data.type),s={...defaults.rpg,...data.rpg},bio={...defaults.bio,...data.bio},attrs={...defaults.rpg.attrs,...s.attrs},d=derived(s,mb);
 const [tab,setTab]=useState('profile'),[dc,setDC]=useState(12),[extra,setExtra]=useState(0),[result,setResult]=useState(null),[map,setMap]=useState(0),[query,setQuery]=useState('');
 const update=(key,value)=>setData(old=>({...old,rpg:{...defaults.rpg,...old.rpg,[key]:value}}));
