@@ -1,0 +1,59 @@
+// Selected reference records; original summaries, not reproductions of the book.
+const gear=(id,name,category,cost,notes,page=351,extra={})=>({id,name,category,cost,notes,page,dest:'gear',...extra});
+const ware=(id,name,category,cost,loss,dice,notes,page,extra={})=>({id,name,category,cost,loss,dice,notes,page,dest:'cyberware',...extra});
+export const catalog=[
+ gear('agent','Agente','Eletrônicos',100,'Dispositivo pessoal para comunicação e organização.',351),
+ gear('flashlight','Lanterna','Exploração',20,'Fonte portátil de iluminação.',351),
+ gear('binoculars','Binóculos','Exploração',50,'Observação à distância.',351),
+ gear('carryall','Bolsa de transporte (Carryall)','Exploração',20,'Transporte de pertences.',351),
+ gear('phone','Celular descartável','Eletrônicos',50,'Comunicação temporária.',351),
+ gear('techtool','Techtool','Ferramentas',100,'Ferramenta para trabalho técnico.',351),
+ gear('virtuality','Óculos de virtualidade','NET',100,'Visualização da NET durante a atividade física.',351),
+ gear('deck','Cyberdeck padrão','NET',500,'Hardware para executar programas da NET; confira a configuração de slots.',351),
+ gear('medscanner','Medscanner','Medicina',1000,'Equipamento de avaliação médica.',351),
+ gear('bdviewer','Leitor de braindance','Eletrônicos',1000,'Reprodução de experiências gravadas.',351),
+ gear('lightarmor','Light Armorjack','Armaduras',100,'SP 11; sem penalidade de atributo. Cabeça e corpo são peças distintas.',350,{sp:11}),
+ gear('kevlar','Kevlar','Armaduras',50,'SP 7; sem penalidade de atributo. Escolha cabeça ou corpo.',350,{sp:7}),
+ ware('biomonitor','Biomonitor','Fashionware',100,0,'—','Monitora sinais vitais.',358,{maxLoss:0,install:'Shopping'}),
+ ware('chemskin','Chemskin','Fashionware',100,0,'—','Alterações cosméticas na pele.',358,{maxLoss:0,install:'Shopping'}),
+ ware('empthread','EMP Threading','Fashionware',10,0,'—','Detalhes cosméticos subdérmicos.',358,{maxLoss:0,install:'Shopping'}),
+ ware('skinwatch','Skinwatch','Fashionware',100,0,'—','Relógio exibido através da pele.',359,{maxLoss:0,install:'Shopping'}),
+ ware('techhair','Techhair','Fashionware',100,0,'—','Cabelo artificial customizável.',359,{maxLoss:0,install:'Shopping'}),
+ ware('neural','Link Neural','Neuralware',500,7,'2d6','Base para opções neurais.',359,{slots:5,install:'Clínica'}),
+ ware('interface','Plugues de Interface','Neuralware',500,7,'2d6','Conexão física a dispositivos compatíveis.',359,{requires:'Link Neural',requiresId:'neural',install:'Clínica'}),
+ ware('sandevistan','Sandevistan','Neuralware',500,7,'2d6','Speedware de iniciativa; confira duração e recarga.',359,{requires:'Link Neural',requiresId:'neural',install:'Clínica'}),
+ ware('kerenzikov','Kerenzikov','Neuralware',500,14,'4d6','Speedware com efeito contínuo na iniciativa.',359,{requires:'Link Neural',requiresId:'neural',install:'Clínica'}),
+ ware('bdrec','Gravador de braindance','Neuralware',500,7,'2d6','Registra experiências sensoriais.',359,{requires:'Link Neural',requiresId:'neural',install:'Clínica'}),
+ ware('eye','Cybereye','Cyberoptics',100,7,'2d6','Olho artificial com opções próprias.',360,{slots:3,install:'Clínica'}),
+ ware('audio','Cyberaudio Suite','Cyberaudio',500,7,'2d6','Base interna para módulos de áudio.',361,{slots:3,install:'Clínica'}),
+ ware('amplified','Audição amplificada','Cyberaudio',100,3,'1d6','Auxílio a testes de percepção auditiva; não acumula consigo mesmo.',361,{requires:'Cyberaudio Suite',requiresId:'audio',install:'Shopping'}),
+ ware('arm','Cyberarm','Cyberlimbs',500,7,'2d6','Braço cibernético; mão padrão incluída.',363,{slots:4,install:'Hospital'}),
+ ware('leg','Cyberleg','Cyberlimbs',100,3,'1d6','Perna cibernética; pé padrão incluído.',364,{slots:3,install:'Hospital'})
+];
+export const categories=['Todas',...new Set(catalog.map(x=>x.category))];
+export const byId=id=>catalog.find(x=>x.id===id);
+const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+export function searchCatalog(query='',category='Todas',scope='all'){const q=normalize(query).trim();return catalog.filter(x=>(scope==='all'||x.dest===scope)&&(category==='Todas'||x.category===category)&&normalize([x.name,x.category,x.notes,x.requires].join(' ')).includes(q))}
+export function installWarnings(c,item){if(!item?.requiresId)return [];return (c.cyberware||[]).some(x=>x.installed===true&&x.catalogId===item.requiresId)?[]:['Confirme o implante-base instalado: '+item.requires+' (registros manuais antigos podem não estar identificados).']}
+export function addCatalogItem(c,item,{buy=false,uid}={}){
+ if(!item||!['gear','cyberware'].includes(item.dest))return {error:'Registro inválido.'};
+ const funds=Number(c.money)||0;
+ if(buy&&funds<item.cost)return {error:'Eurodólares insuficientes.'};
+ const row={id:uid,catalogId:item.id,name:item.name,cost:item.cost,notes:item.notes,source:'Cyberpunk RED · p. '+item.page};
+ if(item.dest==='gear')Object.assign(row,{quantity:1,...(item.sp?{sp:item.sp}:{})});
+ else Object.assign(row,{slot:item.category,loss:0,installed:false,lossDice:item.dice,lossEstimate:item.loss,maxLoss:item.maxLoss??2,requires:item.requires||''});
+ return {value:{...c,money:buy?funds-item.cost:c.money,[item.dest]:[...(c[item.dest]||[]),row]}};
+}
+export function changeInstallation(c,id,loss,apply){
+ const row=(c.cyberware||[]).find(x=>x.id===id);
+ if(!row||!row.catalogId||row.installed===true)return {error:'Implante não disponível ou já instalado.'};
+ const item=byId(row.catalogId);if(!item)return {error:'Referência não localizada.'};
+ const amount=Number(loss);if(!Number.isFinite(amount)||amount<0||!Number.isInteger(amount))return {error:'Informe uma perda inteira não negativa.'};
+ const maxReduction=item.maxLoss??2;
+ const max=Number(c.humanityMax)||0,hum=Number(c.humanity)||0;
+ // Installation may reduce maximum independently of current loss.
+ // Never apply twice, and do not recalculate legacy implants.
+ const nextMax=apply?Math.max(0,max-maxReduction):max;
+ const nextHum=apply?Math.min(nextMax,hum-amount):hum;
+ return {value:{...c,humanityMax:nextMax,humanity:nextHum,cyberware:c.cyberware.map(x=>x.id===id?{...x,installed:true,loss:amount,humanityApplied:!!apply}:x)}};
+}
