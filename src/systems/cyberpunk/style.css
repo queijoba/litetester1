@@ -119,3 +119,34 @@ body .cpr-sheet .cpr-body-node.installed{background:#14535b!important;color:#fff
 .cpr-region-details{display:grid;gap:5px;padding:8px;border:1px solid var(--cpr-line);background:var(--cpr-bg)}.cpr-region-details>div{display:flex;align-items:center;gap:5px;font-size:12px}.cpr-region-details small{font-size:11px}
 @media(max-width:640px){.cpr-body-grid{grid-template-columns:1fr}.cpr-body-graphic{max-width:270px}.cpr-region-list{grid-template-columns:repeat(2,minmax(0,1fr))}.cpr-region-list button span{font-size:10px}.cpr-market-list button .cpr-item-icon{width:28px;height:28px;flex-basis:28px}}
 @media print{.cpr-body-panel,.cpr-market{display:none!important}}
+
+/* Immersive Night City HUD v3. No changes to persisted data or game rules. */
+.cpr-sheet:not(.cpr-classic){--cpr-bg:#080f18;--cpr-panel:#111d29;--cpr-line:#35505e;--cpr-red:#ff526d;--cpr-accent:#ebfa52;background-image:linear-gradient(130deg,#13273388,transparent 45%),repeating-linear-gradient(0deg,transparent 0 23px,#26485226 24px)}
+.cpr-sheet:not(.cpr-classic) .cpr-header{background:radial-gradient(ellipse at 85% 12%,#732b4355,transparent 55%),linear-gradient(110deg,#101e2b,#08111d);border-top:2px solid #ec526b;box-shadow:inset 0 0 35px #2d879315}
+.cpr-sheet:not(.cpr-classic) .cpr-panel{position:relative;box-shadow:inset 0 1px #63e9f11c,0 3px 10px #0003}
+.cpr-sheet:not(.cpr-classic) .cpr-panel>header h3{letter-spacing:.075em}
+.cpr-terminal-strip{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font:700 10px/1.35 monospace;padding:5px 8px;border:1px solid var(--cpr-line);background:var(--cpr-panel)}
+.cpr-terminal-strip span:first-child{color:var(--cpr-red)}.cpr-terminal-strip span:nth-child(3){margin-left:auto}.cpr-terminal-strip button{font-size:10px!important;min-height:30px!important;padding:4px 8px!important}
+.cpr-sheet:not(.cpr-classic) .cpr-meter{background:repeating-linear-gradient(90deg,#26434d 0 5px,#0b151e 5px 7px)}.cpr-sheet:not(.cpr-classic) .cpr-meter i{box-shadow:0 0 8px currentColor}
+.cpr-ripperdoc-workbench{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:8px;align-items:start;min-width:0}
+.cpr-hud{min-width:0}.cpr-scan-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.cpr-scan-summary>span{padding:6px;background:var(--cpr-bg);border:1px solid var(--cpr-line);min-width:0}.cpr-scan-summary small{display:block;font:9px/1.2 monospace;overflow-wrap:anywhere}.cpr-scan-summary b{display:block;font:800 20px monospace;color:var(--cpr-red);margin-top:3px}
+.cpr-body-graphic{max-width:360px;box-shadow:inset 0 0 20px #4bd7dc15;border-color:#487b89}
+.cpr-body-graphic>svg{filter:drop-shadow(0 0 4px #53ced225)}
+.cpr-scan-beam{opacity:0}.motion-on .cpr-scan-beam{opacity:1;animation:cpr-sweep 6s linear infinite}@keyframes cpr-sweep{from{transform:translateY(0)}to{transform:translateY(340px)}}
+body .cpr-sheet .cpr-body-node{width:25px!important;height:25px!important;min-height:25px!important;font:800 11px monospace!important;transition:box-shadow .15s,background .15s}
+body .cpr-sheet .cpr-body-node.acquired{border-color:#a5aaba!important;color:#d0d7e1!important}
+body .cpr-sheet .cpr-body-node.warning{border-color:#ff526d!important;color:#ff8598!important}
+body .cpr-sheet .cpr-body-node.full{border-color:#ffb34c!important;color:#ffb34c!important}
+body .cpr-sheet .cpr-body-node.installed{background:#17616b!important;box-shadow:0 0 12px #5ceaf288}
+body .cpr-sheet .cpr-body-node[aria-pressed=true]{background:#e9f84d!important;color:#10141b!important;border-color:#e9f84d!important}
+.motion-on .cpr-body-node.installed:not([aria-pressed=true]){animation:cpr-node-glow 2.8s ease-in-out infinite}@keyframes cpr-node-glow{50%{box-shadow:0 0 16px #5ceaf2aa}}
+.cpr-region-list button span small{display:block;font:9px/1.2 monospace;opacity:.72}.cpr-region-list button span{line-height:1.2}.cpr-region-list button.cpr-region-installed b,.cpr-state.installed{color:#56d6df}.cpr-region-list button.cpr-region-warning b,.cpr-state.warning{color:var(--cpr-red)}.cpr-region-list button.cpr-region-full b,.cpr-state.full{color:#dd932e}
+.cpr-region-heading{display:flex!important;flex-wrap:wrap;justify-content:space-between}.cpr-state{font:10px monospace}.cpr-slot-meter{display:flex!important;gap:4px}.cpr-slot-meter i{height:7px;flex:1;background:var(--cpr-line);max-width:30px}.cpr-slot-meter i.used{background:#e09f3d}
+.cpr-market-channel{display:flex;justify-content:space-between;gap:5px;padding:7px;border:1px solid var(--cpr-line);font:10px/1.3 monospace}.cpr-market-channel span{color:var(--cpr-red)}
+.cpr-ripperdoc-workbench .cpr-market-list{grid-template-columns:1fr;max-height:330px}.cpr-market-idle{padding:12px;border:1px dashed var(--cpr-line);font:11px monospace;opacity:.85}
+.cpr-sheet:not(.cpr-classic) .cpr-market-list button{background:linear-gradient(115deg,#172b39,#0d1924);border-left:2px solid #437784}.cpr-market-list button .cpr-item-icon{width:38px;height:38px;flex-basis:38px;background-image:repeating-linear-gradient(0deg,transparent 0 3px,#4bd7dc10 4px)}
+.cpr-market-detail .cpr-item-icon{width:48px;height:48px;flex-basis:48px}.cpr-sheet:not(.cpr-classic) .cpr-market-detail{box-shadow:inset 0 0 18px #4bd7dc0f}
+@media(max-width:1100px){.cpr-ripperdoc-workbench{grid-template-columns:1fr}}@media(max-width:640px){.cpr-body-graphic{max-width:300px}.cpr-region-list button span small{font-size:8px}.cpr-scan-summary small{font-size:8px}.cpr-scan-summary b{font-size:17px}.cpr-terminal-strip{font-size:9px}.cpr-terminal-strip span:nth-child(3){margin-left:0}.cpr-ripperdoc-workbench .cpr-market-list{max-height:260px}}
+@media(prefers-reduced-motion:reduce){.cpr-scan-beam,.motion-on .cpr-scan-beam{animation:none!important;opacity:0!important}.motion-on .cpr-body-node{animation:none!important}.cpr-sheet *{transition:none!important}}
+@media print{.cpr-terminal-strip,.cpr-motion{display:none!important}}
