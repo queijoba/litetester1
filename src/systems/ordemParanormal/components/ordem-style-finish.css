@@ -1,0 +1,84 @@
+/* Finalização dos dois estilos escuros. Carregada depois dos temas globais.
+   O dossiê claro e as folhas PDF não entram nestes seletores. */
+body .ordem-sheet.ordem-dark-sheet{
+ --op-ui-bg:#141719;--op-ui-panel:#202427;--op-ui-raised:#2a3033;--op-ui-field:#14191c;--op-ui-ink:#f2eee7;--op-ui-muted:#c0c7c9;--op-ui-edge:#667176;--op-ui-accent:#f19a9a;--op-ui-button:#653238;
+ background:repeating-linear-gradient(0deg,transparent 0 25px,#aab3b708 26px 27px),#141719!important;color:var(--op-ui-ink)!important;border:1px solid var(--op-ui-edge)!important;box-shadow:none!important;color-scheme:dark;
+}
+body .ordem-sheet.ordem-hexatombe-sheet{
+ --op-ui-bg:#10090c;--op-ui-panel:#1c1115;--op-ui-raised:#2a151c;--op-ui-field:#140e11;--op-ui-ink:#fff1eb;--op-ui-muted:#e2bfc2;--op-ui-edge:#a74a54;--op-ui-accent:#ff777c;--op-ui-button:#742332;
+ background:radial-gradient(ellipse at 85% 0%,#8a162b35,transparent 38%),radial-gradient(ellipse at 0% 35%,#53101b45,transparent 40%),repeating-linear-gradient(113deg,transparent 0 57px,#f23d4610 58px 59px,transparent 60px 99px),#10090c!important;
+}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) :is(.ordem-panel,.ordem-card,.ordem-entry){
+ background:var(--op-ui-panel)!important;color:var(--op-ui-ink)!important;border-color:var(--op-ui-edge)!important;box-shadow:none!important;
+}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) :is(.ordem-derived,.ordem-combat-summary,.ordem-dt-grid)>label{
+ display:flex;flex-direction:column;justify-content:flex-start;gap:5px;min-width:0;min-height:73px;padding:8px!important;background:var(--op-ui-raised)!important;color:var(--op-ui-ink)!important;border:1px solid var(--op-ui-edge)!important;border-radius:0!important;
+}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) :is(.ordem-derived,.ordem-combat-summary,.ordem-dt-grid)>label>span{
+ color:var(--op-ui-ink)!important;font:800 10px/1.3 system-ui,sans-serif!important;letter-spacing:.025em!important;overflow-wrap:anywhere;text-align:center;margin:0!important;
+}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) :is(.ordem-derived,.ordem-combat-summary,.ordem-dt-grid)>label>input{
+ color:var(--op-ui-ink)!important;background:var(--op-ui-field)!important;border:1px solid var(--op-ui-edge)!important;font:800 17px/1.2 system-ui,sans-serif!important;text-align:center!important;min-height:34px;min-width:0;padding:5px!important;
+}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) :is(.ordem-derived,.ordem-combat-summary) input[readonly]{background:var(--op-ui-bg)!important;color:var(--op-ui-accent)!important}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) :is(.ordem-auto-note,.ordem-auto-help,.ordem-help,.ordem-panel-title small){color:var(--op-ui-muted)!important;opacity:1}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) .ordem-auto-note{font-size:9px!important;line-height:1.4}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) :is(.ordem-panel,.ordem-card,.ordem-entry) :is(label>span,.ordem-label,.ordem-card h3){color:var(--op-ui-ink)!important}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) :is(.ordem-panel,.ordem-card,.ordem-entry) :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){
+ background:var(--op-ui-field)!important;color:var(--op-ui-ink)!important;border-color:var(--op-ui-edge)!important;box-shadow:none!important;
+}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) :is(input,textarea)::placeholder{color:var(--op-ui-muted)!important;opacity:.85}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) select option{background:var(--op-ui-field)!important;color:var(--op-ui-ink)!important}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) :is(.ordem-mental-switch,.ordem-optional-rule,.ordem-skill-head,.ordem-carga-valor){background:var(--op-ui-raised)!important;color:var(--op-ui-ink)!important;border-color:var(--op-ui-edge)!important}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) :is(.ordem-mental-switch,.ordem-optional-rule) strong{color:var(--op-ui-ink)!important}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) :is(.ordem-mental-switch,.ordem-optional-rule) small{color:var(--op-ui-muted)!important}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) .ordem-skill{background:var(--op-ui-panel)!important;border-color:var(--op-ui-edge)!important}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) .ordem-skill:nth-child(even){background:var(--op-ui-raised)!important}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) .ordem-skill strong{color:var(--op-ui-ink)!important}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) :is(.ordem-skill-dice,.ordem-skill-bonus){color:var(--op-ui-accent)!important}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) :is(.ordem-add,.ordem-sort-alpha,.pjlite-preset-save,.ordem-entry button,.ordem-view-toggle){background:var(--op-ui-button)!important;color:#fff5ef!important;border-color:var(--op-ui-edge)!important}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) .op-inv-preview .op-inv-select{background:transparent!important;color:var(--op-ui-ink)!important}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) :is(.ordem-meter,.ordem-level-badge,.ordem-nex){background:var(--op-ui-field)!important;border-color:var(--op-ui-edge)!important;color:var(--op-ui-ink)!important}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) .ordem-meter-fields input{background:var(--op-ui-field)!important;color:var(--op-ui-ink)!important}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) :is(.ordem-meter span,.ordem-meter-fields b){color:#fff!important;text-shadow:0 1px 2px #000}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) :is(.ordem-nex,.ordem-level-badge) :is(input,b,span){color:var(--op-ui-ink)!important;background:transparent!important}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) .ordem-attrs--portrait .ordem-attr input{background:transparent!important;border:0!important;color:var(--op-ui-ink)!important;padding:0!important}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) :is(button,input,select,textarea):focus-visible{outline:2px solid var(--op-ui-accent)!important;outline-offset:2px}
+body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) button:disabled{opacity:.48;cursor:not-allowed}
+body .ordem-sheet.ordem-dark-sheet .ordem-hero{background:linear-gradient(115deg,#1a1e20,#302b2d 85%,#532a2d)!important;color:var(--op-ui-ink)!important;border-color:var(--op-ui-edge)!important;border-left:6px solid #b94e53!important;box-shadow:none!important}
+body .ordem-sheet.ordem-dark-sheet :is(.ordem-dossier-brand h2,.ordem-dossier-headline h3,.ordem-panel-title>span,.ordem-dossier-record summary){color:var(--op-ui-ink)!important}
+body .ordem-sheet.ordem-dark-sheet :is(.ordem-kicker,.ordem-dossier-brand p,.ordem-dossier-kicker,.ordem-dossier-miniheading,.ordem-dossier-footer){color:var(--op-ui-muted)!important}
+body .ordem-sheet.ordem-dark-sheet :is(.ordem-panel-title,.ordem-dossier-headline,.ordem-dossier-miniheading,.ordem-dossier-footer,.ordem-tabs){border-color:var(--op-ui-edge)!important}
+body .ordem-sheet.ordem-dark-sheet .ordem-dossier-stamp{color:var(--op-ui-accent)!important;border-color:var(--op-ui-accent)!important}
+body .ordem-sheet.ordem-dark-sheet .ordem-file-ribbon{background:var(--op-ui-raised)!important;color:var(--op-ui-ink)!important;border-color:var(--op-ui-edge)!important;border-left:5px solid #b94e53!important;flex-wrap:wrap}
+body .ordem-sheet.ordem-dark-sheet .ordem-file-ribbon>span{color:var(--op-ui-ink)!important}
+body .ordem-sheet.ordem-dark-sheet :is(.ordem-sheet-style-picker select,.ordem-tabs button){background:var(--op-ui-field)!important;color:var(--op-ui-ink)!important;border-color:var(--op-ui-edge)!important;color-scheme:dark}
+body .ordem-sheet.ordem-dark-sheet .ordem-tabs button.active{background:#653238!important;border-color:#d28b8d!important;color:#fff!important}
+body .ordem-sheet.ordem-dark-sheet .ordem-attrs--portrait::before{border-color:#8e989b!important;box-shadow:0 0 0 4px #6e777826!important;background:radial-gradient(circle,#983e4220,transparent 75%)!important}
+body .ordem-sheet.ordem-dark-sheet .ordem-attrs--portrait .ordem-attr{background:radial-gradient(circle,#2a3033,#171b1e)!important;border-color:#a7a9a6!important;box-shadow:0 0 0 2px #4a5053,inset 0 0 0 2px #333a3d!important}
+body .ordem-sheet.ordem-dark-sheet .ordem-attrs--portrait .ordem-attr .ordem-attr-name{color:var(--op-ui-muted)!important}
+body .ordem-sheet.ordem-dark-sheet .ordem-attrs--portrait .ordem-attr strong{color:var(--op-ui-accent)!important}
+body .ordem-sheet.ordem-dark-sheet .ordem-attrs--portrait .ordem-photo--portrait :is(img,.ordem-photo-empty){background:var(--op-ui-field)!important;color:var(--op-ui-muted)!important;border-color:#9caaad!important;box-shadow:0 0 0 3px #343d40,0 0 0 4px #606e72!important}
+/* Hexatombe: faixas recortadas, marcas angulares e valores em alto contraste. */
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-hero{position:relative;overflow:hidden;background:repeating-linear-gradient(122deg,transparent 0 40px,#e32b3b17 41px 43px,transparent 44px 79px),linear-gradient(105deg,#1b0b10,#580e1c 74%,#170a0e)!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-dossier-brand h2{font-size:clamp(26px,5vw,51px)!important;text-shadow:3px 3px #13070a,-1px 0 #ff9294!important;letter-spacing:-.055em!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-agent-panel{background:radial-gradient(ellipse at 14% 25%,#68132555,transparent 48%),repeating-linear-gradient(120deg,transparent 0 35px,#9d203011 36px 37px),var(--op-ui-panel)!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-hex-sigil svg{filter:drop-shadow(0 0 5px #dd263c77)}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-attrs--portrait .ordem-attr{background:#ff354b!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-attrs--portrait .ordem-attr:focus-within{background:#fff3ed!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-hex-stat-heading{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:14px 0 5px;border-bottom:2px solid #a82c3b;padding-bottom:5px}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-hex-stat-heading>span{font:800 9px/1.3 monospace;letter-spacing:.08em;color:#e2bfc2}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-hex-stat-heading h4{font:950 italic 17px/1.2 system-ui;margin:0;color:#ff777c;text-transform:uppercase}
+body .ordem-sheet.ordem-hexatombe-sheet :is(.ordem-derived,.ordem-combat-summary,.ordem-dt-grid)>label{background:linear-gradient(145deg,#31151e,#1d1116)!important;border-top:3px solid #ed3a4a!important;position:relative}
+body .ordem-sheet.ordem-hexatombe-sheet :is(.ordem-derived,.ordem-combat-summary,.ordem-dt-grid)>label>span{color:#ffd0ce!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-panel-title>span{background:linear-gradient(100deg,#ee403e,#be2030);color:#19070a!important;padding:5px 13px;clip-path:polygon(0 0,100% 0,96% 100%,2% 93%);font-weight:1000!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-hex-power header{background:linear-gradient(105deg,#f5e9df 0 75%,#dbb5ad 100%);clip-path:polygon(0 5%,100% 0,98% 92%,74% 96%,55% 89%,0 100%);padding:9px 9px 11px}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-hex-power:nth-child(3n) header{background:#ff6667;color:#25080e}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-hex-power p{font-size:12px;color:#f1d9d6}
+@container (max-width:380px){
+ body .ordem-sheet.ordem-hexatombe-sheet .ordem-attrs.ordem-attrs--portrait{--wheel-x:50%;max-width:240px!important;height:240px!important}
+ body .ordem-sheet.ordem-hexatombe-sheet .ordem-attrs--portrait .ordem-photo--portrait{left:50%!important;right:auto!important;top:52%!important;transform:translate(-50%,-50%)!important;width:83px!important}
+ body .ordem-sheet.ordem-hexatombe-sheet .ordem-attrs--portrait .ordem-photo--portrait :is(img,.ordem-photo-empty){height:83px!important}
+ body .ordem-sheet.ordem-hexatombe-sheet .ordem-hex-sigil>span{display:none}
+}
+@media(max-width:650px){body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) :is(.ordem-derived,.ordem-combat-summary){grid-template-columns:repeat(2,minmax(0,1fr))!important}}

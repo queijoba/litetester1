@@ -17,3 +17,13 @@ for(const a of ['agi','for','int','pre','vig'])assert(css.includes('[data-ordem-
 assert(css.includes('clip-path:polygon')&&css.includes('@container (max-width:740px)')&&css.includes('.ordem-hex-power-grid'));
 assert(!css.includes('body.theme-ordem'));
 console.log('✓ Ordem: estilo Hexatombe por personagem, dossiê padrão, cinco atributos, poderes reais e regras preservadas.');
+
+const finish=read('src/systems/ordemParanormal/components/ordem-style-finish.css','utf8');
+assert(editor.includes('ordem-sheet ordem-dark-sheet p-3 sm:p-5'));
+assert(read('src/main.jsx','utf8').includes("import './systems/ordemParanormal/components/ordem-style-finish.css';"));
+assert(finish.includes('body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) :is(.ordem-derived,.ordem-combat-summary,.ordem-dt-grid)>label'));
+assert(finish.includes('background:var(--op-ui-raised)!important;color:var(--op-ui-ink)!important'));
+assert(!finish.includes('body.theme-ordem')&&!finish.includes('.ordem-paper-sheet'));
+const luminance=h=>h.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+for(const pairs of [['#f2eee7','#2a3033'],['#c0c7c9','#202427'],['#f19a9a','#14191c'],['#fff1eb','#2a151c'],['#ffd0ce','#31151e'],['#e2bfc2','#1c1115']].map(([a,b])=>[luminance(a),luminance(b)]))assert((Math.max(...pairs)+.05)/(Math.min(...pairs)+.05)>=4.5);
+console.log('✓ Ordem: modo escuro independente, cartões derivados escuros, contraste e visual Hexatombe refinado.');
