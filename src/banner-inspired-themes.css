@@ -25,7 +25,7 @@ body:is(.theme-jojo4,.theme-jojo9,.theme-fabula,.theme-ordem) select option{back
 body:is(.theme-jojo4,.theme-jojo9,.theme-fabula,.theme-ordem) .lite-collection-title{color:var(--lite-ink)!important}
 body:is(.theme-jojo4,.theme-jojo9,.theme-fabula,.theme-ordem) .lite-editor-toolbar{background:var(--lite-bar)!important;color:var(--lite-ink)!important;border-bottom:2px solid var(--lite-line)}
 body:is(.theme-jojo4,.theme-jojo9,.theme-fabula,.theme-ordem) :is(.lite-home-controls,.lite-primary-nav,.lite-editor-toolbar) :is(button,a,input,select):focus-visible{outline:2px solid var(--lite-art)!important;outline-offset:2px}
-body:is(.theme-jojo4,.theme-jojo9,.theme-fabula,.theme-ordem) .pjlite-home-shell :is(.hover\\:bg-gray-100,.hover\\:bg-gray-200,.hover\\:bg-white):hover{background:var(--lite-soft)!important;color:var(--lite-ink)!important}
+body:is(.theme-jojo4,.theme-jojo9,.theme-fabula,.theme-ordem) .pjlite-home-shell :is(.hover\:bg-gray-100,.hover\:bg-gray-200,.hover\:bg-white):hover{background:var(--lite-soft)!important;color:var(--lite-ink)!important}
 /* Native 3D&T character and threat editors. */
 body:is(.theme-jojo4,.theme-jojo9) .tresdet-sheet{background:var(--lite-bg)!important;color:var(--lite-ink)!important}
 body:is(.theme-jojo4,.theme-jojo9) .tresdet-sheet :is(.bg-white,.bg-zinc-50,.bg-zinc-100,.bg-zinc-200,.bg-gray-50,.bg-gray-100){background:var(--lite-panel)!important;color:var(--lite-ink)!important}

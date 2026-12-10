@@ -16,7 +16,7 @@ const SHADE_KEY='pjlite_jornadas_shade_v1';
 const THEME_KEY='dragonbane_theme_prefs'; // mesma preferência usada na Home
 const HOME_THEME_OPTIONS=[
  ['default','Padrão'],['classic','Clássico DB'],
- ['dnd','Dungeons & Dragons'],['fabula','Fábula Ultima / Deltarune'],
+ ['dnd','Dungeons & Dragons'],['fabula','Fábula Última / Deltarune'],
  ['3det','3D&T Victory / Clássico'],['jojo4','3D&T / Morioh (JoJo 4)'],['jojo9','3D&T / The JOJOLands (JoJo 9)'],['ordem','Ordem Paranormal / Ordo Realitas'],['skyfall','Skyfall RPG'],
  ['som6','O Som das Seis'],['cyberpunk','Cyberpunk RED / Night City'],['dark','Modo Escuro'],
  ['custom','Personalizado']
