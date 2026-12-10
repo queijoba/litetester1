@@ -86,7 +86,7 @@ assert.ok(modal.includes("width,height,")&&modal.includes('exportNode.scrollHeig
 assert.ok(modal.includes('thermal80')&&modal.includes('thermal58'),'Seletor térmico em duas larguras');
 assert.ok(css.includes('.pj-threat-export-host')&&css.includes('.pj-threat-card-capture.is-thermal'),'CSS de exportação');
 assert.ok(css.includes('background:#fff!important;color:#000!important'),'Alto contraste para impressão');
-assert.ok(home.includes("{createTarget === 'pc' && ("),'Ficha Rota Zero pública em criação');
+assert.ok(home.includes('PJLITE_RZ_DERIVATION_NAV')&&home.includes('setShow3DetModelModal(false);if(createTarget==="pc"){setShowRotaZeroModelModal(true)}else{setShowRotaZeroThreatModal(true)}'),'Ficha Rota Zero pública via módulo de 3D&T, para personagem e ameaça');
 assert.ok(home.includes('<option value="rotaZero">Rota Zero</option>'),'Filtro Rota Zero público');
 assert.ok(home.includes("{guideTab === 'rotazero' && ("),'Guia Rota Zero público');
 assert.ok(home.includes("{rotaZeroUnlocked && <option value=\"rotazero\">Tema: Rota Zero</option>}"),'Tema secreto segue bloqueado');
