@@ -1,0 +1,73 @@
+/* Estilo individual de ficha. Nada abaixo altera o tema global ou o dossiê. */
+body .ordem-sheet .ordem-sheet-style-picker{display:flex;align-items:center;gap:5px;margin-left:auto;font:800 10px/1.2 system-ui;color:inherit;white-space:nowrap}
+body .ordem-sheet .ordem-sheet-style-picker select{color:#25201b!important;background:#fff9ec!important;border:1px solid #958675!important;border-radius:3px;padding:5px 7px;max-width:185px;font:700 11px system-ui;color-scheme:light}
+body .ordem-sheet.ordem-hexatombe-sheet{
+ --hx-bg:#100b0d;--hx-panel:#1c1115;--hx-field:#140e11;--hx-ink:#f7efeb;--hx-muted:#e2bfc2;--hx-red:#ff565f;--hx-line:#88434b;--hx-paper:#f5e9df;
+ color-scheme:dark;isolation:isolate;background:radial-gradient(ellipse at 10% 8%,#4a141e70,transparent 46%),repeating-linear-gradient(116deg,transparent 0 46px,#8d252b0c 47px 48px),#100b0d!important;color:var(--hx-ink)!important;border:1px solid var(--hx-line)!important;box-shadow:none!important;
+}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-hero{background:linear-gradient(105deg,#170c10,#430f19 70%,#140b0e)!important;border:1px solid var(--hx-line)!important;border-left:6px solid #f02d40!important;border-radius:0!important;box-shadow:none!important;color:var(--hx-ink)!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-dossier-brand h2{font:1000 italic clamp(25px,5vw,51px)/.98 system-ui,sans-serif!important;letter-spacing:-.065em!important;color:var(--hx-red)!important;text-shadow:2px 3px #000;overflow-wrap:anywhere}
+body .ordem-sheet.ordem-hexatombe-sheet :is(.ordem-kicker,.ordem-dossier-brand p,.ordem-panel-title small,.ordem-auto-note,.ordem-auto-help,.ordem-dossier-miniheading,.ordem-dossier-kicker,.ordem-dossier-footer){color:var(--hx-muted)!important;opacity:1}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-seal{border:2px solid var(--hx-red)!important;outline:0!important;border-radius:0!important;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#351018!important;color:var(--hx-red)!important}
+body .ordem-sheet.ordem-hexatombe-sheet :is(.ordem-nex,.ordem-level-badge){background:#170f11!important;color:var(--hx-ink)!important;border:1px solid var(--hx-red)!important}
+body .ordem-sheet.ordem-hexatombe-sheet :is(.ordem-nex,.ordem-level-badge) :is(input,b,span){color:var(--hx-ink)!important;background:transparent!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-file-ribbon{background:#2e151c!important;color:var(--hx-ink)!important;border-color:var(--hx-line)!important;border-left:4px solid #f02d40!important;flex-wrap:wrap}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-file-ribbon>span{color:var(--hx-ink)!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-sheet-style-picker select{background:var(--hx-field)!important;color:var(--hx-ink)!important;border-color:var(--hx-line)!important;color-scheme:dark}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-tabs{border-color:var(--hx-line)!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-tabs button{background:#28171c!important;color:var(--hx-ink)!important;border:1px solid var(--hx-line)!important;border-radius:0!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-tabs button.active{background:#f5e9df!important;color:#3a0c14!important;border-color:#f5e9df!important;box-shadow:inset 0 -3px #e42b40!important}
+body .ordem-sheet.ordem-hexatombe-sheet :is(.ordem-panel,.ordem-card,.ordem-agent-panel,.ordem-entry){background:var(--hx-panel)!important;color:var(--hx-ink)!important;border:1px solid var(--hx-line)!important;border-top:3px solid #bc2837!important;box-shadow:none!important;border-radius:0!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-agent-panel{background:radial-gradient(ellipse at 10% 15%,#5e152c60,transparent 60%),#1c1115!important;padding:14px!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-dossier-headline{color:var(--hx-ink)!important;border-color:var(--hx-line)!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-dossier-headline h3{font:950 italic clamp(23px,4vw,36px)/1.05 system-ui,sans-serif!important;letter-spacing:-.04em!important;text-transform:uppercase;color:var(--hx-red)!important;overflow-wrap:anywhere}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-dossier-stamp{color:var(--hx-red)!important;border-color:var(--hx-red)!important}
+body .ordem-sheet.ordem-hexatombe-sheet :is(.ordem-panel-title,.ordem-dossier-miniheading,.ordem-dossier-footer){border-color:var(--hx-line)!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-panel-title>span{color:var(--hx-red)!important;font:900 14px/1.25 system-ui!important;letter-spacing:.035em!important}
+body .ordem-sheet.ordem-hexatombe-sheet :is(.ordem-panel,.ordem-card,.ordem-entry) :is(label>span,label>strong,.ordem-skill strong,.ordem-mental-switch strong,.ordem-optional-rule strong){color:var(--hx-ink)!important}
+body .ordem-sheet.ordem-hexatombe-sheet :is(.ordem-panel,.ordem-card,.ordem-entry) :is(label>small,.ordem-optional-rule small,.ordem-mental-switch small){color:var(--hx-muted)!important}
+body .ordem-sheet.ordem-hexatombe-sheet :is(.ordem-panel,.ordem-card,.ordem-entry) :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){background:var(--hx-field)!important;color:var(--hx-ink)!important;border:1px solid var(--hx-line)!important;border-bottom:2px solid #ad5057!important;border-radius:0!important;box-shadow:none!important}
+body .ordem-sheet.ordem-hexatombe-sheet select option{background:#140e11!important;color:#f7efeb!important}
+body .ordem-sheet.ordem-hexatombe-sheet :is(input,textarea)::placeholder{color:#d7adb2!important;opacity:1}
+body .ordem-sheet.ordem-hexatombe-sheet :is(button,input,select,textarea):focus-visible{outline:2px solid #ff8a92!important;outline-offset:2px}
+body .ordem-sheet.ordem-hexatombe-sheet :is(.ordem-add,.ordem-sort-alpha,.pjlite-preset-save,.ordem-entry>div>button){background:#54212b!important;color:#fff0ed!important;border:1px solid var(--hx-line)!important}
+body .ordem-sheet.ordem-hexatombe-sheet :is(.ordem-optional-rule,.ordem-mental-switch,.ordem-skill-head){background:#321920!important;color:var(--hx-ink)!important;border-color:var(--hx-line)!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-skill{background:#211419!important;border-color:#60363c!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-skill:nth-child(even){background:#29181e!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-meter{border-color:var(--hx-line)!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-meter--determinacao::before{background:#9e3143!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-meter-fields input{background:#140e11d9!important;color:var(--hx-ink)!important}
+/* Atributos: sigilo angular original com cinco hexágonos e retrato separado. */
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-agent-panel .ordem-agent-grid{grid-template-columns:minmax(340px,1.05fr) minmax(0,1fr)!important;gap:16px!important;align-items:start!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-attrs.ordem-attrs--portrait{--wheel-x:108px;width:100%!important;max-width:440px!important;height:246px!important;margin:0 auto!important;isolation:isolate}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-attrs--portrait::before{display:none!important}
+.ordem-hex-sigil{position:absolute;left:calc(var(--wheel-x) - 108px);top:3px;width:216px;height:240px;color:#f03a49;pointer-events:none;z-index:0}
+.ordem-hex-sigil svg{width:100%;height:100%;opacity:.88;display:block}
+.ordem-hex-sigil>span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#ff838a;font:900 italic 11px/1 system-ui;letter-spacing:-.02em}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-attrs--portrait .ordem-attr{position:absolute!important;z-index:2;transform:translate(-50%,-50%);width:64px!important;height:64px!important;min-width:64px!important;max-width:64px!important;padding:8px 6px!important;border:0!important;border-radius:0!important;box-shadow:none!important;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#f04a56!important;isolation:isolate}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-attrs--portrait .ordem-attr::before{content:"";position:absolute;inset:3px;background:#1b0d12;clip-path:inherit;z-index:-1}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-attrs--portrait .ordem-attr :is(.ordem-attr-name,strong){color:#ffd0ce!important;font:800 8px/1.1 system-ui!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-attrs--portrait .ordem-attr input{border:0!important;background:transparent!important;color:#fff4ed!important;font:900 23px/1 system-ui!important;padding:0!important;height:26px!important;min-height:0!important;text-align:center!important;appearance:textfield}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-attrs--portrait .ordem-attr:focus-within{background:#fff5ec!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-attrs--portrait [data-ordem-attribute="agi"]{left:var(--wheel-x)!important;top:35px!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-attrs--portrait [data-ordem-attribute="for"]{left:calc(var(--wheel-x) - 70px)!important;top:97px!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-attrs--portrait [data-ordem-attribute="int"]{left:calc(var(--wheel-x) + 70px)!important;top:97px!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-attrs--portrait [data-ordem-attribute="pre"]{left:calc(var(--wheel-x) - 49px)!important;top:194px!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-attrs--portrait [data-ordem-attribute="vig"]{left:calc(var(--wheel-x) + 49px)!important;top:194px!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-attrs--portrait .ordem-photo--portrait{left:auto!important;right:0!important;top:50%!important;transform:translateY(-50%)!important;width:calc(100% - 220px)!important;max-width:190px!important;z-index:1}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-attrs--portrait .ordem-photo--portrait :is(img,.ordem-photo-empty){width:100%!important;height:188px!important;object-fit:cover;border:1px solid var(--hx-red)!important;border-radius:0!important;background:#2d151c!important;box-shadow:4px 4px 0 #7d202d!important;color:var(--hx-muted)!important}
+body .ordem-sheet.ordem-hexatombe-sheet .ordem-photo--portrait label{color:#fff2ee!important;background:#421a23!important}
+.ordem-hex-powers{margin-top:14px;border-top:1px solid #88434b;padding-top:10px}
+.ordem-hex-powers-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.ordem-hex-powers-heading h4{font:900 italic 17px/1.1 system-ui;color:#ff6972;text-transform:uppercase;margin:0}
+.ordem-hex-powers-heading button{font:750 11px system-ui;padding:6px 8px;border:1px solid #88434b;color:#f7efeb;background:#54212b}
+.ordem-hex-power-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ordem-hex-power{min-width:0;background:#140e11;border:1px solid #88434b;overflow:hidden}
+.ordem-hex-power header{display:flex;justify-content:space-between;align-items:baseline;gap:7px;padding:6px 8px;background:linear-gradient(110deg,#f5e9df,#dfc3bb);color:#280e14;font:800 13px Georgia,serif;clip-path:polygon(0 0,100% 0,100% 92%,82% 100%,0 91%)}
+.ordem-hex-power header strong{overflow-wrap:anywhere;min-width:0}.ordem-hex-power header span{font:900 11px system-ui;white-space:nowrap}
+.ordem-hex-power p,.ordem-hex-empty{font:500 11px/1.5 system-ui;color:#e2bfc2;padding:8px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ordem-hex-power p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+@container (max-width:740px){body .ordem-sheet.ordem-hexatombe-sheet .ordem-agent-panel .ordem-agent-grid{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:760px){body .ordem-sheet.ordem-hexatombe-sheet .ordem-agent-panel .ordem-agent-grid{grid-template-columns:minmax(0,1fr)!important}.ordem-hex-power-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){body .ordem-sheet.ordem-hexatombe-sheet .ordem-attrs.ordem-attrs--portrait{--wheel-x:50%;height:240px!important;max-width:240px!important}body .ordem-sheet.ordem-hexatombe-sheet .ordem-attrs--portrait .ordem-photo--portrait{left:50%!important;right:auto!important;top:52%!important;transform:translate(-50%,-50%)!important;width:83px!important}body .ordem-sheet.ordem-hexatombe-sheet .ordem-attrs--portrait .ordem-photo--portrait :is(img,.ordem-photo-empty){height:83px!important}.ordem-hex-sigil>span{display:none}.ordem-sheet-style-picker{width:100%;justify-content:flex-end}}
+@media print{body .ordem-sheet.ordem-hexatombe-sheet{print-color-adjust:exact;-webkit-print-color-adjust:exact}body .ordem-sheet .ordem-sheet-style-picker,.ordem-hex-powers-heading button{display:none!important}}
