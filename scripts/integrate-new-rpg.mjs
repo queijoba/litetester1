@@ -1,4 +1,6 @@
 import {readFileSync,writeFileSync} from 'node:fs';
+// Prévia pausada: o seletor de criação não oferece sistemas experimentais.
+// Os modelos e editores permanecem disponíveis para fichas já salvas.
 const path='src/PJLiteApp.jsx';let app=readFileSync(path,'utf8');
 if(!app.includes('NEW_RPG_FINAL_PATCH')){
 const rep=(a,b)=>{if(!app.includes(a))throw Error('New RPG anchor: '+a);app=app.replace(a,b)};
@@ -16,6 +18,6 @@ rep("{isCyberpunk?`${char.bio?.profissao||'Edgerunner'} • ${char.cpr?.rank??4}
 rep("{isCyberpunk?'Cyberpunk RED':","{newRpgName?newRpgName:isCyberpunk?'Cyberpunk RED':");
 rep("{sys==='cyberpunkRed'?`${threat.bio?.profissao||'NPC'} • PV ${threat.cpr?.hp??35}`:","{sys==='alpha3det'?`${threat.bio?.profissao||'NPC'} • PV ${threat.alpha?.hp??1}`:sys==='cyberpunkRed'?`${threat.bio?.profissao||'NPC'} • PV ${threat.cpr?.hp??35}`:");
 rep("{sys==='cyberpunkRed'?'Cyberpunk RED • NPC':","{NEW_SYSTEMS[sys]?NEW_SYSTEMS[sys]+' • NPC':sys==='cyberpunkRed'?'Cyberpunk RED • NPC':");
-rep('<button type="button" className="cpr-picker"','{Object.entries(NEW_SYSTEMS).map(([key,name])=><button key={key} type="button" className={"nr-picker "+(key==="morkBorg"?"mork":key==="alpha3det"?"alpha":"")} onClick={()=>{setShowSystemModal(false);loadTemplate(createNewSheet(key,createTarget==="pc"?"pc":"pnj"))}}><b>{key==="morkBorg"?"MB":key==="alpha3det"?"α":"PF2"}</b><span><strong>{name}</strong><small>{createTarget==="pc"?"Personagem":"NPC / ameaça"} · Prévia</small></span></button>)}\n                                        <button type="button" className="cpr-picker"');
+rep('<button type="button" className="cpr-picker"','{Object.entries(NEW_SYSTEMS).filter(([key])=>[].includes(key)).map(([key,name])=><button key={key} type="button" className={"nr-picker "+(key==="morkBorg"?"mork":key==="alpha3det"?"alpha":"")} onClick={()=>{setShowSystemModal(false);loadTemplate(createNewSheet(key,createTarget==="pc"?"pc":"pnj"))}}><b>{key==="morkBorg"?"MB":key==="alpha3det"?"α":"PF2"}</b><span><strong>{name}</strong><small>{createTarget==="pc"?"Personagem":"NPC / ameaça"} · Prévia</small></span></button>)}\n                                        <button type="button" className="cpr-picker"');
 writeFileSync(path,app,'utf8');
 }
