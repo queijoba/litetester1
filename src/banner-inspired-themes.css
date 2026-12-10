@@ -49,13 +49,10 @@ body.theme-fabula .fu-paper-editor .pj-mobile-tabs button{color:var(--lite-muted
 body.theme-fabula .fu-paper-editor .pj-mobile-tabs button.border-teal-700{color:var(--lite-art)!important;border-color:var(--lite-art)!important}
 body.theme-fabula .fu-paper-editor .fu-die select{opacity:0}
 body.theme-fabula .pj-threat-card--fabula{--tc-paper:var(--lite-panel);--tc-ink:var(--lite-ink);--tc-edge:var(--lite-art)}
-/* Ordem: verde acinzentado de arquivo, com elementos paranormais e avisos vermelhos preservados. */
-body.theme-ordem .ordem-sheet{background:var(--lite-bg)!important;color:var(--lite-ink)!important}
-body.theme-ordem .ordem-sheet :is(.ordem-panel,.ordem-card,.ordem-entry){background:var(--lite-panel)!important;color:var(--lite-ink)!important;border-color:var(--lite-line)!important}
-body.theme-ordem .ordem-sheet .ordem-hero{background:linear-gradient(135deg,var(--lite-bar),var(--lite-soft))!important;border-color:var(--lite-line)!important}
-body.theme-ordem .ordem-sheet .ordem-tabs button.active{background:var(--lite-accent)!important;border-color:var(--lite-art)!important}
-body.theme-ordem .ordem-sheet :is(.ordem-kicker,.ordem-panel-title small,.ordem-label){color:var(--lite-muted)!important}
-body.theme-ordem .ordem-sheet :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background:var(--inspired-field)!important;color:var(--lite-ink)!important;border-color:var(--lite-line)!important}
+/* Ordem: o tema global estiliza somente a navegação. O dossiê tem seletor claro/escuro próprio. */
+body.theme-ordem .ordem-sheet.ordem-paper-sheet{color-scheme:light}
+body.theme-ordem .ordem-sheet.ordem-paper-sheet select option{background:#fffaf0!important;color:#251e18!important}
+body.theme-ordem .ordem-sheet:not(.ordem-paper-sheet){color-scheme:dark}
 /* Campanhas: usa a mesma preferência e os mesmos tokens da Home. */
 .jornadas-clean.jornadas-night:is(.jornadas-home-theme-jojo4,.jornadas-home-theme-jojo9,.jornadas-home-theme-fabula,.jornadas-home-theme-ordem,.jornadas-home-theme-3det){--j-bg:var(--lite-bg);--j-panel:var(--lite-panel);--j-panel-alt:var(--lite-soft);--j-text:var(--lite-ink);--j-muted:var(--lite-muted);--j-line:var(--lite-line);--j-accent:var(--lite-art);--campaign-accent:var(--lite-art);color-scheme:dark}
 .jornadas-clean.jornadas-night:is(.jornadas-home-theme-jojo4,.jornadas-home-theme-jojo9,.jornadas-home-theme-fabula,.jornadas-home-theme-ordem,.jornadas-home-theme-3det) :is(.jornadas-site__topbar,.jornadas-site__side,.jornadas-site__content,.jornadas-clean__pagehead,.pjlite-jornadas-header,.pjlite-jornadas-tabs){background:var(--lite-panel)!important;border-color:var(--lite-line)!important;color:var(--lite-ink)!important}
@@ -67,3 +64,19 @@ body.theme-ordem .ordem-sheet :is(input:not([type=checkbox]):not([type=radio]),s
 .jornadas-clean.jornadas-night:is(.jornadas-home-theme-jojo4,.jornadas-home-theme-jojo9,.jornadas-home-theme-fabula,.jornadas-home-theme-ordem,.jornadas-home-theme-3det) :is(h1,h2,h3,h4,.jornadas-campaign-details strong){color:var(--lite-ink)!important}
 .jornadas-clean.jornadas-night:is(.jornadas-home-theme-jojo4,.jornadas-home-theme-jojo9,.jornadas-home-theme-fabula,.jornadas-home-theme-ordem,.jornadas-home-theme-3det) :is(p,small,.jornadas-campaign-details small,label){color:var(--lite-muted)}
 .jornadas-clean.jornadas-night:is(.jornadas-home-theme-jojo4,.jornadas-home-theme-jojo9,.jornadas-home-theme-fabula,.jornadas-home-theme-ordem,.jornadas-home-theme-3det) :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--lite-art)!important;outline-offset:2px}
+
+
+/* Seletor geral: oito cartões disponíveis, rolagem em telas pequenas, sem herdar
+   estilos de ficha. Cyberpunk mantém seu próprio cartão. */
+body .pj-system-picker-dialog{max-height:88dvh!important;min-height:0;color-scheme:light}
+body .pj-system-picker-grid{flex:1 1 auto;min-height:0;overflow-y:auto!important;overscroll-behavior:contain;align-content:start}
+body .pj-system-picker-grid>div{min-width:0}
+body .pj-system-picker-grid>div .flex-1{min-width:0}
+body .pj-system-picker-grid>div h3{overflow-wrap:anywhere}
+body .pj-system-picker-dialog>div:first-child{flex-shrink:0}
+body:is(.theme-ordem,.theme-jojo4,.theme-jojo9,.theme-fabula,.theme-cyberpunk,.theme-dark) .pj-system-picker-dialog{background:#f8f7f3!important;color:#242a2b!important;border-color:var(--lite-line,#64748b)!important}
+body:is(.theme-ordem,.theme-jojo4,.theme-jojo9,.theme-fabula,.theme-cyberpunk,.theme-dark) .pj-system-picker-grid{background:#f1f1ef!important;color:#242a2b!important}
+body:is(.theme-ordem,.theme-jojo4,.theme-jojo9,.theme-fabula,.theme-cyberpunk,.theme-dark) .pj-system-picker-grid>div.bg-white{background:#fff!important;color:#242a2b!important;border-color:#b6bfc3!important}
+body:is(.theme-ordem,.theme-jojo4,.theme-jojo9,.theme-fabula,.theme-cyberpunk,.theme-dark) .pj-system-picker-grid>div h3{color:#242a2b!important}
+body:is(.theme-ordem,.theme-jojo4,.theme-jojo9,.theme-fabula,.theme-cyberpunk,.theme-dark) .pj-system-picker-grid>div p{color:#47545a!important}
+@media(max-width:640px){body .pj-system-picker-dialog{max-height:90dvh!important}body .pj-system-picker-grid{padding:9px!important;gap:8px!important}}

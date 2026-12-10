@@ -118,3 +118,15 @@ assert(!selection.includes('setShowRotaZeroModelModal(true)')&&!selection.includ
 assert(selection.includes('Object.entries(NEW_SYSTEMS).filter(([key])=>[].includes(key))'));
 for(const modal of ['showSkyfallModelModal','showOrdemModelModal'])assert(app.includes('{'+modal+' && ReactDOM.createPortal('),'Modal nativo '+modal);
 console.log('✓ Seletor: oito sistemas principais para PJ/ameaça, Rota Zero via Victory, três prévias pausadas.');
+
+
+// Limita o tema global do seletor ao próprio modal, garantindo contraste e rolagem.
+if(!app.includes('pj-system-picker-dialog')){
+ const a=app.indexOf('{showSystemModal && ReactDOM.createPortal('),z=app.indexOf('{showRotaZeroThreatModal && ReactDOM.createPortal(',a);
+ let block=app.slice(a,z);
+ assert(block.includes('max-h-[88vh]')&&block.includes('grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto min-h-0'));
+ block=block.replace('className="bg-white rounded-sm shadow-2xl w-full max-w-3xl max-h-[88vh]', 'role="dialog" aria-modal="true" aria-label="Selecionar sistema" className="pj-system-picker-dialog bg-white rounded-sm shadow-2xl w-full max-w-3xl max-h-[88vh]');
+ block=block.replace('className="p-4 bg-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto min-h-0"','className="pj-system-picker-grid p-4 bg-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto min-h-0"');
+ app=app.slice(0,a)+block+app.slice(z);
+ writeFileSync(path,app);
+}
