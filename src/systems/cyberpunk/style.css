@@ -169,3 +169,18 @@ body .cpr-sheet .cpr-body-node[aria-pressed=true]{background:#e9f84d!important;c
 .cpr-threat-dialog .cpr-threat-filters input::placeholder{color:#aebdc9}
 .cpr-threat-dialog .cpr-threat-empty{padding:10px;text-align:center}
 @media(max-width:480px){.cpr-threat-overlay{padding:6px}.cpr-threat-dialog-body{padding:6px}.cpr-threat-dialog-head{padding:8px}.cpr-threat-dialog-head h2{font-size:14px}.cpr-threat-dialog .cpr-threat-filters{grid-template-columns:minmax(0,1fr) 100px}}
+
+
+/* 3D&T Victory: destaque editorial de anime, sem bloquear o carrossel. */
+body .lite-feature-carousel .lite-feature-3det{position:relative;isolation:isolate;display:flex;align-items:center;min-height:230px;padding:22px 28px;overflow:hidden;background:#241343;color:#fff;box-sizing:border-box}
+.lite-feature-3det-art{position:absolute;inset:0 0 0 auto;width:57%;z-index:-1;overflow:hidden;background:linear-gradient(120deg,#3d1b70,#7c36da)}
+.lite-feature-3det-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#542198}
+.lite-feature-3det-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;color:#fff;background:repeating-linear-gradient(105deg,transparent 0 39px,#d6b64a80 40px 42px,transparent 43px 69px),linear-gradient(125deg,#4e1e95,#7e32db)}
+.lite-feature-3det-fallback strong{font:1000 italic clamp(24px,4vw,46px)/1 system-ui;letter-spacing:-.055em}.lite-feature-3det-fallback small{font:700 9px monospace}
+.lite-feature-3det:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#21133d 0%,#21133d 36%,#21133d90 49%,transparent 65%)}
+.lite-feature-3det-copy{position:relative;max-width:43%;min-width:0;z-index:1}
+.lite-feature-3det-copy>span{font:800 10px/1.3 system-ui;letter-spacing:.12em;color:#f9db72}
+.lite-feature-3det-copy h2{font:950 italic clamp(27px,4vw,46px)/1.03 system-ui;color:#fff;margin:7px 0;letter-spacing:-.04em}
+.lite-feature-3det-copy p{font:500 12px/1.45 system-ui;color:#eee7fa;margin:0 0 12px}
+.lite-feature-3det-copy button{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:8px 13px;background:#f5d66f;color:#21133d;border:1px solid #f5d66f;border-radius:4px;font:850 11px system-ui;cursor:pointer}
+@media(max-width:760px){body .lite-feature-carousel .lite-feature-3det{min-height:225px;padding:14px 16px}.lite-feature-3det-copy{max-width:56%}.lite-feature-3det-copy h2{font-size:clamp(23px,6vw,35px)}.lite-feature-3det-copy p{font-size:11px}.lite-feature-3det-art{width:55%}.lite-feature-3det:before{background:linear-gradient(90deg,#21133d 0%,#21133d 40%,#21133da0 58%,transparent 82%)}.lite-feature-3det-fallback strong{font-size:20px}.lite-feature-3det-fallback small{display:none}}

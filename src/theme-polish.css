@@ -264,3 +264,22 @@ body.theme-cyberpunk .lite-home-controls select option{background:#151b26;color:
 .rz-derivation-tabs{background:#222b25;border-color:#65746a}
 .rz-derivation-tabs .pj-derivation-tab{background:#2d3b31;border-color:#819185;color:#e9eee8}
 .rz-derivation-tabs .pj-derivation-tab.is-current{background:#c4d3bd;color:#1d2b22}
+
+
+/* Notícias: fundo e texto devem usar a mesma paleta, inclusive em temas escuros.
+   Seletores específicos vencem as regras legadas de texto e fundo utilitários. */
+body .lite-news-card{
+ --news-bg:var(--lite-panel,#fffaf0);--news-ink:var(--lite-ink,#25313d);--news-title:var(--lite-accent,#7f1d1d);--news-line:var(--lite-line,#c3ccd6);--news-link:#075985;--news-link-bg:#e8f6fd;--news-link-line:#9ed5ec;--news-badge-bg:#7f1d1d;--news-badge-ink:#fff;
+ background:var(--news-bg)!important;color:var(--news-ink)!important;border-color:var(--news-line)!important;
+}
+body.theme-dark .lite-news-card{--news-bg:#1c2635;--news-ink:#e5edf7;--news-title:#f0b8a9;--news-line:#526174;--news-link:#a8e4fa;--news-link-bg:#152d43;--news-link-line:#47748b;--news-badge-bg:#85443d}
+body.theme-cyberpunk .lite-news-card{--news-bg:#1c2330;--news-ink:#e7f1f4;--news-title:#ff8799;--news-line:#a44558;--news-link:#a8e9f3;--news-link-bg:#142e3a;--news-link-line:#4b8795;--news-badge-bg:#b92142}
+body .lite-news-card .min-w-0>.font-title{color:var(--news-title)!important}
+body .lite-news-card .min-w-0>.font-title span{color:var(--news-title)!important}
+body .lite-news-card .min-w-0 .space-y-1\.5,body .lite-news-card .min-w-0 .space-y-1\.5 :is(p,strong){color:var(--news-ink)!important;opacity:1!important}
+body .lite-news-card .min-w-0 .space-y-1\.5 p{line-height:1.55}
+body .lite-news-card a[href*="t.me"]{color:var(--news-link)!important;background:var(--news-link-bg)!important;border-color:var(--news-link-line)!important}
+body .lite-news-card .shrink-0>span{background:var(--news-badge-bg)!important;color:var(--news-badge-ink)!important}
+body .lite-news-card .lite-news-toggle{background:var(--news-bg)!important;color:var(--news-title)!important;border-color:var(--news-line)!important}
+body .lite-news-card .lite-news-toggle:hover,body .lite-news-card a[href*="t.me"]:hover{outline:1px solid currentColor}
+@media(max-width:600px){body .lite-news-card>.flex{align-items:flex-start!important;gap:6px!important}body .lite-news-card .min-w-0{flex:1}body .lite-news-card .min-w-0>.font-title{font-size:13px;line-height:1.35}body .lite-news-card a[href*="t.me"]{white-space:normal}}

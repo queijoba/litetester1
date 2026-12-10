@@ -5,14 +5,17 @@ import Market from './Market.jsx';
 import BodyMap,{ItemIcon} from './BodyMap.jsx';
 import {regions,regionById,regionOptions,lifeFields,pdfSkills} from './layout.js';
 import {byId,addCatalogItem,changeInstallation,installWarnings} from './catalog.js';
-const FEATURE_NAMES=['Cyberpunk RED','PJLite','Campanhas'];
+const FEATURE_NAMES=['Cyberpunk RED','3D&T Victory','PJLite','Campanhas'];
+const JOJO_GIF='https://tenor.com/mIgN5YwQqDb.gif';
+const JOJO_SOURCE='https://tenor.com/view/jojo-bizarre-adventure-jojo%27s-bizarre-adventure-jojolands-the-jojolands-jodio-joestar-gif-10533304000351417303';
 const TENOR_GIF='https://media1.tenor.com/m/ut-qxfGrIpgAAAAd/cyberpunk-capri.gif';
-export function CyberpunkBanner({onCreate,children}){
+export function CyberpunkBanner({onCreate,onCreate3Det,children}){
  const [active,setActive]=useState(0);
  const [paused,setPaused]=useState(()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches);
  const [hover,setHover]=useState(false);
  const [focus,setFocus]=useState(false);
  const [failed,setFailed]=useState(false);
+ const [jojoFailed,setJojoFailed]=useState(false);
  const change=n=>setActive(v=>(v+n+FEATURE_NAMES.length)%FEATURE_NAMES.length);
  useEffect(()=>{
   if(paused||hover||focus)return;
@@ -24,10 +27,13 @@ export function CyberpunkBanner({onCreate,children}){
    {active===0?<div className="cpr-banner" aria-label="Cyberpunk RED nova atualização">
     <div className="cpr-banner-media">{!paused&&<img src={failed?'/cyberpunk-banner.webp':TENOR_GIF} onError={e=>{if(!failed)setFailed(true);else e.currentTarget.style.visibility='hidden'}} alt="" decoding="async" referrerPolicy="no-referrer"/>}</div>
     <div className="cpr-banner-copy"><span className="cpr-kicker">▰ NOVO SISTEMA // 1.3.4v ALPHA</span><h2>CYBERPUNK <b>RED</b></h2><p className="cpr-banner-tag">NIGHT CITY // 2045</p><p>Crie seu Edgerunner. Explore o Ripperdoc, 88 referências e 10 ameaças prontas.</p><button type="button" onClick={onCreate}>CRIAR EDGERUNNER <span>↗</span></button></div>
-   </div>:active===1?children:<div className="lite-feature-campaign"><div className="lite-hero-copy"><span className="lite-eyebrow">PJ LITE · MODO MESTRE</span><h2>Sua mesa.<br/>Sua história.</h2><p>Organize personagens, ameaças e aventuras em um só lugar.</p><div className="lite-hero-actions"><a href="/campanhas">Abrir campanhas ↗</a><a href="/ameacas">Ver ameaças</a></div></div><div className="lite-feature-campaign-art" aria-hidden="true"><svg viewBox="0 0 240 180" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M15 155 70 80 113 135 162 38 225 155ZM30 160H212M162 38 181 84 160 73 150 92 141 78" /><circle cx="162" cy="40" r="30" strokeDasharray="3 8"/><path d="M46 45h26m-13-13v26M191 123h18m-9-9v18"/></svg></div></div>}
+   </div>:active===1?<div className="lite-feature-3det" aria-label="3D&T Victory — destaque inspirado em anime">
+    <div className="lite-feature-3det-art" aria-hidden="true"><div className="lite-feature-3det-fallback"><span>THE</span><strong>JOJOLANDS</strong><small>ANIME • AVENTURA • PODERES</small></div>{!paused&&!jojoFailed&&<img src={JOJO_GIF} onError={()=>setJojoFailed(true)} alt="" decoding="async" referrerPolicy="no-referrer"/>}</div>
+    <div className="lite-feature-3det-copy"><span>3D&T VICTORY // MÓDULO DE RPG</span><h2>Seu poder.<br/>Sua aventura.</h2><p>Crie heróis, rivais e poderes inspirados em anime e mangá. Inclui a derivação autoral Rota Zero.</p><button type="button" onClick={onCreate3Det}>CRIAR EM 3D&T <span>↗</span></button></div>
+   </div>:active===2?children:<div className="lite-feature-campaign"><div className="lite-hero-copy"><span className="lite-eyebrow">PJ LITE · MODO MESTRE</span><h2>Sua mesa.<br/>Sua história.</h2><p>Organize personagens, ameaças e aventuras em um só lugar.</p><div className="lite-hero-actions"><a href="/campanhas">Abrir campanhas ↗</a><a href="/ameacas">Ver ameaças</a></div></div><div className="lite-feature-campaign-art" aria-hidden="true"><svg viewBox="0 0 240 180" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M15 155 70 80 113 135 162 38 225 155ZM30 160H212M162 38 181 84 160 73 150 92 141 78" /><circle cx="162" cy="40" r="30" strokeDasharray="3 8"/><path d="M46 45h26m-13-13v26M191 123h18m-9-9v18"/></svg></div></div>}
   </div>
   <div className="lite-feature-controls">
-   <div className="lite-feature-source">{active===0&&<a className="cpr-gif-credit" href="https://tenor.com/view/cyberpunk-capri-gif-13465669178000876184" target="_blank" rel="noopener noreferrer">GIF: Tenor</a>}</div>
+   <div className="lite-feature-source">{active===0&&<a className="cpr-gif-credit" href="https://tenor.com/view/cyberpunk-capri-gif-13465669178000876184" target="_blank" rel="noopener noreferrer">GIF: Tenor</a>}{active===1&&<a className="cpr-gif-credit" href={JOJO_SOURCE} target="_blank" rel="noopener noreferrer">GIF: Tenor</a>}</div>
    <div className="lite-feature-navigation">
     <button type="button" className="lite-feature-arrow lite-feature-prev" aria-label="Destaque anterior" onClick={()=>change(-1)}>‹</button>
     <div className="lite-feature-dots" aria-label="Selecionar destaque">{FEATURE_NAMES.map((name,i)=><button type="button" key={name} aria-label={name} aria-current={i===active?'true':undefined} onClick={()=>setActive(i)} />)}</div>

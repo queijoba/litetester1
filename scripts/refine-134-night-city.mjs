@@ -61,3 +61,11 @@ assert(systemsOnly.includes('setShowCyberpunkThreatModal(true)')&&systemsOnly.in
 assert(app.includes('showCyberpunkThreatModal && ReactDOM.createPortal')&&app.includes('setShowCyberpunkThreatModal(false);setShowSystemModal(true)'));
 assert.equal(app.split('<CyberpunkThreatPicker ').length-1,1,'Bestiário único');
 console.log('✓ Cyberpunk: seleção do sistema separada do bestiário, retorno e criação de PNJ.');
+
+
+// O destaque 3D&T abre diretamente o mesmo seletor de modelos da Home.
+if(!app.includes('onCreate3Det={()=>')){
+  rep("<CyberpunkBanner onCreate={()=>loadTemplate(createCyberpunkSheet('pc'))}>","<CyberpunkBanner onCreate={()=>loadTemplate(createCyberpunkSheet('pc'))} onCreate3Det={()=>{setCreateTarget('pc');setShow3DetModelModal(true)}}>");
+  writeFileSync(path,app);
+}
+assert(app.includes("onCreate3Det={()=>{setCreateTarget('pc');setShow3DetModelModal(true)}}"));
