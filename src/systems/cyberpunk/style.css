@@ -184,3 +184,6 @@ body .lite-feature-carousel .lite-feature-3det{position:relative;isolation:isola
 .lite-feature-3det-copy p{font:500 12px/1.45 system-ui;color:#eee7fa;margin:0 0 12px}
 .lite-feature-3det-copy button{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:8px 13px;background:#f5d66f;color:#21133d;border:1px solid #f5d66f;border-radius:4px;font:850 11px system-ui;cursor:pointer}
 @media(max-width:760px){body .lite-feature-carousel .lite-feature-3det{min-height:225px;padding:14px 16px}.lite-feature-3det-copy{max-width:56%}.lite-feature-3det-copy h2{font-size:clamp(23px,6vw,35px)}.lite-feature-3det-copy p{font-size:11px}.lite-feature-3det-art{width:55%}.lite-feature-3det:before{background:linear-gradient(90deg,#21133d 0%,#21133d 40%,#21133da0 58%,transparent 82%)}.lite-feature-3det-fallback strong{font-size:20px}.lite-feature-3det-fallback small{display:none}}
+
+/* GIF local validado, CDN direta e incorporação do mesmo post como contingência. */
+.lite-feature-3det-art iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;background:transparent}
