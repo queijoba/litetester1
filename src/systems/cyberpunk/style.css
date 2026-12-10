@@ -187,3 +187,19 @@ body .lite-feature-carousel .lite-feature-3det{position:relative;isolation:isola
 
 /* GIF local validado, CDN direta e incorporação do mesmo post como contingência. */
 .lite-feature-3det-art iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;background:transparent}
+
+
+/* Ordem Paranormal: arquivo de investigação com animação original e contraste. */
+body .lite-feature-carousel .lite-feature-ordem{position:relative;isolation:isolate;display:flex;align-items:center;min-height:230px;padding:22px 28px;overflow:hidden;background:#111215;color:#f1eee9;box-sizing:border-box}
+.lite-feature-ordem-art{position:absolute;inset:0 0 0 auto;width:57%;z-index:-1;overflow:hidden;background:#141316}
+.lite-feature-ordem-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#141316}
+.lite-feature-ordem-fallback{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;color:#a9a6a1;background:radial-gradient(ellipse,#30282b,#121114 70%);gap:6px}
+.lite-feature-ordem-fallback svg{width:clamp(95px,15vw,160px);height:auto;color:#a89b99;opacity:.8}
+.lite-feature-ordem-fallback small{font:700 9px monospace;letter-spacing:.15em}
+.lite-feature-ordem:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#111215 0%,#111215 35%,#111215b0 48%,transparent 68%)}
+.lite-feature-ordem-copy{position:relative;max-width:43%;min-width:0;z-index:1}
+.lite-feature-ordem-copy>span{font:800 10px/1.3 monospace;letter-spacing:.12em;color:#e9b6b4}
+.lite-feature-ordem-copy h2{font:950 clamp(27px,4vw,44px)/1.02 system-ui;color:#f4f0eb;margin:8px 0;letter-spacing:.035em}
+.lite-feature-ordem-copy p{font:500 12px/1.45 system-ui;color:#e2dedd;margin:0 0 12px}
+.lite-feature-ordem-copy button{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:8px 13px;background:#7b252c;color:#fff;border:1px solid #b8676a;border-radius:3px;font:850 11px system-ui;cursor:pointer}
+@media(max-width:760px){body .lite-feature-carousel .lite-feature-ordem{min-height:225px;padding:14px 16px}.lite-feature-ordem-copy{max-width:58%}.lite-feature-ordem-copy h2{font-size:clamp(20px,5.1vw,34px)}.lite-feature-ordem-copy p{font-size:11px}.lite-feature-ordem-art{width:55%}.lite-feature-ordem:before{background:linear-gradient(90deg,#111215 0%,#111215 41%,#111215a0 60%,transparent 82%)}.lite-feature-ordem-fallback small{display:none}body .lite-feature-carousel .lite-feature-dots button{width:21px!important;max-width:21px!important}}

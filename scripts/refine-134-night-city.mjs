@@ -69,3 +69,11 @@ if(!app.includes('onCreate3Det={()=>')){
   writeFileSync(path,app);
 }
 assert(app.includes("onCreate3Det={()=>{setCreateTarget('pc');setShow3DetModelModal(true)}}"));
+
+
+// Ordem Paranormal: abrir criação nativa, sem passar por outro sistema.
+if(!app.includes('onCreateOrdem={()=>')){
+  rep('onCreate3Det={()=>{setCreateTarget(\'pc\');setShow3DetModelModal(true)}}>','onCreate3Det={()=>{setCreateTarget(\'pc\');setShow3DetModelModal(true)}} onCreateOrdem={()=>{setCreateTarget(\'pc\');setShowOrdemModelModal(true)}}>');
+  writeFileSync(path,app);
+}
+assert(app.includes("onCreateOrdem={()=>{setCreateTarget('pc');setShowOrdemModelModal(true)}}"));
