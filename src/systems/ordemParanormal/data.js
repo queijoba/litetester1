@@ -1,6 +1,7 @@
 /* PJ LITE 0.8.3 ORDEM NEX NIVEL DATA */
 /* PJ LITE 0.8.3 ORDEM AUTO DATA */
 /* PJ LITE 0.8.3 ORDEM SAH COMPLETE */
+import {normalizeOrdemTheme} from './sheetThemes.js';
 export const ORDEM_ATTRIBUTES=[['agi','AGI','Agilidade'],['for','FOR','Força'],['int','INT','Intelecto'],['pre','PRE','Presença'],['vig','VIG','Vigor']];
 export const ORDEM_SKILLS=[
  ['acrobacia','Acrobacia','agi'],['adestramento','Adestramento','pre'],['artes','Artes','pre'],['atletismo','Atletismo','for'],
@@ -22,7 +23,7 @@ export const initialOrdemPcData={
 const c=v=>JSON.parse(JSON.stringify(v)); const list=v=>Array.isArray(v)?v:[];
 export function normalizeOrdemPcData(item){
  const s=c(item||{}); if(s.system!=='ordemParanormal'||s.type!=='pc')return s;
- s.ordemTheme=s.ordemTheme==='hexatombe'?'hexatombe':'dossie';
+ s.ordemTheme=normalizeOrdemTheme(s.ordemTheme);
  s.bio={...initialOrdemPcData.bio,...(s.bio||{})}; s.bio.nex=Math.max(0,Number(s.bio.nex??5)||0);s.bio.nivelExperiencia=Math.max(1,Number(s.bio.nivelExperiencia??1)||1);
  s.atributos={...initialOrdemPcData.atributos,...(s.atributos||{})}; ORDEM_ATTRIBUTES.forEach(([k])=>s.atributos[k]=Number(s.atributos[k]??1)||0);
  s.status={...initialOrdemPcData.status,...(s.status||{})};s.status.recursoMental=s.status.recursoMental==='pd'?'pd':'sanidade';
