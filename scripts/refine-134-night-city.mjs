@@ -42,3 +42,22 @@ assert(app.includes('PJLITE_RZ_DERIVATION_NAV')&&app.includes('value="cyberpunk"
 assert(app.includes('setShowRotaZeroModelModal(true)')&&app.includes('setShowRotaZeroThreatModal(true)'));
 assert(app.includes('enabled={data.type!==\'pc\'}')&&app.includes("data.type !== 'pc' && !isNewRpg && <ThreatCardModal"));
 console.log('✓ Menu de derivações, tema Night City e ameaças Cyberpunk integrados.');
+
+
+// O bestiário Cyberpunk deve abrir somente após a escolha do sistema.
+if(!app.includes('PJLITE_CPR_THREAT_DIALOG')){
+  rep('const [showSystemModal, setShowSystemModal] = useState(false);','const [showSystemModal, setShowSystemModal] = useState(false);\n            const [showCyberpunkThreatModal,setShowCyberpunkThreatModal]=useState(false);');
+  rep("{createTarget!=='pc'&&<CyberpunkThreatPicker onSelect={item=>{setShowSystemModal(false);loadTemplate(item||createCyberpunkSheet('pnj'))}}/>}",'');
+  rep("setShowSystemModal(false);loadTemplate(createCyberpunkSheet(createTarget==='pc'?'pc':'pnj'))","setShowSystemModal(false);if(createTarget==='pc'){loadTemplate(createCyberpunkSheet(createTarget==='pc'?'pc':'pnj'))}else{setShowCyberpunkThreatModal(true)}");
+  rep("NPC • ficha inicial editável","NPCs • ameaças • bestiário");
+  const anchor='{show3DetModelModal && ReactDOM.createPortal(';
+  const modal='<>{/* PJLITE_CPR_THREAT_DIALOG */}{showCyberpunkThreatModal && ReactDOM.createPortal(<div className="cpr-threat-overlay" onMouseDown={e=>{if(e.target===e.currentTarget){setShowCyberpunkThreatModal(false);setCreateTarget(null)}}}><section className="cpr-threat-dialog" role="dialog" aria-modal="true" aria-label="Selecionar ameaça Cyberpunk RED"><header className="cpr-threat-dialog-head"><button type="button" onClick={()=>{setShowCyberpunkThreatModal(false);setShowSystemModal(true)}}>← Sistemas</button><h2>Cyberpunk RED</h2><button type="button" aria-label="Fechar" onClick={()=>{setShowCyberpunkThreatModal(false);setCreateTarget(null)}}>✕</button></header><div className="cpr-threat-dialog-body"><CyberpunkThreatPicker onSelect={item=>{setShowCyberpunkThreatModal(false);loadTemplate(item||createCyberpunkSheet(\'pnj\'))}}/></div></section></div>,document.body)}</>';
+  rep(anchor,modal+'\n                        '+anchor);
+  writeFileSync(path,app);
+}
+const systemsOnly=app.slice(app.indexOf('{showSystemModal && ReactDOM.createPortal('),app.indexOf('{showRotaZeroThreatModal && ReactDOM.createPortal('));
+assert(!systemsOnly.includes('<CyberpunkThreatPicker'),'Bestiário não pode aparecer no seletor geral');
+assert(systemsOnly.includes('setShowCyberpunkThreatModal(true)')&&systemsOnly.includes("createTarget==='pc'"));
+assert(app.includes('showCyberpunkThreatModal && ReactDOM.createPortal')&&app.includes('setShowCyberpunkThreatModal(false);setShowSystemModal(true)'));
+assert.equal(app.split('<CyberpunkThreatPicker ').length-1,1,'Bestiário único');
+console.log('✓ Cyberpunk: seleção do sistema separada do bestiário, retorno e criação de PNJ.');

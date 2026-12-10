@@ -152,3 +152,20 @@ body .cpr-sheet .cpr-body-node[aria-pressed=true]{background:#e9f84d!important;c
 @media print{.cpr-terminal-strip,.cpr-motion{display:none!important}}
 
 .cpr-threat-picker{grid-column:1/-1;display:grid;gap:5px;padding:12px;background:#111d29;border:1px solid #e43d57;color:#dcecf0;border-radius:6px;font:12px system-ui}.cpr-threat-picker h3{color:#ff6379;font:800 15px monospace;margin:0}.cpr-threat-picker p{margin:0;color:#9dc5ce}.cpr-threat-filters{display:grid;grid-template-columns:1fr 130px;gap:5px}.cpr-threat-filters :is(input,select){width:100%;min-width:0;background:#0a121c;color:#e3eff1;border:1px solid #45616d;border-radius:3px;padding:8px}.cpr-threat-picker>button{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px;background:#172a36;color:#e2f2f2;border:1px solid #3d6873;text-align:left;border-radius:3px}.cpr-threat-picker>button strong{color:#e9f84d;white-space:nowrap}.cpr-threat-picker small{display:block;color:#9bcbd2}.cpr-sheet .cpr-skill-list[hidden]{display:none!important}
+
+
+/* Bestiário em janela própria, nunca dentro da grade de sistemas. */
+.cpr-threat-overlay{position:fixed;inset:0;z-index:120;background:#050910bc;display:flex;align-items:center;justify-content:center;padding:12px}
+.cpr-threat-dialog{width:min(680px,100%);max-height:90vh;max-height:90dvh;display:flex;flex-direction:column;overflow:hidden;background:#111d29;color:#e4eef4;border:1px solid #e43d57;border-radius:8px;box-shadow:0 18px 60px #0008}
+.cpr-threat-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#141820;border-bottom:2px solid #e43d57;flex-shrink:0}
+.cpr-threat-dialog-head h2{font:800 16px/1.2 system-ui;color:#f2f6f8;margin:0;text-align:center}
+.cpr-threat-dialog-head button{background:#23303e;border:1px solid #52616e;color:#f1f5f8;border-radius:4px;padding:7px 10px;min-height:36px;font:700 12px system-ui;cursor:pointer}
+.cpr-threat-dialog-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px}
+.cpr-threat-dialog .cpr-threat-picker{border:0;padding:3px;gap:7px}
+.cpr-threat-dialog .cpr-threat-picker>button{min-height:44px;cursor:pointer}
+.cpr-threat-dialog .cpr-threat-picker>button:hover{border-color:#ef6579;background:#213745}
+.cpr-threat-dialog :is(button,input,select):focus-visible{outline:2px solid #e6f85b;outline-offset:1px}
+.cpr-threat-dialog .cpr-threat-filters :is(input,select){background:#0a121c!important;color:#e3eff1!important}
+.cpr-threat-dialog .cpr-threat-filters input::placeholder{color:#aebdc9}
+.cpr-threat-dialog .cpr-threat-empty{padding:10px;text-align:center}
+@media(max-width:480px){.cpr-threat-overlay{padding:6px}.cpr-threat-dialog-body{padding:6px}.cpr-threat-dialog-head{padding:8px}.cpr-threat-dialog-head h2{font-size:14px}.cpr-threat-dialog .cpr-threat-filters{grid-template-columns:minmax(0,1fr) 100px}}
