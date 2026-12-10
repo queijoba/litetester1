@@ -1,0 +1,44 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const path='src/PJLiteApp.jsx';
+let app=readFileSync(path,'utf8');
+const rep=(a,b)=>{assert(app.includes(a),'Night City / RZ anchor: '+a.slice(0,100));app=app.replace(a,b)};
+if(!app.includes('PJLITE_RZ_DERIVATION_NAV')){
+  rep("theme === 'dark' ? 'theme-dark'","theme === 'cyberpunk' ? 'theme-cyberpunk' : theme === 'dark' ? 'theme-dark'");
+  rep('<option value="dark">Tema: Modo Escuro</option>','<option value="cyberpunk">Tema: Cyberpunk RED / Night City</option><option value="dark">Tema: Modo Escuro</option>');
+  // Keep Rota Zero data, editors, campaign IDs and all creation models.
+  const system=app.indexOf('{showSystemModal && ReactDOM.createPortal(');
+  const end=app.indexOf('{showRotaZeroThreatModal && ReactDOM.createPortal(',system);
+  assert(system>=0&&end>system);
+  let picker=app.slice(system,end);
+  const rz=picker.indexOf("{createTarget === 'pc' && (",picker.indexOf('setShow3DetModelModal(true)'));
+  const after=picker.indexOf('<div onClick={() => { setShowSystemModal(false); setShowSom6ModelModal(true); }}',rz);
+  assert(rz>=0&&after>rz&&picker.slice(rz,after).includes('setShowRotaZeroModelModal(true)')&&picker.slice(rz,after).includes('setShowRotaZeroThreatModal(true)'),'RZ picker block not found');
+  picker=picker.slice(0,rz)+picker.slice(after);
+  picker=picker.replace('Poder • Habilidade • Resistência • ficha compacta','Victory • inclui derivação Rota Zero').replace('NPCs • criaturas • rivais • chefes','NPCs e criaturas • inclui Rota Zero');
+  app=app.slice(0,system)+picker+app.slice(end);
+  const nav='<nav className="pj-derivation-tabs" aria-label="Escolher módulo de 3D&T"><button type="button" aria-current="page" className="pj-derivation-tab is-current">3D&T Victory</button><button type="button" className="pj-derivation-tab" onClick={()=>{setShow3DetModelModal(false);if(createTarget==="pc"){setShowRotaZeroModelModal(true)}else{setShowRotaZeroThreatModal(true)}}}>Rota Zero <small>Derivação autoral</small></button></nav>';
+  const modal=app.indexOf('{show3DetModelModal && ReactDOM.createPortal(');
+  const scroll=app.indexOf('<div className="p-4 sm:p-6 bg-zinc-100 flex-1 overflow-y-auto space-y-5">',modal);
+  assert(modal>=0&&scroll>modal,'Victory modal missing');
+  app=app.slice(0,scroll)+'{/* PJLITE_RZ_DERIVATION_NAV */}'+nav+'\n'+app.slice(scroll);
+  const rzNav=(kind)=>'<nav className="pj-derivation-tabs rz-derivation-tabs" aria-label="Escolher módulo de 3D&T"><button type="button" className="pj-derivation-tab" onClick={()=>{'+(kind==='pc'?'setShowRotaZeroModelModal(false)':'setShowRotaZeroThreatModal(false)')+';setShow3DetModelModal(true)}}>3D&T Victory</button><button type="button" aria-current="page" className="pj-derivation-tab is-current">Rota Zero <small>Derivação autoral</small></button></nav>';
+  const threat=app.indexOf('{showRotaZeroThreatModal && ReactDOM.createPortal(');
+  const threatScroll=app.indexOf('<div className="overflow-y-auto p-4 space-y-3">',threat);
+  assert(threatScroll>threat&&threat>=0);app=app.slice(0,threatScroll)+rzNav('pnj')+'\n'+app.slice(threatScroll);
+  const pc=app.indexOf('{showRotaZeroModelModal && ReactDOM.createPortal(');
+  const pcScroll=app.indexOf('<div className="p-4 overflow-y-auto space-y-4">',pc);
+  assert(pcScroll>pc&&pc>=0);app=app.slice(0,pcScroll)+rzNav('pc')+'\n'+app.slice(pcScroll);
+  // Cyberpunk NPC receives the shared card; PC stays as before.
+  rep('<CyberpunkEditor key={data.id} data={data} setData={setData} showToast={showToast}/>','<ThreatCardWorkspace data={data} enabled={data.type!==\'pc\'} onOpen={()=>setThreatCardOpen(true)}><CyberpunkEditor key={data.id} data={data} setData={setData} showToast={showToast}/></ThreatCardWorkspace>');
+  app=app.replaceAll("data.type !== 'pc' && !isCyberpunk && !isNewRpg &&","data.type !== 'pc' && !isNewRpg &&");
+  // Keep log text compatible with the already published version.
+  rep('MÖRK BORG, Pathfinder 2e e 3D&T Alpha permanecem experimentais, sem expansão nesta versão.','Rota Zero agora aparece como derivação de 3D&T Victory; novo tema Night City para Home e Campanhas e visual renovado das ameaças. MÖRK BORG, Pathfinder 2e e 3D&T Alpha ficam pausados.');
+  writeFileSync(path,app);
+}
+const picker=app.slice(app.indexOf('{showSystemModal && ReactDOM.createPortal('),app.indexOf('{showRotaZeroThreatModal && ReactDOM.createPortal('));
+assert(!picker.includes('setShowRotaZeroModelModal(true)')&&!picker.includes('setShowRotaZeroThreatModal(true)'));
+assert(app.includes('PJLITE_RZ_DERIVATION_NAV')&&app.includes('value="cyberpunk"')&&app.includes('theme-cyberpunk'));
+assert(app.includes('setShowRotaZeroModelModal(true)')&&app.includes('setShowRotaZeroThreatModal(true)'));
+assert(app.includes('enabled={data.type!==\'pc\'}')&&app.includes("data.type !== 'pc' && !isNewRpg && <ThreatCardModal"));
+console.log('✓ Menu de derivações, tema Night City e ameaças Cyberpunk integrados.');

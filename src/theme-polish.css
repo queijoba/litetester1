@@ -231,3 +231,36 @@ body.theme-dark .lite-threat-catalog :is(.text-zinc-950,.text-zinc-900,.text-zin
 .lite-book-reference{border:1px solid #a3a3a3;border-radius:.55rem;padding:.8rem;background:#fafafa;color:#27272a;font-size:.8rem;min-width:0}.lite-book-reference summary{cursor:pointer;line-height:1.5}.lite-book-reference summary span,.lite-book-source{opacity:.8}.lite-book-reference p{margin:.45rem 0}.lite-book-label{display:block;font-weight:600}.lite-book-reference input{display:block;width:100%;margin:.35rem 0;padding:.6rem;border:1px solid #a3a3a3;border-radius:.4rem;background:inherit;color:inherit}.lite-book-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.45rem}.lite-book-list>div{display:flex;flex-direction:column;gap:.2rem;padding:.5rem .65rem;border:1px solid #a3a3a3;border-radius:.4rem;overflow-wrap:anywhere}.lite-book-list span{font-size:.72rem;opacity:.85}.lite-book-reference button{border:1px solid #a3a3a3;border-radius:.4rem;padding:.6rem .9rem;margin-top:.65rem;background:inherit;color:inherit}.lite-book-reference :is(summary,input,button):focus-visible{outline:2px solid currentColor;outline-offset:2px}body.theme-dark .lite-book-reference,body.theme-ordem .lite-book-reference{background:#1e293b;color:#f1f5f9;border-color:#64748b}body.theme-custom .lite-book-reference{background:var(--custom-window-color,#fff);color:var(--custom-text-color,#1f2937)}
 
 .lite-book-reference textarea{background:inherit;color:inherit;border-color:#a3a3a3;max-width:100%;}.lite-book-reference button:disabled{opacity:.5;cursor:not-allowed;}
+
+
+/* Night City: visual da aplicação, sem recolorir o papel próprio das fichas. */
+body.theme-cyberpunk,.jornadas-home-theme-cyberpunk{
+ --lite-bar:#11141d;--lite-bar-ink:#f1f5f6;--lite-accent:#b92142;--lite-accent-ink:#fff;
+ --lite-panel:#1c2330;--lite-ink:#e7f1f4;--lite-muted:#b4c4cf;--lite-line:#455361;--lite-soft:#242c39;--lite-art:#e6f85b;
+}
+body.theme-cyberpunk{background:#10141d!important;background-image:linear-gradient(125deg,#1a1926aa,transparent 60%),repeating-linear-gradient(0deg,transparent 0 27px,#79e5f208 28px 29px)!important;color:#e7f1f4!important}
+body.theme-cyberpunk .lite-site-header{border-bottom:1px solid #e43d57;box-shadow:0 4px 20px #0007}
+body.theme-cyberpunk .lite-primary-nav{background:linear-gradient(90deg,#8e1632,#b92142)}
+body.theme-cyberpunk .pjlite-home-shell :is(.bg-white,.bg-gray-50,.bg-gray-100,.bg-gray-200,.bg-gray-300){background-color:var(--lite-panel)!important;color:var(--lite-ink)!important}
+body.theme-cyberpunk .pjlite-home-shell :is(.text-gray-900,.text-gray-800,.text-gray-700,.text-gray-600,.text-gray-500,.text-gray-400,.text-black){color:var(--lite-ink)!important}
+body.theme-cyberpunk .pjlite-home-shell :is(.border-gray-200,.border-gray-300,.border-gray-400){border-color:var(--lite-line)!important}
+body.theme-cyberpunk .pjlite-home-shell :is(input,select,textarea){background:#151b26!important;color:#f0f5f7!important;border-color:#52626e!important;color-scheme:dark}
+body.theme-cyberpunk .pjlite-home-shell :is(input,textarea)::placeholder{color:#b1bec7}
+body.theme-cyberpunk .pjlite-home-shell :is(button,a,input,select):focus-visible,.jornadas-home-theme-cyberpunk :is(button,a,input,select):focus-visible{outline:2px solid #e6f85b!important;outline-offset:2px}
+body.theme-cyberpunk .pjlite-home-shell .lite-home-summary strong{color:#e6f85b}
+body.theme-cyberpunk .lite-editor-toolbar{border-bottom:2px solid #f13d5a}
+body.theme-cyberpunk .lite-home-controls select option{background:#151b26;color:#f0f5f7}
+.jornadas-clean.jornadas-night.jornadas-home-theme-cyberpunk{--j-bg:#10141d;--j-panel:#1c2330;--j-panel-alt:#242c39;--j-text:#e7f1f4;--j-muted:#b4c4cf;--j-line:#455361;--j-accent:#f05a71;--campaign-accent:#f05a71}
+.jornadas-home-theme-cyberpunk.jornadas-night :is(.jornadas-site__topbar,.jornadas-site__side,.jornadas-site__content){background:#111722!important;border-color:#42515f!important}
+.jornadas-home-theme-cyberpunk.jornadas-night :is(.jornadas-site__brand small,.jornadas-site__eyebrow){color:#e6f85b!important}
+.jornadas-home-theme-cyberpunk.jornadas-night :is(.jornadas-site__brandmark,.jornadas-site__topbar nav button,.jornadas-site__topbar nav a){background:#1c2330!important;border-color:#52626e!important;color:#eef3f5!important}
+.jornadas-home-theme-cyberpunk.jornadas-night :is(.jornadas-site__side button.is-active,.pjlite-jornadas-tabs button[aria-pressed="true"],.jornadas-site__topbar nav .jornadas-site__home-link){background:#9d1c39!important;color:#fff!important;border-color:#ee5269!important;box-shadow:none!important}
+.jornadas-home-theme-cyberpunk.jornadas-night :is(.pjlite-jornadas-tabs,.pjlite-jornadas-room-head){border-color:#b93b51!important}
+.pj-derivation-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;background:#242426;border-bottom:1px solid #766944;flex:none}
+.pj-derivation-tab{flex:1 1 140px;min-height:42px;text-align:left;padding:8px 12px;color:#f9f2d9;background:#333335;border:1px solid #8d7951;border-radius:5px;font:800 12px/1.25 system-ui;cursor:pointer}
+.pj-derivation-tab small{display:block;font-size:10px;font-weight:500;opacity:.9}
+.pj-derivation-tab.is-current{background:#f3cf65;color:#221c10;border-color:#f3cf65;cursor:default}
+.pj-derivation-tab:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.rz-derivation-tabs{background:#222b25;border-color:#65746a}
+.rz-derivation-tabs .pj-derivation-tab{background:#2d3b31;border-color:#819185;color:#e9eee8}
+.rz-derivation-tabs .pj-derivation-tab.is-current{background:#c4d3bd;color:#1d2b22}

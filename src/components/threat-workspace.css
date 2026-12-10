@@ -32,3 +32,41 @@
 .pj-threat-workspace--dragonbane .pj-threat-workspace-editor{background:white}
 @media(max-width:1260px){.pj-threat-workspace--dragonbane{grid-template-columns:minmax(0,1fr)}.pj-threat-workspace--dragonbane .pj-threat-workspace-preview{position:static}}
 @media(max-width:700px){.pj-threat-workspace--dragonbane{padding:5px}.pj-threat-workspace--dragonbane .pj-threat-workspace-preview{display:none}}
+
+
+/* Dossiê compacto: mesma hierarquia, cores do sistema e prévia acessível no celular. */
+.pj-threat-workspace{--tw-accent:#415d51;--tw-bg:#e7ebe6;grid-template-columns:minmax(0,1.4fr) minmax(290px,.8fr);gap:10px;padding:10px;background:var(--tw-bg)}
+.pj-threat-workspace--fabula{--tw-accent:#18675c;--tw-bg:#e2eee8}
+.pj-threat-workspace--ordemparanormal{--tw-accent:#742b33;--tw-bg:#e9e0e1}
+.pj-threat-workspace--skyfall{--tw-accent:#62427d;--tw-bg:#ebe6ee}
+.pj-threat-workspace--somdas6{--tw-accent:#793b29;--tw-bg:#eee5d8}
+.pj-threat-workspace--3det{--tw-accent:#4b4022;--tw-bg:#eee8d6}
+.pj-threat-workspace--rotazero{--tw-accent:#405e48;--tw-bg:#dde6dc}
+.pj-threat-workspace--dragonbane{--tw-accent:#215249;--tw-bg:#e9e4d7}
+.pj-threat-workspace--cyberpunkred{--tw-accent:#b92142;--tw-bg:#151b26}
+.pj-threat-workspace-editor{border:1px solid color-mix(in srgb,var(--tw-accent),transparent 45%);box-shadow:none;overflow:visible}
+.pj-threat-workspace-editor>div{min-width:0}
+.pj-threat-workspace-preview{border:1px solid color-mix(in srgb,var(--tw-accent),transparent 25%);box-shadow:none}
+.pj-threat-workspace--cyberpunkred .pj-threat-workspace-preview{background:#212936;color:#f0f5f7}
+.pj-threat-workspace--cyberpunkred .pj-threat-workspace-tip{color:#c6d3db}
+.pj-threat-workspace .pj-threat-workspace-bar{background:var(--tw-accent);padding:9px 10px}
+.pj-threat-workspace-bar small{color:#f1f4ef}
+.pj-threat-workspace-actions{display:flex!important;flex-direction:row!important;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.pj-threat-workspace-actions button{min-height:36px}
+.pj-threat-mobile-toggle{display:none}
+.pj-threat-workspace-preview-scroll{padding:7px}
+.pj-threat-workspace-preview-scroll .pj-threat-card-head h2{font-size:18px}
+.dnd-threat-editor{gap:12px!important;padding:12px!important;align-items:flex-start}
+.dnd-threat-editor>div{min-width:0;border-radius:8px!important}
+.dnd-threat-editor>div:first-child{padding:14px!important}
+@media(max-width:1100px){.pj-threat-workspace{grid-template-columns:minmax(0,1fr)}.pj-threat-workspace-preview{position:static}}
+@media(max-width:700px){
+ .pj-threat-workspace,.pj-threat-workspace--dragonbane{padding:5px;gap:8px}
+ .pj-threat-workspace .pj-threat-workspace-preview,.pj-threat-workspace--dragonbane .pj-threat-workspace-preview{display:flex}
+ .pj-threat-mobile-toggle{display:inline-block}
+ .pj-threat-workspace-preview:not(.is-mobile-expanded) :is(.pj-threat-workspace-preview-scroll,.pj-threat-workspace-tip){display:none}
+ .pj-threat-workspace-preview-scroll{max-height:55vh}
+ .pj-threat-workspace-bar{flex-wrap:wrap}
+ .dnd-threat-editor{padding:5px!important;gap:8px!important}
+ .dnd-threat-editor>div:first-child{padding:9px!important}
+}

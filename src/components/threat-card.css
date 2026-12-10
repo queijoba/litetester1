@@ -105,3 +105,24 @@
 .pj-threat-card-capture.is-thermal .pj-threat-card-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pj-threat-card-capture.is-thermal .pj-threat-card-stats span{font-size:16px}
 .pj-threat-card-capture.is-thermal .pj-threat-card-attributes{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+
+/* Resumo de combate com retrato lateral, recursos e atributos compactos. */
+.pj-threat-card-overview{display:grid;gap:9px;margin:10px 0;align-items:start}
+.pj-threat-card-overview.has-portrait{grid-template-columns:minmax(90px,.78fr) minmax(0,1.65fr)}
+.pj-threat-card-overview-stats{min-width:0}
+.pj-threat-card-overview .pj-threat-card-art{height:130px;margin:0;border:1px solid color-mix(in srgb,var(--tc-edge),transparent 45%);border-radius:4px;background:color-mix(in srgb,var(--tc-paper),var(--tc-edge) 7%)}
+.pj-threat-card-overview .pj-threat-card-art img{object-fit:contain}
+.pj-threat-card-overview :is(.pj-threat-card-stats,.pj-threat-card-attributes){margin:0 0 7px}
+.pj-threat-card-overview .pj-threat-card-stats{grid-template-columns:repeat(auto-fit,minmax(68px,1fr))}
+.pj-threat-card-overview .pj-threat-card-attributes{grid-template-columns:repeat(auto-fit,minmax(35px,1fr));padding:5px 0;gap:4px}
+.pj-threat-card-stats>div{background:color-mix(in srgb,var(--tc-paper),var(--tc-edge) 7%);padding:7px 4px}
+.pj-threat-card-section h3{padding:4px 6px;background:color-mix(in srgb,var(--tc-paper),var(--tc-edge) 9%);border-left:3px solid var(--tc-edge)}
+.pj-threat-card--cyberpunkred{--tc-paper:#171d28;--tc-edge:#ec4d65;--tc-ink:#edfa81;color:#ecf1f4;font-family:system-ui,sans-serif}
+.pj-threat-card--cyberpunkred .pj-threat-card-credit{color:#b8c5ce}
+.pj-threat-card--cyberpunkred .pj-threat-card-head small{color:#ff7288}
+@media(max-width:420px){.pj-threat-card-overview.has-portrait{grid-template-columns:minmax(0,1fr)}.pj-threat-card-overview .pj-threat-card-art{height:105px}}
+.pj-threat-card-capture.is-thermal .pj-threat-card-overview{display:block}
+.pj-threat-card-capture.is-thermal .pj-threat-card-overview .pj-threat-card-art{height:150px;margin:7px 0;background:white!important}
+.pj-threat-card-capture.is-thermal :is(.pj-threat-card-stats>div,.pj-threat-card-section h3){background:white!important}
+.pj-threat-card-capture.is-thermal .pj-threat-card-credit{color:#000!important}

@@ -1,3 +1,4 @@
+import {cprDerived} from '../systems/cyberpunk/model.js';
 // Adaptadores de visualização para fichas de ameaça; não modificam os dados do jogo.
 const val=(x,f='—')=>x===undefined||x===null||String(x).trim()===''?f:String(x);
 const list=v=>Array.isArray(v)?v:[];
@@ -76,6 +77,17 @@ export function buildThreatCardData(data){
   common.attributes=['for','con','des','sab','int','car'].map(k=>stat(k.toUpperCase(),a[k]));
   common.details=[['Resistências',data?.resistencias],['Vulnerabilidades',data?.vulnerabilidades]].filter(x=>x[1]);
   common.sections=[['Ataques',data?.ataques],['Habilidades',data?.habilidades],['Reações',data?.reacoes]];
+ }else if(sys==='cyberpunkRed'){
+  const c=data?.cpr||{}, b=data?.bio||{}, attrs=c.stats||{};
+  const derived=cprDerived(attrs);
+  common.name=val(b.nome||data?.nome,'NPC sem nome');
+  common.summary=''; // Histórico, notas e planos do Mestre são privados.
+  common.subtitle=[b.profissao,c.npcSource?.tier].filter(Boolean).join(' • ');
+  common.badge=c.npcSource?.tier||'NPC';
+  common.stats=[stat('PV',val(c.hp)+' / '+val(c.hpMax??derived.hp)),stat('SP cabeça',c.headSP),stat('SP corpo',c.bodySP),stat('Mov.',attrs.MOVE)];
+  common.attributes=['INT','REF','DEX','TECH','COOL','WILL','MOVE','BODY','EMP'].map(k=>stat(k,attrs[k]));
+  common.details=[['Fonte',c.npcSource?.page?'Manual básico • p. '+c.npcSource.page:''],['Bases de perícia',Object.entries(c.npcBases||{}).map(([k,v])=>k+' '+v).join(' • ')]].filter(x=>x[1]);
+  common.sections=[['Armas',list(c.weapons).map(x=>({nome:x.name,desc:[x.damage,x.rof?'Cadência '+x.rof:''].filter(Boolean).join(' • ')}))],['Cyberware',list(c.cyberware).map(x=>({nome:x.name}))],['Programas NET',list(c.programs).map(x=>({nome:x.name}))]];
  }else if(sys==='rotaZero'){
   const r=data?.recursos||{};
   const pair=x=>val(x?.atual)+' / '+val(x?.max);
