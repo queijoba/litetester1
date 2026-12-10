@@ -12,9 +12,15 @@ if(!app.includes('PJLITE_RZ_DERIVATION_NAV')){
   assert(system>=0&&end>system);
   let picker=app.slice(system,end);
   const rz=picker.indexOf("{createTarget === 'pc' && (",picker.indexOf('setShow3DetModelModal(true)'));
-  const after=picker.indexOf('<div onClick={() => { setShowSystemModal(false); setShowSom6ModelModal(true); }}',rz);
-  assert(rz>=0&&after>rz&&picker.slice(rz,after).includes('setShowRotaZeroModelModal(true)')&&picker.slice(rz,after).includes('setShowRotaZeroThreatModal(true)'),'RZ picker block not found');
-  picker=picker.slice(0,rz)+picker.slice(after);
+  // Remover exclusivamente os dois cartões RZ, não os sistemas inseridos depois.
+  const threatCard=picker.indexOf("{createTarget !== 'pc' && (",rz);
+  const threatHandler=picker.indexOf('setShowRotaZeroThreatModal(true)',threatCard);
+  const close=picker.indexOf(')}',threatHandler);
+  assert(rz>=0&&threatCard>rz&&threatHandler>threatCard&&close>threatHandler,'RZ picker block not found');
+  const removed=picker.slice(rz,close+2);
+  assert(removed.includes('setShowRotaZeroModelModal(true)')&&removed.includes('setShowRotaZeroThreatModal(true)'));
+  assert(!/setShow(?:Skyfall|Ordem|Som6)ModelModal\(true\)/.test(removed),'RZ removal must never include another system');
+  picker=picker.slice(0,rz)+picker.slice(close+2);
   picker=picker.replace("NPCs • criaturas • rivais • chefes'}","NPCs • criaturas • rivais • chefes'} · Rota Zero");
   app=app.slice(0,system)+picker+app.slice(end);
   const nav='<nav className="pj-derivation-tabs" aria-label="Escolher módulo de 3D&T"><button type="button" aria-current="page" className="pj-derivation-tab is-current">3D&T Victory</button><button type="button" className="pj-derivation-tab" onClick={()=>{setShow3DetModelModal(false);if(createTarget==="pc"){setShowRotaZeroModelModal(true)}else{setShowRotaZeroThreatModal(true)}}}>Rota Zero <small>Derivação autoral</small></button></nav>';
@@ -95,3 +101,18 @@ if(!app.includes('value="jojo4"')){
   writeFileSync(path,app);
 }
 assert(app.includes("theme === 'jojo4' ? 'theme-jojo4'")&&app.includes("theme === 'jojo9' ? 'theme-jojo9'"));
+
+
+// Regressão: validar o seletor REAL, não apenas a existência de editores ou banners.
+const selectionStart=app.indexOf('{showSystemModal && ReactDOM.createPortal(');
+const selectionEnd=app.indexOf('{showRotaZeroThreatModal && ReactDOM.createPortal(',selectionStart);
+assert(selectionStart>=0&&selectionEnd>selectionStart);
+const selection=app.slice(selectionStart,selectionEnd);
+for(const handler of ['setShowDbModelModal(true)','setShowThreatModal(true)','setShowDndModelModal(true)','setShowFabulaModelModal(true)','setShow3DetModelModal(true)','setShowSkyfallModelModal(true)','setShowOrdemModelModal(true)','setShowSom6ModelModal(true)','setShowCyberpunkThreatModal(true)']){
+ assert.equal(selection.split(handler).length-1,1,'Seletor de sistemas: '+handler+' deve aparecer exatamente uma vez');
+}
+assert(selection.includes("createCyberpunkSheet(createTarget==='pc'?'pc':'pnj')"));
+assert(!selection.includes('setShowRotaZeroModelModal(true)')&&!selection.includes('setShowRotaZeroThreatModal(true)'));
+assert(selection.includes('Object.entries(NEW_SYSTEMS).filter(([key])=>[].includes(key))'));
+for(const modal of ['showSkyfallModelModal','showOrdemModelModal'])assert(app.includes('{'+modal+' && ReactDOM.createPortal('),'Modal nativo '+modal);
+console.log('✓ Seletor: oito sistemas principais para PJ/ameaça, Rota Zero via Victory, três prévias pausadas.');
