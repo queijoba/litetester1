@@ -15,7 +15,9 @@ if(!app.includes('PJLITE_RZ_DERIVATION_NAV')){
   // Remover exclusivamente os dois cartões RZ, não os sistemas inseridos depois.
   const threatCard=picker.indexOf("{createTarget !== 'pc' && (",rz);
   const threatHandler=picker.indexOf('setShowRotaZeroThreatModal(true)',threatCard);
-  const close=picker.indexOf(')}',threatHandler);
+  const blockEnd=/\n\s*\)\}/.exec(picker.slice(threatHandler));
+  assert(blockEnd,'Fim do cartão de ameaça RZ não encontrado');
+  const close=threatHandler+blockEnd.index+blockEnd[0].length-2;
   assert(rz>=0&&threatCard>rz&&threatHandler>threatCard&&close>threatHandler,'RZ picker block not found');
   const removed=picker.slice(rz,close+2);
   assert(removed.includes('setShowRotaZeroModelModal(true)')&&removed.includes('setShowRotaZeroThreatModal(true)'));
