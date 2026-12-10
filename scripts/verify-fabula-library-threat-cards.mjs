@@ -71,3 +71,10 @@ assert.equal(entries.filter(e=>e.tipo==='feitico'&&e.mecanicaRevisada&&e.alvos&&
 const cure=entries.find(e=>e.nome==='Curar'&&e.tipo==='feitico');
 assert.equal(cure.pagina,'198');assert.ok(cure.desc.includes('40 PV'));
 const cast=applyFabulaLibrarySelection(original,cure,'feitico');assert.equal(cast.data.extras.magia.feiticos.at(-1).alvos,'Até três criaturas');
+
+// Nova ficha: a edição deve preservar atributos base/atual e os quatro dados.
+const fuEditor=readFileSync('src/systems/fabulaUltima/components/CharacterEditor.jsx','utf8');
+const fuDie=readFileSync('src/systems/fabulaUltima/components/FabulaDie.jsx','utf8');
+const fuCss=readFileSync('src/systems/fabulaUltima/components/character-sheet.css','utf8');
+if(!fuEditor.includes('fu-profile-spread')||!fuEditor.includes('<FabulaDie value={data.atributos?.[k]?.base')||!fuEditor.includes('<FabulaDie value={data.atributos?.[k]?.atual')||!fuDie.includes("['d6','d8','d10','d12']")||!fuDie.includes('onChange={onChange}')||!fuCss.includes('body.theme-cyberpunk .fu-paper-editor'))throw Error('Fábula: atributos, dados e temas do editor');
+console.log('✓ Fábula: visual de ficha V2, dados vetoriais e edição base/atual preservados.');
