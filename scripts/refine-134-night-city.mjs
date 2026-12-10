@@ -15,7 +15,7 @@ if(!app.includes('PJLITE_RZ_DERIVATION_NAV')){
   const after=picker.indexOf('<div onClick={() => { setShowSystemModal(false); setShowSom6ModelModal(true); }}',rz);
   assert(rz>=0&&after>rz&&picker.slice(rz,after).includes('setShowRotaZeroModelModal(true)')&&picker.slice(rz,after).includes('setShowRotaZeroThreatModal(true)'),'RZ picker block not found');
   picker=picker.slice(0,rz)+picker.slice(after);
-  picker=picker.replace('Poder • Habilidade • Resistência • ficha compacta','Victory • inclui derivação Rota Zero').replace('NPCs • criaturas • rivais • chefes','NPCs e criaturas • inclui Rota Zero');
+  picker=picker.replace("NPCs • criaturas • rivais • chefes'}","NPCs • criaturas • rivais • chefes'} · Rota Zero");
   app=app.slice(0,system)+picker+app.slice(end);
   const nav='<nav className="pj-derivation-tabs" aria-label="Escolher módulo de 3D&T"><button type="button" aria-current="page" className="pj-derivation-tab is-current">3D&T Victory</button><button type="button" className="pj-derivation-tab" onClick={()=>{setShow3DetModelModal(false);if(createTarget==="pc"){setShowRotaZeroModelModal(true)}else{setShowRotaZeroThreatModal(true)}}}>Rota Zero <small>Derivação autoral</small></button></nav>';
   const modal=app.indexOf('{show3DetModelModal && ReactDOM.createPortal(');
