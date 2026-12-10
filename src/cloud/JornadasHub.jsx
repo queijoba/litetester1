@@ -16,7 +16,8 @@ const SHADE_KEY='pjlite_jornadas_shade_v1';
 const THEME_KEY='dragonbane_theme_prefs'; // mesma preferência usada na Home
 const HOME_THEME_OPTIONS=[
  ['default','Padrão'],['classic','Clássico DB'],
- ['dnd','Dungeons & Dragons'],['fabula','Fábula Última'],
+ ['dnd','Dungeons & Dragons'],['fabula','Fábula Ultima / Deltarune'],
+ ['3det','3D&T Victory / Clássico'],['jojo4','3D&T / Morioh (JoJo 4)'],['jojo9','3D&T / The JOJOLands (JoJo 9)'],['ordem','Ordem Paranormal / Ordo Realitas'],['skyfall','Skyfall RPG'],
  ['som6','O Som das Seis'],['cyberpunk','Cyberpunk RED / Night City'],['dark','Modo Escuro'],
  ['custom','Personalizado']
 ];
@@ -151,7 +152,7 @@ export default function JornadasHub({embedded=false,activeTab}={}){
   run(async()=>{await joinGroupByCode(invite);setInvite('');await refresh();navigate('campaigns')},'Você entrou no grupo. As campanhas compartilhadas aparecem abaixo.')};
  const rotate=group=>run(async()=>{await rotateGroupCode(group.id);await refresh()},'Novo código de convite criado.');
  const activeContent=tab==='campaigns'?'Minhas campanhas':tab==='groups'?'Grupos e convites':tab==='chat'?'Conversas':'Conta Lite';
- return <main className={'jornadas-site jornadas-clean '+(theme==='dark'||theme==='cyberpunk'?'jornadas-night':'jornadas-classic')+' jornadas-home-theme-'+theme+(embedded?' jornadas-embedded':'')} style={{...backgroundStyle,'--j-custom-accent':customAccent}}>
+ return <main className={'jornadas-site jornadas-clean '+(theme==='dark'||theme==='cyberpunk'||['fabula','jojo4','jojo9','ordem','3det'].includes(theme)?'jornadas-night':'jornadas-classic')+' jornadas-home-theme-'+theme+(embedded?' jornadas-embedded':'')} style={{...backgroundStyle,'--j-custom-accent':customAccent}}>
   {!embedded&&<header className="jornadas-site__topbar">
    <a className="jornadas-site__brand" href="/" title="Voltar para o PJLite"><span className="jornadas-site__brandmark">◆</span><span><strong>PJ LITE</strong><small>CAMPANHAS</small></span></a>
    <nav aria-label="Atalhos principais">

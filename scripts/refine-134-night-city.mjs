@@ -85,3 +85,13 @@ if(!app.includes('onCreateFabula={()=>')){
   writeFileSync(path,app);
 }
 assert(app.includes("onCreateFabula={()=>{setCreateTarget('pc');setFabulaCreateSupplements({...FABULA_DEFAULT_SUPPLEMENTS});setShowFabulaModelModal(true)}}"));
+
+
+// Temas inspirados nos banners: valores próprios, sem migração dos dados das fichas.
+if(!app.includes('value="jojo4"')){
+  rep("theme === 'cyberpunk' ? 'theme-cyberpunk'","theme === 'jojo4' ? 'theme-jojo4' : theme === 'jojo9' ? 'theme-jojo9' : theme === '3det' ? 'theme-3det' : theme === 'cyberpunk' ? 'theme-cyberpunk'");
+  rep('<option value="fabula">Tema: Fabula Ultima</option>','<option value="fabula">Tema: Fábula Ultima / Deltarune</option>\n                                        <option value="3det">Tema: 3D&amp;T Victory / Clássico</option>\n                                        <option value="jojo4">Tema: 3D&amp;T / Morioh (JoJo 4)</option>\n                                        <option value="jojo9">Tema: 3D&amp;T / The JOJOLands (JoJo 9)</option>');
+  rep('<option value="ordem">Tema: Ordem Paranormal</option>','<option value="ordem">Tema: Ordem Paranormal / Ordo Realitas</option>');
+  writeFileSync(path,app);
+}
+assert(app.includes("theme === 'jojo4' ? 'theme-jojo4'")&&app.includes("theme === 'jojo9' ? 'theme-jojo9'"));
