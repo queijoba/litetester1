@@ -77,3 +77,11 @@ if(!app.includes('onCreateOrdem={()=>')){
   writeFileSync(path,app);
 }
 assert(app.includes("onCreateOrdem={()=>{setCreateTarget('pc');setShowOrdemModelModal(true)}}"));
+
+
+// Fábula Ultima: mesmo seletor de suplementos e modelos utilizado na Home.
+if(!app.includes('onCreateFabula={()=>')){
+  rep("onCreateOrdem={()=>{setCreateTarget('pc');setShowOrdemModelModal(true)}}>","onCreateOrdem={()=>{setCreateTarget('pc');setShowOrdemModelModal(true)}} onCreateFabula={()=>{setCreateTarget('pc');setFabulaCreateSupplements({...FABULA_DEFAULT_SUPPLEMENTS});setShowFabulaModelModal(true)}}>");
+  writeFileSync(path,app);
+}
+assert(app.includes("onCreateFabula={()=>{setCreateTarget('pc');setFabulaCreateSupplements({...FABULA_DEFAULT_SUPPLEMENTS});setShowFabulaModelModal(true)}}"));

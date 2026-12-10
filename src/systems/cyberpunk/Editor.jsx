@@ -5,7 +5,9 @@ import Market from './Market.jsx';
 import BodyMap,{ItemIcon} from './BodyMap.jsx';
 import {regions,regionById,regionOptions,lifeFields,pdfSkills} from './layout.js';
 import {byId,addCatalogItem,changeInstallation,installWarnings} from './catalog.js';
-const FEATURE_NAMES=['Cyberpunk RED','3D&T Victory','Ordem Paranormal','PJLite','Campanhas'];
+const FEATURE_NAMES=['Cyberpunk RED','3D&T Victory','Ordem Paranormal','Fábula Ultima','PJLite','Campanhas'];
+const FABULA_GIF='/deltarune-banner.gif';
+const FABULA_SOURCE='https://tenor.com/qS1aPVbJVY1.gif';
 const ORDEM_GIF='/ordem-paranormal-banner.gif';
 const ORDEM_SOURCE='https://tenor.com/bVqQM.gif';
 const JOJO_GIF='/jojolands-banner.gif';
@@ -14,7 +16,7 @@ const JOJO_CDN='https://media1.tenor.com/m/ki3QLjQls9cAAAAd/jojo-bizarre-adventu
 const JOJO_EMBED='https://tenor.com/embed/10533304000351417303';
 const JOJO_SOURCE='https://tenor.com/view/jojo-bizarre-adventure-jojo%27s-bizarre-adventure-jojolands-the-jojolands-jodio-joestar-gif-10533304000351417303';
 const TENOR_GIF='https://media1.tenor.com/m/ut-qxfGrIpgAAAAd/cyberpunk-capri.gif';
-export function CyberpunkBanner({onCreate,onCreate3Det,onCreateOrdem,children}){
+export function CyberpunkBanner({onCreate,onCreate3Det,onCreateOrdem,onCreateFabula,children}){
  const [active,setActive]=useState(0);
  const [paused,setPaused]=useState(()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches);
  const [hover,setHover]=useState(false);
@@ -22,6 +24,7 @@ export function CyberpunkBanner({onCreate,onCreate3Det,onCreateOrdem,children}){
  const [failed,setFailed]=useState(false);
  const [jojoFailed,setJojoFailed]=useState(0);
  const [ordemFailed,setOrdemFailed]=useState(0);
+ const [fabulaFailed,setFabulaFailed]=useState(0);
  const change=n=>setActive(v=>(v+n+FEATURE_NAMES.length)%FEATURE_NAMES.length);
  useEffect(()=>{
   if(paused||hover||focus)return;
@@ -39,10 +42,13 @@ export function CyberpunkBanner({onCreate,onCreate3Det,onCreateOrdem,children}){
    </div>:active===2?<div className="lite-feature-ordem" aria-label="Ordem Paranormal RPG — dossiê da Ordo Realitas">
     <div className="lite-feature-ordem-art" aria-hidden="true"><div className="lite-feature-ordem-fallback"><svg viewBox="0 0 180 180" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="90" cy="90" r="72"/><circle cx="90" cy="90" r="52" strokeDasharray="2 6"/><path d="M90 15 155 127H25ZM90 165 25 53H155ZM90 38V142M38 90H142"/><circle cx="90" cy="90" r="17"/></svg><small>ORDO REALITAS // ARQUIVO</small></div>{!paused&&ordemFailed<2&&<img key={ordemFailed} src={ordemFailed===0?ORDEM_GIF:ORDEM_SOURCE} onError={()=>setOrdemFailed(v=>Math.min(2,v+1))} alt="" decoding="async" referrerPolicy="no-referrer"/>}</div>
     <div className="lite-feature-ordem-copy"><span>ORDO REALITAS // ACESSO RESTRITO</span><h2>ORDEM<br/>PARANORMAL</h2><p>O paranormal não vem para a nossa realidade de maneira fácil. Registre seu agente, investigue e prepare-se para o desconhecido.</p><button type="button" onClick={onCreateOrdem}>CRIAR AGENTE <span>↗</span></button></div>
-   </div>:active===3?children:<div className="lite-feature-campaign"><div className="lite-hero-copy"><span className="lite-eyebrow">PJ LITE · MODO MESTRE</span><h2>Sua mesa.<br/>Sua história.</h2><p>Organize personagens, ameaças e aventuras em um só lugar.</p><div className="lite-hero-actions"><a href="/campanhas">Abrir campanhas ↗</a><a href="/ameacas">Ver ameaças</a></div></div><div className="lite-feature-campaign-art" aria-hidden="true"><svg viewBox="0 0 240 180" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M15 155 70 80 113 135 162 38 225 155ZM30 160H212M162 38 181 84 160 73 150 92 141 78" /><circle cx="162" cy="40" r="30" strokeDasharray="3 8"/><path d="M46 45h26m-13-13v26M191 123h18m-9-9v18"/></svg></div></div>}
+   </div>:active===3?<div className="lite-feature-fabula" aria-label="Fábula Ultima — destaque inspirado em Deltarune">
+    <div className="lite-feature-fabula-art" aria-hidden="true"><div className="lite-feature-fabula-fallback"><svg viewBox="0 0 200 140" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M100 12 160 70 100 128 40 70Z M100 12 100 128 M40 70 160 70 M100 32 138 70 100 108 62 70Z"/><path d="M24 20v12m-6-6h12M177 105v12m-6-6h12M161 20v8m-4-4h8"/><circle cx="100" cy="70" r="19" strokeDasharray="3 5"/></svg><small>FANTASIA • AVENTURA • LAÇOS</small></div>{!paused&&fabulaFailed<2&&<img key={fabulaFailed} src={fabulaFailed===0?FABULA_GIF:FABULA_SOURCE} onError={()=>setFabulaFailed(v=>Math.min(2,v+1))} alt="" decoding="async" referrerPolicy="no-referrer"/>}</div>
+    <div className="lite-feature-fabula-copy"><span>FÁBULA ULTIMA // TTJRPG</span><h2>O destino é<br/>sua história.</h2><p>Crie seu herói, fortaleça seus laços e explore mundos de fantasia inspirados nos JRPGs.</p><button type="button" onClick={onCreateFabula}>CRIAR PERSONAGEM <span>↗</span></button></div>
+   </div>:active===4?children:<div className="lite-feature-campaign"><div className="lite-hero-copy"><span className="lite-eyebrow">PJ LITE · MODO MESTRE</span><h2>Sua mesa.<br/>Sua história.</h2><p>Organize personagens, ameaças e aventuras em um só lugar.</p><div className="lite-hero-actions"><a href="/campanhas">Abrir campanhas ↗</a><a href="/ameacas">Ver ameaças</a></div></div><div className="lite-feature-campaign-art" aria-hidden="true"><svg viewBox="0 0 240 180" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M15 155 70 80 113 135 162 38 225 155ZM30 160H212M162 38 181 84 160 73 150 92 141 78" /><circle cx="162" cy="40" r="30" strokeDasharray="3 8"/><path d="M46 45h26m-13-13v26M191 123h18m-9-9v18"/></svg></div></div>}
   </div>
   <div className="lite-feature-controls">
-   <div className="lite-feature-source">{active===0&&<a className="cpr-gif-credit" href="https://tenor.com/view/cyberpunk-capri-gif-13465669178000876184" target="_blank" rel="noopener noreferrer">GIF: Tenor</a>}{active===1&&<a className="cpr-gif-credit" href={JOJO_SOURCE} target="_blank" rel="noopener noreferrer">GIF: Tenor</a>}{active===2&&<a className="cpr-gif-credit" href={ORDEM_SOURCE} target="_blank" rel="noopener noreferrer">GIF: Tenor</a>}</div>
+   <div className="lite-feature-source">{active===0&&<a className="cpr-gif-credit" href="https://tenor.com/view/cyberpunk-capri-gif-13465669178000876184" target="_blank" rel="noopener noreferrer">GIF: Tenor</a>}{active===1&&<a className="cpr-gif-credit" href={JOJO_SOURCE} target="_blank" rel="noopener noreferrer">GIF: Tenor</a>}{active===2&&<a className="cpr-gif-credit" href={ORDEM_SOURCE} target="_blank" rel="noopener noreferrer">GIF: Tenor</a>}{active===3&&<a className="cpr-gif-credit" href={FABULA_SOURCE} target="_blank" rel="noopener noreferrer">GIF: Tenor</a>}</div>
    <div className="lite-feature-navigation">
     <button type="button" className="lite-feature-arrow lite-feature-prev" aria-label="Destaque anterior" onClick={()=>change(-1)}>‹</button>
     <div className="lite-feature-dots" aria-label="Selecionar destaque">{FEATURE_NAMES.map((name,i)=><button type="button" key={name} aria-label={name} aria-current={i===active?'true':undefined} onClick={()=>setActive(i)} />)}</div>
