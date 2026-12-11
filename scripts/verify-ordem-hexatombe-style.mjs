@@ -8,7 +8,7 @@ assert.equal(normalizeOrdemPcData(old).ordemTheme,'dossie');
 assert.deepEqual(old,copy);
 const hex=normalizeOrdemPcData({...old,ordemTheme:'hexatombe'});
 assert.equal(hex.ordemTheme,'hexatombe');assert.equal(hex.atributos.agi,0);assert.equal(hex.status.recursoMental,'sanidade');
-assert.equal(normalizeOrdemTheme('invalid'),'dossie');assert.equal(ORDEM_SHEET_THEMES.length,9);
+assert.equal(normalizeOrdemTheme('invalid'),'dossie');assert.equal(ORDEM_SHEET_THEMES.length,6);
 assert.deepEqual(hexatombePowerSummary(old),[{nome:'Poder de teste',custo:'2 PE',desc:'Descrição'}]);assert.deepEqual(old,copy);
 const editor=read('src/systems/ordemParanormal/components/CharacterEditor.jsx','utf8'),css=read('src/systems/ordemParanormal/components/hexatombe.css','utf8');
 assert(editor.includes("updateField('ordemTheme',normalizeOrdemTheme(e.target.value))")&&editor.includes('hexMode?')&&editor.includes('ordem-hexatombe-sheet')&&editor.includes('ordem-paper-sheet'));
@@ -30,13 +30,13 @@ console.log('✓ Ordem: modo escuro independente, cartões derivados escuros, co
 
 const seasonCss=read('src/systems/ordemParanormal/components/season-styles.css','utf8');
 assert(editor.includes('data-ordem-season={season?.id}')&&editor.includes('ordem-season-sheet')&&editor.includes('!hexMode&&!season'));
-for(const id of ['floresta','desconjuracao','calamidade','ilha','panacea','alheios','vigilia']){
+for(const id of ['floresta','desconjuracao','ilha','alheios']){
  const v=normalizeOrdemPcData({...old,ordemTheme:id});
  assert.equal(v.ordemTheme,id);assert.equal(v.atributos.agi,0);assert.equal(v.status.recursoMental,'sanidade');
  assert(seasonCss.includes('[data-ordem-season="'+id+'"]'));
 }
 assert(read('src/main.jsx','utf8').includes('season-styles.css'));
-console.log('✓ Ordem: nove estilos individuais, sete temporadas, regras e dados preservados.');
+console.log('✓ Ordem: seis estilos individuais, quatro temporadas, regras e dados preservados.');
 
 for(const p of [{"id":"floresta","name":"Segredo na Floresta","kicker":"CADERNO DE CAMPO // CARPAZINHA","subtitle":"Registro de expedição • evidências e anotações","seal":"♧","code":"SF","identity":"Registro de campo","stamp":"EXPEDIÇÃO","bg":"#172019","panel":"#273127","raised":"#333f30","field":"#1b261e","ink":"#f0e6d2","muted":"#cfceb0","edge":"#857b5c","accent":"#e4d29a","button":"#615138","buttonInk":"#fff7e7","pattern":"repeating-linear-gradient(0deg,transparent 0 25px,#a7a17a14 26px 27px)","shape":"7px","font":"Georgia,serif"},{"id":"desconjuracao","name":"Desconjuração","kicker":"CÍRCULO OCULTO // REGISTRO RITUALÍSTICO","subtitle":"Grimório de investigação • símbolos e vestígios","seal":"◇","code":"DC","identity":"Registro ocultista","stamp":"SIGILO","bg":"#120d11","panel":"#20161c","raised":"#34212d","field":"#181016","ink":"#f4ece3","muted":"#d7c0cc","edge":"#946278","accent":"#e1c38d","button":"#6a324b","buttonInk":"#fff4e7","pattern":"repeating-linear-gradient(45deg,transparent 0 51px,#b79a6a12 52px 53px,transparent 54px 104px)","shape":"50%","font":"Georgia,serif"},{"id":"calamidade","name":"Calamidade","kicker":"OPERAÇÃO CRÍTICA // ALERTA PARANORMAL","subtitle":"Relatório tático • situação de emergência","seal":"!","code":"CL","identity":"Registro operacional","stamp":"ALERTA","bg":"#0f0f12","panel":"#1a1b20","raised":"#292a32","field":"#14151a","ink":"#f3f1ed","muted":"#c7c9d0","edge":"#946269","accent":"#ff8a88","button":"#8a2934","buttonInk":"#fff5f3","pattern":"repeating-linear-gradient(135deg,transparent 0 46px,#d1303019 47px 50px,transparent 51px 94px)","shape":"0","font":"system-ui,sans-serif"},{"id":"ilha","name":"Segredo na Ilha","kicker":"REGISTRO COSTEIRO // ARQUIVO DE INVESTIGAÇÃO","subtitle":"Ilha • isolamento • mistérios","seal":"≈","code":"SI","identity":"Registro de visitante","stamp":"ILHA","bg":"#0f2430","panel":"#183544","raised":"#224757","field":"#102a36","ink":"#f7f2e8","muted":"#c4dcdb","edge":"#699e9f","accent":"#f1cd91","button":"#365e64","buttonInk":"#fff7e8","pattern":"repeating-linear-gradient(165deg,transparent 0 32px,#6ec0bd17 33px 34px,transparent 35px 67px)","shape":"12px","font":"Georgia,serif"},{"id":"panacea","name":"Quarentena / Panaceia","kicker":"PANACEA // REGISTRO DE PESQUISA","subtitle":"Prontuário • avaliação biométrica • contenção","seal":"+","code":"PN","identity":"Registro de participante","stamp":"CONTENÇÃO","bg":"#e8ecec","panel":"#f7f9f8","raised":"#e1ece8","field":"#ffffff","ink":"#1e2a2c","muted":"#435c59","edge":"#68867d","accent":"#245e4e","button":"#286553","buttonInk":"#ffffff","pattern":"repeating-linear-gradient(90deg,transparent 0 23px,#4c8f7a10 24px 25px)","shape":"4px","font":"system-ui,sans-serif","light":true},{"id":"alheios","name":"Sinais do Outro Lado / Alheios","kicker":"SDOL // TERMINAL DE TRANSMISSÃO","subtitle":"Sinal recebido • registro de frequência","seal":"⌁","code":"SD","identity":"Identificação do operador","stamp":"SINAL","bg":"#0b1020","panel":"#161d33","raised":"#222b47","field":"#0e1528","ink":"#eef3ff","muted":"#c2cde9","edge":"#747fb7","accent":"#8ce9e9","button":"#4b397f","buttonInk":"#f8f4ff","pattern":"repeating-linear-gradient(0deg,transparent 0 3px,#8a63ff0a 4px 5px)","shape":"0","font":"'Courier New',monospace"},{"id":"vigilia","name":"A Vigília","kicker":"CRÔNICA DA VIGÍLIA // REGISTRO DE JORNADA","subtitle":"Brumas medievais • manuscrito de campo","seal":"✦","code":"VG","identity":"Crônica do personagem","stamp":"VIGÍLIA","bg":"#1c1916","panel":"#2c2721","raised":"#3b3328","field":"#211c17","ink":"#f2e6ce","muted":"#d4c6a6","edge":"#9b8762","accent":"#e7ca8c","button":"#635033","buttonInk":"#fff3d8","pattern":"repeating-linear-gradient(90deg,transparent 0 69px,#c9b15f0b 70px 71px)","shape":"3px","font":"Georgia,serif"}])for(const [a,b] of [['ink','panel'],['ink','field'],['muted','panel'],['accent','panel'],['buttonInk','button'],['ink','raised']]){const x=luminance(p[a]),y=luminance(p[b]);assert((Math.max(x,y)+.05)/(Math.min(x,y)+.05)>=4.5,p.id+' contraste '+a+'/'+b);}
 
@@ -70,9 +70,19 @@ assert(isOrdemSystem('ordem'));
 for(const [name,src] of Object.entries(RITUAL_SYMBOL_ASSETS)){assert(read('public'+src).subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));assert.equal(ritualSymbolInfo({nome:name}).src,src);}
 assert.equal(ritualSymbolInfo({nome:'Decadência',elemento:'Morte'}).src,'/ordem-rituais/decadencia.png');
 assert.equal(ritualSymbolInfo({nome:'Esfolar',elemento:'Sangue'}).src,'/ordem-rituais/esfolar.png');
-assert.equal(ritualSymbolInfo({nome:'Ritual sem arte',elemento:'Sangue'}).src,'');
-assert.equal(Object.keys(RITUAL_SYMBOL_ASSETS).length,41);
+assert.equal(ritualSymbolInfo({nome:'Ritual sem arte',elemento:'Sangue'}).src,'/ordem-rituais/elemento-sangue.png');
+assert.equal(ritualSymbolInfo({nome:'Ritual sem arte',elemento:'Sangue'}).individual,false);
+assert.equal(Object.keys(RITUAL_SYMBOL_ASSETS).length,72);
 assert.equal(ritualSymbolInfo({nome:'Esfolar',elemento:'Sangue'}).element.label,'Sangue');
 assert(read('src/PJLiteApp.jsx','utf8').includes('const ordemCard=ordemCardIdentity(char)'));
 assert(editor.includes('<RitualSymbol ritual={x}/>'));
-console.log('✓ Ordem: cards com sistema correto e nove ícones, '+Object.keys(RITUAL_SYMBOL_ASSETS).length+' imagens do acervo e fallback honesto.');
+console.log('✓ Ordem: cards com sistema correto e seis ícones, '+Object.keys(RITUAL_SYMBOL_ASSETS).length+' imagens do acervo e fallback honesto.');
+
+for(const id of ['calamidade','panacea','vigilia']){const v=normalizeOrdemPcData({...old,ordemTheme:id});assert.equal(v.ordemTheme,'dossie');assert.equal(v.bio.nome,old.bio.nome);assert.equal(v.atributos.agi,old.atributos.agi);assert.deepEqual(v.habilidades,normalizeOrdemPcData(old).habilidades);}
+const {RITUAL_ELEMENT_ASSETS}=await import('../src/systems/ordemParanormal/ritualSymbolAssets.js');
+for(const [name,src] of Object.entries(RITUAL_ELEMENT_ASSETS)){assert(read('public'+src).subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));assert.equal(ritualSymbolInfo({nome:'Sem arte',elemento:name}).src,src);}
+assert.equal(ritualSymbolInfo({nome:'Cicatrização',elemento:'Morte'}).src,'/ordem-rituais/cicatrizacao.png');
+assert.equal(ritualSymbolInfo({nome:'Amaldiçoar Arma',elemento:'Sangue'}).src,'/ordem-rituais/amaldicoar-arma-com-sangue.png');
+assert.equal(ritualSymbolInfo({nome:'Amaldiçoar Arma',elemento:'Energia'}).src,'/ordem-rituais/elemento-energia.png');
+assert(read('src/systems/ordemParanormal/OrdemLibraryModal.jsx','utf8').includes('<RitualSymbol ritual={x.entry}/>'));
+console.log('✓ Ordem: estilos retirados migram para dossiê sem perda de dados; sigilos com fallback visual dos cinco elementos.');

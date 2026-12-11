@@ -1,4 +1,4 @@
-/* 25 imagens do acervo Drive e 16 sigilos extraídos do suplemento Sobrevivendo ao Horror, pp. 48–56, autorizado pelo usuário. */
+/* Acervo autorizado pelo usuário, com imagens locais e sigilos de Sobrevivendo ao Horror. */
 export const RITUAL_SYMBOL_ASSETS={
   "zerar entropia": "/ordem-rituais/zerar-entropia.png",
   "velocidade mortal": "/ordem-rituais/velocidade-mortal.png",
@@ -40,5 +40,43 @@ export const RITUAL_SYMBOL_ASSETS={
   "overclock": "/ordem-rituais/overclock.png",
   "tremeluzir": "/ordem-rituais/tremeluzir.png",
   "mutar": "/ordem-rituais/mutar.png",
-  "milagre ionizante": "/ordem-rituais/milagre-ionizante.png"
+  "milagre ionizante": "/ordem-rituais/milagre-ionizante.png",
+  "transfusao vital": "/ordem-rituais/transfusao-vital.png",
+  "enfeiticar": "/ordem-rituais/enfeiticar.png",
+  "mergulho mental": "/ordem-rituais/mergulho-mental.png",
+  "fortalecimento sensorial": "/ordem-rituais/fortalecimento-sensorial.png",
+  "distorcer aparencia": "/ordem-rituais/distorcer-aparencia.png",
+  "chamas do caos": "/ordem-rituais/chamas-do-caos.png",
+  "armadura de sangue": "/ordem-rituais/armadura-de-sangue.png",
+  "alterar memoria": "/ordem-rituais/alterar-memoria.png",
+  "vomitar pestes": "/ordem-rituais/vomitar-pestes.png",
+  "transfigurar agua": "/ordem-rituais/transfigurar-agua.png",
+  "terceiro olho": "/ordem-rituais/terceiro-olho.png",
+  "rejeitar nevoa": "/ordem-rituais/rejeitar-nevoa.png",
+  "luz": "/ordem-rituais/luz.png",
+  "inexistir": "/ordem-rituais/inexistir.png",
+  "eletrocussao": "/ordem-rituais/eletrocussao.png",
+  "ancora temporal": "/ordem-rituais/ancora-temporal.png",
+  "amaldicoar arma com sangue": "/ordem-rituais/amaldicoar-arma-com-sangue.png",
+  "amaldicoar arma com morte": "/ordem-rituais/amaldicoar-arma-com-morte.png",
+  "possessao": "/ordem-rituais/possessao.png",
+  "odio incontrolavel": "/ordem-rituais/odio-incontrolavel.png",
+  "cineraria": "/ordem-rituais/cineraria.png",
+  "descarnar": "/ordem-rituais/descarnar.png",
+  "ouvir os sussurros": "/ordem-rituais/ouvir-os-sussurros.png",
+  "compreensao paranormal": "/ordem-rituais/compreensao-paranormal.png",
+  "coincidencia forcada": "/ordem-rituais/coincidencia-forcada.png",
+  "cicatrizacao": "/ordem-rituais/cicatrizacao.png",
+  "amaldicoar tecnologia": "/ordem-rituais/amaldicoar-tecnologia.png",
+  "aprimorar mente": "/ordem-rituais/aprimorar-mente.png",
+  "aprimorar fisico": "/ordem-rituais/aprimorar-fisico.png",
+  "controle mental": "/ordem-rituais/controle-mental.png",
+  "vinculo de sangue": "/ordem-rituais/vinculo-de-sangue.png"
+};
+export const RITUAL_ELEMENT_ASSETS={
+  "sangue": "/ordem-rituais/elemento-sangue.png",
+  "morte": "/ordem-rituais/elemento-morte.png",
+  "conhecimento": "/ordem-rituais/elemento-conhecimento.png",
+  "energia": "/ordem-rituais/elemento-energia.png",
+  "medo": "/ordem-rituais/elemento-medo.png"
 };

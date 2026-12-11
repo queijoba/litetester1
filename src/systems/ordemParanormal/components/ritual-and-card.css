@@ -3,11 +3,8 @@
 .pj-card-compact[data-ordem-card="hexatombe"]{--op-card-color:#ff6169;--op-card-bg:#210d13}
 .pj-card-compact[data-ordem-card="floresta"]{--op-card-color:#d6e67b;--op-card-bg:#1a2c20}
 .pj-card-compact[data-ordem-card="desconjuracao"]{--op-card-color:#e1c38d;--op-card-bg:#20161c}
-.pj-card-compact[data-ordem-card="calamidade"]{--op-card-color:#ff8a88;--op-card-bg:#1a1b20}
 .pj-card-compact[data-ordem-card="ilha"]{--op-card-color:#f1cd91;--op-card-bg:#183544}
-.pj-card-compact[data-ordem-card="panacea"]{--op-card-color:#9ce4ca;--op-card-bg:#245e4e}
 .pj-card-compact[data-ordem-card="alheios"]{--op-card-color:#8ce9e9;--op-card-bg:#161d33}
-.pj-card-compact[data-ordem-card="vigilia"]{--op-card-color:#e7ca8c;--op-card-bg:#2c2721}
 .pj-ordem-card-badge{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;background:var(--op-card-bg);color:#fff;padding:2px 5px;font-size:9px;border-radius:2px}
 .pj-ordem-card-badge img{width:15px;height:15px;object-fit:contain}
 .pj-ordem-card-placeholder{width:48px;height:48px;object-fit:contain}
@@ -26,3 +23,11 @@
 .pj-ordem-ritual-custom{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 6px;font-size:10px}
 .pj-ordem-ritual-upload,.pj-ordem-ritual-custom button{cursor:pointer;border:1px dashed currentColor;border-radius:3px;padding:4px 6px;color:inherit;background:transparent}
 @media(max-width:480px){.pj-ordem-ritual-symbol{width:34px;height:34px;flex-basis:34px}.pj-ordem-ritual-symbol--large{width:58px;height:58px;flex-basis:58px}}
+
+/* Explicitly preserve the sigils across all sheet themes and library palettes. */
+.pj-ordem-ritual-symbol{display:inline-flex!important;visibility:visible!important;opacity:1!important;width:64px!important;height:64px!important;flex:0 0 64px!important;background:#15181b!important;border:1px solid var(--ritual-accent,#aaa)!important;position:relative;isolation:isolate}
+.pj-ordem-ritual-symbol img{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;filter:none!important;mix-blend-mode:normal!important;padding:5px!important;background:transparent!important;border:0!important;border-radius:0!important}
+.pj-ordem-ritual-symbol--large{width:96px!important;height:96px!important;flex-basis:96px!important}
+.pj-ordem-ritual-symbol[data-symbol-kind="element"]{border-style:dashed!important}
+.ordem-library-results .pj-ordem-ritual-symbol{width:44px!important;height:44px!important;flex-basis:44px!important}
+@media(max-width:480px){.pj-ordem-ritual-symbol{width:52px!important;height:52px!important;flex-basis:52px!important}.pj-ordem-ritual-symbol--large{width:76px!important;height:76px!important;flex-basis:76px!important}}
