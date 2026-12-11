@@ -201,13 +201,13 @@ export default function JornadasHub({embedded=false,activeTab}={}){
       <div className="jornadas-clean__auth-description"><span>☁</span><h2>Entre na sua Conta Lite</h2><p>Para que as campanhas realmente funcionem com outros jogadores, o mestre e cada participante precisam entrar com uma Conta Lite. Seus dados ficam na nuvem e o acesso é protegido por grupos.</p></div>
       <button type="button" className="jornadas-clean__primary" disabled={loading} onClick={loginGoogle}>Continuar com Google</button>
       <form onSubmit={loginMail}><label>Ou receba um link por e-mail<input type="email" placeholder="Seu e-mail" value={email} onChange={e=>setEmail(e.target.value)} required/></label><button disabled={loading}>{loading?'Enviando…':'Enviar link de acesso'}</button></form>
-      <small>Para criar fichas sem conta, volte à <a href="/">Home do PJLite</a>.</small>
+      <a className="jornadas-clean__primary" href="/campanhas?demo=ordem">Experimentar Central OP sem conta →</a><small>O modo teste é local e não acessa suas campanhas reais. Para criar fichas sem conta, volte à <a href="/">Home do PJLite</a>.</small>
      </section>:
      <>
       {tab==='campaigns'&&<div className="jornadas-clean__main">
        <div className="jornadas-clean__intro">
         <div><strong>Suas campanhas</strong><p>Crie um grupo de mestre, escolha o sistema e abra uma sala compartilhada. Os jogadores entram pelo código do grupo.</p></div>
-        <button type="button" onClick={()=>navigate('groups')}>♟ Gerenciar grupos</button>
+        <div><button type="button" onClick={()=>navigate('groups')}>♟ Gerenciar grupos</button><a href="/campanhas?demo=ordem">Testar Central OP sem conta →</a></div>
        </div>
        {!groups.some(g=>g.isOwner&&g.is_dm)&&
         <div className="jornadas-clean__onboarding"><strong>Primeiro passo: criar um grupo de mestre</strong><p>É o grupo que permite convidar pessoas e controlar as permissões da mesa.</p><button onClick={()=>navigate('groups')}>+ Criar grupo e continuar →</button></div>}

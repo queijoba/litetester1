@@ -27,7 +27,8 @@ import { installRotaZeroPdfExport } from './systems/rotaZero/index.js';
 
 normalizeBrowserEntry();
 const demo=new URLSearchParams(window.location.search).get('demo')==='ordem'&&window.location.pathname.replace(/\/$/,'')==='/campanhas';
-createRoot(document.getElementById('root')).render(demo?<OrdemGuestDemo/>:<PJLiteApp />);
+const root=createRoot(document.getElementById('root'));
+if(demo)root.render(<OrdemGuestDemo/>);else root.render(<PJLiteApp />);
 installDragonbanePdfExport();
 installDndPdfExport();
 installFabulaPdfExport();

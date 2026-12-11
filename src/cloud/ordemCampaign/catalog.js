@@ -481,7 +481,7 @@ export const filteredMissions=(book='all',nex='',q='')=>MISSIONS.filter(m=>(book
 export const blankInvestigation=()=>({caso:'',resumo:'',objetivo:'',perguntas:'',pistas:''});
 export const blankSession=()=>({titulo:'',data:'',numero:'1',presentes:'',resumo:'',objetivos:'',acontecimentos:'',pendencias:'',proxima:''});
 export const blankSeries=()=>({nome:'',sinopse:'',mestre:'',jogadores:'',regras:[]});
-export const emptyCase=()=>({missionId:'',investigation:blankInvestigation(),session:blankSession(),series:blankSeries(),scenes:[],cards:[],notes:'',round:1,archives:[]});
+export const emptyCase=()=>({missionId:'',investigation:blankInvestigation(),session:blankSession(),series:blankSeries(),scenes:[],cards:[],notes:'',round:1,archives:[],releasedDocs:[]});
 export const cardPayload=c=>[c.kind+' • '+c.title,c.publicText,c.url].filter(Boolean).join('\n');
 export const MESSAGE_PREFIX='[PJLite • Central OP] ';
 export const allowedHttps=s=>{try{return new URL(s).protocol==='https:'}catch{return false}};
