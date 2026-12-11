@@ -13,6 +13,7 @@ import './mobile-final-130.css';
 import './banner-inspired-themes.css';
 import './systems/ordemParanormal/components/ordem-style-finish.css';
 import './systems/ordemParanormal/components/season-styles.css';
+import './systems/ordemParanormal/components/archive-styles.css';
 import { installDragonbanePdfExport } from './systems/dragonbane/index.js';
 import { installDndPdfExport } from './systems/dnd5e/index.js';
 import { installFabulaPdfExport } from './systems/fabulaUltima/index.js';

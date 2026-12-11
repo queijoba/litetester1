@@ -50,3 +50,13 @@ for(const asset of ['ordem-floresta-anel.svg','ordem-floresta-medalhao.svg']){
 assert(seasonCss.includes('pointer-events:none;z-index:0;opacity:1!important'));
 assert(editor.includes("updateField('atributos.'+k,num(e.target.value))"));
 console.log('✓ Floresta: anéis de madeira e espirais de Morte, vetores locais e atributos editáveis.');
+
+const archive=read('src/systems/ordemParanormal/components/archive-styles.css','utf8');
+assert(editor.includes("data-ordem-archive={archiveMode?(paperMode?'physical':'digital'):undefined}"));
+assert(editor.includes("const archiveMode=sheetTheme==='dossie'")&&editor.includes('ARQUIVO DE AGENTE'));
+assert(read('src/main.jsx','utf8').includes('archive-styles.css'));
+for(const id of ['vida','sanidade','esforco','determinacao'])assert(archive.includes('.ordem-meter--'+id));
+assert(archive.includes('width:var(--fill)!important')&&editor.includes('aria-label={label+" atual"}'));
+assert(!archive.includes('ordem-season-sheet')&&!archive.includes('ordem-hexatombe-sheet')&&!archive.includes('body.theme-'));
+for(const [a,b] of [['#ffffff','#903b38'],['#ffffff','#465f8e'],['#ffffff','#94702e'],['#ffffff','#77538d'],['#292720','#f6f1e5'],['#f2eee7','#14191c'],['#365244','#f6f1e5'],['#b5d6c1','#14191c']]){const x=luminance(a),y=luminance(b);assert((Math.max(x,y)+.05)/(Math.min(x,y)+.05)>=4.5,'Arquivo contraste '+a+'/'+b);}
+console.log('✓ Ordem: arquivo físico e digital, recursos por cor, progresso e isolamento dos estilos.');
