@@ -35,8 +35,56 @@ export const MISSIONS=[
         169
       ],
       [
-        "Preparação e cenas",
-        169
+        "Prólogo",
+        170
+      ],
+      [
+        "Presos no shopping",
+        171
+      ],
+      [
+        "Blecaute",
+        172
+      ],
+      [
+        "Exploração",
+        174
+      ],
+      [
+        "Átrio norte",
+        174
+      ],
+      [
+        "Praça central",
+        179
+      ],
+      [
+        "Setor operacional",
+        183
+      ],
+      [
+        "Piso superior — ala norte",
+        184
+      ],
+      [
+        "Piso superior — ala sul",
+        185
+      ],
+      [
+        "Setor administrativo",
+        186
+      ],
+      [
+        "Subsolo e fuga pelo estacionamento",
+        188
+      ],
+      [
+        "Combate final",
+        190
+      ],
+      [
+        "Epílogo",
+        191
       ]
     ],
     "materials": "Consulte a missão e as regras de determinação (104), medo (87), perseguição (90) e furtividade (92)."
@@ -56,8 +104,40 @@ export const MISSIONS=[
         195
       ],
       [
-        "Estações e investigação",
-        195
+        "Prólogo",
+        196
+      ],
+      [
+        "Na Linha Magenta",
+        198
+      ],
+      [
+        "Viagem entre estações",
+        198
+      ],
+      [
+        "Estação 1 — Chácara Tomas Belmont",
+        201
+      ],
+      [
+        "Estação 2 — Jardim das Dores",
+        204
+      ],
+      [
+        "Estação 3 — Savana",
+        208
+      ],
+      [
+        "Estação 4 — Parque Bernardes",
+        212
+      ],
+      [
+        "Epílogo",
+        216
+      ],
+      [
+        "Enigma de Medo",
+        217
       ]
     ],
     "materials": "Ficha de Investigação, mapa da linha e materiais da missão: consulte o capítulo a partir da p. 194."
