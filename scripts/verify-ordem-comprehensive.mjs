@@ -14,7 +14,7 @@ assert.equal(sah.length,16);
 assert.equal(ORDEM_LIBRARY_COUNTS.ritual,107);
 assert.equal(ORDEM_LIBRARY_COUNTS.origem,41);
 assert.equal(ORDEM_LIBRARY_COUNTS.trilha,25);
-assert.equal(entries.length,295); // 260 anteriores + 35 de Hexatombe #02
+assert.equal(entries.length,374);
 for(const rit of [...basic,...sah]){
  assert.ok(rit.nome&&rit.desc.length>=45);
  assert.ok(rit.circulo>=1&&rit.circulo<=4,rit.nome+' círculo não reconhecido');
@@ -138,3 +138,5 @@ const reviewedRituals=entries.filter(x=>x.tipo==='ritual');
 assert.equal(reviewedRituals.length,107);
 for(const r of reviewedRituals){assert(r.mecanicaRevisada&&r.efeitoNormal&&r.area&&r.execucao&&r.alcance&&r.duracao&&r.resistencia&&r.custo&&/^\d/.test(r.pagina),r.nome);const cost=Number.parseInt(r.custo,10);assert.equal(cost,[0,1,3,6,10][r.circulo],r.nome);for(const v of r.formas){assert.equal(v.total,cost+v.adicional,r.nome);assert(v.efeito)}const selected=applyOrdemLibrarySelection(state,r,'rituais');assert.equal(selected.data.rituais.at(-1).area,r.area);assert.deepEqual(selected.data.rituais.at(-1).formas,r.formas);}
 console.log('✓ Ordem: 107 rituais com parâmetros, efeitos, custos e formas conferidos; inserção conserva mecânica.');
+
+const coreOrigins=entries.filter(e=>e.fonte==='Livro Básico v1.3'&&e.tipo==='origem');assert.equal(coreOrigins.length,26);assert(coreOrigins.every(e=>e.mecanicaRevisada&&e.desc));const coreTrails=entries.filter(e=>e.fonte==='Livro Básico v1.3'&&e.tipo==='trilha');assert.equal(coreTrails.length,15);for(const trail of coreTrails){assert.deepEqual(trail.progressao.map(s=>s.nex),[10,40,65,99]);assert(trail.progressao.every(s=>s.desc));}assert.equal(entries.filter(e=>e.id.startsWith('op-core-power-')).length,79);assert(entries.filter(e=>e.id.startsWith('op-core-power-')).every(e=>e.desc&&e.pagina));console.log('✓ Ordem: 26 origens, 15 trilhas/60 habilidades de progressão e 79 novas referências de poderes e características.');

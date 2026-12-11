@@ -1,3 +1,4 @@
+import {CORE_FEATURES,enrichCoreFeature} from './coreFeatureMechanics.js';
 import {enrichArchiveRitual} from './archiveRitualMechanics.js';
 import {AS02_PLAYER_ENTRIES} from './as02PlayerIndex.js';
 import BASIC_RITUALS from './basicRitualIndex.js';
@@ -15,8 +16,9 @@ export const ORDEM_LIBRARY_CATALOG=[
  ...AS04_PLAYERS,
  ...AS_COMPLEMENTO.map(reviewAS03Entry),
  ...AS03_NEW_LIBRARY_ENTRIES,
- ...AS02_PLAYER_ENTRIES
-].map(enrichArchiveRitual);
+ ...AS02_PLAYER_ENTRIES,
+ ...CORE_FEATURES
+].map(enrichArchiveRitual).map(enrichCoreFeature);
 export const ORDEM_LIBRARY_COUNTS=ORDEM_LIBRARY_CATALOG.reduce((counts,entry)=>{
  counts[entry.tipo]=(counts[entry.tipo]||0)+1;
  return counts;
