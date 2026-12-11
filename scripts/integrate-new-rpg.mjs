@@ -13,11 +13,11 @@ rep("{isCyberpunk?<CyberpunkEditor","{/* NEW_RPG_FINAL_PATCH */}\n              
 app=app.replaceAll("data.type !== 'pc' && !isCyberpunk &&","data.type !== 'pc' && !isCyberpunk && !isNewRpg &&");
 rep('<option value="cyberpunkRed">Cyberpunk RED</option>','<option value="cyberpunkRed">Cyberpunk RED</option><option value="morkBorg">MÖRK BORG</option><option value="pathfinder2e">Pathfinder 2e</option><option value="alpha3det">3D&amp;T Alpha</option>');
 rep("const isCyberpunk=char.system==='cyberpunkRed';","const isCyberpunk=char.system==='cyberpunkRed';\n                                        const newRpgName=NEW_SYSTEMS[char.system];");
-rep("{isCyberpunk?`PV ${char.cpr?.hp??35} • €$ ${char.cpr?.money??0}`:","{char.system==='alpha3det'?`PV ${char.alpha?.hp??1} • PM ${char.alpha?.mp??1}`:isCyberpunk?`PV ${char.cpr?.hp??35} • €$ ${char.cpr?.money??0}`:");
-rep("{isCyberpunk?`${char.bio?.profissao||'Edgerunner'} • ${char.cpr?.rank??4}º grau`:","{char.system==='alpha3det'?`${char.bio?.profissao||'Aventureiro'} • ${char.alpha?.budget??5} pts`:isCyberpunk?`${char.bio?.profissao||'Edgerunner'} • ${char.cpr?.rank??4}º grau`:");
-rep("{isCyberpunk?'Cyberpunk RED':","{newRpgName?newRpgName:isCyberpunk?'Cyberpunk RED':");
+rep(":isCyberpunk?`PV ${char.cpr?.hp??35} • €$ ${char.cpr?.money??0}`:",":char.system==='alpha3det'?`PV ${char.alpha?.hp??1} • PM ${char.alpha?.mp??1}`:isCyberpunk?`PV ${char.cpr?.hp??35} • €$ ${char.cpr?.money??0}`:");
+rep(":isCyberpunk?`${char.bio?.profissao||'Edgerunner'} • ${char.cpr?.rank??4}º grau`:",":char.system==='alpha3det'?`${char.bio?.profissao||'Aventureiro'} • ${char.alpha?.budget??5} pts`:isCyberpunk?`${char.bio?.profissao||'Edgerunner'} • ${char.cpr?.rank??4}º grau`:");
+rep(":isCyberpunk?'Cyberpunk RED':",":newRpgName?newRpgName:isCyberpunk?'Cyberpunk RED':");
 rep("{sys==='cyberpunkRed'?`${threat.bio?.profissao||'NPC'} • PV ${threat.cpr?.hp??35}`:","{sys==='alpha3det'?`${threat.bio?.profissao||'NPC'} • PV ${threat.alpha?.hp??1}`:sys==='cyberpunkRed'?`${threat.bio?.profissao||'NPC'} • PV ${threat.cpr?.hp??35}`:");
-rep("{sys==='cyberpunkRed'?'Cyberpunk RED • NPC':","{NEW_SYSTEMS[sys]?NEW_SYSTEMS[sys]+' • NPC':sys==='cyberpunkRed'?'Cyberpunk RED • NPC':");
+rep(":sys==='cyberpunkRed'?'Cyberpunk RED • NPC':",":NEW_SYSTEMS[sys]?NEW_SYSTEMS[sys]+' • NPC':sys==='cyberpunkRed'?'Cyberpunk RED • NPC':");
 rep('<button type="button" className="cpr-picker"','{Object.entries(NEW_SYSTEMS).filter(([key])=>[].includes(key)).map(([key,name])=><button key={key} type="button" className={"nr-picker "+(key==="morkBorg"?"mork":key==="alpha3det"?"alpha":"")} onClick={()=>{setShowSystemModal(false);loadTemplate(createNewSheet(key,createTarget==="pc"?"pc":"pnj"))}}><b>{key==="morkBorg"?"MB":key==="alpha3det"?"α":"PF2"}</b><span><strong>{name}</strong><small>{createTarget==="pc"?"Personagem":"NPC / ameaça"} · Prévia</small></span></button>)}\n                                        <button type="button" className="cpr-picker"');
 writeFileSync(path,app,'utf8');
 }
