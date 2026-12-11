@@ -43,3 +43,10 @@ for(const p of [{"id":"floresta","name":"Segredo na Floresta","kicker":"CADERNO 
 assert(seasonCss.includes("url('/ordem-floresta-header.svg')")&&read('public/ordem-floresta-header.svg','utf8').includes('<svg'));
 const forestTheme=({"id":"floresta","name":"Segredo na Floresta","kicker":"ORDEM PARANORMAL // CARPAZINHA","subtitle":"Caderno de investigação • vestígios na mata","seal":"✧","code":"SF","identity":"Caderno de campo","stamp":"CASO EM ABERTO","bg":"#101a12","panel":"#1a2c20","raised":"#273728","field":"#101f16","ink":"#f0ead4","muted":"#c5cfb5","edge":"#77834d","accent":"#d6e67b","button":"#445b31","buttonInk":"#f7f6db","pattern":"repeating-linear-gradient(0deg,transparent 0 25px,#a7b66b0d 26px 27px)","shape":"50%","font":"Georgia,serif"});for(const [a,b] of [['ink','panel'],['ink','field'],['muted','panel'],['accent','panel'],['buttonInk','button'],['ink','raised']]){const x=luminance(forestTheme[a]),y=luminance(forestTheme[b]);assert((Math.max(x,y)+.05)/(Math.min(x,y)+.05)>=4.5,'Floresta '+a+'/'+b);}
 console.log('✓ Ordem: Floresta revisada, banner local e contraste dos campos.');
+
+for(const asset of ['ordem-floresta-anel.svg','ordem-floresta-medalhao.svg']){
+ assert(read('public/'+asset,'utf8').startsWith('<svg'));assert(seasonCss.includes("url('/"+asset+"')"));
+}
+assert(seasonCss.includes('pointer-events:none;z-index:0;opacity:1!important'));
+assert(editor.includes("updateField('atributos.'+k,num(e.target.value))"));
+console.log('✓ Floresta: anéis de madeira e espirais de Morte, vetores locais e atributos editáveis.');
