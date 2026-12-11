@@ -4,6 +4,7 @@ import JornadasHub from './cloud/JornadasHub.jsx';
 import {journeyTab,accountTab,isLitePath,navigateLite,liteLocation} from './appRoutes.js';
 import { dndAddInventory } from './systems/dnd5e/inventory.js';
 import { normalizeDndTheme } from './systems/dnd5e/sheetThemes.js';
+import {dndCardIdentity} from './systems/dnd5e/cardIdentity.js';
 import { normalizeDndSkill, dndSkillBreakdown } from './systems/dnd5e/skillAdjustments.js';
 import {orderedDragonbaneAttributes} from './systems/dragonbane/attributes.js';
 import DndCharacterEditor from './systems/dnd5e/components/CharacterEditor.jsx';
@@ -2400,17 +2401,18 @@ const { useState, useEffect, useRef } = React;
                                         const isRotaZero = char.system === 'rotaZero';
                                         const isCyberpunk=char.system==='cyberpunkRed';
                                         const ordemCard=ordemCardIdentity(char);
+                                        const dndCard=dndCardIdentity(char);
                                         return (
-                                        <div key={char.id} data-ordem-card={ordemCard?.id} style={getWindowStyle()} className={`pj-card-compact ${isCyberpunk?'cpr-collection-card ':''}${isRotaZero?'rz-dashboard-card ':''}bg-white rounded-md shadow-lg border-2 ${isDnd ? 'border-[#922610]' : isFabula ? 'border-teal-700' : isSom6 ? 'border-red-900' : is3Det ? 'border-amber-500' : isRotaZero ? 'border-[#506055]' : 'border-dragon-dark'} overflow-hidden flex ${dashboardView==='list'?'flex-row items-stretch':'flex-col'} relative`}>
+                                        <div key={char.id} data-ordem-card={ordemCard?.id} data-dnd-card={dndCard?.id} style={{...getWindowStyle(),...(dndCard?{'--dnd-card-bg':dndCard.background,'--dnd-card-accent':dndCard.accent}:{})}} className={`pj-card-compact ${isCyberpunk?'cpr-collection-card ':''}${isRotaZero?'rz-dashboard-card ':''}bg-white rounded-md shadow-lg border-2 ${isDnd ? 'border-[#922610]' : isFabula ? 'border-teal-700' : isSom6 ? 'border-red-900' : is3Det ? 'border-amber-500' : isRotaZero ? 'border-[#506055]' : 'border-dragon-dark'} overflow-hidden flex ${dashboardView==='list'?'flex-row items-stretch':'flex-col'} relative`}>
                                             <div className={`absolute top-0 right-0 text-white text-[9px] font-bold uppercase px-2 py-0.5 rounded-bl shadow-sm z-10 ${isDnd ? 'bg-[#922610]' : isFabula ? 'bg-teal-700' : isSom6 ? 'bg-red-900' : is3Det ? 'bg-zinc-950' : isRotaZero ? 'bg-[#18201c]' : 'bg-dragon-dark'}`}>
-                                                {ordemCard?<span className="pj-ordem-card-badge"><img src={ordemCard.icon} alt=""/><span>Ordem Paranormal</span></span>:isCyberpunk?'Cyberpunk RED':isDnd ? 'D&D 5.5e' : isFabula ? 'Fabula Ultima' : isSom6 ? 'O Som das Seis' : is3Det ? '3DeT Victory' : isRotaZero ? 'ROTA ZERO' : 'Dragonbane'}
+                                                {ordemCard?<span className="pj-ordem-card-badge"><img src={ordemCard.icon} alt=""/><span>{ordemCard.label}</span></span>:dndCard?<span className="pj-dnd-card-badge" title={dndCard.name}><img src={dndCard.icon} alt=""/><span>{dndCard.label}</span></span>:isCyberpunk?'Cyberpunk RED':isDnd ? 'D&D 5.5e' : isFabula ? 'Fabula Ultima' : isSom6 ? 'O Som das Seis' : is3Det ? '3DeT Victory' : isRotaZero ? 'ROTA ZERO' : 'Dragonbane'}
                                             </div>
                                             <div className={`${dashboardView==='list'?'flex flex-1 min-w-0 h-24 border-r':'flex h-28 border-b'} ${isRotaZero?'rz-card-main ':''}border-gray-300 cursor-pointer hover:bg-gray-50 transition-colors`} onClick={() => loadCharacter(char.id)}>
                                                 <div className={`w-28 shrink-0 bg-gray-200 border-r border-gray-300 ${isRotaZero?'rz-card-media':''}`}>
                                                     {char.bio?.imagem ? (
                                                         <img src={char.bio.imagem} alt={char.bio.nome} className="w-full h-full object-cover" />
                                                     ) : (
-                                                        <div className={`w-full h-full flex items-center justify-center text-gray-400 bg-gray-100 ${isRotaZero?'rz-card-empty':''}`}>{ordemCard?<img className="pj-ordem-card-placeholder" src={ordemCard.icon} alt={ordemCard.name}/>:<SVGIcons.User />}</div>
+                                                        <div className={`w-full h-full flex items-center justify-center text-gray-400 bg-gray-100 ${isRotaZero?'rz-card-empty':''}`}>{ordemCard?<img className="pj-ordem-card-placeholder" src={ordemCard.icon} alt={ordemCard.name}/>:dndCard?<img className="pj-dnd-card-placeholder" src={dndCard.icon} alt={dndCard.name}/>:<SVGIcons.User />}</div>
                                                     )}
                                                 </div>
                                                 <div className="p-3 flex-1 overflow-hidden flex flex-col justify-center">
