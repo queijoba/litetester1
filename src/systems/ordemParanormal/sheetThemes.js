@@ -98,5 +98,7 @@ export const ORDEM_SHEET_THEMES=[
  {id:'hexatombe',name:'Hexatombe'},
  ...ORDEM_SEASON_THEMES.map(({id,name})=>({id,name}))
 ];
+export const ACTIVE_ORDEM_SHEET_THEMES=ORDEM_SHEET_THEMES.filter(t=>['dossie','hexatombe','floresta'].includes(t.id));
+export const visibleOrdemTheme=v=>ACTIVE_ORDEM_SHEET_THEMES.some(t=>t.id===v)?v:'dossie';
 export const normalizeOrdemTheme=v=>ORDEM_SHEET_THEMES.some(t=>t.id===v)?v:'dossie';
 export const hexatombePowerSummary=data=>['habilidades','poderesParanormais','rituais'].flatMap(key=>Array.isArray(data?.[key])?data[key]:[]).filter(x=>x&&String(x.nome||'').trim()).slice(0,3).map(x=>({nome:String(x.nome),custo:String(x.custo??''),desc:String(x.desc||'')}));

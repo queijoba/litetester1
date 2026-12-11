@@ -6,7 +6,7 @@ import React,{useState} from 'react';
 import OrdemInventory from './InventoryPreview.jsx';
 import RitualSymbol from './RitualSymbol.jsx';
 import RitualMechanics,{ritualReference} from './RitualMechanics.jsx';
-import { normalizeOrdemTheme, ORDEM_SHEET_THEMES, ORDEM_SEASON_THEMES, hexatombePowerSummary } from '../sheetThemes.js';
+import { normalizeOrdemTheme, ACTIVE_ORDEM_SHEET_THEMES, visibleOrdemTheme, ORDEM_SEASON_THEMES, hexatombePowerSummary } from '../sheetThemes.js';
 import './hexatombe.css';
 import { ORDEM_ATTRIBUTES, ORDEM_SKILLS } from '../data.js';
 
@@ -18,7 +18,7 @@ export default function OrdemCharacterEditor({scope}){
  const [tab,setTab]=useState('agente');
  const [paperMode,setPaperMode]=useState(true);
  if(data?.system!=='ordemParanormal'||data?.type!=='pc')return null;
- const sheetTheme=normalizeOrdemTheme(data.ordemTheme);
+ const sheetTheme=visibleOrdemTheme(data.ordemTheme);
  const hexMode=sheetTheme==='hexatombe';
  const archiveMode=sheetTheme==='dossie';
  const season=ORDEM_SEASON_THEMES.find(t=>t.id===sheetTheme);
@@ -44,7 +44,7 @@ export default function OrdemCharacterEditor({scope}){
  const meter=(kind,label,curKey,maxKey)=><div className={`ordem-meter ordem-meter--${kind}`} style={{'--fill':pct(s[curKey],s[maxKey])}}><span>{label}</span><div className="ordem-meter-fields"><input type="number" aria-label={label+" atual"} value={s[curKey]??0} onChange={e=>updateField(`status.${curKey}`,num(e.target.value))}/><b>/</b><input type="number" aria-label={label+" máximo"} value={s[maxKey]??0} onChange={e=>updateField(`status.${maxKey}`,num(e.target.value))}/></div></div>;
  return <div data-ordem-archive={archiveMode?(paperMode?'physical':'digital'):undefined} data-ordem-season={season?.id} className={season?'ordem-sheet ordem-dark-sheet ordem-season-sheet p-3 sm:p-5':hexMode?'ordem-sheet ordem-hexatombe-sheet p-3 sm:p-5':paperMode?'ordem-sheet ordem-paper-sheet p-3 sm:p-5':'ordem-sheet ordem-dark-sheet p-3 sm:p-5'}>
   <div className="ordem-hero ordem-dossier-hero"><div className="ordem-seal" aria-hidden="true"><span>{season?.seal||(hexMode?'✦':'O')}</span><small>{season?.code||(hexMode?'VI':'R')}</small></div><div className="ordem-dossier-brand"><div className="ordem-kicker">{season?.kicker||(hexMode?'ORDEM PARANORMAL // REGISTRO DE SANGUE':'ARQUIVO RESTRITO // ORDO REALITAS')}</div><h2>{season?.name||(hexMode?'HEXATOMBE':'ARQUIVO DE AGENTE')}</h2><p>{season?.subtitle||(hexMode?'O personagem é quem escreve o próprio destino.':(paperMode?'Registro físico • investigação paranormal':'Terminal confidencial • registro digital'))}</p></div><div className="ordem-progression-badges"><div className="ordem-nex"><span>NEX</span><div><input type="number" min="0" max="100" value={b.nex??5} onChange={e=>updateField('bio.nex',num(e.target.value))}/><b>%</b></div></div>{data.opcionais?.nivelExperiencia&&<div className="ordem-level-badge"><span>NÍVEL</span><input type="number" min="1" max="20" value={b.nivelExperiencia??1} onChange={e=>updateField('bio.nivelExperiencia',Math.max(1,num(e.target.value)))}/></div>}</div></div>
-  <div className="ordem-file-ribbon"><span>{season?.stamp||(hexMode?'HEXATOMBE':'ARQUIVO CONFIDENCIAL')}</span><span>{archiveMode?(paperMode?'ARQUIVO FÍSICO':'ARQUIVO DIGITAL'):hexMode?'REGISTRO DO PERSONAGEM':'DOSSIÊ OPERACIONAL'}</span><span className="ordem-file-agent-name">{b.nome||'IDENTIDADE NÃO INFORMADA'}</span><label className="ordem-sheet-style-picker"><span>Estilo da ficha</span><select aria-label="Estilo da ficha de Ordem Paranormal" value={sheetTheme} onChange={e=>updateField('ordemTheme',normalizeOrdemTheme(e.target.value))}>{ORDEM_SHEET_THEMES.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></label>{!hexMode&&!season&&<button className="ordem-view-toggle" type="button" aria-pressed={paperMode} onClick={()=>setPaperMode(value=>!value)} title="Alternar entre dossiê claro e tema escuro">{paperMode?'◐ Arquivo digital':'▤ Arquivo físico'}</button>}</div>
+  <div className="ordem-file-ribbon"><span>{season?.stamp||(hexMode?'HEXATOMBE':'ARQUIVO CONFIDENCIAL')}</span><span>{archiveMode?(paperMode?'ARQUIVO FÍSICO':'ARQUIVO DIGITAL'):hexMode?'REGISTRO DO PERSONAGEM':'DOSSIÊ OPERACIONAL'}</span><span className="ordem-file-agent-name">{b.nome||'IDENTIDADE NÃO INFORMADA'}</span><label className="ordem-sheet-style-picker"><span>Estilo da ficha</span><select aria-label="Estilo da ficha de Ordem Paranormal" value={sheetTheme} onChange={e=>updateField('ordemTheme',normalizeOrdemTheme(e.target.value))}>{ACTIVE_ORDEM_SHEET_THEMES.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></label>{!hexMode&&!season&&<button className="ordem-view-toggle" type="button" aria-pressed={paperMode} onClick={()=>setPaperMode(value=>!value)} title="Alternar entre dossiê claro e tema escuro">{paperMode?'◐ Arquivo digital':'▤ Arquivo físico'}</button>}</div>
   <nav className="ordem-tabs" role="tablist" aria-label="Seções da ficha de Ordem Paranormal">{tabs.map(([id,n])=><button key={id} type="button" role="tab" aria-selected={tab===id} className={tab===id?'active':''} onClick={()=>setTab(id)}>{n}</button>)}</nav>
 
 

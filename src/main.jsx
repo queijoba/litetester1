@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import './pjlite.css';
 import PJLiteApp from './PJLiteApp.jsx';
+import {OrdemGuestDemo} from './cloud/ordemCampaign/OrdemCampaign.jsx';
 import {normalizeBrowserEntry} from './appRoutes.js';
 import './lite-navigation.css';
 import './mobile-polish.css';
@@ -25,7 +26,8 @@ import { installOrdemPdfExport } from './systems/ordemParanormal/index.js';
 import { installRotaZeroPdfExport } from './systems/rotaZero/index.js';
 
 normalizeBrowserEntry();
-createRoot(document.getElementById('root')).render(<PJLiteApp />);
+const demo=new URLSearchParams(window.location.search).get('demo')==='ordem'&&window.location.pathname.replace(/\/$/,'')==='/campanhas';
+createRoot(document.getElementById('root')).render(demo?<OrdemGuestDemo/>:<PJLiteApp />);
 installDragonbanePdfExport();
 installDndPdfExport();
 installFabulaPdfExport();

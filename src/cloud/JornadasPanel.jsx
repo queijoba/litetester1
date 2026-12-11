@@ -10,6 +10,7 @@ import {
 } from './jornadasCloud.js';
 import './jornadas.css';
 import {CampaignLibrary,CampaignMindmap,CampaignRecords,CampaignNotes,CampaignShield,CampaignSectionBoundary} from './CampaignWorkspace.jsx';
+import OrdemCampaign from './ordemCampaign/OrdemCampaign.jsx';
 
 const systemLabel={cyberpunkRed:'Cyberpunk RED',dragonbane:'Dragonbane',dnd5e:'D&D 5.5e',fabula:'Fábula Última',ordemParanormal:'Ordem Paranormal',skyfall:'Skyfall',somdas6:'O Som das Seis','3det':'3D&T Victory',rotaZero:'Rota Zero'};
 const cleanBoard=v=>({round:1,initiative:[],encounter:'',...(v&&typeof v==='object'&&!Array.isArray(v)?v:{})});
@@ -205,7 +206,7 @@ export default function JornadasPanel({account,groups,showToast,onCreateThreat,o
   await saveJourneySheet(editSheet.sheet_id,payload);setEditSheet(null);await refresh();
  },'Ficha atualizada na nuvem. O jogador deve sincronizar antes de continuar editando.');
  const allTabs=[
-  ['fichas','Personagens'],...(isDm?[['npcs','NPCs/Ameaças']]:[]),
+  ['fichas','Personagens'],...(current?.system==='ordemParanormal'?[['ordem-operacoes','Central OP']]:[]),...(isDm?[['npcs','NPCs/Ameaças']]:[]),
   ['jogadores','Jogadores'],['combate','Combates'],['biblioteca','Biblioteca'],
   ['investigacao','Investigação'],['relatorios','Relatórios'],['anotacoes','Anotações'],
   ['chat','Chat'],['tabelas','Dados e tabelas'],
@@ -228,12 +229,14 @@ export default function JornadasPanel({account,groups,showToast,onCreateThreat,o
     {allTabs.map(([key,title])=><button key={key} type="button" aria-pressed={tab===key}
       onClick={()=>{setTab(key);setEditSheet(null)}}>{title}</button>)}
    </nav>
+   {tab==='fichas'&&<section className="pjlite-jornadas-box"><div className="journeys-panel-heading"><div><h4>Central da mesa</h4><small>Acesso rápido aos recursos da campanha.</small></div></div><div className="campaign-workspace__actions">{(current.system==='ordemParanormal'?[['ordem-operacoes','Central OP'],['investigacao','Investigação'],['biblioteca','Materiais'],['chat','Chat'],['combate','Combates']]:[['biblioteca','Biblioteca'],['investigacao','Investigação'],['combate','Combates'],['chat','Chat']]).map(([k,l])=><button key={k} type="button" onClick={()=>setTab(k)}>{l} →</button>)}</div></section>}
    {tab==='resumo'&&<section className="pjlite-jornadas-box"><h4>📜 A campanha</h4><label>Nome<input value={draft.name||''} disabled={!isDm} onChange={e=>setDraft(x=>({...x,name:e.target.value}))}/></label><label>Imagem de capa (URL HTTPS)<input type="url" value={draft.board?.coverUrl||''} disabled={!isDm} onChange={e=>setBoard({coverUrl:e.target.value})} placeholder="https://.../imagem.jpg"/></label><label>Sinopse<textarea rows={3} value={draft.description||''} disabled={!isDm} onChange={e=>setDraft(x=>({...x,description:e.target.value}))}/></label><label>Anotações gerais — visíveis a todos<textarea rows={7} value={draft.notes||''} disabled={!isDm} onChange={e=>setDraft(x=>({...x,notes:e.target.value}))}/></label>{isDm&&<button className="pjlite-jornadas-primary" disabled={busy} onClick={save}>Salvar anotações</button>}
      {isDm&&<div className="jornadas-campaign-danger-zone">
        <strong>Excluir campanha</strong>
        <p>Exclui os dados desta campanha, incluindo chat, registros, materiais e vínculos. As fichas originais dos jogadores, as ameaças e o grupo permanecem salvos na Conta Lite.</p>
        <button type="button" disabled={busy} onClick={()=>requestDelete(current)}>🗑 Excluir esta campanha</button>
      </div>}<aside><b>Regras rápidas do sistema</b><p>{levels[draft.system]||'Consulte o livro básico do sistema para regras de combate, testes e condições.'}</p><small>Este resumo é um lembrete, não substitui o livro.</small></aside></section>}
+   {tab==='ordem-operacoes'&&current.system==='ordemParanormal'&&<CampaignSectionBoundary resetKey={current.id+':'+tab} onTab={setTab}><OrdemCampaign key={current.id} campaignId={current.id} accountId={account.id} campaignName={current.name} isDm={isDm}/></CampaignSectionBoundary>}
    {tab==='biblioteca'&&<CampaignLibrary campaignId={current.id} isDm={isDm} notify={notify}/>}
    {tab==='mapamental'&&isDm&&<CampaignMindmap campaignId={current.id} isDm={isDm}/>}
    {tab==='investigacao'&&<CampaignRecords mode="investigacao" draft={draft} setDraft={setDraft} isDm={isDm} onSave={save} busy={busy}/>}
