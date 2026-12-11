@@ -1,4 +1,4 @@
-/* Imagens do acervo de símbolos disponibilizado no Google Drive. */
+/* 25 imagens do acervo Drive e 16 sigilos extraídos do suplemento Sobrevivendo ao Horror, pp. 48–56, autorizado pelo usuário. */
 export const RITUAL_SYMBOL_ASSETS={
   "zerar entropia": "/ordem-rituais/zerar-entropia.png",
   "velocidade mortal": "/ordem-rituais/velocidade-mortal.png",
@@ -24,5 +24,21 @@ export const RITUAL_SYMBOL_ASSETS={
   "convocacao instantanea": "/ordem-rituais/convocacao-instantanea.png",
   "contato paranormal": "/ordem-rituais/contato-paranormal.png",
   "consumir manancial": "/ordem-rituais/consumir-manancial.png",
-  "esconder dos olhos": "/ordem-rituais/esconder-dos-olhos.png"
+  "esconder dos olhos": "/ordem-rituais/esconder-dos-olhos.png",
+  "esfolar": "/ordem-rituais/esfolar.png",
+  "sede de adrenalina": "/ordem-rituais/sede-de-adrenalina.png",
+  "odor da cacada": "/ordem-rituais/odor-da-cacada.png",
+  "martirio de sangue": "/ordem-rituais/martirio-de-sangue.png",
+  "apagar as luzes": "/ordem-rituais/apagar-as-luzes.png",
+  "lingua morta": "/ordem-rituais/lingua-morta.png",
+  "fedor putrido": "/ordem-rituais/fedor-putrido.png",
+  "singularidade temporal": "/ordem-rituais/singularidade-temporal.png",
+  "desfazer sinapses": "/ordem-rituais/desfazer-sinapses.png",
+  "aurora da verdade": "/ordem-rituais/aurora-da-verdade.png",
+  "relembrar fragmento": "/ordem-rituais/relembrar-fragmento.png",
+  "pronunciar sigilo": "/ordem-rituais/pronunciar-sigilo.png",
+  "overclock": "/ordem-rituais/overclock.png",
+  "tremeluzir": "/ordem-rituais/tremeluzir.png",
+  "mutar": "/ordem-rituais/mutar.png",
+  "milagre ionizante": "/ordem-rituais/milagre-ionizante.png"
 };

@@ -69,7 +69,9 @@ assert.equal(ordemCardIdentity({system:'dragonbane'}),null);
 assert(isOrdemSystem('ordem'));
 for(const [name,src] of Object.entries(RITUAL_SYMBOL_ASSETS)){assert(read('public'+src).subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));assert.equal(ritualSymbolInfo({nome:name}).src,src);}
 assert.equal(ritualSymbolInfo({nome:'Decadência',elemento:'Morte'}).src,'/ordem-rituais/decadencia.png');
-assert.equal(ritualSymbolInfo({nome:'Esfolar',elemento:'Sangue'}).src,'');
+assert.equal(ritualSymbolInfo({nome:'Esfolar',elemento:'Sangue'}).src,'/ordem-rituais/esfolar.png');
+assert.equal(ritualSymbolInfo({nome:'Ritual sem arte',elemento:'Sangue'}).src,'');
+assert.equal(Object.keys(RITUAL_SYMBOL_ASSETS).length,41);
 assert.equal(ritualSymbolInfo({nome:'Esfolar',elemento:'Sangue'}).element.label,'Sangue');
 assert(read('src/PJLiteApp.jsx','utf8').includes('const ordemCard=ordemCardIdentity(char)'));
 assert(editor.includes('<RitualSymbol ritual={x}/>'));
