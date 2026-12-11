@@ -79,7 +79,7 @@ export function applyOrdemLibrarySelection(current,entry,kind){
    elementosPossiveis:entry.elementosPossiveis||[],
    execucao:entry.execucao||'',alcance:entry.alcance||'',duracao:entry.duracao||'',
    resistencia:entry.resistencia||'',custo:entry.custo||'',pagina:entry.pagina||'',
-   fonte:entry.fonte||'',desc:entry.desc||'',referenciaId:entry.id||'',
+   fonte:entry.fonte||'',desc:entry.desc||'',simbolo:entry.simbolo||'',referenciaId:entry.id||'',
    bibliotecaOrigem:entry.bibliotecaOrigem||ORDEM_INDEX_ORIGIN
   });
   return {changed:true,data,message:'Ritual '+entry.nome+' adicionado. Confira os componentes e as formas Discente/Verdadeiro.'};

@@ -60,3 +60,17 @@ assert(archive.includes('width:var(--fill)!important')&&editor.includes('aria-la
 assert(!archive.includes('ordem-season-sheet')&&!archive.includes('ordem-hexatombe-sheet')&&!archive.includes('body.theme-'));
 for(const [a,b] of [['#ffffff','#903b38'],['#ffffff','#465f8e'],['#ffffff','#94702e'],['#ffffff','#77538d'],['#292720','#f6f1e5'],['#f2eee7','#14191c'],['#365244','#f6f1e5'],['#b5d6c1','#14191c']]){const x=luminance(a),y=luminance(b);assert((Math.max(x,y)+.05)/(Math.min(x,y)+.05)>=4.5,'Arquivo contraste '+a+'/'+b);}
 console.log('✓ Ordem: arquivo físico e digital, recursos por cor, progresso e isolamento dos estilos.');
+
+const {ordemCardIdentity,isOrdemSystem}=await import('../src/systems/ordemParanormal/cardIdentity.js');
+const {ritualSymbolInfo}=await import('../src/systems/ordemParanormal/ritualSymbols.js');
+const {RITUAL_SYMBOL_ASSETS}=await import('../src/systems/ordemParanormal/ritualSymbolAssets.js');
+for(const theme of ORDEM_SHEET_THEMES){const item=ordemCardIdentity({system:'ordemParanormal',ordemTheme:theme.id});assert.equal(item.id,theme.id);assert(read('public'+item.icon,'utf8').startsWith('<svg'));}
+assert.equal(ordemCardIdentity({system:'dragonbane'}),null);
+assert(isOrdemSystem('ordem'));
+for(const [name,src] of Object.entries(RITUAL_SYMBOL_ASSETS)){assert(read('public'+src).subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));assert.equal(ritualSymbolInfo({nome:name}).src,src);}
+assert.equal(ritualSymbolInfo({nome:'Decadência',elemento:'Morte'}).src,'/ordem-rituais/decadencia.png');
+assert.equal(ritualSymbolInfo({nome:'Esfolar',elemento:'Sangue'}).src,'');
+assert.equal(ritualSymbolInfo({nome:'Esfolar',elemento:'Sangue'}).element.label,'Sangue');
+assert(read('src/PJLiteApp.jsx','utf8').includes('const ordemCard=ordemCardIdentity(char)'));
+assert(editor.includes('<RitualSymbol ritual={x}/>'));
+console.log('✓ Ordem: cards com sistema correto e nove ícones, '+Object.keys(RITUAL_SYMBOL_ASSETS).length+' imagens do acervo e fallback honesto.');

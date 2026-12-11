@@ -1,0 +1,28 @@
+/* Imagens do acervo de símbolos disponibilizado no Google Drive. */
+export const RITUAL_SYMBOL_ASSETS={
+  "zerar entropia": "/ordem-rituais/zerar-entropia.png",
+  "velocidade mortal": "/ordem-rituais/velocidade-mortal.png",
+  "teletransporte": "/ordem-rituais/teletransporte.png",
+  "tela de ruido": "/ordem-rituais/tela-de-ruido.png",
+  "sopro do caos": "/ordem-rituais/sopro-do-caos.png",
+  "polarizacao caotica": "/ordem-rituais/polarizacao-caotica.png",
+  "paradoxo": "/ordem-rituais/paradoxo.png",
+  "nuvem de cinzas": "/ordem-rituais/nuvem-de-cinzas.png",
+  "miasma entropico": "/ordem-rituais/miasma-entropico.png",
+  "localizacao": "/ordem-rituais/localizacao.png",
+  "decadencia": "/ordem-rituais/decadencia.png",
+  "definhar": "/ordem-rituais/definhar.png",
+  "involucro de carne": "/ordem-rituais/involucro-de-carne.png",
+  "hemofagia": "/ordem-rituais/hemofagia.png",
+  "forma monstruosa": "/ordem-rituais/forma-monstruosa.png",
+  "espirais da perdicao": "/ordem-rituais/espirais-da-perdicao.png",
+  "salto fantasma": "/ordem-rituais/salto-fantasma.png",
+  "eco espiral": "/ordem-rituais/eco-espiral.png",
+  "distorcao temporal": "/ordem-rituais/distorcao-temporal.png",
+  "desacelerar impacto": "/ordem-rituais/desacelerar-impacto.png",
+  "corpo adaptado": "/ordem-rituais/corpo-adaptado.png",
+  "convocacao instantanea": "/ordem-rituais/convocacao-instantanea.png",
+  "contato paranormal": "/ordem-rituais/contato-paranormal.png",
+  "consumir manancial": "/ordem-rituais/consumir-manancial.png",
+  "esconder dos olhos": "/ordem-rituais/esconder-dos-olhos.png"
+};
