@@ -1,3 +1,4 @@
+import RPGIcon from '../systems/shared/RPGIcon.jsx';
 import React,{useEffect,useMemo,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {DND_2024_CLASSES,getDndClassByLabel} from '../systems/dnd5e/classPanels.js';
@@ -170,7 +171,7 @@ export default function DndLibraryModal({open,initialTab='classe',className='',s
          <button type="button" className="pjlite-dnd-library-expand" aria-expanded={expanded}
           onClick={()=>{setSelected(item.id);setSelectedChoice('');}}>
           <span className="pjlite-dnd-library-chevron">{expanded?'▸':'›'}</span>
-          <span><strong>{item.name}</strong>{entry.paginaLivro&&<em className="pjlite-dnd-page-ref">{entry.paginaConferida?'Livro do Jogador, '+entry.paginaLivro:entry.paginaLivro}</em>}<small>{tab==='magias'
+          {tab==='magias'&&<RPGIcon system="dnd5e" entry={entry} kind="spell"/>}<span><strong>{item.name}</strong>{entry.paginaLivro&&<em className="pjlite-dnd-page-ref">{entry.paginaConferida?'Livro do Jogador, '+entry.paginaLivro:entry.paginaLivro}</em>}<small>{tab==='magias'
             ?(circle(entry.nivel)===0?'Truque':circle(entry.nivel)+'º círculo')+(entry.escola?' • '+entry.escola:'')
             :tab==='especies'?(entry.tamanho+' • '+entry.deslocamentoMetros+' m • '+entry.tracos?.length+' traços')
             :tab==='antecedentes'?('Talento: '+entry.talentoNome+' • '+entry.pericias?.join(', '))
@@ -186,7 +187,7 @@ export default function DndLibraryModal({open,initialTab='classe',className='',s
        'Escolha uma subclasse na aba Classe para habilitar as opções.':
        'Nenhum modelo encontrado. Tente outra pesquisa ou salve seu próprio modelo.'}</p>}
      </div>
-     <aside className="pjlite-dnd-library-inspector" aria-label="Detalhes da opção selecionada">{selectedItem?<><button type="button" className="pjlite-dnd-inspector-back" onClick={()=>{setSelected("");setSelectedChoice("");}}>‹ Voltar aos resultados</button><div className="pjlite-dnd-inspector-title"><small>DETALHES DA OPÇÃO</small><h3>{selectedItem.name}</h3></div>{renderDetail(selectedItem)}<div className="pjlite-dnd-inspector-action"><button type="button" disabled={!allowed(selectedItem)||(tab==='especies'&&!!selectedItem.entry.escolha&&!selectedChoice)} onClick={()=>insert(selectedItem)}>{allowed(selectedItem)?"+ Adicionar à ficha":"Indisponível para esta classe"}</button></div></>:<div className="pjlite-dnd-inspector-empty"><strong>Selecione uma opção</strong><p>Veja os requisitos, a descrição e a referência antes de incluir na ficha.</p></div>}</aside>
+     <aside className="pjlite-dnd-library-inspector" aria-label="Detalhes da opção selecionada">{selectedItem?<><button type="button" className="pjlite-dnd-inspector-back" onClick={()=>{setSelected("");setSelectedChoice("");}}>‹ Voltar aos resultados</button><div className="pjlite-dnd-inspector-title"><small>DETALHES DA OPÇÃO</small><div className="pj-rpg-detail">{tab==='magias'&&<RPGIcon system="dnd5e" entry={selectedItem.entry} kind="spell" large/>}<h3>{selectedItem.name}</h3></div></div>{renderDetail(selectedItem)}<div className="pjlite-dnd-inspector-action"><button type="button" disabled={!allowed(selectedItem)||(tab==='especies'&&!!selectedItem.entry.escolha&&!selectedChoice)} onClick={()=>insert(selectedItem)}>{allowed(selectedItem)?"+ Adicionar à ficha":"Indisponível para esta classe"}</button></div></>:<div className="pjlite-dnd-inspector-empty"><strong>Selecione uma opção</strong><p>Veja os requisitos, a descrição e a referência antes de incluir na ficha.</p></div>}</aside>
     </div>
     <footer className="pjlite-dnd-library-footer"><details><summary>PJLite — projeto de fã não oficial · Créditos e licença</summary><div className="pjlite-dnd-library-credits">
      <strong>PJLite — projeto de fã não oficial.</strong> Não aprovado ou endossado pela Wizards of the Coast.

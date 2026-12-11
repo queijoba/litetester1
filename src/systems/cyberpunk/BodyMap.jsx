@@ -1,8 +1,10 @@
+import RPGIcon from '../shared/RPGIcon.jsx';
 import React,{useId,useState} from 'react';
 import {regions,regionById,regionRows,regionSummary} from './layout.js';
 import {byId,installWarnings} from './catalog.js';
 export function ItemIcon({item}){
  const cat=item?.category||item?.slot||'', dest=item?.dest||'', id=item?.id||item?.catalogId||'';
+ if(dest&&dest!=='cyberware')return <span className="cpr-item-icon-wrap"><RPGIcon system="cyberpunkRed" entry={item}/></span>;
  let shape;
  if(cat==='Cyberoptics')shape=<><path d="M3 16Q16 3 29 16Q16 29 3 16Z"/><circle cx="16" cy="16" r="5"/><circle cx="16" cy="16" r="1"/></>;
  else if(cat==='Cyberaudio')shape=<><path d="M8 17V12a8 8 0 1 1 16 0c0 7-7 7-7 13h-4v-5"/><path d="M12 13a4 4 0 0 1 8 0c0 3-4 3-4 6"/></>;
@@ -12,6 +14,9 @@ export function ItemIcon({item}){
  else if(cat==='Medicina')shape=<path d="M11 4h10v7h7v10h-7v7H11v-7H4V11h7Z"/>;
  else if(cat==='Exploração')shape=<><rect x="7" y="8" width="18" height="20" rx="3"/><path d="M12 8V4h8v4M7 18h18M12 18v7h8v-7"/></>;
  else if(cat==='Ferramentas')shape=<path d="m5 24 13-13-1-6 4 3 5-4 2 8-6 6-5-1L8 29Z"/>;
+ else if(cat==='Neuralware')shape=<><path d="M5 14a11 11 0 0 1 22 0v8h-6v6H11v-6H5Z"/><path d="M9 10h14M12 6v12m8-12v12M16 18v10"/></>;
+ else if(cat==='Internal Cyberware')shape=<><path d="M16 28S3 18 3 11a7 7 0 0 1 13-4 7 7 0 0 1 13 4c0 7-13 17-13 17Z"/><path d="M3 16h7l3-6 5 11 3-5h8"/></>;
+ else if(cat==='External Cyberware')shape=<><path d="M16 3 28 9v10L16 29 4 19V9Z"/><path d="m4 9 12 7 12-7M16 16v13M10 5l12 7v10"/></>;
  else if(cat==='Fashionware')shape=<path d="m16 3 4 10 10 3-10 4-4 10-4-10-10-4 10-3Z"/>;
  else shape=<><rect x="7" y="7" width="18" height="18" rx="2"/><rect x="12" y="12" width="8" height="8"/><path d="M11 2v5m10-5v5M11 25v5m10-5v5M2 11h5m-5 10h5m18-10h5m-5 10h5"/></>;
  return <svg className="cpr-item-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">{shape}</svg>

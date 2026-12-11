@@ -1,3 +1,4 @@
+import RPGIcon from '../../shared/RPGIcon.jsx';
 import CharacterEditorBase from './CharacterEditorBase.jsx';
 import { storeAbilityPreset } from '../../../components/abilityPresetLibrary.js';
 import '../dnd-sheet-v7.css';
@@ -331,7 +332,7 @@ function SpellWorkspace({ scope }) {
       <article key={index} className={`dnd-v6-spell-card ${spell?.preparada ? 'is-prepared' : ''}`}>
         <div className="dnd-v6-spell-head">
           <label className="dnd-v6-prepared" title="Magia preparada"><input type="checkbox" checked={!!spell?.preparada} onChange={e => updateSpell(index, { preparada: e.target.checked })} /><span>Preparada</span></label>
-          <input className="dnd-v6-spell-name" value={spell?.nome || ''} onChange={e => updateSpell(index, { nome: e.target.value })} placeholder="Nome da magia" />
+          <div className="pj-rpg-input"><RPGIcon system="dnd5e" entry={spell} kind="spell"/><input className="dnd-v6-spell-name" value={spell?.nome || ''} onChange={e => updateSpell(index, { nome: e.target.value })} placeholder="Nome da magia" /></div>
           <input className="dnd-v6-spell-school" value={spell?.escola || ''} onChange={e => updateSpell(index, { escola: e.target.value })} placeholder="Escola" />
           <div className="dnd-v6-spell-order">
             <button type="button" className="pjlite-preset-save" onClick={()=>saveSpellModel(spell)} title="Salvar magia como modelo" aria-label="Salvar magia como modelo">☆</button>
