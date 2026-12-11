@@ -72,7 +72,7 @@ assert.equal(ritualSymbolInfo({nome:'Decadência',elemento:'Morte'}).src,'/ordem
 assert.equal(ritualSymbolInfo({nome:'Esfolar',elemento:'Sangue'}).src,'/ordem-rituais/esfolar.png');
 assert.equal(ritualSymbolInfo({nome:'Ritual sem arte',elemento:'Sangue'}).src,'/ordem-rituais/elemento-sangue.png');
 assert.equal(ritualSymbolInfo({nome:'Ritual sem arte',elemento:'Sangue'}).individual,false);
-assert.equal(Object.keys(RITUAL_SYMBOL_ASSETS).length,72);
+assert.equal(Object.keys(RITUAL_SYMBOL_ASSETS).length,110);
 assert.equal(ritualSymbolInfo({nome:'Esfolar',elemento:'Sangue'}).element.label,'Sangue');
 assert(read('src/PJLiteApp.jsx','utf8').includes('const ordemCard=ordemCardIdentity(char)'));
 assert(editor.includes('<RitualSymbol ritual={x}/>'));
@@ -83,6 +83,16 @@ const {RITUAL_ELEMENT_ASSETS}=await import('../src/systems/ordemParanormal/ritua
 for(const [name,src] of Object.entries(RITUAL_ELEMENT_ASSETS)){assert(read('public'+src).subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));assert.equal(ritualSymbolInfo({nome:'Sem arte',elemento:name}).src,src);}
 assert.equal(ritualSymbolInfo({nome:'Cicatrização',elemento:'Morte'}).src,'/ordem-rituais/cicatrizacao.png');
 assert.equal(ritualSymbolInfo({nome:'Amaldiçoar Arma',elemento:'Sangue'}).src,'/ordem-rituais/amaldicoar-arma-com-sangue.png');
-assert.equal(ritualSymbolInfo({nome:'Amaldiçoar Arma',elemento:'Energia'}).src,'/ordem-rituais/elemento-energia.png');
+assert.equal(ritualSymbolInfo({nome:'Amaldiçoar Arma',elemento:'Energia'}).src,'/ordem-rituais/amaldicoar-arma-com-energia.png');
 assert(read('src/systems/ordemParanormal/OrdemLibraryModal.jsx','utf8').includes('<RitualSymbol ritual={x.entry}/>'));
 console.log('✓ Ordem: estilos retirados migram para dossiê sem perda de dados; sigilos com fallback visual dos cinco elementos.');
+
+const {ORDEM_LIBRARY_CATALOG}=await import('../src/systems/ordemParanormal/libraryCatalog.js');
+const officialRituals=ORDEM_LIBRARY_CATALOG.filter(r=>r.tipo==='ritual');
+assert.equal(officialRituals.length,107);
+for(const r of officialRituals){
+ const options=r.elementosPossiveis?.length?r.elementosPossiveis:[r.elemento];
+ for(const elemento of options){const info=ritualSymbolInfo({...r,elemento});assert(info.individual,'Falta símbolo individual: '+r.nome+' / '+elemento);assert(read('public'+info.src).subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));}
+}
+assert.equal(ritualSymbolInfo({nome:'Amaldiçoar Arma',elemento:'Variável'}).variants.length,4);
+console.log('✓ Ordem: cobertura individual integral dos 107 rituais do catálogo (110 desenhos com variantes).');

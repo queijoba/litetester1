@@ -9,7 +9,8 @@ export function ritualSymbolInfo(ritual={}){
  const element=RITUAL_ELEMENT_STYLE[key]||{label:ritual.elemento||'Elemento não informado',color:'#c0c7c9',glyph:'—'};
  const custom=typeof ritual.simbolo==='string'&&/^data:image\/(?:png|jpeg|webp);base64,/i.test(ritual.simbolo)?ritual.simbolo:'';
  const specific=name==='amaldicoar arma'?RITUAL_SYMBOL_ASSETS[name+' com '+key]:RITUAL_SYMBOL_ASSETS[name];
+ const variants=name==='amaldicoar arma'&&!specific&&!custom?['conhecimento','energia','morte','sangue'].map(k=>({src:RITUAL_SYMBOL_ASSETS[name+' com '+k],label:RITUAL_ELEMENT_STYLE[k].label})).filter(x=>x.src):[];
  const fallback=RITUAL_ELEMENT_ASSETS[key]||'';
  const src=custom||specific||fallback;
- return {src,fallback,element,source:custom?'Imagem personalizada':specific?'Símbolo do ritual':fallback?'Símbolo do elemento — sigilo individual indisponível':'Identificador do elemento — símbolo específico não disponível',individual:!!(custom||specific)};
+ return {src,fallback,variants,element,source:custom?'Imagem personalizada':specific?'Símbolo do ritual':fallback?'Símbolo do elemento — sigilo individual indisponível':'Identificador do elemento — símbolo específico não disponível',individual:!!(custom||specific)};
 }
