@@ -1,3 +1,4 @@
+import {enrichArchiveRitual} from './archiveRitualMechanics.js';
 import {AS02_PLAYER_ENTRIES} from './as02PlayerIndex.js';
 import BASIC_RITUALS from './basicRitualIndex.js';
 import SAH_RITUALS from './sahRitualIndex.js';
@@ -15,7 +16,7 @@ export const ORDEM_LIBRARY_CATALOG=[
  ...AS_COMPLEMENTO.map(reviewAS03Entry),
  ...AS03_NEW_LIBRARY_ENTRIES,
  ...AS02_PLAYER_ENTRIES
-];
+].map(enrichArchiveRitual);
 export const ORDEM_LIBRARY_COUNTS=ORDEM_LIBRARY_CATALOG.reduce((counts,entry)=>{
  counts[entry.tipo]=(counts[entry.tipo]||0)+1;
  return counts;

@@ -5,6 +5,7 @@ import {ORDEM_LIBRARY_COUNTS,ORDEM_LIBRARY_CATALOG} from './libraryCatalog.js';
 import {getOrdemLibraryWarnings,normalizeOrdemTerm} from './libraryActions.js';
 import './ordem-library.css';
 import RitualSymbol from './components/RitualSymbol.jsx';
+import RitualMechanics from './components/RitualMechanics.jsx';
 import {AS02_REFERENCE_ENTRIES} from './as02PlayerIndex.js';
 
 const tabs=[['origens','Origens'],['trilhas','Trilhas'],['habilidades','Poderes de Classe'],['poderesParanormais','Poderes Paranormais'],['rituais','Rituais'],['equipamentos','Equipamentos'],['consulta','Regras e aliados']];
@@ -80,7 +81,7 @@ export default function OrdemLibraryModal({open=false,initialTab='habilidades',c
     {chosen.entry.poderOrigem&&<p><b>Habilidade de origem:</b> {chosen.entry.poderOrigem}</p>}
     {chosen.entry.elementosPossiveis?.length>1&&<label className="ordem-library-element-choice"><b>Escolha o elemento do ritual</b><select aria-label="Elemento do ritual escolhido" value={selectedRitualElement} onChange={e=>setSelectedRitualElement(e.target.value)}><option value="">Selecione o elemento...</option>{chosen.entry.elementosPossiveis.map(e=><option key={e} value={e}>{e}</option>)}</select></label>}
     {getOrdemLibraryWarnings(chosen.entry,tab,{classe,trilha,nex}).length>0&&<div className="ordem-library-warning">⚠ {getOrdemLibraryWarnings(chosen.entry,tab,{classe,trilha,nex}).join(' • ')}</div>}
-    <p className="ordem-library-description">{chosen.entry.desc||'Preencha a descrição deste modelo na ficha.'}</p>
+    {tab==='rituais'&&chosen.entry.mecanicaRevisada?<RitualMechanics ritual={chosen.entry}/>:<p className="ordem-library-description">{chosen.entry.desc||'Preencha a descrição deste modelo na ficha.'}</p>}
     {tab==='trilhas'&&Array.isArray(chosen.entry.progressao)&&chosen.entry.progressao.length>0&&<section className="ordem-library-progression" aria-label="Progressão da trilha"><strong>Habilidades por NEX</strong><small>Adicione apenas os poderes já adquiridos. Os efeitos completos devem ser consultados no livro.</small><div>{chosen.entry.progressao.map(step=><div className="ordem-library-progression-item" key={step.nex}><span><b>{step.nex}%</b> — {step.nome}</span><button type="button" disabled={Number(nex)<Number(step.nex)} onClick={()=>onChoose({id:chosen.entry.id+'-nex-'+step.nex,nome:step.nome,tipo:'habilidade',classe:chosen.entry.classe,trilha:chosen.entry.nome,nexMinimo:step.nex,fonte:chosen.entry.fonte,pagina:chosen.entry.pagina,desc:'Habilidade de trilha ('+step.nex+'% NEX). Consulte o efeito na página indicada.',bibliotecaOrigem:chosen.entry.bibliotecaOrigem},'habilidades')}>{Number(nex)<Number(step.nex)?'Bloqueado':'＋ Adicionar'}</button></div>)}</div></section>}
     {chosen.entry.fonte==='Arquivos Secretos #02'&&<p className="ordem-library-source-link"><small>Conferido no PDF v1.1 de Hexatombe Parte 1, incluindo errata pp. 109–111. Consulte a sua cópia na página indicada.</small></p>}
     {chosen.entry.fonte==='Arquivos Secretos #03'&&<p className="ordem-library-source-link">

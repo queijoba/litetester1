@@ -129,7 +129,12 @@ assert.ok(AS02_REFERENCE_ENTRIES.filter(e=>e.categoria==='Aliado').every(e=>e.de
 assert.ok(readFileSync('src/systems/ordemParanormal/ordem-library.css','utf8').includes('white-space:pre-line'));
 console.log('✓ AS02: efeitos, progressão, aprimoramentos, requisitos, aliados e página 93.');
 
-const reviewedBasic=basic.filter(e=>e.mecanicaRevisada);assert.equal(reviewedBasic.length,10);
+const reviewedBasic=basic.filter(e=>e.mecanicaRevisada);assert.equal(reviewedBasic.length,82);
 assert.ok(reviewedBasic.every(e=>e.custo&&e.execucao&&e.alcance&&e.duracao));
 assert.ok(ritual.desc.includes('+4d6'));assert.equal(ritual.pagina,'124');
 assert.equal(spell.data.rituais.at(-1).custo,'1 PE');
+
+const reviewedRituals=entries.filter(x=>x.tipo==='ritual');
+assert.equal(reviewedRituals.length,107);
+for(const r of reviewedRituals){assert(r.mecanicaRevisada&&r.efeitoNormal&&r.area&&r.execucao&&r.alcance&&r.duracao&&r.resistencia&&r.custo&&/^\d/.test(r.pagina),r.nome);const cost=Number.parseInt(r.custo,10);assert.equal(cost,[0,1,3,6,10][r.circulo],r.nome);for(const v of r.formas){assert.equal(v.total,cost+v.adicional,r.nome);assert(v.efeito)}const selected=applyOrdemLibrarySelection(state,r,'rituais');assert.equal(selected.data.rituais.at(-1).area,r.area);assert.deepEqual(selected.data.rituais.at(-1).formas,r.formas);}
+console.log('✓ Ordem: 107 rituais com parâmetros, efeitos, custos e formas conferidos; inserção conserva mecânica.');

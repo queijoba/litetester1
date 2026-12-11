@@ -77,7 +77,8 @@ export function applyOrdemLibrarySelection(current,entry,kind){
   data.rituais.push({
    nome:entry.nome,circulo:Number(entry.circulo)||1,elemento:entry.elemento||'',
    elementosPossiveis:entry.elementosPossiveis||[],
-   execucao:entry.execucao||'',alcance:entry.alcance||'',duracao:entry.duracao||'',
+   execucao:entry.execucao||'',alcance:entry.alcance||'',area:entry.area||'',duracao:entry.duracao||'',
+   efeitoNormal:entry.efeitoNormal||'',formas:clone(entry.formas||[]),mecanicaRevisada:!!entry.mecanicaRevisada,requisito:entry.requisito||'',
    resistencia:entry.resistencia||'',custo:entry.custo||'',pagina:entry.pagina||'',
    fonte:entry.fonte||'',desc:entry.desc||'',simbolo:entry.simbolo||'',referenciaId:entry.id||'',
    bibliotecaOrigem:entry.bibliotecaOrigem||ORDEM_INDEX_ORIGIN
