@@ -8,8 +8,8 @@ import {byId,addCatalogItem,changeInstallation,installWarnings} from './catalog.
 const FEATURE_NAMES=['Cyberpunk RED','3D&T Victory','Ordem Paranormal','Fábula Ultima','PJLite','Campanhas'];
 const FABULA_GIF='/deltarune-banner.gif';
 const FABULA_SOURCE='https://tenor.com/qS1aPVbJVY1.gif';
-const ORDEM_GIF='/ordem-paranormal-banner.gif';
-const ORDEM_SOURCE='https://tenor.com/bVqQM.gif';
+const ORDEM_GIF='/ordem-paranormal-banner-139.gif';
+const ORDEM_SOURCE='https://tenor.com/lKgBVsPPCof.gif';
 const JOJO_GIF='/jojolands-banner.gif';
 // A chave CDN deriva do ID numérico 10533304000351417303 (base64url de 8 bytes).
 const JOJO_CDN='https://media1.tenor.com/m/ki3QLjQls9cAAAAd/jojo-bizarre-adventure-jojolands.gif';
@@ -35,7 +35,7 @@ export function CyberpunkBanner({onCreate,onCreate3Det,onCreateOrdem,onCreateFab
   <div className="lite-feature-slide" key={active}>
    {active===0?<div className="cpr-banner" aria-label="Cyberpunk RED nova atualização">
     <div className="cpr-banner-media">{!paused&&<img src={failed?'/cyberpunk-banner.webp':TENOR_GIF} onError={e=>{if(!failed)setFailed(true);else e.currentTarget.style.visibility='hidden'}} alt="" decoding="async" referrerPolicy="no-referrer"/>}</div>
-    <div className="cpr-banner-copy"><span className="cpr-kicker">▰ NOVO SISTEMA // 1.3.4v ALPHA</span><h2>CYBERPUNK <b>RED</b></h2><p className="cpr-banner-tag">NIGHT CITY // 2045</p><p>Crie seu Edgerunner. Explore o Ripperdoc, 88 referências e 10 ameaças prontas.</p><button type="button" onClick={onCreate}>CRIAR EDGERUNNER <span>↗</span></button></div>
+    <div className="cpr-banner-copy"><span className="cpr-kicker">▰ NIGHT CITY // 1.3.9v ALPHA</span><h2>CYBERPUNK <b>RED</b></h2><p className="cpr-banner-tag">NIGHT CITY // 2045</p><p>Crie seu Edgerunner. Explore o Ripperdoc, 88 referências e 10 ameaças prontas.</p><button type="button" onClick={onCreate}>CRIAR EDGERUNNER <span>↗</span></button></div>
    </div>:active===1?<div className="lite-feature-3det" aria-label="3D&T Victory — destaque inspirado em anime">
     <div className="lite-feature-3det-art" aria-hidden="true"><div className="lite-feature-3det-fallback"><span>THE</span><strong>JOJOLANDS</strong><small>ANIME • AVENTURA • PODERES</small></div>{!paused&&(jojoFailed<2?<img key={jojoFailed} src={jojoFailed===0?JOJO_GIF:JOJO_CDN} onError={()=>setJojoFailed(v=>Math.min(2,v+1))} alt="" decoding="async" referrerPolicy="no-referrer"/>:<iframe src={JOJO_EMBED} title="The JOJOLands — Tenor" tabIndex={-1} loading="eager" referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media"/>)}</div>
     <div className="lite-feature-3det-copy"><span>3D&T VICTORY // MÓDULO DE RPG</span><h2>Seu poder.<br/>Sua aventura.</h2><p>Crie heróis, rivais e poderes inspirados em anime e mangá. Inclui a derivação autoral Rota Zero.</p><button type="button" onClick={onCreate3Det}>CRIAR EM 3D&T <span>↗</span></button></div>

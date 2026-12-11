@@ -1,6 +1,6 @@
 import {writeFileSync,readFileSync,existsSync} from 'node:fs';
-const target='public/ordem-paranormal-banner.gif';
-const source='https://tenor.com/bVqQM.gif';
+const target='public/ordem-paranormal-banner-139.gif';
+const source='https://tenor.com/lKgBVsPPCof.gif';
 export function frames(b){
  if(b.length<14||!/^GIF8[79]a$/.test(b.subarray(0,6).toString()))return 0;
  let i=13+(b[10]&128?3*(2**((b[10]&7)+1)):0),n=0;
@@ -15,7 +15,7 @@ export function frames(b){
  return 0;
 }
 
-const candidates=[source,'https://tenor.com/bVqQM','https://www.tenor.com/bVqQM.gif','https://tenor.com/oembed?url='+encodeURIComponent(source)];
+const candidates=[source,'https://tenor.com/lKgBVsPPCof','https://www.tenor.com/lKgBVsPPCof.gif','https://tenor.com/oembed?url='+encodeURIComponent(source)];
 const seen=new Set();
 const approved=u=>{try{const x=new URL(u);return x.protocol==='https:'&&(x.hostname==='tenor.com'||x.hostname.endsWith('.tenor.com'));}catch{return false}};
 const add=u=>{if(approved(u)&&!seen.has(u)&&!candidates.includes(u))candidates.push(u)};
