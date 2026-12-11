@@ -1,5 +1,6 @@
 // Ordem Paranormal RPG v1.3, pp. 52–67. Dados de jogo e resumos originais.
 import {OP_SUPPLEMENTS} from './inventorySupplement.js';
+import {enrichEquipment} from './inventoryMechanics.js';
 export const OP_TYPES=['Arma','Munição','Proteção','Acessório','Explosivo','Operacional','Paranormal','Outro'];
 const arms=[
 ['Faca','0',1,'1d4','19','Curto','C','Simples'],['Martelo','0',1,'1d6','x2','—','I','Simples'],['Punhal','0',1,'1d4','x3','—','P','Simples'],['Bastão','0',1,'1d6/1d8','x2','—','I','Simples'],['Machete','0',1,'1d6','19','—','C','Simples'],['Lança','0',1,'1d6','x2','Curto','P','Simples'],['Cajado','0',2,'1d6/1d6','x2','—','I','Simples'],['Arco','0',2,'1d6','x3','Médio','P','Simples'],['Besta','0',2,'1d8','19','Médio','P','Simples'],['Pistola','I',1,'1d12','18','Curto','B','Simples'],['Revólver','I',1,'2d6','19/x3','Curto','B','Simples'],['Fuzil de caça','I',2,'2d8','19/x3','Médio','B','Simples'],
@@ -16,6 +17,7 @@ const other=[
 ];
 export const OP_CATALOG=[...arms.map(([nome,categoria,espacos,dano,critico,alcance,tipoDano,proficiencia],i)=>({id:'op-a-'+i,nome,categoria,espacos,tipo:'Arma',dano,critico,alcance,tipoDano,proficiencia,desc:'Arma '+proficiencia.toLowerCase()+'. Consulte as propriedades específicas no livro.',fonte:'Básico v1.3 • p. '+(i<19?56:57)})),...other.map(([nome,tipo,categoria,espacos,desc,p],i)=>({id:'op-i-'+i,nome,tipo,categoria,espacos,desc,fonte:'Básico v1.3 • p. '+p}))];
 OP_CATALOG.push(...OP_SUPPLEMENTS);
+for(let i=0;i<OP_CATALOG.length;i++)OP_CATALOG[i]=enrichEquipment(OP_CATALOG[i]);
 export const OP_RANKS={Recruta:{limits:[2,0,0,0],credit:'Baixo'},Operador:{limits:[3,1,0,0],credit:'Médio'},'Agente especial':{limits:[3,2,1,0],credit:'Médio'},'Oficial de operações':{limits:[3,3,2,1],credit:'Alto'},'Agente de elite':{limits:[3,3,3,2],credit:'Ilimitado'}};
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const q=x=>Math.max(1,Math.floor(Number(x)||1));
