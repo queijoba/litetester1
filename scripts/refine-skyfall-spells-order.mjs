@@ -39,7 +39,7 @@ if (!skyCss.includes('.skyfall-attributes-top')) {
 }
 
 let ordem = await readFile(ordemPath, 'utf8');
-if (!ordem.includes('PJ LITE ORDEM RITUAL ORDER V1')) {
+if (!ordem.includes('PJ LITE ORDEM RITUAL ORDER V1') && !ordem.includes('<RitualSymbol ritual={x}/>')) {
   const helperAnchor = " const add=(f,o)=>updateField(f,[...(data[f]||[]),o]); const rm=(f,i)=>updateField(f,(data[f]||[]).filter((_,x)=>x!==i));";
   ordem = replaceOnce(ordem, helperAnchor, `${helperAnchor}\n /* PJ LITE ORDEM RITUAL ORDER V1 */\n const move=(f,i,dir)=>{const arr=[...(data[f]||[])];const j=i+dir;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];updateField(f,arr);};\n const sortByName=(f)=>{const arr=[...(data[f]||[])];arr.sort((x,y)=>String(x?.nome||'').localeCompare(String(y?.nome||''),'pt-BR',{sensitivity:'base'}));updateField(f,arr);};`, 'helpers Ordem');
 
