@@ -29,7 +29,7 @@ export default function FabulaDie({value,onChange,label,size='base',theme,diceSt
    {relic&&<g stroke="#f7deb4" opacity=".65" strokeWidth="2" fill="none"><path d="M24 33l4-6 4 6m-4-6v10M66 67v-9l4 4-4 5"/></g>}
    </g>}
    {flower&&<g><Flower x={27} y={die==='d8'?39:27} color={shadeColor(tint,.42)}/><Flower x={70} y={die==='d8'?53:68} color={shadeColor(tint,.25)}/></g>}
-   <text className="fu-die-number" x={lx} y={ly} textAnchor="middle" dominantBaseline="central" style={{fill:'#fff',stroke:'#13141a',strokeWidth:tv?3.5:2.5,paintOrder:'stroke',fontFamily:pixel?'monospace':undefined}} fontSize={tv?31:crystal?(die==='d12'?20:23):die==='d12'?22:25} fontWeight="900">{die.toUpperCase()}</text>
+   <text className="fu-die-number" x={lx} y={ly} textAnchor="middle" dominantBaseline="central" style={{fill:'#fff',stroke:'#13141a',strokeWidth:tv?3.5:2.5,paintOrder:'stroke',fontFamily:pixel?'monospace':undefined}} fontSize={tv?(die==='d12'?33:36):crystal?(die==='d12'?20:23):die==='d12'?22:25} fontWeight="900">{die.toUpperCase()}</text>
    </g>
    {tv&&<path d="M18 30h64M18 42h64M18 54h64M18 66h64" stroke="#fff" strokeWidth="1" opacity=".12" pointerEvents="none"/>}
   </svg>
