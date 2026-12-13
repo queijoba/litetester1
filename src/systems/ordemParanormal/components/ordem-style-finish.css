@@ -83,11 +83,8 @@ body .ordem-sheet.ordem-hexatombe-sheet .ordem-hex-power p{font-size:12px;color:
 }
 @media(max-width:650px){body .ordem-sheet:is(.ordem-dark-sheet,.ordem-hexatombe-sheet) :is(.ordem-derived,.ordem-combat-summary){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
-/* NEX 0: classe e estágio precedem a exposição no cabeçalho. */
+/* NEX 0: apenas exposição e nível no cabeçalho; classe e estágio nos dados cadastrais. */
 .ordem-sheet .ordem-progress-flow{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;min-width:0;max-width:100%}
-.ordem-sheet .ordem-class-badge{width:auto!important;min-width:112px;max-width:155px;display:grid;gap:3px}
-.ordem-sheet .ordem-class-badge select{width:100%;min-width:0;max-width:100%;font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:3px;padding:3px;background:var(--op-ui-field,#f2ede1);color:var(--op-ui-ink,#222)!important}
 .ordem-sheet.ordem-dark-sheet .ordem-class-badge select,.ordem-sheet.ordem-hexatombe-sheet .ordem-class-badge select{background:#202a26!important;color:#f1eee4!important}
-.ordem-sheet .ordem-stage-badge{position:relative;min-width:58px}.ordem-sheet .ordem-stage-badge small{font-size:10px;color:inherit}
 .ordem-sheet .ordem-pre-nex-note{border:1px solid currentColor;border-radius:5px;padding:9px 12px;margin:8px 0;display:grid;gap:4px;color:inherit;font-size:12px;line-height:1.4;overflow-wrap:anywhere}.ordem-sheet .ordem-pre-nex-note small{font-size:11px;color:inherit}
-@media(max-width:720px){.ordem-sheet .ordem-progress-flow{justify-content:flex-start;flex:1 1 100%}.ordem-sheet .ordem-class-badge{max-width:none;flex:1 1 110px}.ordem-sheet .ordem-stage-badge{flex:0 0 58px}}
+@media(max-width:720px){.ordem-sheet .ordem-progress-flow{justify-content:flex-start;flex:1 1 100%}}
