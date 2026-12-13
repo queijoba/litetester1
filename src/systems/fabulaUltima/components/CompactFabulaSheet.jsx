@@ -42,7 +42,7 @@ export default function CompactFabulaSheet({scope}){
  <div className="fu-compact-col">
  <Panel section="attributes" title="Atributos e condições">
  <div className="fu-compact-attr-head"><span>Atributo</span><span>Base</span><span>Atual</span></div>
- {attrs.map(([k,n])=><div key={k} className="fu-compact-attr"><strong>{n}</strong><FabulaDie label={n+' Base'} value={data.atributos?.[k]?.base||'d8'} onChange={e=>updateField('atributos.'+k+'.base',e.target.value)}/><FabulaDie label={n+' Atual'} size="current" value={data.atributos?.[k]?.atual||'d8'} onChange={e=>updateField('atributos.'+k+'.atual',e.target.value)}/></div>)}
+ {attrs.map(([k,n])=><div key={k} className="fu-compact-attr"><strong>{n}</strong><FabulaDie theme={data.fabulaTheme} diceStyle={data.fabulaDiceStyle} label={n+' Base'} value={data.atributos?.[k]?.base||'d8'} onChange={e=>updateField('atributos.'+k+'.base',e.target.value)}/><FabulaDie theme={data.fabulaTheme} diceStyle={data.fabulaDiceStyle} label={n+' Atual'} size="current" value={data.atributos?.[k]?.atual||'d8'} onChange={e=>updateField('atributos.'+k+'.atual',e.target.value)}/></div>)}
  <div className="fu-compact-conditions">{Object.keys(initialFabulaPcData.condicoes).map(k=><label key={k} data-active={!!data.condicoes?.[k]}><input type="checkbox" checked={!!data.condicoes?.[k]} onChange={e=>updateField('condicoes.'+k,e.target.checked)}/>{k.charAt(0).toUpperCase()+k.slice(1)}</label>)}</div>
  </Panel>
  <Panel section="resources" title="PV · PM · PI">
