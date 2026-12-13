@@ -1,6 +1,7 @@
 import RPGIcon from '../../shared/RPGIcon.jsx';
 import ExtraInventoryLibrary from '../../shared/ExtraInventoryLibrary.jsx';
 import FabulaDie from './FabulaDie.jsx';
+import CompactFabulaSheet from './CompactFabulaSheet.jsx';
 import './character-sheet.css';
 // Extraído automaticamente do antigo PJLiteApp monolítico.
 // Este arquivo agora é a fonte visual do editor deste sistema.
@@ -259,21 +260,24 @@ export default function FabulaCharacterEditor({ scope }) {
     view
   } = scope;
 
+  const [compact,setCompact]=React.useState(()=>{try{return localStorage.getItem('pjlite:fabula-layout-test')==='compact'}catch{return false}});
+  const chooseLayout=value=>{setCompact(value);try{localStorage.setItem('pjlite:fabula-layout-test',value?'compact':'current')}catch{}setFabulaTab('perfil');};
   return (
     <>
       {isFabula && data.type === 'pc' && (
                               <div className="bg-white fabula-pdf-editor fu-paper-editor">
                                   <div className="pj-mobile-tabs md:hidden flex overflow-x-auto bg-teal-50 border-b border-teal-200 sticky top-0 z-20 shadow-sm">
                                       {[
-                                          {id:'perfil',label:'Perfil & Status'}, {id:'combate',label:'Equipamentos'}, {id:'classes',label:'Classes'},
+                                          {id:'perfil',label:compact?'Principal':'Perfil & Status'}, {id:'combate',label:'Equipamentos'}, {id:'classes',label:'Classes'},
                                           ...(data.extrasAtivos || []).map(id => ({id:`extra-${id}`, label:(FABULA_EXTRA_OPTIONS.find(x=>x.id===id)?.nome || id).split(' ')[0]}))
                                       ].map(tab => <button key={tab.id} onClick={() => setFabulaTab(tab.id)} className={`shrink-0 px-4 py-3 text-[9px] font-bold uppercase border-b-4 ${fabulaTab===tab.id?'border-teal-700 text-teal-900 bg-white':'border-transparent text-gray-500'}`}>{tab.label}</button>)}
                                   </div>
       
                                   <div className="p-4 md:p-7 space-y-6 fabula-sheet-shell">
+                                      <div className="fu-layout-switch"><span>Modelo da ficha <small>Experimental · PJLite Teste</small></span><div><button type="button" aria-pressed={!compact} onClick={()=>chooseLayout(false)}>Atual</button><button type="button" aria-pressed={compact} onClick={()=>chooseLayout(true)}>Compacto V2</button></div></div>
                                       <div className="hidden md:flex fabula-tabs-desktop">
                                           {[
-                                              {id:'perfil',label:'👤 Perfil & Status'}, {id:'combate',label:'🎒 Equipamentos'}, {id:'classes',label:'✨ Classes'},
+                                              {id:'perfil',label:compact?'Principal':'👤 Perfil & Status'}, {id:'combate',label:'🎒 Equipamentos'}, {id:'classes',label:'✨ Classes'},
                                               ...(data.extrasAtivos || []).map(id => ({id:`extra-${id}`, label:`${FABULA_EXTRA_OPTIONS.find(x=>x.id===id)?.icon || '📄'} ${FABULA_EXTRA_OPTIONS.find(x=>x.id===id)?.nome || id}`}))
                                           ].map(tab => <button key={tab.id} onClick={() => setFabulaTab(tab.id)} className={`fabula-tab-btn ${fabulaTab===tab.id?'active':''}`}>{tab.label}</button>)}
                                           <div className="ml-auto flex items-center gap-2">
@@ -283,8 +287,9 @@ export default function FabulaCharacterEditor({ scope }) {
                                       </div>
                                       <div className="md:hidden flex items-center justify-between gap-3"><div className="fabula-material-icons" aria-label="Materiais habilitados">{FABULA_SUPPLEMENT_OPTIONS.filter(src=>src.locked||data.suplementos?.[src.id]).map(src=><span key={src.id} className="fabula-material-icon" title={src.nome}>{src.icon}</span>)}</div><button onClick={() => setShowFabulaExtras(true)} className="px-3 py-2 rounded text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">＋ Fichas Extras</button></div>
       
-                                      {fabulaTab === 'perfil' && <div className="fu-paper-heading"><div><span>PJ LITE / FICHA DE PERSONAGEM</span><h1>Fábula Ultima <small>TTJRPG</small></h1></div><div className="fu-paper-level"><span>NÍVEL DE PERSONAGEM</span><strong>{data.nivel||1}</strong></div></div>}
-                                      {fabulaTab === 'perfil' && (
+                                      {compact&&fabulaTab==='perfil'&&<CompactFabulaSheet scope={scope}/>}
+                                      {!compact&&fabulaTab === 'perfil' && <div className="fu-paper-heading"><div><span>PJ LITE / FICHA DE PERSONAGEM</span><h1>Fábula Ultima <small>TTJRPG</small></h1></div><div className="fu-paper-level"><span>NÍVEL DE PERSONAGEM</span><strong>{data.nivel||1}</strong></div></div>}
+                                      {!compact&&fabulaTab === 'perfil' && (
                                           <div className="fu-profile-spread"><div className="fabula-profile-layout animate-fade-in-up">
                                               <div className="space-y-2">
                                                   <div className="fabula-portrait-frame relative group">
