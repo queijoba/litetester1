@@ -3,6 +3,8 @@ import ExtraInventoryLibrary from '../../shared/ExtraInventoryLibrary.jsx';
 import FabulaDie from './FabulaDie.jsx';
 import CompactFabulaSheet from './CompactFabulaSheet.jsx';
 import './character-sheet.css';
+import {FABULA_THEMES,THEME_SYMBOLS,getFabulaTheme,fabulaThemeVars} from './fabulaThemes.js';
+import './fabula-themes.css';
 // Extraído automaticamente do antigo PJLiteApp monolítico.
 // Este arquivo agora é a fonte visual do editor deste sistema.
 export default function FabulaCharacterEditor({ scope }) {
@@ -260,12 +262,13 @@ export default function FabulaCharacterEditor({ scope }) {
     view
   } = scope;
 
+  const visual=getFabulaTheme(data?.fabulaTheme);
   const [compact,setCompact]=React.useState(()=>{try{return localStorage.getItem('pjlite:fabula-layout-test')==='compact'}catch{return false}});
   const chooseLayout=value=>{setCompact(value);try{localStorage.setItem('pjlite:fabula-layout-test',value?'compact':'current')}catch{}setFabulaTab('perfil');};
   return (
     <>
       {isFabula && data.type === 'pc' && (
-                              <div className="bg-white fabula-pdf-editor fu-paper-editor">
+                              <div className="bg-white fabula-pdf-editor fu-paper-editor" data-fu-theme={visual.id} data-fu-focus={visual.focus} data-fu-pixel={visual.group==='Deltarune'?'true':undefined} style={fabulaThemeVars(visual)}>
                                   <div className="pj-mobile-tabs md:hidden flex overflow-x-auto bg-teal-50 border-b border-teal-200 sticky top-0 z-20 shadow-sm">
                                       {[
                                           {id:'perfil',label:compact?'Principal':'Perfil & Status'}, {id:'combate',label:'Equipamentos'}, {id:'classes',label:'Classes'},
@@ -275,6 +278,7 @@ export default function FabulaCharacterEditor({ scope }) {
       
                                   <div className="p-4 md:p-7 space-y-6 fabula-sheet-shell">
                                       <div className="fu-layout-switch"><span>Modelo da ficha <small>Experimental · PJLite Teste</small></span><div><button type="button" aria-pressed={!compact} onClick={()=>chooseLayout(false)}>Atual</button><button type="button" aria-pressed={compact} onClick={()=>chooseLayout(true)}>Compacto V2</button></div></div>
+                                      <div className="fu-theme-switch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={THEME_SYMBOLS[visual.symbol]} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/></svg><label><span>Estilo visual</span><select aria-label="Estilo visual de Fábula Última" value={visual.id} onChange={e=>updateField('fabulaTheme',e.target.value)}>{['Atlas e clássico','Deltarune'].map(group=><optgroup key={group} label={group}>{FABULA_THEMES.filter(t=>t.group===group).map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</optgroup>)}</select></label><span className="fu-theme-caption">{visual.caption}</span></div>
                                       <div className="hidden md:flex fabula-tabs-desktop">
                                           {[
                                               {id:'perfil',label:compact?'Principal':'👤 Perfil & Status'}, {id:'combate',label:'🎒 Equipamentos'}, {id:'classes',label:'✨ Classes'},

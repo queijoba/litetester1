@@ -1,0 +1,83 @@
+
+/* Themes are opt-in, per character. Classic inherits the existing global light/dark styles. */
+body .fu-paper-editor .fu-theme-switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--fu-line);padding:6px 10px;border-radius:4px;background:var(--fu-panel);color:var(--fu-heading);margin-top:6px!important}
+.fu-theme-switch>svg{width:26px;height:26px;flex:none;color:var(--fu-heading)}
+.fu-theme-switch label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:750}
+body .fu-paper-editor .fu-theme-switch select{max-width:100%;background:var(--fu-field)!important;color:var(--fu-ink)!important;border:1px solid var(--fu-line)!important;border-radius:3px;padding:5px 8px;font:600 12px system-ui}
+.fu-theme-caption{font-size:11px;color:var(--fu-muted);flex:1 1 160px}
+body .fu-paper-editor .fu-die .fu-die-pixels{display:none!important}
+body .fu-paper-editor[data-fu-pixel=true] .fu-die .fu-die-vector{display:none!important}
+body .fu-paper-editor[data-fu-pixel=true] .fu-die .fu-die-pixels{display:block!important;color:var(--fu-heading)}
+body .fu-paper-editor:not([data-fu-theme=classic]){color-scheme:dark}
+body .fu-paper-editor[data-fu-theme=natural]{color-scheme:light}
+body .fu-paper-editor:not([data-fu-theme=classic]) :is(.fabula-tab-btn.active,.fu-layout-switch button[aria-pressed=true],.fabula-pill-title,.fu-section-title,.fabula-sheet-heading span,.fu-compact-panel>header){background:var(--fu-bar)!important;color:var(--fu-bar-ink)!important;border-color:var(--fu-line)!important}
+body .fu-paper-editor:not([data-fu-theme=classic]) .fu-compact-panel>header h3{color:var(--fu-bar-ink)!important}
+body .fu-paper-editor:not([data-fu-theme=classic]) :is(.pj-mobile-tabs,.bg-white,.bg-teal-50,.bg-gray-50,.bg-slate-50,.bg-indigo-50,.bg-emerald-50){background:var(--fu-panel)!important;color:var(--fu-ink)!important}
+body .fu-paper-editor:not([data-fu-theme=classic]) :is(.text-black,.text-gray-900,.text-gray-800,.text-gray-700,.text-gray-600,.text-gray-500,.text-teal-900,.text-teal-800,.text-slate-800,.text-indigo-900,.text-emerald-900){color:var(--fu-ink)!important}
+body .fu-paper-editor:not([data-fu-theme=classic]) :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){background:var(--fu-field)!important;color:var(--fu-ink)!important;border-color:var(--fu-line)!important}
+body .fu-paper-editor:not([data-fu-theme=classic]) .fabula-sheet-shell{background:transparent!important}
+body .fu-paper-editor:not([data-fu-theme=classic]) :is(.fabula-portrait-frame,.fu-compact-portrait,.fu-compact-panel,.fabula-list-card,.fabula-subpanel){border-color:var(--fu-line)!important}
+body .fu-paper-editor:not([data-fu-theme=classic]) .fu-die[data-die=d6]{--die-tint:var(--fu-die-d6)}
+body .fu-paper-editor:not([data-fu-theme=classic]) .fu-die[data-die=d8]{--die-tint:var(--fu-die-d8)}
+body .fu-paper-editor:not([data-fu-theme=classic]) .fu-die[data-die=d10]{--die-tint:var(--fu-die-d10)}
+body .fu-paper-editor:not([data-fu-theme=classic]) .fu-die[data-die=d12]{--die-tint:var(--fu-die-d12)}
+body .fu-paper-editor:not([data-fu-theme=classic]) .fu-die-face{fill:var(--die-tint);stroke:color-mix(in srgb,var(--die-tint),#10121a 60%)}
+body .fu-paper-editor:not([data-fu-theme=classic]) .fu-die-face[data-face="0"]{fill:color-mix(in srgb,var(--die-tint),#fff 36%)}
+body .fu-paper-editor:not([data-fu-theme=classic]) .fu-die-face[data-face="1"]{fill:var(--die-tint)}
+body .fu-paper-editor:not([data-fu-theme=classic]) .fu-die-face[data-face="2"]{fill:color-mix(in srgb,var(--die-tint),#15151d 23%)}
+body .fu-paper-editor:not([data-fu-theme=classic]) .fu-die-face[data-face="3"]{fill:color-mix(in srgb,var(--die-tint),#15151d 45%)}
+body .fu-paper-editor:not([data-fu-theme=classic]) .fu-die-face[data-face="4"]{fill:color-mix(in srgb,var(--die-tint),#15151d 55%)}
+body .fu-paper-editor:not([data-fu-theme=classic]) .fu-die-face[data-face="5"]{fill:color-mix(in srgb,var(--die-tint),#15151d 32%)}
+body .fu-paper-editor:not([data-fu-theme=classic]) .fu-die-outline{stroke:var(--fu-heading);stroke-width:2.4}
+body .fu-paper-editor:not([data-fu-theme=classic]) .fu-die-number{fill:#fff;stroke:#13141a;stroke-width:2.5;paint-order:stroke}
+body .fu-paper-editor:not([data-fu-theme=classic]) .fu-die:focus-within{outline-color:var(--fu-heading)}
+/* Make the thematic focus a visible panel highlight without changing information architecture. */
+body .fu-paper-editor[data-fu-focus=bonds] :is([data-fu-section=bonds],[data-fu-section=equipment],.fabula-bond-panel),
+body .fu-paper-editor[data-fu-focus=classes] [data-fu-section=classes],
+body .fu-paper-editor[data-fu-focus=resources] :is([data-fu-section=resources],[data-fu-section=magic],.fabula-track-box),
+body .fu-paper-editor[data-fu-focus=attributes] [data-fu-section=attributes],
+body .fu-paper-editor[data-fu-focus=magic] :is([data-fu-section=magic],[data-fu-section=resources]),
+body .fu-paper-editor[data-fu-focus=equipment] :is([data-fu-section=equipment],[data-fu-section=combat]),
+body .fu-paper-editor[data-fu-theme=delta4] :is([data-fu-section=identity],[data-fu-section=magic]){
+ border-color:var(--fu-gold)!important;box-shadow:inset 0 0 0 1px var(--fu-gold)!important
+}
+body .fu-paper-editor[data-fu-theme=natural]{background:repeating-linear-gradient(0deg,#775a2910 0 1px,transparent 1px 19px),radial-gradient(ellipse at 80% 10%,#f8e9bb,var(--fu-paper) 75%)!important}
+.fu-paper-editor[data-fu-theme=natural] .fu-compact-panel{border-radius:9px 3px 8px 4px}
+.fu-paper-editor[data-fu-theme=natural] :is(.fu-compact-title,.fu-paper-heading){border-bottom:3px double var(--fu-line)}
+.fu-paper-editor[data-fu-theme=natural] .fu-die-vector .fu-die-face{stroke-dasharray:6 1}
+.fu-paper-editor[data-fu-theme=natural] .fu-compact-portrait{border:3px double var(--fu-line)!important}
+body .fu-paper-editor[data-fu-theme=high]{background:radial-gradient(ellipse at 20% 0%,#36554b,transparent 65%),var(--fu-paper)!important}
+.fu-paper-editor[data-fu-theme=high] .fu-compact-panel{border:3px double var(--fu-line);border-radius:8px 8px 3px 3px}
+.fu-paper-editor[data-fu-theme=high] .fu-compact-panel>header{border-bottom:1px solid var(--fu-line)}
+.fu-paper-editor[data-fu-theme=high] [data-fu-section=classes] .fu-compact-class>summary{border-left:3px solid var(--fu-gold)}
+.fu-paper-editor[data-fu-theme=high] .fu-die-vector{filter:drop-shadow(0 0 4px #edcd864c)}
+body .fu-paper-editor[data-fu-theme=techno]{background:linear-gradient(135deg,#35445040,transparent 45%),repeating-linear-gradient(90deg,#93c0d009 0 1px,transparent 1px 48px),var(--fu-paper)!important}
+.fu-paper-editor[data-fu-theme=techno] :is(.fu-compact-panel,.fabula-list-card){border-radius:0 10px 0 10px!important}
+.fu-paper-editor[data-fu-theme=techno] .fu-compact-title{border-bottom:2px solid var(--fu-heading)}
+.fu-paper-editor[data-fu-theme=techno] .fu-compact-meter{height:6px;background:#080e17}
+.fu-paper-editor[data-fu-theme=techno] .fu-die-vector{filter:drop-shadow(0 0 4px #7deaff60)}
+body .fu-paper-editor[data-fu-pixel=true] :is(.fu-compact-panel,.fabula-list-card,.fabula-subpanel,.fu-theme-switch,.fu-layout-switch){border-radius:0!important;border-width:2px!important;box-shadow:3px 3px 0 #000!important}
+body .fu-paper-editor[data-fu-pixel=true] :is(.fu-compact-title h2,.fu-paper-heading h1,.fu-compact-panel>header h3,.fabula-sheet-heading span,.fu-theme-caption,.fu-die-number,.fabula-tab-btn){font-family:ui-monospace,'Courier New',monospace!important;letter-spacing:.045em}
+body .fu-paper-editor[data-fu-pixel=true] :is(.fu-compact-panel>header,.fabula-sheet-heading span){border-bottom:2px solid var(--fu-line)}
+body .fu-paper-editor[data-fu-pixel=true] :is(input,textarea,select,button,.fu-compact-class,.fu-compact-power,.fu-compact-portrait){border-radius:0!important}
+body .fu-paper-editor[data-fu-pixel=true] .fu-compact-meter{height:7px;border:1px solid var(--fu-line);border-radius:0;background:#08080a}
+body .fu-paper-editor[data-fu-pixel=true] .fu-compact-meter span{background-image:repeating-linear-gradient(90deg,transparent 0 5px,#0005 5px 6px)!important}
+body .fu-paper-editor[data-fu-pixel=true] .fu-die-face{stroke:none}
+body .fu-paper-editor[data-fu-pixel=true] .fu-die{filter:none}
+body .fu-paper-editor[data-fu-pixel=true] .fu-compact-conditions label[data-active=true]{color:#ff9696}
+body .fu-paper-editor[data-fu-pixel=true] .fu-compact-crisis.active{background:#7d3030;color:white}
+body .fu-paper-editor[data-fu-pixel=true] .fu-compact-resource-row strong{color:var(--fu-heading)!important}
+body .fu-paper-editor[data-fu-pixel=true] .fu-compact-panel>header h3::before{content:'◆ ';color:var(--fu-gold)}
+body .fu-paper-editor[data-fu-theme=delta1]{background:repeating-linear-gradient(135deg,#6c4d9620 0 2px,transparent 2px 30px),var(--fu-paper)!important}
+body .fu-paper-editor[data-fu-theme=delta1] .fu-compact-panel>header h3::before{content:'♠ '}
+body .fu-paper-editor[data-fu-theme=delta2]{background:linear-gradient(#c243e329 1px,transparent 1px),linear-gradient(90deg,#c243e329 1px,transparent 1px),var(--fu-paper)!important;background-size:24px 24px!important}
+body .fu-paper-editor[data-fu-theme=delta2] .fu-compact-panel>header h3::before{content:'▦ '}
+body .fu-paper-editor[data-fu-theme=delta3]{background:repeating-linear-gradient(0deg,#ffffff09 0 1px,transparent 1px 4px),var(--fu-paper)!important}
+body .fu-paper-editor[data-fu-theme=delta3] .fu-compact-panel>header h3::before{content:'▣ '}
+body .fu-paper-editor[data-fu-theme=delta3] .fu-compact-panel>header{border-bottom:3px dashed var(--fu-gold)}
+body .fu-paper-editor[data-fu-theme=delta4]{background:repeating-linear-gradient(120deg,#8b99d518 0 12px,transparent 12px 48px),repeating-linear-gradient(60deg,#aaa0d915 0 12px,transparent 12px 48px),var(--fu-paper)!important}
+body .fu-paper-editor[data-fu-theme=delta4] .fu-compact-panel>header h3::before{content:'✦ '}
+body .fu-paper-editor[data-fu-theme=delta4] .fu-compact-panel>header{border-bottom:3px double var(--fu-line)}
+body .fu-paper-editor[data-fu-theme=delta5]{background:radial-gradient(circle at 12px 12px,#e9b75a22 2px,transparent 3px),radial-gradient(circle at 24px 24px,#d49bba22 2px,transparent 3px),var(--fu-paper)!important;background-size:36px 36px!important}
+body .fu-paper-editor[data-fu-theme=delta5] .fu-compact-panel>header h3::before{content:'✿ '}
+@media(max-width:480px){.fu-theme-switch label{flex:1 1 180px;flex-wrap:wrap}.fu-theme-switch label select{flex:1}.fu-theme-caption{flex-basis:100%}.fu-paper-editor[data-fu-pixel=true] .fu-compact-panel{box-shadow:1px 1px 0 #000!important}}
