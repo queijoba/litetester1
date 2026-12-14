@@ -75,6 +75,8 @@ export function CharacterMiniSheet({row,ownerLabel,onView}){
 
 export function SheetQuickView({row,ownerLabel,onClose,onEdit,onUnlink,canEdit=false,canUnlink=false}){
  const [details,setDetails]=React.useState(false);
+ const [transferNotice,setTransferNotice]=React.useState('');
+ const transfer=async(download)=>{try{const payload=row?.sheets?.payload;if(!payload||typeof payload!=='object')throw new Error('Ficha indisponível');const json=JSON.stringify(payload,null,2);if(download){const url=URL.createObjectURL(new Blob([json],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=(String(row.sheets?.name||'ficha').replace(/[^a-zA-Z0-9_-]+/g,'-').slice(0,70)||'ficha')+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setTransferNotice('Ficha exportada.')}else{await navigator.clipboard.writeText(json);setTransferNotice('Código da ficha copiado.')}}catch(e){setTransferNotice('Não foi possível copiar ou baixar. Tente baixar o JSON.')}};
  const sheet=getJourneySheetSummary(row);
  React.useEffect(()=>{
   const key=e=>{if(e.key==='Escape')onClose?.()};
@@ -108,6 +110,8 @@ export function SheetQuickView({row,ownerLabel,onClose,onEdit,onUnlink,canEdit=f
    <footer className="journey-sheet-modal__footer">
     <small>Consulta da ficha sincronizada. Edição depende da permissão do dono.</small>
     <div><button type="button" onClick={onClose}>Fechar</button>
+     {sheet.hasPayload&&<><button type="button" onClick={()=>transfer(false)}>Copiar código</button><button type="button" onClick={()=>transfer(true)}>Baixar JSON</button></>}
+     {transferNotice&&<small role="status">{transferNotice}</small>}
      {canUnlink&&<button className="journey-sheet-unlink" type="button" onClick={onUnlink}>Desvincular da campanha</button>}
      {canEdit&&sheet.hasPayload&&<button className="journey-sheet-edit" type="button" onClick={onEdit}>✎ Editar no PJLite</button>}</div>
    </footer>
