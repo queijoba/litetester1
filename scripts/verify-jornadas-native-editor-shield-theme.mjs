@@ -45,13 +45,12 @@ assert.ok(!shield.includes('Rolagem rápida')&&!shield.includes('campaign-shield
  'O escudo não deve duplicar rolagens/contador da campanha');
 assert.ok(panel.includes('<CampaignSectionBoundary'));
 assert.ok(panel.includes('dmLinks={dmLinks}'));
-// Navegação aberta em duas linhas: sem dropdown de recursos.
-const nightCss=readFileSync('src/cloud/jornadas-night.css','utf8');
-assert.ok(panel.includes('className="pjlite-jornadas-tabs pjlite-jornadas-tabs--compact jornadas-tools-two-rows"'));
-assert.ok(!panel.includes('className={\'jornadas-more-select'),'Todos os recursos devem ficar visíveis');
-assert.ok(panel.includes('allTabs.map(([key,title])'),'Todos os recursos acessíveis em botões');
-assert.ok(nightCss.includes('grid-template-columns:repeat(7,minmax(0,1fr))'));
-assert.ok(nightCss.includes('overflow:visible!important'));
+// O editor deve preservar a sala e a seção de origem.
+const controls=readFileSync('src/cloud/CampaignControls.jsx','utf8');
+assert.ok(panel.includes("params.set('secao',tab)"));
+assert.ok(controls.includes('aria-label={navLabel}')&&controls.includes('go(pages[0][0])'));
+assert.ok(controls.includes('jl-dark')&&controls.includes('aria-expanded={!collapsed}'));
+assert.ok(!panel.includes('jornadas-more-select'));
 // Temas com mesma chave/opções da Home, e alteração do botão.
 assert.ok(hub.includes("const THEME_KEY='dragonbane_theme_prefs'"));
 for(const label of ['Padrão','Clássico DB','Dungeons & Dragons','Fábula Última','O Som das Seis','Modo Escuro','Personalizado']){

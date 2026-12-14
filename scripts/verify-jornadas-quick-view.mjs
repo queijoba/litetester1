@@ -37,15 +37,18 @@ assert.equal(getJourneySheetSummary({sheets:{name:'Sem permissão'}}).hasPayload
 assert.equal(getJourneySheetSummary({}).name,'Ficha sem nome');
 
 const panel=readFileSync('src/cloud/JornadasPanel.jsx','utf8');
+const flow=readFileSync('src/cloud/campaignFlow.js','utf8');
 const hub=readFileSync('src/cloud/JornadasHub.jsx','utf8');
 const preview=readFileSync('src/cloud/SheetQuickView.jsx','utf8');
 const css=readFileSync('src/cloud/jornadas-cris.css','utf8');
-for(const item of ["['jogadores','Jogadores']","tab==='jogadores'","journeys-character-grid","journeys-roster-grid","<SheetQuickView","onRefreshGroups","<CharacterMiniSheet"]){
+assert.ok(flow.includes("['jogadores','Jogadores']"));
+for(const item of ["tab==='jogadores'","journeys-character-grid","journeys-roster-grid","<SheetQuickView","onRefreshGroups","<CharacterMiniSheet"]){
  assert.ok(panel.includes(item),'Jornadas precisa incluir '+item);
 }
 assert.ok(hub.includes('onRefreshGroups={refresh}'),'Atualizar membros reais do grupo no mesmo botão de atualizar sala');
 assert.ok(!panel.includes('className="jornadas-room-tools"'),'A navegação duplicada deve ser removida');
-assert.equal(panel.split('className="pjlite-jornadas-tabs pjlite-jornadas-tabs--compact jornadas-tools-two-rows"').length-1,1,'A campanha tem uma única navegação compacta em duas linhas');
+assert.equal(panel.split('<CampaignControls ').length-1,1,'A campanha tem uma única navegação');
+assert.ok(!panel.includes('Central da mesa'),'Sem atalhos repetidos acima das fichas');
 assert.ok(panel.includes("setTab('fichas')"),'Abrir uma campanha diretamente na área de personagens');
 assert.ok(preview.includes('role="dialog"')&&preview.includes('aria-modal="true"'),'A prévia abre em diálogo acessível');
 assert.ok(preview.includes('canEdit&&sheet.hasPayload'),'Só editores autorizados têm acesso à edição avançada');

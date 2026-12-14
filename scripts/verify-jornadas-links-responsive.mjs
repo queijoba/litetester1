@@ -29,8 +29,9 @@ assert.ok(panel.includes('Cada jogador vincula suas próprias fichas'),
   'Explicar que o dono compartilha os próprios personagens com a campanha');
 
 assert.ok(css.includes('@media (max-width:1110px)'),'Barra lateral adaptativa em janela reduzida');
-assert.ok(css.includes('grid-template-columns:repeat(4,minmax(0,1fr))'),'Menu com 4 atalhos sem sobreposição');
-assert.ok(css.includes('@media (max-width:480px)'),'Menu em duas linhas no celular');
-assert.ok(css.includes('grid-template-columns:repeat(2,minmax(0,1fr))'),'Menu pequeno legível');
+const roomCss=readFileSync('src/cloud/campaign-room.css','utf8');
+assert.ok(roomCss.includes('@media(max-width:760px)'));
+assert.ok(roomCss.includes('min-height:44px')&&roomCss.includes('min-height:62px'),'Alvos de toque');
+assert.ok(roomCss.includes('grid-template-columns:repeat(5,minmax(0,1fr))'),'Cinco áreas em uma linha');
 assert.ok(css.includes('.journeys-sheet-error'),'Erro de sincronização legível');
 console.log('✓ Vinculação confirma persistência, preserva RLS/consentimento, fichas independentes e menu responsivo.');

@@ -6,7 +6,18 @@ export function accountTab(path,search=''){const p=clean(path),legacy=new URLSea
 
 export function liteLocation(){return window.location.pathname+window.location.search}
 export function isLitePath(path){return ['/','/fichas','/ameacas','/campanhas','/grupos','/chat','/online','/conta','/yconta','/sobre','/apoio','/suporte'].includes(clean(path))||!!accountTab(path)}
-export function navigateLite(path,{replace=false}={}){const target=new URL(path,window.location.origin);target.pathname=browserPath(target.pathname);if(target.origin!==window.location.origin||!isLitePath(target.pathname))return false;const next=target.pathname+target.search;if(next!==liteLocation()){window.history[replace?'replaceState':'pushState']({},'',next);window.dispatchEvent(new Event('pjlite:navigate'));window.scrollTo(0,0)}return true}
+export function navigateLite(path,{replace=false}={}){
+ // O editor de uma ficha compartilhada volta para a mesma sala e seção.
+ if(path==='/campanhas'){
+  const from=new URLSearchParams(window.location.search);
+  const room=from.get('campaignId');
+  if(from.has('editSheet')&&room&&/^[a-z0-9_-]{1,96}$/i.test(room)){
+   const route=new URLSearchParams({mesa:room,secao:from.get('secao')||'fichas'});
+   path+='?'+route;
+   replace=true;
+  }
+ }
+ const target=new URL(path,window.location.origin);target.pathname=browserPath(target.pathname);if(target.origin!==window.location.origin||!isLitePath(target.pathname))return false;const next=target.pathname+target.search;if(next!==liteLocation()){window.history[replace?'replaceState':'pushState']({},'',next);window.dispatchEvent(new Event('pjlite:navigate'));window.scrollTo(0,0)}return true}
 
 // /app é apenas um endereço legado do site, nunca um destino de redirecionamento por dispositivo.
 export function browserPath(path){return clean(path)==='/app'?'/':path}

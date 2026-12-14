@@ -27,14 +27,14 @@ assert.ok(panel.includes('  </div>}\n   {deleteTarget&&<div className="jornadas-
 
 assert.ok(panel.includes('jornadas-campaign-danger-zone'),'Ação nas configurações da campanha');
 assert.ok(panel.includes('As fichas originais dos jogadores e suas ameaças NÃO serão apagadas.'),'Confirmar alcance da exclusão');
-assert.ok(panel.includes("const allTabs=["),'As abas devem aparecer sem menu extra');
-assert.ok(panel.includes("allTabs.map(([key,title])"),'Renderizar todas as abas');
-assert.ok(!panel.includes('<select aria-label="Mais recursos da campanha"'),'Remover caixa de recursos');
-assert.ok(panel.includes('jornadas-tools-two-rows'),'Navegação em duas linhas');
-assert.ok(css.includes('grid-template-columns:repeat(7,minmax(0,1fr))'),'Layout desktop em duas linhas');
-assert.ok(css.includes('grid-template-columns:repeat(5,minmax(0,1fr))'),'Layout intermediário responsivo');
-assert.ok(css.includes('grid-template-columns:repeat(3,minmax(0,1fr))'),'Layout mobile responsivo');
-assert.ok(css.includes('grid-template-columns:repeat(2,minmax(0,1fr))'),'Layout celular estreito');
-assert.ok(css.includes('border-bottom:2px solid transparent'),'Abas sem caixas');
+const roomCss=readFileSync('src/cloud/campaign-room.css','utf8');
+const controls=readFileSync('src/cloud/CampaignControls.jsx','utf8');
+assert.ok(panel.includes('<CampaignControls')&&!panel.includes('jornadas-tools-two-rows'));
+assert.ok(controls.includes('sections.map(')&&controls.includes('aria-pressed={id===current.id}'));
+assert.ok(controls.includes('createPortal(bar,document.body)'));
+assert.ok(roomCss.includes('grid-template-columns:repeat(5,minmax(0,1fr))'));
+assert.ok(roomCss.includes('position:fixed')&&roomCss.includes('safe-area-inset-bottom'));
+assert.ok(roomCss.includes('body:has(.journey-sheet-overlay,.jornadas-delete-overlay) .jl-dock.jl-bottom{display:none}'));
+await import('./verify-campaign-flow.mjs');
 assert.ok(css.includes('.jornadas-delete-dialog'),'Modal com tema da Home/Jornadas');
-console.log('✓ Campanhas: exclusão confirmada só pelo mestre, fichas preservadas e duas linhas de abas sem dropdown.');
+console.log('✓ Campanhas: exclusão confirmada só pelo mestre, fichas preservadas e cinco destinos por perfil.');

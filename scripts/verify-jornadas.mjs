@@ -5,6 +5,7 @@ const app=readFileSync('src/PJLiteApp.jsx','utf8');
 const account=readFileSync('src/cloud/RealCloudPanel.jsx','utf8');
 const api=readFileSync('src/cloud/jornadasCloud.js','utf8');
 const panel=readFileSync('src/cloud/JornadasPanel.jsx','utf8');
+const flow=readFileSync('src/cloud/campaignFlow.js','utf8');
 const migration=readFileSync('supabase/migrations/20261022_jornadas_dm_rls.sql','utf8');
 const storage=readFileSync('supabase/migrations/20261022_jornadas_private_uploads.sql','utf8');
 const css=readFileSync('src/cloud/jornadas.css','utf8');
@@ -71,7 +72,7 @@ assert.ok(app.includes('pjlite:open-arg-material'),'Guia mantém acesso restrito
 for(const name of ['setGroupMaster','listJourneys','createJourney','saveJourney','listJourneyMessages','sendJourneyMessage','listJourneyResources','addJourneyResource','getMyCloudSheets','listJourneySheets','linkMySheet','setMasterSheetEdit','saveJourneySheet','uploadJourneyMedia'])
  assert.ok(api.includes('function '+name+'('),'Ação de nuvem ausente: '+name);
 for(const type of ['resumo','combate','fichas','chat','biblioteca','investigacao','relatorios','anotacoes','mapamental','escudo'])
- assert.ok(panel.includes("['"+type+"'"),'Aba Jornada ausente: '+type);
+ assert.ok(flow.includes("['"+type+"'")&&panel.includes("tab==='"+type+"'"),'Aba Jornada ausente: '+type);
 assert.ok(panel.includes('Permitir edição pelo DM'),'Consentimento explícito do jogador');
 assert.ok(panel.includes('saveJourneySheet(editSheet.sheet_id'),'Mestre deve poder salvar uma ficha autorizada');
 assert.ok(panel.includes('Acompanhe')||panel.includes('iniciativa'),'Guia ou iniciativa básica');
