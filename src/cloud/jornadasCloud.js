@@ -285,3 +285,10 @@ export async function saveDmPrivateNotes(campaignId,notes,expectedRevision=null)
  if(!saved)throw new Error('Notas privadas alteradas em outra aba. Copie o conteúdo e atualize antes de salvar.');
  return saved;
 }
+
+export async function listCampaignContributions(campaignId,section){
+ await user();return check(await client().from('campaign_contributions').select('id,author_id,title,body,created_at').eq('campaign_id',campaignId).eq('section',section).order('created_at',{ascending:false}).limit(100))||[];
+}
+export async function publishCampaignContribution(campaignId,section,title,body){
+ const actor=await user();return check(await client().from('campaign_contributions').insert({campaign_id:campaignId,author_id:actor.id,section,title,body}).select('id,author_id,title,body,created_at').single());
+}
