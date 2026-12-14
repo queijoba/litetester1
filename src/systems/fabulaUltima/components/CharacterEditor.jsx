@@ -296,28 +296,18 @@ export default function FabulaCharacterEditor({ scope }) {
                                       {!compact&&fabulaTab === 'perfil' && <div className="fu-paper-heading"><div><span>PJ LITE / FICHA DE PERSONAGEM</span><h1>Fábula Ultima <small>TTJRPG</small></h1></div><div className="fu-paper-level"><span>NÍVEL DE PERSONAGEM</span><strong>{data.nivel||1}</strong></div></div>}
                                       {!compact&&fabulaTab === 'perfil' && (
                                           <div className="fu-profile-spread"><div className="fabula-profile-layout animate-fade-in-up">
-                                              <div className="space-y-2">
-                                                  <div className="fabula-portrait-frame relative group">
-                                                      {data.bio?.imagem ? <img src={data.bio.imagem} alt="Retrato" className="w-full h-full object-cover"/> : <span className="text-teal-700 font-bold text-xs uppercase">Retrato</span>}
-                                                      <div className={`absolute inset-0 bg-black/80 backdrop-blur-sm flex flex-col items-center justify-center gap-2 transition-opacity ${showUrlInput ? 'opacity-100' : 'opacity-0 lg:group-hover:opacity-100 active:opacity-100'}`}>
-                                                          {!showUrlInput ? (
-                                                              <React.Fragment>
-                                                                  <label className="cursor-pointer bg-white text-black px-3 py-1.5 rounded text-xs font-bold hover:bg-gray-200 w-24 text-center shadow">Upload<input type="file" accept="image/*" className="hidden" onChange={async e=>{const f=e.target.files[0]; e.target.value=''; if(!f)return; try{updateField('bio.imagem',await optimizeImageFile(f,720,0.82));}catch(err){console.error(err);showToast('Não foi possível usar esta imagem.');}}}/></label>
-                                                                  <button type="button" onClick={()=>setShowUrlInput(true)} className="bg-white text-black px-3 py-1.5 rounded text-xs font-bold hover:bg-gray-200 w-24 shadow">Usar URL</button>
-                                                                  {data.bio?.imagem && <button type="button" onClick={()=>updateField('bio.imagem','')} className="bg-red-600 text-white px-3 py-1.5 rounded text-xs font-bold hover:bg-red-700 w-24 shadow">Remover</button>}
-                                                              </React.Fragment>
-                                                          ) : (
-                                                              <div className="flex flex-col gap-2 w-full px-3 items-center">
-                                                                  <input type="url" placeholder="https://.../imagem.jpg" value={tempUrl} onChange={e=>setTempUrl(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&tempUrl.trim()){updateField('bio.imagem',tempUrl.trim());setTempUrl('');setShowUrlInput(false);}}} className="w-full p-2 text-[10px] outline-none rounded text-black bg-white"/>
-                                                                  <div className="flex gap-2">
-                                                                      <button type="button" onClick={()=>{if(tempUrl.trim()){updateField('bio.imagem',tempUrl.trim());setTempUrl('');setShowUrlInput(false);}}} className="bg-teal-600 text-white px-3 py-1 rounded text-xs font-bold">Aplicar</button>
-                                                                      <button type="button" onClick={()=>{setTempUrl('');setShowUrlInput(false);}} className="bg-gray-500 text-white px-3 py-1 rounded text-xs font-bold">Voltar</button>
-                                                                  </div>
-                                                              </div>
-                                                          )}
-                                                      </div>
+                                              <div className="fu-portrait-editor">
+                                                  <div className="fabula-portrait-frame">
+                                                      {data.bio?.imagem ? <img src={data.bio.imagem} alt="Retrato do personagem"/> : <span>Retrato</span>}
                                                   </div>
-                                                  <p className="text-[10px] text-gray-500 text-center lg:text-left">Passe o mouse/toque no retrato para usar Upload ou URL.</p>
+                                                  <div className="fu-portrait-tools no-print">
+                                                      <div className="fu-portrait-actions">
+                                                          <label title="Enviar imagem">Foto<input aria-label="Enviar foto" type="file" accept="image/*" onChange={async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;try{updateField('bio.imagem',await optimizeImageFile(f,720,0.82));}catch(err){console.error(err);showToast('Não foi possível usar esta imagem.');}}}/></label>
+                                                          <button type="button" aria-expanded={showUrlInput} onClick={()=>setShowUrlInput(v=>!v)}>URL</button>
+                                                          {data.bio?.imagem && <button type="button" aria-label="Remover retrato" title="Remover retrato" onClick={()=>updateField('bio.imagem','')}>×</button>}
+                                                      </div>
+                                                      {showUrlInput && <div className="fu-portrait-url"><input aria-label="URL do retrato" type="url" placeholder="https://..." value={tempUrl} onChange={e=>setTempUrl(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&tempUrl.trim()){updateField('bio.imagem',tempUrl.trim());setTempUrl('');setShowUrlInput(false);}}}/><button type="button" onClick={()=>{if(tempUrl.trim()){updateField('bio.imagem',tempUrl.trim());setTempUrl('');setShowUrlInput(false);}}}>OK</button><button type="button" aria-label="Cancelar URL" onClick={()=>{setTempUrl('');setShowUrlInput(false);}}>×</button></div>}
+                                                  </div>
                                               </div>
                                               <div className="space-y-4 fabula-profile-panel"><div className="fu-section-title">Identidade e traços</div>
                                                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3 fabula-profile-grid">

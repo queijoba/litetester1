@@ -3,7 +3,40 @@ import { TRESDET_RARITIES, TRESDET_SKILLS } from '../data.js';
 import { getTresDetMechanicalInfo } from '../../../components/tresdetVictoryMechanics.js';
 import { TRESDET_TECH_USAGE } from '../../../components/tresdetVictoryExplanations.js';
 
+import './victory-sheet-themes.css';
+
 const { useEffect, useState } = React;
+const SHEET_THEMES = [
+ ['classic','Victory — Clássico','Preto e amarelo do manual'],
+ ['stand','JoJo — Arquivo Stand','Mangá em preto e branco, radar P/H/R'],
+ ['diamond','JoJo — Diamond','Roxo, rosa e amarelo'],
+ ['lands','JoJo — Lands','Geometria e dourado'],
+ ['fighter','Fighter — Shonen','Interface de jogo de luta'],
+ ['phantom','Phantom — Persona','Contrastes de vermelho e preto'],
+ ['arcade','Arcade — Pixel Art','Interface de 16 bits'],
+ ['pirate','Grand Line — Aventura','Rosa, dourado e verde marítimo'],
+ ['school','Vida Escolar — Seitokai','Verde menta, azul e papel de caderno'],
+];
+const JOJO_THEMES = ['stand','diamond','lands'];
+
+function AttributeRadar({ attrs }) {
+  const values = ['poder','habilidade','resistencia'].map(k => Number(attrs[k]) || 0);
+  const max = Math.max(5,...values);
+  const coords = (i, n) => {
+    const angle = (-90+i*120)*Math.PI/180;
+    return [100+Math.cos(angle)*n,100+Math.sin(angle)*n];
+  };
+  return <figure className="td-radar"><svg viewBox="0 0 200 200" role="img" aria-label={'Radar dos atributos: P '+values[0]+', H '+values[1]+', R '+values[2]}>
+    <circle cx="100" cy="100" r="88" className="td-radar-ring"/>
+    <circle cx="100" cy="100" r="80" className="td-radar-grid"/>
+    {Array.from({length:24},(_,i)=>{const a=i*Math.PI/12;return <line key={i} x1={100+80*Math.cos(a)} y1={100+80*Math.sin(a)} x2={100+88*Math.cos(a)} y2={100+88*Math.sin(a)} className="td-radar-tick"/>;})}
+    {[.2,.4,.6,.8,1].map(n=><circle key={n} cx="100" cy="100" r={n*65} className="td-radar-grid"/>)}
+    {values.map((v,i)=>{const [x,y]=coords(i,65);return <line key={i} x1="100" y1="100" x2={x} y2={y} className="td-radar-grid"/>;})}
+    <polygon points={values.map((v,i)=>coords(i,65*Math.max(0,v)/max).join(',')).join(' ')} className="td-radar-value"/>
+    {['P','H','R'].map((l,i)=>{const [x,y]=coords(i,73);return <text key={l} x={x} y={y} dy=".35em" textAnchor="middle" className="td-radar-label">{l}</text>;})}
+  </svg><figcaption>P/H/R · escala visual de 0 a {max}</figcaption></figure>;
+}
+
 
 const clampNumber = (value) => {
   const parsed = Number(value);
@@ -148,6 +181,8 @@ export default function TresDeTCharacterEditor({ scope }) {
 
   if (!data || data.system !== '3det' || data.type !== 'pc') return null;
 
+  const theme = SHEET_THEMES.find(([id]) => id === data.sheetTheme) || SHEET_THEMES[0];
+  const isJojo = JOJO_THEMES.includes(theme[0]);
   const attrs = data.atributos || {};
   const status = data.status || {};
   const skills = data.pericias || {};
@@ -266,16 +301,16 @@ export default function TresDeTCharacterEditor({ scope }) {
   ];
 
   return (
-    <div className="bg-[#f5f5f2] text-zinc-900">
+    <div className="bg-[#f5f5f2] text-zinc-900 tresdet-sheet tresdet-custom" data-td-theme={theme[0]}>
       <div className="border-b-4 border-amber-400 bg-zinc-950 px-4 py-4 md:px-7">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <div className="text-[10px] font-black uppercase tracking-[0.28em] text-amber-400">PJ Lite • prévia 0.8</div>
+            <div className="text-[10px] font-black uppercase tracking-[0.28em] text-amber-400">PJ Lite • ficha de personagem</div>
             <div className="mt-1 flex items-center gap-3">
               <div className="rounded bg-amber-400 px-2 py-1 text-xl font-black italic text-zinc-950 shadow">3DeT</div>
               <div>
                 <h1 className="font-title text-xl font-black uppercase tracking-wide text-white md:text-2xl">Victory</h1>
-                <p className="text-[10px] text-zinc-400">Ficha digital compacta baseada nas referências enviadas.</p>
+                <p className="text-[10px] text-zinc-400">{theme[2]}</p>
               </div>
             </div>
           </div>
@@ -283,6 +318,7 @@ export default function TresDeTCharacterEditor({ scope }) {
         </div>
       </div>
 
+      <div className="td-theme-picker no-print"><label htmlFor="td-sheet-theme">Estilo da ficha</label><select id="td-sheet-theme" value={theme[0]} onChange={e=>updateField('sheetTheme',e.target.value)}>{SHEET_THEMES.map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></div>
       <nav className="no-print sticky top-0 z-20 flex gap-1 overflow-x-auto border-b border-zinc-300 bg-white/95 px-3 py-2 shadow-sm backdrop-blur md:px-7">
         {tabs.map(([id, label]) => (
           <button key={id} type="button" onClick={() => setTab(id)} className={`whitespace-nowrap rounded-md px-3 py-2 text-xs font-black transition ${tab === id ? 'bg-zinc-950 text-amber-400 shadow' : 'bg-zinc-100 text-zinc-600 hover:bg-amber-100 hover:text-zinc-950'}`}>{label}</button>
@@ -291,9 +327,9 @@ export default function TresDeTCharacterEditor({ scope }) {
 
       <div className="space-y-5 p-4 md:p-7">
         {tab === 'ficha' && <>
-          <section className="grid gap-4 rounded-xl border-2 border-zinc-200 bg-white p-4 shadow-sm lg:grid-cols-[220px_1fr]">
+          <section className="td-identity grid gap-4 rounded-xl border-2 border-zinc-200 bg-white p-4 shadow-sm lg:grid-cols-[220px_1fr]">
             <div className="space-y-2">
-              <div className="relative mx-auto aspect-[4/5] w-full max-w-[220px] overflow-hidden rounded-lg border-4 border-zinc-950 bg-zinc-100 shadow-inner">
+              <div className="td-portrait relative mx-auto aspect-[4/5] w-full max-w-[220px] overflow-hidden rounded-lg border-4 border-zinc-950 bg-zinc-100 shadow-inner">
                 {data.bio?.imagem ? <img src={data.bio.imagem} alt={data.bio?.nome || 'Retrato'} className="h-full w-full object-cover" /> : <div className="flex h-full flex-col items-center justify-center gap-2 px-4 text-center text-zinc-400"><span className="text-5xl">👤</span><span className="text-[10px] font-black uppercase tracking-widest">Retrato opcional</span></div>}
                 <div className="absolute bottom-0 left-0 right-0 bg-zinc-950/90 px-2 py-1 text-center text-[9px] font-black uppercase text-amber-400">Personagem</div>
               </div>
@@ -301,7 +337,7 @@ export default function TresDeTCharacterEditor({ scope }) {
                 <label className="cursor-pointer rounded-md bg-zinc-900 px-2 py-2 text-center text-[10px] font-black text-white hover:bg-black">📷 Escolher imagem<input type="file" accept="image/*" className="hidden" onChange={handlePortrait} /></label>
                 <button type="button" onClick={() => updateField('bio.imagem', '')} disabled={!data.bio?.imagem} className="rounded-md border border-zinc-300 bg-white px-2 py-2 text-[10px] font-black text-zinc-600 disabled:opacity-40">Remover</button>
               </div>
-              <p className="text-center text-[9px] text-zinc-400">A imagem é otimizada e salva junto da ficha, como nos outros modelos do PJ Lite.</p>
+              <p className="text-center text-[9px] text-zinc-400">Retrato do personagem</p>
             </div>
 
             <div className="space-y-4">
@@ -320,12 +356,17 @@ export default function TresDeTCharacterEditor({ scope }) {
             </div>
           </section>
 
+          {isJojo && <Section title="Stand / poder especial (opcional)" icon="◇" hint="Registro narrativo; não altera as regras nem os pontos do personagem."><div className="grid gap-3 md:grid-cols-2"><Field label="Nome do Stand / poder"><Input value={data.bio?.standNome || ''} onChange={e=>updateField('bio.standNome',e.target.value)}/></Field><Field label="Traços"><Input value={data.bio?.standTracos || ''} onChange={e=>updateField('bio.standTracos',e.target.value)}/></Field><Field label="Habilidade / descrição" className="md:col-span-2"><Textarea rows="3" value={data.bio?.standHabilidade || ''} onChange={e=>updateField('bio.standHabilidade',e.target.value)}/></Field></div></Section>}
+          {theme[0] === 'pirate' && <Section title="Diário de bordo (opcional)" icon="✦"><div className="grid gap-3 md:grid-cols-2"><Field label="Tripulação / grupo"><Input value={data.bio?.tripulacao || ''} onChange={e=>updateField('bio.tripulacao',e.target.value)}/></Field><Field label="Sonho / objetivo"><Input value={data.bio?.sonho || ''} onChange={e=>updateField('bio.sonho',e.target.value)}/></Field><Field label="Ilhas e descobertas" className="md:col-span-2"><Textarea rows="3" value={data.bio?.diarioBordo || ''} onChange={e=>updateField('bio.diarioBordo',e.target.value)}/></Field></div></Section>}
+          {theme[0] === 'school' && <Section title="Vida escolar (opcional)" icon="✿"><div className="grid gap-3 md:grid-cols-2"><Field label="Turma / ano"><Input value={data.bio?.turma || ''} onChange={e=>updateField('bio.turma',e.target.value)}/></Field><Field label="Clube / conselho"><Input value={data.bio?.clube || ''} onChange={e=>updateField('bio.clube',e.target.value)}/></Field><Field label="Amizades e cotidiano" className="md:col-span-2"><Textarea rows="3" value={data.bio?.cotidiano || ''} onChange={e=>updateField('bio.cotidiano',e.target.value)}/></Field></div></Section>}
           <Section title="Atributos & Recursos" icon="◆" hint="Poder, Habilidade e Resistência com PA, PM e PV atuais/máximos.">
-            <div className="grid gap-3 md:grid-cols-3">
+            <div className={isJojo ? 'td-attribute-layout' : ''}>
+            {isJojo && <AttributeRadar attrs={attrs}/>}
+            <div className="td-attribute-grid grid gap-3 md:grid-cols-3">
               {attributeCards.map((card) => (
-                <div key={card.key} className="overflow-hidden rounded-xl border-2 border-zinc-900 bg-zinc-50 shadow-sm">
+                <div key={card.key} className="td-attribute-card overflow-hidden rounded-xl border-2 border-zinc-900 bg-zinc-50 shadow-sm">
                   <div className="flex items-center justify-between bg-zinc-950 px-3 py-2 text-white">
-                    <div className="flex items-center gap-2"><span className="flex h-9 w-9 items-center justify-center rounded bg-amber-400 text-xl font-black text-zinc-950">{card.short}</span><span className="text-xs font-black uppercase tracking-wider">{card.name}</span></div>
+                    <div className="flex items-center gap-2"><span className="td-attribute-symbol flex h-9 w-9 items-center justify-center rounded bg-amber-400 text-xl font-black text-zinc-950">{card.short}</span><span className="text-xs font-black uppercase tracking-wider">{card.name}</span></div>
                     <input aria-label={card.name} type="number" value={attrs[card.key] ?? 0} onChange={(e) => updateField(`atributos.${card.key}`, clampNumber(e.target.value))} className="w-16 rounded border-2 border-amber-400 bg-white px-2 py-1 text-center text-xl font-black text-zinc-950 outline-none" />
                   </div>
                   <div className="p-3">
@@ -336,10 +377,11 @@ export default function TresDeTCharacterEditor({ scope }) {
                       <Input aria-label={`${card.resourceName} máximo`} type="number" value={status[card.resource]?.max ?? 0} onChange={(e) => updateField(`status.${card.resource}.max`, clampNumber(e.target.value))} className="text-center font-black" />
                     </div>
                     <div className="mt-1 grid grid-cols-2 text-center text-[9px] font-bold uppercase text-zinc-400"><span>Atual</span><span>Máximo</span></div>
+                    <div className="td-resource-meter" aria-hidden="true"><span style={{width:Math.max(0,Math.min(100,(Number(status[card.resource]?.atual)||0)/Math.max(1,Number(status[card.resource]?.max)||0)*100))+'%'}}/></div>
                   </div>
                 </div>
               ))}
-            </div>
+            </div></div>
           </Section>
 
           <div className="grid gap-5 xl:grid-cols-[1.35fr_0.65fr]">

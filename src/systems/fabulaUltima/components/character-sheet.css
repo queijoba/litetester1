@@ -79,3 +79,15 @@ body .fu-paper-editor :is(.bg-teal-50,.bg-gray-50){background:var(--fu-soft)!imp
 @media(max-width:950px){.fu-profile-spread{grid-template-columns:minmax(0,1fr)}body .fu-paper-editor .fabula-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body .fu-paper-editor .fabula-profile-grid label:first-child{grid-column:1/-1}}
 @media(max-width:600px){body .fu-paper-editor .fabula-sheet-shell{padding:8px!important}body .fu-paper-editor .fabula-tabs-desktop{display:none!important}.fu-profile-spread{gap:8px}.fu-paper-level span{display:none}.fu-paper-level strong{width:40px;height:40px}.fu-paper-heading h1{font-size:26px}body .fu-paper-editor .fabula-profile-layout{padding:9px}body .fu-paper-editor .fabula-small-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body .fu-paper-editor .fabula-conditions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.fu-die{transition:none}}
+
+/* Retrato independente dos controles, sem sobreposição no toque. */
+body .fu-paper-editor .fabula-profile-layout>.fu-portrait-editor{display:grid!important;grid-template-columns:minmax(0,136px) minmax(0,1fr);align-items:center;justify-content:start;gap:10px;margin:0!important;min-width:0;width:100%}
+body .fu-paper-editor .fu-portrait-editor .fabula-portrait-frame{display:grid!important;place-items:center;position:relative!important;width:100%!important;height:auto!important;aspect-ratio:1/1;min-height:0!important;overflow:hidden!important;margin:0!important}
+body .fu-paper-editor .fu-portrait-editor .fabula-portrait-frame img{width:100%!important;height:100%!important;position:absolute;inset:0;object-fit:cover;display:block}
+body .fu-paper-editor .fu-portrait-tools{display:grid;gap:6px;min-width:0}
+body .fu-paper-editor .fu-portrait-actions,body .fu-paper-editor .fu-portrait-url{display:flex;align-items:center;flex-wrap:wrap;gap:4px;min-width:0}
+body .fu-paper-editor .fu-portrait-tools :is(button,label){display:inline-flex!important;position:relative!important;align-items:center;justify-content:center;flex:0 0 auto;width:auto!important;min-width:32px;min-height:32px;padding:4px 8px!important;border:1px solid var(--fu-line)!important;background:var(--fu-soft)!important;color:var(--fu-heading)!important;box-shadow:none!important;cursor:pointer;font:700 11px/1.2 system-ui;border-radius:4px!important;margin:0!important}
+body .fu-paper-editor .fu-portrait-actions label input{position:absolute;inset:0;opacity:0;width:100%!important;height:100%;cursor:pointer}
+body .fu-paper-editor .fu-portrait-actions label:focus-within{outline:2px solid var(--fu-heading)}
+body .fu-paper-editor .fu-portrait-url input{min-width:0;flex:1 1 100%;width:100%!important;background:var(--fu-field)!important;color:var(--fu-ink)!important;border:1px solid var(--fu-line)!important;padding:6px!important;font-size:16px!important}
+@media(max-width:600px){body .fu-paper-editor .fabula-profile-layout>.fu-portrait-editor{grid-template-columns:minmax(0,112px) minmax(0,1fr);gap:8px}body .fu-paper-editor .fu-portrait-tools :is(button,label){min-height:36px}}

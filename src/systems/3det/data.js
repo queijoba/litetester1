@@ -19,6 +19,7 @@ export const initial3DetPcData = {
   id: '',
   system: '3det',
   type: 'pc',
+  sheetTheme: 'classic',
   bio: {
     nome: '',
     jogador: '',
@@ -80,6 +81,7 @@ export const normalize3DetPcData = (item) => {
   const source = clone(item || {});
   if (source.system !== '3det' || source.type !== 'pc') return source;
 
+  source.sheetTheme = ['classic','stand','diamond','lands','fighter','phantom','arcade','pirate','school'].includes(source.sheetTheme) ? source.sheetTheme : 'classic';
   source.bio = { ...initial3DetPcData.bio, ...(source.bio || {}) };
   source.atributos = { ...initial3DetPcData.atributos, ...(source.atributos || {}) };
   source.status = { ...clone(initial3DetPcData.status), ...(source.status || {}) };
