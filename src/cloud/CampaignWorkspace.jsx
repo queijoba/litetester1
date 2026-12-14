@@ -1,4 +1,5 @@
 import * as React from 'react';
+import {supabase} from './supabaseCloud.js';
 import {
  listJourneyResources,addJourneyResource,removeJourneyResource,
  uploadJourneyMedia,setJourneyResourceVisibility,getDmMindmap,saveDmMindmap,getDmPrivateNotes,saveDmPrivateNotes
@@ -199,4 +200,14 @@ export function CampaignShield({draft,isDm}){
   </header>
   <GmShieldReference system={draft?.system}/>
  </section>;
+}
+
+// Shared contributions are append-only and authorized by campaign membership RLS.
+export function CampaignContributions({campaignId,section,accountId,memberName}){
+ const [rows,setRows]=React.useState([]),[title,setTitle]=React.useState(''),[body,setBody]=React.useState(''),[error,setError]=React.useState(''),[busy,setBusy]=React.useState(false);
+ const [loading,setLoading]=React.useState(true);
+ const refresh=React.useCallback(async()=>{if(!supabase)throw new Error('Nuvem indisponível.');const {data,error}=await supabase.from('campaign_contributions').select('id,author_id,title,body,created_at').eq('campaign_id',campaignId).eq('section',section).order('created_at',{ascending:false}).limit(100);if(error)throw error;return data||[]},[campaignId,section]);
+ React.useEffect(()=>{let active=true;const load=()=>refresh().then(data=>{if(active){setRows(data);setLoading(false)}}).catch(e=>{if(active){setError(e.message||'Não foi possível carregar contribuições.');setLoading(false)}});load();const timer=setInterval(load,12000);return()=>{active=false;clearInterval(timer)}},[refresh]);
+ const publish=async e=>{e.preventDefault();if(busy||!title.trim()||!body.trim())return;setBusy(true);setError('');try{const {data,error}=await supabase.from('campaign_contributions').insert({campaign_id:campaignId,author_id:accountId,section,title:title.trim(),body:body.trim()}).select('id,author_id,title,body,created_at').single();if(error)throw error;setRows(previous=>[data,...previous.filter(row=>row.id!==data.id)]);setTitle('');setBody('')}catch(e){setError(e.message||'Não foi possível publicar.')}finally{setBusy(false)}};
+ return <section className="campaign-workspace"><div className="campaign-workspace__box"><h4>Contribuições da mesa</h4><p>Qualquer membro pode adicionar informações compartilhadas. As notas privadas do mestre permanecem separadas.</p><form onSubmit={publish}><label>Título<input required maxLength={120} value={title} onChange={e=>setTitle(e.target.value)} disabled={busy}/></label><label>Registro<textarea required rows={5} maxLength={10000} value={body} onChange={e=>setBody(e.target.value)} disabled={busy}/></label><button type="submit" className="campaign-workspace__primary" disabled={busy||!title.trim()||!body.trim()}>{busy?'Publicando…':'＋ Publicar contribuição'}</button></form>{error&&<p role="alert" className="campaign-workspace__error">{error}</p>}</div>{loading?<p role="status">Carregando contribuições…</p>:!rows.length?<p>Nenhuma contribuição registrada.</p>:rows.map(row=><article key={row.id} className="campaign-workspace__box"><h4>{row.title}</h4><small>{memberName(row.author_id)} · {new Date(row.created_at).toLocaleString('pt-BR')}</small><p style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{row.body}</p></article>)}</section>
 }
