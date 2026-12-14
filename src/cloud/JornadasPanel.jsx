@@ -143,7 +143,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
  React.useEffect(()=>{
   if(!current)return;
   const timer=setInterval(()=>{
-   if(['fichas','minha','jogadores','combate','escudo'].includes(tab)){listJourneySheets(current.id).then(rows=>{if(activeCampaignRef.current!==current.id)return;setLinks(rows);setPreviewSheet(prev=>prev?(rows.find(row=>row.sheet_id===prev.sheet_id)||prev):null)}).catch(()=>{});}
+   if(['fichas','minha','jogadores','combate','escudo'].includes(tab)){listJourneySheets(current.id).then(rows=>{if(activeCampaignRef.current!==current.id)return;setLinks(rows);setPreviewSheet(prev=>prev?(rows.find(row=>row.sheet_id===prev.sheet_id)||(prev.sheets?.sheet_type!=='pc'?prev:null)):null)}).catch(()=>{});}
    if(tab==='chat')listJourneyMessages(current.id).then(rows=>{
     if(activeCampaignRef.current!==current.id)return;
     setMessages(prev=>mergeChatMessages(prev,rows,current.id));
