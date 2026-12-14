@@ -1,0 +1,52 @@
+*{box-sizing:border-box}
+body{margin:0;background:#edf2ef;font:15px/1.45 system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible{outline:3px solid #c58424;outline-offset:2px}
+.demo-page{--demo-ink:#214e42;--demo-muted:#536761;--demo-base:#edf2ef;min-height:100dvh;background:var(--demo-base);color:var(--demo-ink)}
+.demo-page.is-night{--demo-ink:#efe3ff;--demo-muted:#d7cedd;--demo-base:#15181e;color-scheme:dark}
+.demo-header{background:#183e36;color:white}
+.is-night .demo-header{background:#252031}
+.demo-inner,.demo-caption,.demo-body{width:min(1040px,100%);margin:auto;padding-inline:clamp(10px,3vw,24px)}
+.demo-inner,.demo-brand,.demo-roles,.demo-caption{display:flex;align-items:center}
+.demo-inner{gap:12px;min-height:76px}
+.demo-brand{gap:9px;flex:1;min-width:0;font:700 24px/1.1 Georgia,serif}
+.demo-brand svg,.demo-brand b{color:#cce5cc}
+.demo-brand small{display:block;margin-top:4px;font:600 12px/1.2 system-ui,sans-serif;color:#d7e6dd}
+.demo-header button{min-height:44px;border:none;background:transparent;color:inherit;border-radius:8px;font-size:14px;font-weight:700}
+.demo-roles{background:#0003;padding:3px;border-radius:11px}
+.demo-roles button{min-width:92px}
+.demo-roles button[aria-pressed=true]{background:#f0f6ef;color:#1c463a}
+.is-night .demo-roles button[aria-pressed=true]{background:#ebd4ff;color:#3a2854}
+.demo-header .demo-mode{width:44px;font-size:23px;border:1px solid #ffffff38}
+.demo-caption{gap:8px;justify-content:space-between;flex-wrap:wrap;color:var(--demo-muted);font-size:14px;padding-block:4px}
+.demo-caption button{color:var(--demo-ink);border:0;background:none;padding:0;min-height:44px;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+main.jornadas-site.jornadas-clean.demo-body{min-height:0;background:transparent!important;padding-bottom:20px}
+.demo-body .pjlite-jornadas-room{box-shadow:0 4px 14px #13271e09}
+.demo-body .journeys-character-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.demo-body .pjlite-jornadas-file-label,.demo-body .campaign-workspace__fields label:has(input[type=file]){display:none!important}
+.demo-body .pjlite-jornadas-room .pjlite-jornadas-box>p{overflow-wrap:anywhere}
+.demo-dialog{border:1px solid #84948f;border-radius:16px;width:min(440px,94vw);max-height:90dvh;padding:22px}
+.demo-dialog::backdrop{background:#102420a8}
+.demo-dialog form,.demo-dialog label{display:grid;gap:12px}
+.demo-dialog label{gap:4px;font-weight:600}
+.demo-dialog h2{font:700 22px Georgia,serif;margin:0}
+.demo-dialog input,.demo-dialog button{padding:10px;min-height:44px;border:1px solid #8ba299;border-radius:8px;min-width:0;font-size:16px}
+.demo-dialog form>div{display:flex;justify-content:space-between;gap:8px}
+.demo-dialog button[type=submit]{background:#245e4d;color:white}
+@media(max-width:600px){
+ .demo-inner{min-height:66px;gap:5px}
+ .demo-brand{font-size:19px;gap:4px}
+ .demo-brand small{font-size:11px;max-width:105px}
+ .demo-brand svg{width:25px}
+ .demo-roles button{min-width:0;padding:6px 9px;font-size:13px}
+ .demo-caption{font-size:12px;gap:2px;padding-block:0}
+ .demo-body .jl-room-head>.jl-title{flex-basis:80px}
+ .demo-body .jl-title strong{font-size:16px}
+}
+@media(max-width:380px){
+ .demo-brand svg{display:none}
+ .demo-roles button{padding-inline:6px}
+ .demo-body .jl-room-head>.jl-title{flex-basis:calc(100% - 102px)}
+ .demo-body .jl-invites>.jl-action{width:100%;order:2}
+}
