@@ -143,3 +143,6 @@ export const getDmMindmap=async id=>copy(db.maps.find(m=>m.id===id)||{nodes:[],l
 export const saveDmMindmap=async (id,nodes,links)=>writeEntry(db.maps,id,{nodes,links});
 export const getDmPrivateNotes=async id=>copy(db.secrets.find(s=>s.id===id)||{notes:''});
 export const saveDmPrivateNotes=async (id,notes)=>writeEntry(db.secrets,id,{notes});
+
+export async function listCampaignContributions(campaignId,section){return copy((db.contributions||[]).filter(row=>row.campaign_id===campaignId&&row.section===section).slice().reverse().slice(0,100))}
+export async function publishCampaignContribution(campaignId,section,title,body){if(!db.rooms.some(room=>room.id===campaignId))throw new Error('Campanha indisponível.');const row={id:uid(),campaign_id:campaignId,section,author_id:account.id,title,body,created_at:now()};(db.contributions??=[]).push(row);persist();return copy(row)}
