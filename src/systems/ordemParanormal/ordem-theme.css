@@ -1000,3 +1000,16 @@ body.theme-ordem .ordem-sheet .ordem-card,body.theme-dark .ordem-sheet .ordem-ca
 .ordem-catalog-tag[data-kind="type"]{background:#ebe1ce;color:#4d4131;border-color:#ad9c80}
 .ordem-threat-catalog>section button>p{font-size:11px;line-height:1.4}
 @media(max-width:520px){.ordem-threat-catalog-modal{max-height:94vh!important}.ordem-catalog-card-heading strong{font-size:14px}.ordem-catalog-tag{font-size:10px}.ordem-threat-catalog>section>div:first-child{padding:6px 8px!important}}
+
+/* PJLite: responsive sheet headers. Keep progression in normal layout flow. */
+@media (max-width: 760px){
+body .ordem-sheet .ordem-hero.ordem-dossier-hero{display:grid!important;grid-template-columns:48px minmax(0,1fr)!important;grid-auto-flow:row!important;align-items:start!important;justify-content:stretch!important;gap:10px!important;padding:12px!important}
+body .ordem-sheet .ordem-dossier-hero>.ordem-seal{grid-column:1!important;grid-row:1!important;position:relative!important;inset:auto!important;transform:none!important;max-width:48px!important}
+body .ordem-sheet .ordem-dossier-hero>.ordem-dossier-brand{grid-column:2!important;grid-row:1!important;position:static!important;width:auto!important;max-width:none!important;min-width:0!important;transform:none!important;text-align:left!important}
+body .ordem-sheet .ordem-dossier-hero>.ordem-dossier-brand :is(h2,p,.ordem-kicker){max-width:100%!important;width:auto!important;white-space:normal!important;word-break:normal!important;overflow-wrap:anywhere!important}
+body .ordem-sheet .ordem-dossier-hero>.ordem-dossier-brand h2{font-size:clamp(17px,5vw,25px)!important;line-height:1.12!important}
+body .ordem-sheet .ordem-dossier-hero>.ordem-progression-badges{grid-column:1/-1!important;grid-row:2!important;position:static!important;inset:auto!important;transform:none!important;margin:0!important;width:100%!important;display:flex!important;justify-content:flex-start!important;align-items:center!important;flex-wrap:wrap!important;gap:8px!important}
+body .ordem-sheet .ordem-dossier-hero .ordem-progression-badges>:is(.ordem-nex,.ordem-level-badge){position:static!important;inset:auto!important;transform:none!important;margin:0!important;flex:0 1 auto!important;max-width:100%!important}
+body .ordem-sheet .ordem-file-ribbon{display:flex!important;flex-wrap:wrap!important;gap:6px!important;white-space:normal!important}
+body .ordem-sheet .ordem-tabs{max-width:100%;overflow-x:auto}
+}
