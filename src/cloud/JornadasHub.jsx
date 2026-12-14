@@ -128,7 +128,7 @@ export default function JornadasHub({embedded=false,activeTab}={}){
  React.useEffect(()=>{
   if(embedded)return;
   document.body.classList.add('jornadas-standalone');
-  document.title='Jornadas — PJ Lite 1.3.9v Alpha';
+  document.title='Jornadas — PJ Lite 1.4.0v Alpha';
   return()=>{document.body.classList.remove('jornadas-standalone');document.title='PJ Lite'};
  },[embedded]);
  React.useEffect(()=>{
@@ -208,7 +208,7 @@ export default function JornadasHub({embedded=false,activeTab}={}){
    </aside>
    <div className="jornadas-site__content">
     <div className="jornadas-clean__pagehead">
-     <div><span className="jornadas-site__eyebrow">PJ LITE · 1.3.9v ALPHA</span><h1>{activeContent}</h1>
+     <div><span className="jornadas-site__eyebrow">PJ LITE · 1.4.0v ALPHA</span><h1>{activeContent}</h1>
       <p>{tab==='campaigns'?'Abra uma mesa ou entre com um convite.':tab==='groups'?'Crie um grupo como mestre ou entre em um grupo usando o convite recebido.':tab==='chat'?'Mensagens das campanhas dos seus grupos em um só lugar.':'Seu perfil, conexão e atalhos de organização.'}</p>
      </div>
      <a href="/" className="jornadas-clean__back">← Voltar à Home</a>

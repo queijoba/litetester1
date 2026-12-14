@@ -219,3 +219,23 @@ body .lite-feature-carousel .lite-feature-fabula{position:relative;isolation:iso
 .lite-feature-fabula-copy button{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:8px 13px;background:#a9dccb;color:#17352f;border:1px solid #a9dccb;border-radius:4px;font:850 11px system-ui;cursor:pointer}
 @media(max-width:760px){body .lite-feature-carousel .lite-feature-fabula{min-height:225px;padding:14px 16px}.lite-feature-fabula-copy{max-width:56%}.lite-feature-fabula-copy h2{font-size:clamp(23px,6vw,35px)}.lite-feature-fabula-copy p{font-size:11px}.lite-feature-fabula-art{width:56%}.lite-feature-fabula:before{background:linear-gradient(90deg,#111827 0%,#111827 39%,#111827a0 57%,transparent 83%)}.lite-feature-fabula-fallback small{display:none}.lite-feature-carousel .lite-feature-dots button{width:20px!important;max-width:20px!important}}
 @media(max-width:360px){body .lite-feature-carousel .lite-feature-controls{gap:2px;padding:3px 4px}body .lite-feature-carousel .lite-feature-dots button{width:16px!important;max-width:16px!important}body .lite-feature-carousel .lite-feature-navigation{gap:2px}}
+
+/* PJLite 1.4.0: same full-bleed frame across all six home highlights. */
+body .lite-feature-carousel{--feature-height:240px}
+body .lite-feature-carousel .lite-feature-slide>:is(.cpr-banner,.lite-feature-3det,.lite-feature-ordem,.lite-feature-fabula,.lite-home-hero,.lite-feature-campaign){width:100%!important;height:var(--feature-height)!important;min-height:var(--feature-height)!important;max-height:none!important;box-sizing:border-box!important;margin:0!important;padding:22px 28px!important;position:relative;isolation:isolate;overflow:hidden}
+body .lite-feature-carousel :is(.cpr-banner-media,.lite-feature-3det-art,.lite-feature-ordem-art,.lite-feature-fabula-art){position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:-2!important;overflow:hidden}
+body .lite-feature-carousel :is(.cpr-banner-media,.lite-feature-3det-art,.lite-feature-ordem-art,.lite-feature-fabula-art) img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:70% center!important;opacity:1!important}
+body .lite-feature-carousel :is(.lite-feature-3det,.lite-feature-ordem,.lite-feature-fabula):before{z-index:-1!important;background:linear-gradient(90deg,rgba(8,10,17,.96) 0%,rgba(8,10,17,.83) 30%,rgba(8,10,17,.43) 59%,rgba(8,10,17,.10) 100%)!important}
+body .lite-feature-carousel :is(.lite-feature-3det-copy,.lite-feature-ordem-copy,.lite-feature-fabula-copy,.cpr-banner-copy){position:relative;max-width:min(65%,520px)!important;z-index:1;min-width:0}
+body .lite-feature-carousel .lite-feature-campaign-art{width:100%;inset:0;justify-items:end}
+body .lite-feature-carousel .lite-feature-campaign-art svg{width:65%;height:100%}
+body .lite-feature-carousel .lite-home-hero .lite-hero-art{height:100%;max-height:none;pointer-events:none}
+@media(max-width:760px){
+ body .lite-feature-carousel{--feature-height:236px}
+ body .lite-feature-carousel .lite-feature-slide>:is(.cpr-banner,.lite-feature-3det,.lite-feature-ordem,.lite-feature-fabula,.lite-home-hero,.lite-feature-campaign){padding:14px 16px!important}
+ body .lite-feature-carousel :is(.lite-feature-3det-copy,.lite-feature-ordem-copy,.lite-feature-fabula-copy,.cpr-banner-copy){max-width:88%!important}
+ body .lite-feature-carousel :is(.lite-feature-3det,.lite-feature-ordem,.lite-feature-fabula):before{background:linear-gradient(90deg,rgba(8,10,17,.91),rgba(8,10,17,.66) 58%,rgba(8,10,17,.22))!important}
+ body .lite-feature-carousel :is(.lite-feature-3det-copy,.lite-feature-ordem-copy,.lite-feature-fabula-copy) h2{font-size:clamp(23px,6vw,34px)!important}
+ body .lite-feature-carousel :is(.lite-feature-3det-copy,.lite-feature-ordem-copy,.lite-feature-fabula-copy) p{font-size:11px!important;line-height:1.4}
+}
+@media(max-width:350px){body .lite-feature-carousel{--feature-height:270px}}

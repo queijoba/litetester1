@@ -85,6 +85,7 @@ const { useState, useEffect, useRef } = React;
         const SCHEMA_VERSION = 6;
 
         const UPDATE_LOG = [
+            { versao: '1.4.0v Alpha', descricao: 'Campanhas colaborativas: mestres autorizados editam fichas vinculadas; copie o código ou baixe o JSON, consulte os dados atualizados a cada 12 segundos após salvar e publique anotações, relatórios e investigações com os jogadores. Notas privadas do mestre permanecem protegidas. Correção do cabeçalho mobile de Ordem Paranormal, seis destaques com dimensões unificadas e GIF de Ordem Paranormal renovado. Demonstração sem login, instalação PWA e modo offline preservados.' },
             { versao: '1.3.9v Alpha', descricao: 'Novos ícones temáticos em D&D 5.5e, Fábula Última, Skyfall, Cyberpunk RED e O Som das Seis: 56 desenhos vetoriais para equipamentos, magias, habilidades e bibliotecas, com raridades e camadas quando aplicáveis. Ordem Paranormal recebe estilos de ficha inspirados nas temporadas, inventário revisado e novo destaque animado no carrossel. Melhorias acumuladas nos inventários, fichas e temas da versão de testes; guias e tutoriais atualizados. As fichas existentes, campanhas e regras são preservadas.' },
             { versao: '1.3.4v Alpha', descricao: 'Cyberpunk RED chega ao PJLite: ficha em quatro abas, estilos RED Clássico e Night City, Ripperdoc com scanner corporal interativo de 12 regiões, 88 referências de equipamentos, armas, implantes e programas NET, 10 PNJs do manual básico, compra e instalação separadas, Humanidade e PDFs editáveis em A4 paisagem. Banner animado com GIF da Capri e carrossel a cada cinco segundos; guias, histórico e interface mobile revisados. Conta Lite mantém a sincronização bidirecional sem exclusões automáticas. MÖRK BORG, Pathfinder 2e e 3D&T Alpha permanecem experimentais, sem expansão nesta versão.' },
             { versao: '1.3.0v Alpha', descricao: 'Nova Home e navegação integrada, conta unificada, sincronização bidirecional e proteção das importações, inventários integrados, rework da ficha de D&D 5.5e, revisão mobile, nova logo, campanhas, bibliotecas e instalação voluntária do aplicativo.' },
@@ -2324,12 +2325,12 @@ const { useState, useEffect, useRef } = React;
                                 <div className={`px-4 ${newsCollapsed ? 'py-2' : 'py-3'} flex items-center justify-between gap-3`}>
                                     <div className="min-w-0">
                                         <div className="font-title font-bold text-[#922610] flex items-center gap-2">
-                                            <span>✨ {UPDATE_LOG[0].versao} — Novos ícones, fichas temáticas e guias</span>
+                                            <span>✨ {UPDATE_LOG[0].versao} — Campanhas colaborativas e banners renovados</span>
                                             {newsCollapsed && <span className="hidden sm:inline text-[10px] font-body font-bold uppercase tracking-widest text-[#922610]/70">minimizado</span>}
                                         </div>
                                         {!newsCollapsed && (
                                             <div className="mt-1 space-y-2">
-                                                <div className="text-xs text-gray-700 space-y-1.5"><p><strong>{UPDATE_LOG[0].versao}:</strong> {UPDATE_LOG[0].descricao}</p><p><strong>Nota:</strong> alguns registros de equipamentos são referências parciais; consulte a edição do livro indicada. 3D&amp;T e Rota Zero mantêm seus inventários anteriores.</p></div>
+                                                <div className="text-xs text-gray-700 space-y-1.5"><p><strong>{UPDATE_LOG[0].versao}:</strong> {UPDATE_LOG[0].descricao}</p><p><strong>Para testar:</strong> abra Campanhas, vincule um personagem e autorize a edição pelo mestre. Salve as alterações da ficha para sincronizar a mesa.</p></div>
                                                 <a href="https://t.me/boost/Baianoviado" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-bold text-sky-700 hover:text-sky-900 bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-full px-3 py-1.5 shadow-sm transition-colors">
                                                     <span>✈</span> Acompanhe anúncios e próximas novidades no Telegram ↗
                                                 </a>
