@@ -1,17 +1,15 @@
 import * as React from 'react';
 import {getJourneySheetSummary} from './journeySheetSummary.js';
 import './sheet-quick-view.css';
+import {safeSheetImage} from './sheetVisual.js';
+import './sheet-visual.css';
 
 const displaySystem={dragonbane:'Dragonbane',dnd5e:'D&D 5.5e',fabula:'Fábula Última',ordemParanormal:'Ordem Paranormal',skyfall:'Skyfall',somdas6:'O Som das Seis','3det':'3D&T Victory',rotaZero:'Rota Zero'};
-const safeImage=url=>{
- if(typeof url!=='string'||!url)return '';
- if(url.startsWith('data:image/')&&url.length<2_000_000)return url;
- try {const u=new URL(url);return u.protocol==='https:'?u.href:''}catch{return ''}
-};
-export function CharacterPortrait({url,name,size='small'}){
+const safeImage=safeSheetImage;
+export function CharacterPortrait({url,name,size='small',shape='full',frame='none',scale=1}){
  const src=safeImage(url);
- return <span className={'journey-portrait is-'+size}>
-  {src?<img src={src} alt={'Retrato de '+name} loading="lazy"/>:<span aria-hidden="true">{(name||'?').trim().charAt(0).toUpperCase()}</span>}
+ return <span className={'journey-portrait is-'+size+' sv-token-'+shape+(frame==='system'?' sv-token-frame':'')}>
+  {src?<img src={src} alt={'Retrato de '+name} loading="lazy" referrerPolicy="no-referrer" style={{transform:'scale('+scale+')'}}/>:<span aria-hidden="true">{(name||'?').trim().charAt(0).toUpperCase()}</span>}
  </span>;
 }
 
@@ -39,7 +37,7 @@ export function CharacterMiniSheet({row,ownerLabel,onView}){
    aria-label={'Abrir minificha de '+sheet.name} onClick={()=>onView?.()}
    onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();onView?.()}}}>
   <div className="journey-mini-sheet__identity">
-   <CharacterPortrait url={sheet.portrait} name={sheet.name} size="card"/>
+   <CharacterPortrait url={sheet.token||sheet.portrait} name={sheet.name} size="card" shape={sheet.tokenShape} frame={sheet.tokenFrame} scale={sheet.tokenScale}/>
    <div className="journey-mini-sheet__heading">
     <span className="journey-mini-sheet__system">{displaySystem[sheet.system]||sheet.system||'Ficha de RPG'}</span>
     <h4 title={sheet.name}>{sheet.name}</h4>
