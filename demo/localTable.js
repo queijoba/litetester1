@@ -29,7 +29,7 @@ function initial(){
  const opening='Uma estação de rádio abandonada voltou a transmitir. A voz no ar é de uma agente desaparecida há oito anos.';
  const scene='A equipe desceu à sala de transmissão. O gravador continua girando, mesmo sem energia.';
  const room={id,owner_id:host,group_id:group.id,name:'Frequência Fantasma',description:opening,system,notes:scene,
-  board:{round:1,encounter:scene,initiative:[{id:'a',name:'Lina Torres',score:17},{id:'b',name:'O Eco',score:13},{id:'c',name:'Davi Vale',score:9}],
+  board:{round:1,encounter:scene,combatScene:{mode:'retro',title:'Frequência Fantasma',round:1,cols:12,rows:8,grid:'square',scale:1.5,activeId:'a',tokens:[{id:'a',sheetId:'lina',name:'Lina Torres',side:'ally',initiative:17,x:2,y:2},{id:'b',sheetId:'eco',name:'O Eco',side:'enemy',initiative:13,x:9,y:3,hp:{current:30,max:30}},{id:'c',sheetId:'davi',name:'Davi Vale',side:'ally',initiative:9,x:2,y:4}],log:[{id:'opening',round:1,text:'O Eco surgiu na sala de transmissão.'}]},initiative:[{id:'a',name:'Lina Torres',score:17},{id:'b',name:'O Eco',score:13},{id:'c',name:'Davi Vale',score:9}],
    cases:[{id:'caso',title:'A fita 07',summary:opening,goal:'Descobrir a origem do sinal.',questions:'Quem ligou o transmissor?',status:'Em andamento'}],
    reports:[{id:'r1',title:'Primeiro contato',team:'Equipe Farol',participants:'Lina e Davi',clues:'Fita 07',summary:scene,losses:''}],
    tables:[{id:'sons',name:'Ruídos no corredor',entries:['Três batidas na parede','Uma chamada pelo seu nome','Um rádio fora de sintonia','Passos que param junto à porta']}]},
