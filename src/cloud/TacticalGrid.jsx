@@ -2,7 +2,8 @@ import * as React from 'react';
 import {PIN_TYPES,gridPoint,measureCells,distanceText} from './tacticalTools.js';
 import './tactical-tools.css';
 export default function TacticalGrid({scene,boardStyle,isDm,busy,token,move,selectToken,renderToken,onPatch}){
- const [tool,setTool]=React.useState('move'),[a,setA]=React.useState(null),[b,setB]=React.useState(null),[pinId,setPinId]=React.useState(''),[kind,setKind]=React.useState('cover'),[label,setLabel]=React.useState(''),[note,setNote]=React.useState(''),[radius,setRadius]=React.useState(0);
+ const [tool,setTool]=React.useState(isDm?'move':'inspect'),[a,setA]=React.useState(null),[b,setB]=React.useState(null),[pinId,setPinId]=React.useState(''),[kind,setKind]=React.useState('cover'),[label,setLabel]=React.useState(''),[note,setNote]=React.useState(''),[radius,setRadius]=React.useState(0);
+ React.useEffect(()=>{setTool(isDm?'move':'inspect');setA(null);setB(null);setPinId('')},[isDm,scene.cols,scene.rows,scene.grid]);
  const pin=scene.pins.find(p=>p.id===pinId),canEdit=isDm&&!busy;
  const chooseTool=t=>{setTool(t);setA(null);setB(null);setPinId('')};
  const hit=(x,y)=>{
@@ -14,7 +15,7 @@ export default function TacticalGrid({scene,boardStyle,isDm,busy,token,move,sele
  };
  const editPin=fields=>{if(canEdit&&pin)onPatch({pins:scene.pins.map(p=>p.id===pin.id?{...p,...fields}:p)})};
  const unit=scene.unit||'m',p1=a?gridPoint(a,scene.grid):null,p2=b?gridPoint(b,scene.grid):null;
- const width=scene.cols+(scene.grid==='hex'?.5:0),height=scene.grid==='hex'?1+(scene.rows-1)*.86:scene.rows;
+ const width=scene.cols+(scene.grid==='hex' ? .5 : 0),height=scene.grid==='hex'?1+(scene.rows-1)*.86:scene.rows;
  const reached=(x,y)=>scene.pins.filter(p=>p.radius>0&&measureCells(p,{x,y},scene.grid,scene.metric)<=p.radius);
  return <section className="ca-tactical">
   <div className="ca-tool-bar" role="group" aria-label="Ferramentas do mapa">
