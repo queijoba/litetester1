@@ -28,7 +28,7 @@ export function AchievementCorner({account,achievements,enabled}){
  const [index,setIndex]=React.useState(0),[open,setOpen]=React.useState(false);
  const slides=React.useMemo(()=>achievements.flatMap(tag=>isRz(tag)?OLD_ICONS.map(icon=>({...icon,tag})): [{name:tagName(tag),glyph:isFounder(tag)?'★':'◆',tag}]),[achievements]);
  React.useEffect(()=>{setIndex(0);setOpen(false)},[account?.id,enabled]);
- React.useEffect(()=>{if(!enabled||slides.length<2)return;const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)');if(reduced?.matches)return;const timer=setInterval(()=>setIndex(i=>(i+1)%slides.length),3500);return()=>clearInterval(timer)},[enabled,slides.length]);
+ React.useEffect(()=>{if(!enabled||open||slides.length<2)return;const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)');if(reduced?.matches)return;const timer=setInterval(()=>setIndex(i=>(i+1)%slides.length),3500);return()=>clearInterval(timer)},[enabled,open,slides.length]);
  if(!account||!enabled||!slides.length)return null;
  const item=slides[index%slides.length];
  return <><button type="button" className="pjlite-achievement-corner is-carousel" aria-label="Abrir ficha de conquistas" title={tagName(item.tag)+' · Ver ficha'} onClick={()=>setOpen(true)}>{item.src?<img key={item.src} src={item.src} alt="" className="pjlite-achievement-carousel-icon"/>:<span className={'pjlite-achievement-carousel-glyph'+(isFounder(item.tag)?' is-founder':'')} aria-hidden="true">{item.glyph}</span>}</button>{open&&<AchievementProfile key={account.id} account={account} achievements={achievements} selected={achievementKey(item.tag)} onClose={()=>setOpen(false)}/>}</>;
