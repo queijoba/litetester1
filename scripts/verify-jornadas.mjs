@@ -26,17 +26,18 @@ assert.ok(account.includes("accountTab")&&account.includes("tab==='chat'"),'Chat
 assert.ok(chat.includes('listJourneyMessages')&&chat.includes('sendJourneyMessage'),'Chat deve usar o backend de campanha');
 assert.ok(chat.includes('uploadJourneyMedia'),'Chat deve suportar anexos privados');
 
-assert.ok(account.includes('Conquistas</h3>')&&account.includes('ON • visual completo')&&account.includes('OFF • somente gatinho 🐱'));
-assert.ok(account.includes("achievementsOn?'◆':'🐱'"),'Conquistas OFF deve renderizar somente o gatinho');
+const achievementProfile=readFileSync('src/cloud/AchievementProfile.jsx','utf8');
+assert.ok(account.includes('Conquistas</h3>')&&account.includes('ON • ícones visíveis')&&account.includes('OFF • totalmente oculto'));
+assert.ok(achievementProfile.includes('if(!account||!enabled||!slides.length)return null;'),'Conquistas OFF deve remover o ícone completamente');
 assert.ok(!account.includes('OFF • somente símbolo'),'Não usar o selo anterior no modo OFF');
-assert.ok(account.includes('pjlite_achievements_on_v1_')&&account.includes('pjlite-achievement-corner'));
+assert.ok(account.includes('pjlite_achievements_on_v1_')&&account.includes('<AchievementCorner')&&account.includes('<AchievementList'));
 assert.ok(account.includes('getMyAchievements()'),'Conquistas devem vir da conta, não somente do navegador');
 assert.ok(account.includes('Recompensa — Rota Zero')&&account.includes('Abrir Rota Zero no Drive'),'A recompensa desbloqueada deve identificar Rota Zero e abrir o Drive');
 assert.ok(account.includes('visibleAchievement(tag)'),'Conquistas do grupo usam rótulo genérico');
 assert.ok(!account.includes('RZ-88 • EVENTO')&&!account.includes('◆ RZ-88 — Colaborador Rota Zero'),'O perfil não deve revelar nomes secretos');
 assert.ok(app.includes('pjlite:open-arg-material')&&app.includes("setGuideTab('rotazero')"));
 assert.ok(!app.includes("versao: '#088 FALHO'"),'Incidente do ARG não deve aparecer no log público');
-assert.ok(argCss.includes('.pjlite-achievement-corner.is-minimal'));
+assert.ok(argCss.includes('.pjlite-achievement-corner.is-carousel')&&achievementProfile.includes('OLD_ICONS')&&achievementProfile.includes('tag.unlocked_at'));
 assert.ok(account.includes('setGroupMaster(group.id,true)'));
 assert.ok(account.includes('toggleDm(group)')&&account.includes('href="/campanhas"'));
 assert.ok(!account.includes('<JornadasPanel account={account}'),'Jornadas não deve ficar dentro de Conta e Nuvem');
