@@ -374,3 +374,11 @@ export async function getAdminDashboard() {
   if (data?.error) throw new Error(String(data.error));
   return data;
 }
+
+// Edit only display data belonging to the authenticated account.
+export async function updatePlayerProfile({displayName,avatarUrl}){
+ const client=requireClient();const {data:{user},error:authError}=await client.auth.getUser();if(authError)throw authError;if(!user)throw Error('Entre na Conta Lite.');
+ const name=String(displayName||'').trim();if(!name||name.length>60)throw Error('Escolha um apelido entre 1 e 60 caracteres.');
+ const avatar=String(avatarUrl||'').trim();if(avatar&&(!/^https:\/\/[^\s]+$/i.test(avatar)||avatar.length>2048))throw Error('Use uma imagem HTTPS válida.');
+ const {data,error}=await client.from('profiles').update({display_name:name,avatar_url:avatar,updated_at:new Date().toISOString()}).eq('id',user.id).select('id,display_name,avatar_url').maybeSingle();if(error)throw error;if(!data)throw Error('Perfil ainda indisponível. Entre novamente.');return data;
+}
