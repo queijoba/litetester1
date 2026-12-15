@@ -26,8 +26,10 @@ assert.ok(legacy.includes("badge.id='rz-achievement'"),'Legacy reward route rema
 assert.ok(app.includes('pjlite:achievements-visibility'),'Account setting must notify the other UI');
 assert.ok(hub.includes("const storageKey='pjlite_achievements_on_v1_'+account.id")&&hub.includes("localStorage.getItem(storageKey)"),'Jornadas should use account-specific preference');
 assert.ok(hub.includes('pjlite:achievements-visibility'),'React to achievement toggle without reloading');
-assert.ok(hub.includes("achievementsOn?'◆':'🐱'"),'OFF means cat only');
-assert.ok(hub.includes('{achievementsOn&&<span className="pjlite-achievement-corner-text">'),'Never render label in OFF');
+const achievement=readFileSync('src/cloud/AchievementProfile.jsx','utf8');
+assert.ok(achievement.includes('if(!account||!enabled||!slides.length)return null;'),'OFF removes entire floating icon');
+assert.ok(hub.includes('<AchievementCorner')&&app.includes('<AchievementCorner'),'Shared widget in home and Jornadas');
+assert.ok(achievement.includes('account.name')&&achievement.includes('tag.unlocked_at')&&achievement.includes('setInterval'),'Real account profile and carousel');
 assert.ok(hub.includes("className={'jornadas-site jornadas-clean '+(theme==='dark'"),'Home Modo Escuro theme option required');
 assert.ok(hub.includes("localStorage.setItem(THEME_KEY,next)"),'Theme persisted');
 assert.ok(css.includes('.jornadas-clean.jornadas-night')&&css.includes('.jornadas-night .jornadas-site__side'),'Night theme entire room + navigation');
