@@ -43,3 +43,35 @@
   outline:3px solid #5a926c;
   outline-offset:2px;
 }
+
+/* Small account achievement carousel; OFF unmounts the entire component. */
+body .pjlite-achievement-corner.is-carousel{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;max-width:40px!important;padding:3px!important;display:grid!important;place-items:center!important;border-radius:9px!important;overflow:hidden;background:#152522e8!important;border:1px solid #7b9283!important;box-shadow:0 3px 9px #0004;left:14px;bottom:max(16px,env(safe-area-inset-bottom))}
+.pjlite-achievement-carousel-icon{width:30px;height:30px;object-fit:contain;image-rendering:pixelated;animation:pjlite-achievement-in .25s ease-out}
+.pjlite-achievement-carousel-glyph{font-size:23px;line-height:1;color:#a6e9b1;animation:pjlite-achievement-in .25s ease-out}
+.pjlite-achievement-carousel-glyph.is-founder{color:#f8ce71}
+@keyframes pjlite-achievement-in{from{opacity:.25;transform:translateY(2px)}to{opacity:1;transform:translateY(0)}}
+.pjlite-cloud-achievement-list button{background:#e9f3eb;color:#305c42;border:1px solid #91ad98;border-radius:7px;padding:6px 9px;font:700 11px system-ui;cursor:pointer}
+.pjlite-cloud-achievement-list button.is-founder{background:#fbf0d1;color:#6f4c11;border-color:#cfa960}
+.pjlite-achievement-profile{position:fixed;inset:0;margin:auto;padding:0;width:min(420px,calc(100% - 28px));max-height:min(85dvh,680px);overflow:auto;border:1px solid #809b88;border-radius:12px;background:#142720;color:#e9f2e8;box-shadow:0 15px 70px #0008;font:14px system-ui;z-index:10000}
+.pjlite-achievement-profile::backdrop{background:#050a09b8}
+.pjlite-achievement-profile-card{padding:18px;display:grid;gap:15px}
+.pjlite-achievement-profile-card header{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#a6c1ad;font:700 10px monospace;letter-spacing:.06em}
+.pjlite-achievement-profile-card button{border:1px solid #7b9c84;background:#294b39;color:#f1f8ed;border-radius:7px;padding:7px 12px;cursor:pointer}
+.pjlite-achievement-profile-card header button{font-size:20px;line-height:1;padding:4px 9px}
+.pjlite-achievement-identity{display:flex;align-items:center;gap:12px;min-width:0}
+.pjlite-achievement-identity img,.pjlite-achievement-avatar{width:58px;height:58px;flex:0 0 58px;object-fit:cover;border-radius:10px;border:1px solid #91a997}
+.pjlite-achievement-avatar{display:grid;place-items:center;font:bold 24px system-ui;background:#385441;color:#eaf4e9}
+.pjlite-achievement-identity h2{font-size:21px;line-height:1.2;overflow-wrap:anywhere;margin:0 0 4px;color:#f1f8ed}
+.pjlite-achievement-identity small,.pjlite-achievement-records small{color:#b4c9b9;font-size:11px}
+.pjlite-achievement-total{padding:9px;border-top:1px solid #566e5d;border-bottom:1px solid #566e5d;color:#c7e1cd}
+.pjlite-achievement-total strong{font-size:18px}
+.pjlite-achievement-records{display:grid;gap:8px}
+.pjlite-achievement-records section{display:flex;gap:10px;align-items:flex-start;border:1px solid #557665;border-radius:8px;background:#20382c;padding:10px}
+.pjlite-achievement-records section.is-founder{border-color:#b69a54;background:#3c3523}
+.pjlite-achievement-record-icon{font-size:20px;color:#a6e9b1;flex:none}
+.pjlite-achievement-records .is-founder .pjlite-achievement-record-icon{color:#f8ce71}
+.pjlite-achievement-records h3{font-size:14px;color:#e9f2e8;margin:0 0 4px}
+.pjlite-achievement-records p{font-size:12px;color:#d6e5d8;margin:0 0 5px;overflow-wrap:anywhere}
+.pjlite-achievement-profile-card footer{display:flex;justify-content:flex-end}
+@media(max-width:640px){body .pjlite-achievement-corner.is-carousel{left:10px;bottom:max(10px,env(safe-area-inset-bottom));width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-width:36px!important}.pjlite-achievement-carousel-icon{width:27px;height:27px}}
+@media(prefers-reduced-motion:reduce){.pjlite-achievement-carousel-icon,.pjlite-achievement-carousel-glyph{animation:none}}
