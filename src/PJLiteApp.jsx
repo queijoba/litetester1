@@ -1,4 +1,5 @@
 import RPGIcon from './systems/shared/RPGIcon.jsx';
+import SheetVisualEditor from './cloud/SheetVisualEditor.jsx';
 import {ordemCardIdentity,isOrdemSystem} from './systems/ordemParanormal/cardIdentity.js';
 import ProjectAbout from './components/ProjectAbout.jsx';
 import JornadasHub from './cloud/JornadasHub.jsx';
@@ -1612,6 +1613,7 @@ const { useState, useEffect, useRef } = React;
                 const clone = JSON.parse(JSON.stringify(item || {}));
                 if (clone?.bio?.imagem && String(clone.bio.imagem).startsWith('data:')) clone.bio.imagem = '';
                 if (clone?.imagem && String(clone.imagem).startsWith('data:')) clone.imagem = '';
+                if(clone.meta?.visual){delete clone.meta.visual.token;delete clone.meta.visual.portrait;}
                 return clone;
             };
             const historySignature = (item) => {
@@ -1757,6 +1759,7 @@ const { useState, useEffect, useRef } = React;
                 restored = normalize3DetThreatData(restored);
                 // Retratos enviados pelo dispositivo não são duplicados no histórico para economizar espaço.
                 if (restored?.bio && !restored.bio.imagem && data?.bio?.imagem) restored.bio.imagem = data.bio.imagem;
+                if(data?.meta?.visual)restored.meta={...(restored.meta||{}),visual:{...data.meta.visual,...(restored.meta?.visual||{})}};
                 if (!restored?.imagem && data?.imagem) restored.imagem = data.imagem;
                 if (!saveToLocal(restored, true)) return;
                 setData(restored);
@@ -3718,6 +3721,7 @@ const { useState, useEffect, useRef } = React;
                                 <SVGIcons.MessageCircle /> Copiar Ficha
                             </button>
                             <button onClick={() => handleExport(data)} className="px-3 py-1 rounded text-xs md:text-sm font-bold transition-colors shadow bg-black/30 hover:bg-black/50 text-white" title="Baixar ZIP">ZIP</button>
+                            <SheetVisualEditor key={data.id||'new-sheet'} data={data} disabled={cloudEditorLoading} onChange={patch=>setData(prev=>({...prev,meta:{...(prev.meta||{}),visual:{...(prev.meta?.visual||{}),...patch}}}))}/>
                             <button onClick={cloudEditing?saveCloudFromEditor:()=>saveToLocal(data)} disabled={cloudEditorLoading} className="flex items-center gap-1 px-3 py-1 rounded text-xs md:text-sm font-bold transition-colors shadow bg-green-700 hover:bg-green-600 text-white">
                                 <SVGIcons.Save /> {cloudEditing?'Salvar na campanha':'Salvar'}
                             </button>
