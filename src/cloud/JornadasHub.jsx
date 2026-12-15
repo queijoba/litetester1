@@ -8,6 +8,7 @@ import './jornadas-hub.css';
 import './jornadas-clean.css';
 import './jornadas-cris.css';
 import './account-achievements.css';
+import {AchievementCorner,AchievementList} from './AchievementProfile.jsx';
 import './jornadas-night.css';
 import {pendingInvite,readInvite,rememberInvite} from './campaignFlow.js';
 import './campaign-room.css';
@@ -110,7 +111,7 @@ export default function JornadasHub({embedded=false,activeTab}={}){
  }:null;
  React.useEffect(()=>{
    if(!account?.id){setAchievements([]);return}
-   let active=true;
+   let active=true;setAchievements([]);
    const storageKey='pjlite_achievements_on_v1_'+account.id;
    const read=()=>{try{if(active)setAchievementsOn(localStorage.getItem(storageKey)!=='0')}catch{if(active)setAchievementsOn(true)}};
    read();
@@ -254,9 +255,10 @@ export default function JornadasHub({embedded=false,activeTab}={}){
         <div className="jornadas-account-achievements"><strong>🏆 Conquistas</strong>
           <label className="pjlite-cloud-achievement-switch">
             <input type="checkbox" checked={achievementsOn} onChange={event=>toggleAchievements(event.target.checked)}/>
-            <span>{achievementsOn?'ON · Conquistas visíveis':'OFF · Apenas o gatinho 🐱 no canto'}</span>
+            <span>{achievementsOn?'ON · Ícones visíveis':'OFF · Totalmente oculto'}</span>
           </label>
           <small>Essa configuração vale também para a Home e não altera nenhuma conquista.</small>
+          <AchievementList key={account.id} account={account} achievements={achievements}/>
         </div>
         <div className="jornadas-clean__account-actions"><button type="button" onClick={()=>navigate('campaigns')}>🧭 Minhas campanhas</button><button type="button" onClick={()=>navigate('groups')}>♟ Meus grupos</button><button type="button" onClick={()=>navigate('chat')}>💬 Abrir Chat</button><a href="/conta">☁ Configurações e sincronização →</a></div>
         <button type="button" className="jornadas-clean__logout" disabled={loading} onClick={logout}>Sair da Conta Lite</button>
@@ -264,13 +266,7 @@ export default function JornadasHub({embedded=false,activeTab}={}){
      </>}
    </div>
   </div>
-  {!embedded&&account&&achievements.length>0&&<button type="button"
-    className={'pjlite-achievement-corner '+(achievementsOn?'is-full':'is-minimal')}
-    aria-label="Conquistas — acessar conta" title={achievementsOn?'Ver conquistas':'Conquistas minimizadas'}
-    onClick={()=>navigate('account')}>
-    <span className="pjlite-achievement-emblem" aria-hidden="true">{achievementsOn?'◆':'🐱'}</span>
-    {achievementsOn&&<span className="pjlite-achievement-corner-text"><strong>CONQUISTAS</strong><small>{achievements.length} desbloqueada{achievements.length===1?'':'s'}</small></span>}
-  </button>}
+  {!embedded&&<AchievementCorner key={account?.id||"anonymous"} account={account} achievements={achievements} enabled={achievementsOn}/>}
   {!embedded&&<footer className="jornadas-site__footer">PJ Lite · Campanhas vinculadas à Conta Lite · <a href="/">Voltar à Home</a></footer>}
  </main>;
 }
