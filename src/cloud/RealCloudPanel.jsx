@@ -29,6 +29,7 @@ import AdminCloudPanel from './AdminCloudPanel.jsx';
 import AccountChatPanel from './AccountChatPanel.jsx';
 import './account-achievements.css';
 import {AchievementCorner,AchievementList} from './AchievementProfile.jsx';
+import PlayerProfile from './PlayerProfile.jsx';
 import {rememberCloudOwner,getPendingSheetDeletions,clearPendingSheetDeletions,withoutPendingDeletions,getLastCloudOwner} from './cloudSheetDeletions.js';
 import {reconcileSheetSync,filterSheetsByIds,sameSheetList,localSheetStamp,cloudSheetStamp} from './sheetSyncMerge.js';
 import {setGroupMaster} from './jornadasCloud.js';
@@ -516,6 +517,7 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
               <div className="min-w-0"><strong>{account.name}</strong><small>{account.email}</small></div>
               <span className={'pjlite-cloud-state pjlite-cloud-state--'+status}>{status==='syncing'?'Sincronizando…':status==='merge-needed'?'Exclusões aguardam mesclagem':status==='pending'?'Alterações pendentes':status==='error'?'Erro':status==='synced'?'☁ Sincronizado':'Aguardando sincronização'}</span>
             </div>
+            <PlayerProfile key={account.id} account={account} achievements={achievements} groups={groups} onProfileChange={next=>setProfile(prev=>({...prev,...next}))}/>
             <div className="pjlite-cloud-settings__stats"><div><span>Neste dispositivo</span><strong>{savedChars.length+savedThreats.length}</strong><small>fichas</small></div><div><span>Nuvem real</span><strong>{remoteCount}</strong><small>fichas</small></div><div><span>Última sincronização</span><strong>{lastSync?new Date(lastSync).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'—'}</strong><small>{lastSync?new Date(lastSync).toLocaleDateString('pt-BR'):'Ainda não'}</small></div></div>
             <div className="pjlite-cloud-settings__group"><h3>Sincronização</h3><p><strong>Sincronização automática e Sincronizar agora</strong> enviam e recebem fichas novas e alterações, sem apagar nenhuma ficha. <strong>Mesclar da nuvem</strong> é a única ação que aplica exclusões já registradas, mediante confirmação. ZIPs e códigos importados são fichas independentes e protegidas de exclusões antigas.</p><div className="pjlite-cloud-actions"><button type="button" onClick={()=>syncNow(false,false)}>☁ Sincronizar agora</button><button type="button" onClick={pullAndMerge}>↧ Mesclar da nuvem</button></div></div>
             <div className="pjlite-cloud-settings__group"><h3>🏆 Conquistas</h3><p>Em ON, um pequeno carrossel de ícones aparece no canto da tela. Em OFF, o ícone fica totalmente oculto. Suas conquistas continuam na conta.</p><label className="pjlite-cloud-achievement-switch"><input type="checkbox" checked={achievementsOn} onChange={e=>toggleAchievements(e.target.checked)}/> <strong>{achievementsOn?'ON • ícones visíveis':'OFF • totalmente oculto'}</strong></label><AchievementList key={account.id} account={account} achievements={achievements}/></div>
