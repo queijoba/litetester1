@@ -360,7 +360,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
       return <article className="journeys-player-card" key={m.userId}>
        <CharacterPortrait name={name} url={m.avatar}/>
        <div className="journeys-player-info"><strong>{name}</strong><small>{m.userId===ownerId?'🛡 Mestre':'Jogador'}{m.userId===account.id?' · Você':''}</small>
-        <span>{owned.length?owned.map(link=>sheetName(link.sheets)).join(' · '):'Sem ficha vinculada'}</span></div>
+        {owned.length?<div className="sv-roster-characters">{owned.map(link=>{const s=getJourneySheetSummary(link);return <button type="button" key={link.sheet_id} onClick={()=>openSheet(link)}><CharacterPortrait name={s.name} url={s.token||s.portrait} shape={s.tokenShape} frame={s.tokenFrame} scale={s.tokenScale}/><span>{s.name}</span></button>})}</div>:<span>Sem ficha vinculada</span>}</div>
        {owned.length>0&&<button type="button" onClick={()=>{setTab('fichas');setPreviewSheet(owned[0]);}} aria-label={'Ver ficha de '+name}>Ver ficha →</button>}
       </article>;
      })}</div>
