@@ -8,7 +8,7 @@ function frames(b){if(b.length<14||!/^GIF8[79]a$/.test(b.subarray(0,6).toString(
 let best=null;
 if(existsSync(target)){const b=readFileSync(target);if(frames(b)>1)best=b}
 if(!best||hash(best)!==expected){
- const candidates=[...['AAAAC','AAAAd','AAAAM','AAAAP','AAAAe'].flatMap(s=>['https://media.tenor.com/','https://media1.tenor.com/m/'].map(base=>base+key+s+'/deltarune.gif')))];
+ const candidates=[...['AAAAC','AAAAd','AAAAM','AAAAP','AAAAe'].flatMap(s=>['https://media.tenor.com/','https://media1.tenor.com/m/'].map(base=>base+key+s+'/deltarune.gif'))];
  for(const url of candidates){try{const r=await fetch(url,{redirect:'follow',signal:AbortSignal.timeout(4500),headers:{Accept:'image/gif,*/*'}});if(!r.ok)continue;const data=Buffer.from(await r.arrayBuffer());if(data.length>12000000||frames(data)<2)continue;if(hash(data)===expected){best=data;break}if(!best||frames(data)===80&&frames(best)!==80||frames(data)===frames(best)&&data.readUInt16LE(6)>best.readUInt16LE(6))best=data;}catch(e){console.warn('Campanhas: CDN indisponível '+e.message)}}
 }
 if(best){writeFileSync(target,best);console.log('Campanhas 1.4.4: GIF Tenor ID '+id+' / '+frames(best)+' quadros / '+best.readUInt16LE(6)+'x'+best.readUInt16LE(8)+' / '+(hash(best)===expected?'SHA-256 idêntico ao arquivo enviado':'variante do mesmo ID Tenor; SHA-256 diferente'))}
