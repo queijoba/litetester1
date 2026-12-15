@@ -28,6 +28,7 @@ import {
 import AdminCloudPanel from './AdminCloudPanel.jsx';
 import AccountChatPanel from './AccountChatPanel.jsx';
 import './account-achievements.css';
+import {AchievementCorner,AchievementList} from './AchievementProfile.jsx';
 import {rememberCloudOwner,getPendingSheetDeletions,clearPendingSheetDeletions,withoutPendingDeletions,getLastCloudOwner} from './cloudSheetDeletions.js';
 import {reconcileSheetSync,filterSheetsByIds,sameSheetList,localSheetStamp,cloudSheetStamp} from './sheetSyncMerge.js';
 import {setGroupMaster} from './jornadasCloud.js';
@@ -111,9 +112,12 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
   const argUnlocked=achievements.some(x=>String(x.achievement_id||'').toLowerCase()==='rz-88');
   const achievementKey='pjlite_achievements_on_v1_'+(account?.id||'anonymous');
   React.useEffect(()=>{if(!account){setAchievements([]);return;}let active=true;
-   try{setAchievementsOn(localStorage.getItem(achievementKey)!=='0')}catch{setAchievementsOn(true)}
+   setAchievements([]);
+   const read=()=>{try{if(active)setAchievementsOn(localStorage.getItem(achievementKey)!=='0')}catch{if(active)setAchievementsOn(true)}};read();
+   const changed=e=>{if(!e.key||e.key===achievementKey)read()};
+   window.addEventListener('storage',changed);window.addEventListener('pjlite:achievements-visibility',read);
    getMyAchievements().then(rows=>{if(active)setAchievements(rows||[])}).catch(err=>console.error('Conta Lite: conquistas',err));
-   return()=>{active=false};
+   return()=>{active=false;window.removeEventListener('storage',changed);window.removeEventListener('pjlite:achievements-visibility',read)};
   },[account?.id]);
   const toggleAchievements=next=>{
    setAchievementsOn(next);
@@ -479,9 +483,7 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
 
   if(editorOpen)return editorSlot&&createPortal(<span className="text-[11px] text-white" role="status">{account?(status==='synced'?'☁ Nuvem atualizada':status==='error'?'☁ Erro na nuvem':status==='merge-needed'?'☁ Revisar exclusões na Conta Lite':status==='pending'?'☁ Pendente':'☁ Sincronizando…'):'Local • entre na Conta Lite'} {account&&<button type="button" onClick={()=>syncNow(false,false)} className="underline">Sincronizar</button>}</span>,editorSlot);
   return <>
-    {!!account&&achievements.length>0&&<button type="button" className={'pjlite-achievement-corner '+(achievementsOn?'is-full':'is-minimal')+(achievements.some(x=>x.category==='EVENTO'||String(x.achievement_id).toLowerCase()==='rz-88')?' has-event':'')} title="Suas conquistas — abrir Recebidos" onClick={()=>navigateLite('/conta/recebidos')} aria-label="Abrir conquistas e recebidos">
-      <span className="pjlite-achievement-emblem" aria-hidden="true">{achievementsOn?'◆':'🐱'}</span>{achievementsOn&&<span className="pjlite-achievement-corner-text"><strong>CONQUISTAS</strong><small>{achievements.length} {achievements.length===1?'desbloqueada':'desbloqueadas'}</small></span>}
-    </button>}
+    <AchievementCorner key={account?.id||"anonymous"} account={account} achievements={achievements} enabled={achievementsOn}/>
     {accountSlot&&createPortal(<a className="lite-top-account lite-account-unified" href="/conta" onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();navigateLite('/conta')}} title={account?'Minha conta e sincronização':'Entrar na Conta Lite'}>
         <span className="lite-profile-avatar">{account?.avatar?<img src={account.avatar} alt=""/>:account?String(account.name||'?').charAt(0).toUpperCase():'♙'}</span>
         <span>{account?.name||'Minha conta'}{account&&<small>{status==='error'?'Erro na nuvem':status==='merge-needed'?'Revisar exclusões':status==='syncing'||status==='pending'?'Sincronizando…':'Conta Lite'}</small>}</span>
@@ -516,7 +518,7 @@ export default function RealCloudPanel({ savedChars, savedThreats, setSavedChars
             </div>
             <div className="pjlite-cloud-settings__stats"><div><span>Neste dispositivo</span><strong>{savedChars.length+savedThreats.length}</strong><small>fichas</small></div><div><span>Nuvem real</span><strong>{remoteCount}</strong><small>fichas</small></div><div><span>Última sincronização</span><strong>{lastSync?new Date(lastSync).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'—'}</strong><small>{lastSync?new Date(lastSync).toLocaleDateString('pt-BR'):'Ainda não'}</small></div></div>
             <div className="pjlite-cloud-settings__group"><h3>Sincronização</h3><p><strong>Sincronização automática e Sincronizar agora</strong> enviam e recebem fichas novas e alterações, sem apagar nenhuma ficha. <strong>Mesclar da nuvem</strong> é a única ação que aplica exclusões já registradas, mediante confirmação. ZIPs e códigos importados são fichas independentes e protegidas de exclusões antigas.</p><div className="pjlite-cloud-actions"><button type="button" onClick={()=>syncNow(false,false)}>☁ Sincronizar agora</button><button type="button" onClick={pullAndMerge}>↧ Mesclar da nuvem</button></div></div>
-            <div className="pjlite-cloud-settings__group"><h3>🏆 Conquistas</h3><p>Em ON, suas conquistas aparecem na tela. Em OFF, o selo é substituído apenas pelo gatinho 🐱 no mesmo canto, sem nomes ou notificações. A conquista continua na sua conta.</p><label className="pjlite-cloud-achievement-switch"><input type="checkbox" checked={achievementsOn} onChange={e=>toggleAchievements(e.target.checked)}/> <strong>{achievementsOn?'ON • visual completo':'OFF • somente gatinho 🐱'}</strong></label>{achievementsOn&&<div className="pjlite-cloud-achievement-list">{achievements.map(tag=><span key={tag.achievement_id} className={tag.category==='EVENTO'?'is-event':''}>◆ {visibleAchievement(tag)}</span>)}</div>}</div>
+            <div className="pjlite-cloud-settings__group"><h3>🏆 Conquistas</h3><p>Em ON, um pequeno carrossel de ícones aparece no canto da tela. Em OFF, o ícone fica totalmente oculto. Suas conquistas continuam na conta.</p><label className="pjlite-cloud-achievement-switch"><input type="checkbox" checked={achievementsOn} onChange={e=>toggleAchievements(e.target.checked)}/> <strong>{achievementsOn?'ON • ícones visíveis':'OFF • totalmente oculto'}</strong></label><AchievementList key={account.id} account={account} achievements={achievements}/></div>
             <div className="pjlite-cloud-settings__group pjlite-cloud-settings__group--quiet"><h3>Conversas dos grupos</h3><p>O chat das campanhas também fica na aba <strong>💬 Chat</strong> da Conta Lite. Cada grupo tem sua própria conversa privada.</p><button type="button" onClick={()=>setTab('chat')}>💬 Abrir Chat</button></div>
             <div className="pjlite-cloud-settings__group pjlite-cloud-settings__group--quiet"><h3>Conta</h3><div className="pjlite-cloud-actions"><button type="button" className="secondary" onClick={handleLogout}>Sair da Conta Lite</button></div></div>
           </> : tab==='chat' ? <AccountChatPanel account={account} showToast={showToast} /> : tab==='groups' ? <>
