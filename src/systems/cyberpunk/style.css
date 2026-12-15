@@ -239,3 +239,10 @@ body .lite-feature-carousel .lite-home-hero .lite-hero-art{height:100%;max-heigh
  body .lite-feature-carousel :is(.lite-feature-3det-copy,.lite-feature-ordem-copy,.lite-feature-fabula-copy) p{font-size:11px!important;line-height:1.4}
 }
 @media(max-width:350px){body .lite-feature-carousel{--feature-height:270px}}
+
+/* 1.4.4 campaign highlight, same full-bleed frame as other systems. */
+body .lite-feature-carousel .lite-feature-campaign-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:1;z-index:-2;overflow:hidden;background:#171b29}
+body .lite-feature-carousel .lite-feature-campaign-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center;z-index:1}
+body .lite-feature-carousel .lite-feature-campaign:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#080a11f5 0%,#080a11d4 35%,#080a1155 75%,#080a1122)}
+body .lite-feature-carousel .lite-feature-campaign .lite-hero-copy{position:relative;z-index:1;max-width:min(70%,540px);color:#f7f6ff}body .lite-feature-carousel .lite-feature-campaign h2{color:#fff}body .lite-feature-carousel .lite-feature-campaign .lite-eyebrow{color:#ffd97c}
+@media(max-width:760px){body .lite-feature-carousel .lite-feature-campaign .lite-hero-copy{max-width:96%}body .lite-feature-carousel .lite-feature-campaign h2{font-size:clamp(24px,7vw,36px)}body .lite-feature-carousel .lite-feature-campaign p{font-size:12px}body .lite-feature-carousel .lite-feature-campaign:before{background:linear-gradient(90deg,#080a11e8,#080a11b0 65%,#080a1150)}}
