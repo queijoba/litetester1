@@ -9,7 +9,7 @@ export function campaignSections(isDm,system){
   ['anotacoes','Anotações'],['investigacao','Investigação'],['relatorios','Relatórios'],
   ...(isDm?[['mapamental','Mapa mental']]:[library,tables]),['resumo','Configurações']
  ];
- const table={id:'mesa',label:'Mesa',pages:[['fichas','Personagens'],['jogadores','Jogadores']]};
+ const table={id:'mesa',label:'Mesa',pages:[['fichas','Personagens'],['quests','Quests'],['jogadores','Jogadores']]};
  const fight={id:'luta',label:'Combate',pages:[['combate','Iniciativa'],...(isDm?[['npcs','NPCs/Ameaças']]:[])]};
  const personal={id:'perfil',label:'Minha ficha',pages:[sheet]};
  const master={id:'mestre',label:'Mestre',pages:[['escudo','Escudo'],library,tables]};
@@ -21,6 +21,7 @@ export function selectedSection(sections,page){
  return sections.find(group=>group.pages.some(([key])=>key===page))||sections[0];
 }
 export function allowedPage(sections,key){
+ if(['quest','missoes','missao','missions'].includes(key))key='quests';
  return sections.some(group=>group.pages.some(([id])=>id===key))?key:'fichas';
 }
 const validId=s=>typeof s==='string'&&/^[a-z0-9_-]{1,96}$/i.test(s);

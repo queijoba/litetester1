@@ -16,6 +16,7 @@ import './jornadas.css';
 import {CampaignLibrary,CampaignMindmap,CampaignRecords,CampaignNotes,CampaignContributions,CampaignShield,CampaignSectionBoundary} from './CampaignWorkspace.jsx';
 import OrdemCampaign from './ordemCampaign/OrdemCampaign.jsx';
 import CombatArena from './CombatArena.jsx';
+import {CampaignCoverArt,CampaignRoomBanner,CampaignBannerEditor,CampaignQuests} from './CampaignExtras.jsx';
 
 const systemLabel={cyberpunkRed:'Cyberpunk RED',dragonbane:'Dragonbane',dnd5e:'D&D 5.5e',fabula:'Fábula Última',ordemParanormal:'Ordem Paranormal',skyfall:'Skyfall',somdas6:'O Som das Seis','3det':'3D&T Victory',rotaZero:'Rota Zero'};
 const cleanBoard=v=>({round:1,initiative:[],encounter:'',...(v&&typeof v==='object'&&!Array.isArray(v)?v:{})});
@@ -321,7 +322,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
    </form>}
    {groupFilter&&<div className="jl-line"><strong>{groups.find(g=>g.id===groupFilter)?.name}</strong><button type="button" className="jl-action" onClick={()=>setGroupFilter('')}>Ver todas</button></div>}
    {loading&&<p role="status">Carregando campanhas…</p>}
-   <div className="pjlite-jornadas-cards">{visibleJourneys.map(c=><div className="jornadas-campaign-tile" key={c.id}><button className="pjlite-jornadas-card jornadas-campaign-card" type="button" disabled={busy} onClick={()=>enter(c.id,groupFilter&&c.owner_id!==account.id?'minha':'fichas')}><div className="jornadas-campaign-cover" style={validHttp(c.board?.coverUrl)?{backgroundImage:'linear-gradient(0deg,rgba(18,44,33,.65),transparent 68%),url("'+c.board.coverUrl.replace(/"/g,'%22')+'")'}:{}}>{!validHttp(c.board?.coverUrl)&&<span className="jornadas-campaign-cover__icon">✦</span>}<span className="jornadas-campaign-role">{c.owner_id===account.id?'🛡 Mestre':'👤 Jogador'}</span></div><div className="jornadas-campaign-details"><strong>{c.name}</strong><small>{systemLabel[c.system]||c.system} · {groups.find(g=>g.id===c.group_id)?.name||'Grupo'}</small><small>👥 {groups.find(g=>g.id===c.group_id)?.members?.length||1} {(groups.find(g=>g.id===c.group_id)?.members?.length||1)===1?'participante':'participantes'}</small><span>Entrar na campanha →</span></div></button>
+   <div className="pjlite-jornadas-cards">{visibleJourneys.map(c=><div className="jornadas-campaign-tile" key={c.id}><button className="pjlite-jornadas-card jornadas-campaign-card" type="button" disabled={busy} onClick={()=>enter(c.id,groupFilter&&c.owner_id!==account.id?'minha':'fichas')}><div className="jornadas-campaign-cover"><CampaignCoverArt board={c.board}/><span className="jornadas-campaign-role">{c.owner_id===account.id?'🛡 Mestre':'👤 Jogador'}</span></div><div className="jornadas-campaign-details"><strong>{c.name}</strong><small>{systemLabel[c.system]||c.system} · {groups.find(g=>g.id===c.group_id)?.name||'Grupo'}</small><small>👥 {groups.find(g=>g.id===c.group_id)?.members?.length||1} {(groups.find(g=>g.id===c.group_id)?.members?.length||1)===1?'participante':'participantes'}</small><span>Entrar na campanha →</span></div></button>
     {c.owner_id===account.id&&groups.some(g=>g.id===c.group_id&&g.isOwner&&g.is_dm)&&
      <button type="button" className="jornadas-campaign-delete-shortcut" aria-label={'Excluir campanha '+c.name}
        title="Excluir campanha" disabled={busy} onClick={()=>requestDelete(c)}>🗑 Excluir</button>}
@@ -333,14 +334,16 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
     {isDm&&group?.invite_code&&<InviteActions id={current.id} code={group.invite_code}/>}
     <button type="button" className="jl-action jl-icon" title="Atualizar mesa" aria-label="Atualizar mesa" disabled={busy} onClick={refreshRoom}><RoomIcon name="refresh"/></button>
    </div>
+   <CampaignRoomBanner board={draft.board} name={draft.name} isDm={isDm} onEdit={()=>setTab('resumo')}/>
    <CampaignControls key={current.id+':'+isDm} sections={sections} tab={tab} go={setTab} isDm={isDm} night={night}
     storeKey={'pjlite:tools:'+account.id+':'+current.id} aria-label="Seções da campanha"/>
-   {tab==='resumo'&&<section className="pjlite-jornadas-box"><h4>📜 A campanha</h4><label>Nome<input value={draft.name||''} disabled={!isDm} onChange={e=>setDraft(x=>({...x,name:e.target.value}))}/></label><label>Imagem de capa (URL HTTPS)<input type="url" value={draft.board?.coverUrl||''} disabled={!isDm} onChange={e=>setBoard({coverUrl:e.target.value})} placeholder="https://.../imagem.jpg"/></label><label>Sinopse<textarea rows={3} value={draft.description||''} disabled={!isDm} onChange={e=>setDraft(x=>({...x,description:e.target.value}))}/></label><label>Anotações gerais — visíveis a todos<textarea rows={7} value={draft.notes||''} disabled={!isDm} onChange={e=>setDraft(x=>({...x,notes:e.target.value}))}/></label>{isDm&&<button className="pjlite-jornadas-primary" disabled={busy} onClick={save}>Salvar anotações</button>}
+   {tab==='resumo'&&<section className="pjlite-jornadas-box"><h4>📜 A campanha</h4><label>Nome<input value={draft.name||''} disabled={!isDm} onChange={e=>setDraft(x=>({...x,name:e.target.value}))}/></label><CampaignBannerEditor board={draft.board} isDm={isDm} busy={busy} onPatch={setBoard}/><label>Sinopse<textarea rows={3} value={draft.description||''} disabled={!isDm} onChange={e=>setDraft(x=>({...x,description:e.target.value}))}/></label><label>Anotações gerais — visíveis a todos<textarea rows={7} value={draft.notes||''} disabled={!isDm} onChange={e=>setDraft(x=>({...x,notes:e.target.value}))}/></label>{isDm&&<button className="pjlite-jornadas-primary" disabled={busy} onClick={save}>Salvar configurações da campanha</button>}
      {isDm&&<div className="jornadas-campaign-danger-zone">
        <strong>Excluir campanha</strong>
        <p>Exclui os dados desta campanha, incluindo chat, registros, materiais e vínculos. As fichas originais dos jogadores, as ameaças e o grupo permanecem salvos na Conta Lite.</p>
        <button type="button" disabled={busy} onClick={()=>requestDelete(current)}>🗑 Excluir esta campanha</button>
      </div>}<aside><b>Regras rápidas do sistema</b><p>{levels[draft.system]||'Consulte o livro básico do sistema para regras de combate, testes e condições.'}</p><small>Este resumo é um lembrete, não substitui o livro.</small></aside></section>}
+   {tab==='quests'&&<CampaignQuests key={current.id} board={draft.board} isDm={isDm} busy={busy} onPatch={setBoard} onSave={save}/>}
    {tab==='ordem-operacoes'&&current.system==='ordemParanormal'&&<CampaignSectionBoundary resetKey={current.id+':'+tab} onTab={setTab}><OrdemCampaign key={current.id} campaignId={current.id} accountId={account.id} campaignName={current.name} isDm={isDm}/></CampaignSectionBoundary>}
    {tab==='biblioteca'&&<CampaignLibrary campaignId={current.id} isDm={isDm} notify={notify}/>}
    {tab==='mapamental'&&isDm&&<CampaignMindmap campaignId={current.id} isDm={isDm}/>}

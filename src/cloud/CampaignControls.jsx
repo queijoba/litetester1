@@ -46,7 +46,7 @@ export function InviteActions({code,id}){
 }
 
 const moreInfo={
- 'ordem-operacoes':'Missões, pistas e documentos da equipe',
+ 'ordem-operacoes':'Preparação privada, pistas e documentos da equipe',
  anotacoes:'Notas da mesa',investigacao:'Pistas e descobertas',relatorios:'Registros das sessões',
  mapamental:'Conexões privadas do mestre',biblioteca:'Materiais compartilhados',tabelas:'Sorteios da campanha',
  resumo:'Dados da campanha e regras rápidas'
