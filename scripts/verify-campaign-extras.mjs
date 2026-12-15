@@ -5,3 +5,9 @@ const q=cleanQuest({title:' Teste ',type:'Secundária',status:'Concluída',descr
 for(const dm of [true,false]){const s=campaignSections(dm,'ordemParanormal');assert.equal(allowedPage(s,'quests'),'quests');assert.equal(allowedPage(s,'missoes'),'quests');assert.equal(s.flatMap(x=>x.pages).filter(([id])=>id==='quests').length,1)}
 const panel=read('src/cloud/JornadasPanel.jsx','utf8'),ui=read('src/cloud/CampaignExtras.jsx','utf8'),op=read('src/cloud/ordemCampaign/OrdemCampaign.jsx','utf8');
 assert(panel.includes('<CampaignRoomBanner')&&panel.includes('<CampaignBannerEditor')&&panel.includes('<CampaignQuests')&&panel.includes('onPatch={setBoard} onSave={save}'));assert(ui.includes('compressCampaignCover')&&ui.includes('if(!isDm||busy')&&ui.includes('Salvar quests no grupo'));assert(!op.includes("['catalog','Missões']")&&op.includes('Consultar aventuras prontas')&&op.includes('useState(\'prep\')'));console.log('✓ Campanhas: capa local, fallback HTTPS, Quests compartilhadas, permissões e catálogo OP de consulta.');
+
+import {initialCampaignCover} from '../src/cloud/campaignExtras.js';import {createAtTable} from '../src/cloud/campaignFlow.js';
+assert.deepEqual(initialCampaignCover({coverImage:image}),{coverImage:image});assert.deepEqual(initialCampaignCover(),{});assert.throws(()=>initialCampaignCover({coverUrl:'http://example.com/x'}));
+const created=await createAtTable({name:'Teste',system:'Livre',groupId:'g',groups:[{id:'g',isOwner:true,is_dm:true}],retry:{current:null},cover:{coverImage:image}},{createJourney:async(id,name,system,cover)=>({id,name,system,cover})});assert.equal(created.cover.coverImage,image);
+assert(panel.includes('<CampaignBannerEditor board={newCover}')&&panel.includes('cover:newCover')&&panel.includes('disabled={busy||coverLoading}'));assert(read('src/cloud/jornadasCloud.js','utf8').includes('...initialCover'));
+console.log('✓ Banner no formulário de criação, persistência atômica e edição posterior.');

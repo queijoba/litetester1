@@ -50,6 +50,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
  const leave=()=>{setStatus('');setGroupFilter('');navigateLite('/campanhas',{replace:true})};
 
  const [campaignName,setCampaignName]=React.useState(''),[groupId,setGroupId]=React.useState(''),[system,setSystem]=React.useState(''),[busy,setBusy]=React.useState(false);
+ const [newCover,setNewCover]=React.useState({}),[coverLoading,setCoverLoading]=React.useState(false);
  const [draft,setDraft]=React.useState(null),[messages,setMessages]=React.useState([]),[resources,setResources]=React.useState([]),[links,setLinks]=React.useState([]),[dmLinks,setDmLinks]=React.useState([]),[mySheets,setMySheets]=React.useState([]);
  const [message,setMessage]=React.useState(''),[messageKind,setMessageKind]=React.useState('text'),[messageUrl,setMessageUrl]=React.useState('');
  const [resourceTitle,setResourceTitle]=React.useState(''),[resourceKind,setResourceKind]=React.useState('map'),[resourceUrl,setResourceUrl]=React.useState('');
@@ -161,13 +162,13 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
   return()=>clearInterval(timer);
  },[current?.id,tab,isDm]);
  const run=async(action,success)=>{if(busy)return;setStatus('');setBusy(true);try{await action();if(success)notify(success);}catch(error){console.error('Jornadas',error);notify(error?.message||'Não foi possível concluir a operação.')}finally{setBusy(false)}};
- const newCampaign=()=>run(async()=>{
+ const newCampaign=()=>{if(coverLoading)return;return run(async()=>{
   if(!system)throw new Error('Escolha o sistema da campanha.');
-  const created=await createAtTable({name:campaignName,groupId,system,groups,retry:retryGroup},
+  const created=await createAtTable({name:campaignName,groupId,system,groups,retry:retryGroup,cover:newCover},
    {createGroup,setGroupMaster,createJourney});
   ++loadId.current;
   setLoading(false);setJourneys(rows=>[created,...rows.filter(c=>c.id!==created.id)]);
-  setCampaignName('');setSystem('');setGroupId('');retryGroup.current=null;
+  setCampaignName('');setSystem('');setGroupId('');setNewCover({});retryGroup.current=null;
   if(!groupId){
    const updated=await onRefreshGroups();
    if(!updated?.some(g=>g.id===created.group_id)){
@@ -175,7 +176,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
    }
   }
   enter(created.id);
- },'Campanha criada. Use Convidar para compartilhar a mesa.');
+ },'Campanha criada. Use Convidar para compartilhar a mesa.');};
  const joinCampaign=()=>run(async()=>{
   if(!pending)throw new Error('Confira o código ou cole o link completo deste PJLite.');
   const existing=groups.find(g=>g.invite_code?.toUpperCase()===pending.code);
@@ -193,10 +194,10 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
     'Você entrou no grupo. O mestre ainda não criou uma campanha.':'Escolha a campanha deste grupo para vincular sua ficha.');
   }
  });
- const save=()=>run(async()=>{
+ const save=()=>{if(coverLoading)return;return run(async()=>{
   const next=await saveJourney(draft,{name:draft.name,system:draft.system,description:draft.description,notes:draft.notes,board:draft.board});
   setJourneys(old=>old.map(c=>c.id===next.id?next:c));if(activeCampaignRef.current===next.id)setDraft({...next,board:cleanBoard(next.board)});
- },'Anotações e mesa salvas para o grupo.');
+ },'Anotações e mesa salvas para o grupo.');};
  const requestDelete=campaign=>{
   if(busy||!campaign||campaign.owner_id!==account?.id||
      !groups.some(g=>g.id===campaign.group_id&&g.isOwner&&g.is_dm))return;
@@ -307,12 +308,13 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
      <option value="">Escolha um sistema</option><option value="Livre">Sistema livre</option>
      {Object.entries(systemLabel).map(([key,title])=><option key={key} value={key}>{title}</option>)}
     </select></label>
+    <CampaignBannerEditor board={newCover} isDm={true} busy={busy} onPatch={patch=>setNewCover(prev=>({...prev,...patch}))} onLoadingChange={setCoverLoading} creating/>
     {dmGroups.length>0&&<label>Grupo<select value={groupId} onChange={e=>setGroupId(e.target.value)}>
      <option value="">Novo grupo com o nome da campanha</option>
      {dmGroups.map(g=><option value={g.id} key={g.id}>{g.name}</option>)}
     </select></label>}
     <p>{groupId?'Todos os membros desse grupo terão acesso.':retryGroup.current?'O grupo já foi criado. Tente novamente para concluir a campanha.':'Vamos criar um grupo com o mesmo nome. Depois, é só convidar os jogadores.'}</p>
-    <button type="submit" className="jl-action jl-main" disabled={busy}>{busy?'Criando…':'Criar campanha'}</button>
+    <button type="submit" className="jl-action jl-main" disabled={busy||coverLoading}>{coverLoading?'Preparando banner…':busy?'Criando…':'Criar campanha'}</button>
    </form>}
    {panel==='join'&&<form className="jl-form" onSubmit={e=>{e.preventDefault();joinCampaign()}}>
     <label>Código ou link de convite<input required value={invitation} maxLength={512} autoComplete="off" spellCheck={false} placeholder="Cole o convite do mestre" onChange={e=>setInvitation(e.target.value)}/></label>
@@ -337,7 +339,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
    <CampaignRoomBanner board={draft.board} name={draft.name} isDm={isDm} onEdit={()=>setTab('resumo')}/>
    <CampaignControls key={current.id+':'+isDm} sections={sections} tab={tab} go={setTab} isDm={isDm} night={night}
     storeKey={'pjlite:tools:'+account.id+':'+current.id} aria-label="Seções da campanha"/>
-   {tab==='resumo'&&<section className="pjlite-jornadas-box"><h4>📜 A campanha</h4><label>Nome<input value={draft.name||''} disabled={!isDm} onChange={e=>setDraft(x=>({...x,name:e.target.value}))}/></label><CampaignBannerEditor board={draft.board} isDm={isDm} busy={busy} onPatch={setBoard}/><label>Sinopse<textarea rows={3} value={draft.description||''} disabled={!isDm} onChange={e=>setDraft(x=>({...x,description:e.target.value}))}/></label><label>Anotações gerais — visíveis a todos<textarea rows={7} value={draft.notes||''} disabled={!isDm} onChange={e=>setDraft(x=>({...x,notes:e.target.value}))}/></label>{isDm&&<button className="pjlite-jornadas-primary" disabled={busy} onClick={save}>Salvar configurações da campanha</button>}
+   {tab==='resumo'&&<section className="pjlite-jornadas-box"><h4>📜 A campanha</h4><label>Nome<input value={draft.name||''} disabled={!isDm} onChange={e=>setDraft(x=>({...x,name:e.target.value}))}/></label><CampaignBannerEditor board={draft.board} isDm={isDm} busy={busy} onPatch={setBoard} onLoadingChange={setCoverLoading}/><label>Sinopse<textarea rows={3} value={draft.description||''} disabled={!isDm} onChange={e=>setDraft(x=>({...x,description:e.target.value}))}/></label><label>Anotações gerais — visíveis a todos<textarea rows={7} value={draft.notes||''} disabled={!isDm} onChange={e=>setDraft(x=>({...x,notes:e.target.value}))}/></label>{isDm&&<button className="pjlite-jornadas-primary" disabled={busy||coverLoading} onClick={save}>Salvar configurações da campanha</button>}
      {isDm&&<div className="jornadas-campaign-danger-zone">
        <strong>Excluir campanha</strong>
        <p>Exclui os dados desta campanha, incluindo chat, registros, materiais e vínculos. As fichas originais dos jogadores, as ameaças e o grupo permanecem salvos na Conta Lite.</p>

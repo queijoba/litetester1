@@ -1,3 +1,4 @@
+import {initialCampaignCover} from '../src/cloud/campaignExtras.js';
 // Only synthetic records. The account client is excluded by the demo build.
 import {player} from './navigation.js';
 const key='pjlite:demo:table:v1';
@@ -74,8 +75,8 @@ export async function joinGroupByCode(code){
  if(!group)throw new Error('Use DEMO-FAROL ou um convite gerado nesta demonstração.');
  return copy(group);
 }
-export async function createJourney(group_id,name,system){
- const room={id:uid(),group_id,name,system,owner_id:account.id,board:{round:1,initiative:[]},created_at:now(),updated_at:now()};
+export async function createJourney(group_id,name,system,cover={}){
+ const room={id:uid(),group_id,name,system,owner_id:account.id,board:{round:1,initiative:[],...initialCampaignCover(cover)},created_at:now(),updated_at:now()};
  db.rooms.unshift(room);persist();return copy(room);
 }
 export async function saveJourney(room,patch){

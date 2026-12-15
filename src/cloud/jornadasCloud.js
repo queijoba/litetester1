@@ -1,3 +1,4 @@
+import {initialCampaignCover} from './campaignExtras.js';
 import {supabase} from './supabaseCloud.js';
 
 const client=()=>{if(!supabase)throw new Error('Nuvem indisponível');return supabase;};
@@ -37,10 +38,11 @@ export async function listJourneys(){
  await user();
  return check(await client().from('campaigns').select('id,group_id,owner_id,name,system,description,notes,board,created_at,updated_at').order('created_at',{ascending:false}))||[];
 }
-export async function createJourney(groupId,name,system='Livre'){
+export async function createJourney(groupId,name,system='Livre',cover={}){
  const actor=await user();const clean=String(name||'').trim().slice(0,120);
  if(!clean)throw new Error('Informe um nome para a campanha.');
- return check(await client().from('campaigns').insert({group_id:groupId,owner_id:actor.id,name:clean,system:String(system||'Livre').slice(0,70)}).select().single());
+ const initialCover=initialCampaignCover(cover);
+ return check(await client().from('campaigns').insert({group_id:groupId,owner_id:actor.id,name:clean,system:String(system||'Livre').slice(0,70),...(Object.keys(initialCover).length?{board:{round:1,initiative:[],encounter:'',...initialCover}}:{})}).select().single());
 }
 /**
  * Exclui somente a campanha do mestre autenticado. As referências de campanha

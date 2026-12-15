@@ -1,3 +1,4 @@
+import {initialCampaignCover} from './campaignExtras.js';
 // Only the navigation is derived here. Cloud permissions remain authoritative.
 const sheet=['minha','Minha ficha'];
 const library=['biblioteca','Biblioteca'];
@@ -76,7 +77,8 @@ export function joinedCampaigns(result,groups,rows,invite){
  return {group,rows:matches,target:invite.id?matches.find(c=>c.id===invite.id)||null:matches.length===1?matches[0]:null};
 }
 // Keep a successfully created group on retry if activation or campaign creation fails.
-export async function createAtTable({name,system,groupId,groups,retry},api){
+export async function createAtTable({name,system,groupId,groups,retry,cover},api){
+ const initialCover=initialCampaignCover(cover);
  const clean=name.trim();
  if(!clean)throw new Error('Dê um nome à campanha.');
  let selected=groupId;
@@ -88,7 +90,7 @@ export async function createAtTable({name,system,groupId,groups,retry},api){
   if(!group.is_dm)await api.setGroupMaster(group.id,true);
   selected=group.id;
  }
- const created=await api.createJourney(selected,clean,system);
+ const created=await api.createJourney(selected,clean,system,initialCover);
  retry.current=null;
  return created;
 }
