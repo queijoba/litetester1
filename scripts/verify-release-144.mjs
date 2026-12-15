@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {readFileSync as read} from 'node:fs';
+import {createHash} from 'node:crypto';
+const app=read('src/PJLiteApp.jsx','utf8'),editor=read('src/systems/cyberpunk/Editor.jsx','utf8'),css=read('src/systems/cyberpunk/style.css','utf8'),gif=read('public/pjlite-campaign-144.gif');
+assert(app.includes("versao: '1.4.4v Alpha'")&&app.includes("versao: '1.4.0v Alpha'"));
+assert(editor.includes('useState(5)')&&editor.includes('/pjlite-campaign-144.gif')&&editor.includes('REWORK DE'));
+assert(css.includes('image-rendering:pixelated')&&css.includes('.lite-feature-campaign .lite-hero-copy'));
+assert.equal(createHash('sha256').update(gif).digest('hex'),'91d9cd928f907d2b0a0407a5fb2e53064a3a9820aa9ba430cc6e46116631a29a');
+assert.equal(gif.subarray(0,6).toString(),'GIF89a');
+console.log('✓ 1.4.4: banner de campanhas, GIF original, versão e histórico verificados.');

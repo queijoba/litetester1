@@ -239,3 +239,16 @@ body .lite-feature-carousel .lite-home-hero .lite-hero-art{height:100%;max-heigh
  body .lite-feature-carousel :is(.lite-feature-3det-copy,.lite-feature-ordem-copy,.lite-feature-fabula-copy) p{font-size:11px!important;line-height:1.4}
 }
 @media(max-width:350px){body .lite-feature-carousel{--feature-height:270px}}
+
+/* 1.4.4: campaign artwork, local original GIF and accessible copy. */
+body .lite-feature-carousel .lite-feature-campaign{background:#111521;color:#fff}
+body .lite-feature-carousel .lite-feature-campaign-art{z-index:-2;opacity:1;overflow:hidden;background:#171928}
+body .lite-feature-carousel .lite-feature-campaign-art svg{position:absolute;right:0;opacity:.36;z-index:-1}
+body .lite-feature-carousel .lite-feature-campaign-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center;image-rendering:pixelated}
+body .lite-feature-carousel .lite-feature-campaign:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#10131fee 0%,#10131fdc 34%,#10131f82 64%,#10131f22 100%);pointer-events:none}
+body .lite-feature-carousel .lite-feature-campaign .lite-hero-copy{position:relative;z-index:1;max-width:min(65%,520px);min-width:0;color:white}
+body .lite-feature-carousel .lite-feature-campaign h2{color:white;font:950 clamp(25px,3.8vw,43px)/1.05 system-ui;letter-spacing:-.035em}
+body .lite-feature-carousel .lite-feature-campaign .lite-eyebrow{color:#aef5ed}
+body .lite-feature-carousel .lite-feature-campaign p{color:#f1f5ff;font-size:12px;line-height:1.4}
+body .lite-feature-carousel .lite-feature-campaign .lite-hero-actions a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:760px){body .lite-feature-carousel .lite-feature-campaign .lite-hero-copy{max-width:94%}body .lite-feature-carousel .lite-feature-campaign h2{font-size:clamp(23px,6.3vw,35px)}body .lite-feature-carousel .lite-feature-campaign:before{background:linear-gradient(90deg,#10131ff0,#10131fc0 60%,#10131f55)}body .lite-feature-carousel .lite-feature-campaign p{font-size:11px}body .lite-feature-carousel .lite-feature-campaign .lite-hero-actions{flex-wrap:wrap;gap:6px}}
