@@ -20,3 +20,8 @@ assert.equal(scenePatch(next).combatScene.pins[0].note,'Parede');assert.equal(re
 const grid=readFileSync('src/cloud/TacticalGrid.jsx','utf8'),arena=readFileSync('src/cloud/CombatArena.jsx','utf8');
 assert.ok(grid.includes("tool==='pin'&&canEdit")&&grid.includes("tool==='ruler'")&&grid.includes('ca-measure-line'));assert.ok(arena.includes('<CombatTagEditor')&&arena.includes('<TacticalGrid')&&arena.includes('<CombatTags'));
 console.log('✓ Grid tático: régua, métricas, hexágonos, pins, áreas e tags com duração; cenas antigas preservadas.');
+
+const mobile=readFileSync('src/cloud/tactical-tools.css','utf8');
+assert.ok(grid.includes('ca-map-navigation')&&grid.includes("setZoom(z=>Math.min(80,z+8))")&&grid.includes("tool==='move'||tool==='inspect'?selectToken(t.id):hit(x,y)"));
+assert.ok(mobile.includes('overscroll-behavior:contain')&&mobile.includes('touch-action:pan-x pan-y')&&mobile.includes('min-height:44px'));
+console.log('✓ Grid mobile: navegação, zoom local, seleção e alvos de toque verificados no código.');
