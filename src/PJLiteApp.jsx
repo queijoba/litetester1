@@ -3060,7 +3060,7 @@ const { useState, useEffect, useRef } = React;
                                                   <div className="bg-white rounded-lg border p-4"><strong>💬 Chat e links</strong><p>Envie mensagens e fotos, vídeos curtos e PDFs como arquivos privados da campanha (até 25 MB), ou compartilhe links HTTPS e músicas do YouTube. As imagens e documentos ficam protegidos para os membros do grupo.</p></div>
                                                   <div className="bg-white rounded-lg border p-4"><strong>🗺 Materiais</strong><p>O mestre envia mapas, fotos, vídeos ou PDFs que esteja autorizado a compartilhar, ou registra links HTTPS. Os arquivos privados ficam vinculados à campanha e só podem ser acessados por membros do grupo.</p></div>
                                                 </div>
-                                                <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-xs"><strong>🏆 Conquistas:</strong> em Conta Lite → Sincronização, você pode escolher o visual completo ou apenas um símbolo discreto. Suas conquistas continuam guardadas na conta.</div>
+                                                <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-xs"><strong>🏆 Conquistas:</strong> em Conta Lite → Sincronização, você pode mostrar o pequeno carrossel de conquistas ou ocultá-lo totalmente. Clique em uma conquista para abrir sua ficha de perfil. Suas conquistas continuam guardadas na conta.</div>
                                             </div>
                                         )}
 
