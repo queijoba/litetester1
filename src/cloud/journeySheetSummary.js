@@ -1,3 +1,4 @@
+import {sheetVisual} from './sheetVisual.js';
 // Visualização somente de leitura de fichas autorizadas pela campanha.
 // Nunca assume que todos os sistemas possuem a mesma estrutura de dados.
 const nice=(value,fallback='')=>{
@@ -105,7 +106,7 @@ export function getJourneySheetSummary(row){
   .map(item=>({label:item.label,value:nice(item.value)}));
  return {
   name:displayName,profession,ancestry,level,system:sys,
-  portrait:nice(bio.imagem||bio.foto||data.imagem||data.retrato||''),
+  portrait:sheetVisual(data).portrait,token:sheetVisual(data).token,tokenShape:sheetVisual(data).shape,tokenFrame:sheetVisual(data).frame,tokenScale:sheetVisual(data).scale,
   hp,resource,extraResources,attributes:attrs,skills,equipment,traits,combat,
   conditions:[...conditions,...otherConditions],
   sheetType:nice(sheet.sheet_type||data.type,'pc'),
