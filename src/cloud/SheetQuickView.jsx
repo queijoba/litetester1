@@ -7,9 +7,9 @@ import './sheet-visual.css';
 const displaySystem={dragonbane:'Dragonbane',dnd5e:'D&D 5.5e',fabula:'Fábula Última',ordemParanormal:'Ordem Paranormal',skyfall:'Skyfall',somdas6:'O Som das Seis','3det':'3D&T Victory',rotaZero:'Rota Zero'};
 const safeImage=safeSheetImage;
 export function CharacterPortrait({url,name,size='small',shape='full',frame='none',scale=1}){
- const src=safeImage(url);
+ const [failed,F]=React.useState('');const src=safeImage(url);
  return <span className={'journey-portrait is-'+size+' sv-token-'+shape+(frame==='system'?' sv-token-frame':'')}>
-  {src?<img src={src} alt={'Retrato de '+name} loading="lazy" referrerPolicy="no-referrer" style={{transform:'scale('+scale+')'}}/>:<span aria-hidden="true">{(name||'?').trim().charAt(0).toUpperCase()}</span>}
+  {src&&failed!==src?<img onError={()=>F(src)} src={src} alt={'Retrato de '+name} loading="lazy" referrerPolicy="no-referrer" style={{transform:'scale('+scale+')'}}/>:<span aria-hidden="true">{(name||'?').trim().charAt(0).toUpperCase()}</span>}
  </span>;
 }
 
@@ -85,7 +85,7 @@ export function SheetQuickView({row,ownerLabel,onClose,onEdit,onUnlink,canEdit=f
  return <div className="journey-sheet-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)onClose?.()}}>
   <section className="journey-sheet-modal" role="dialog" aria-modal="true" aria-label={'Consulta rápida: '+sheet.name}>
    <header className="journey-sheet-modal__top">
-    <CharacterPortrait url={sheet.portrait} name={sheet.name} size="large"/>
+    <CharacterPortrait url={sheet.portrait||sheet.token} name={sheet.name} size="large"/>
     <div className="journey-sheet-modal__identity"><small>{displaySystem[sheet.system]||sheet.system||'Ficha'} · {ownerLabel||'Jogador'}</small><h3>{sheet.name}</h3><p>{[sheet.profession,sheet.ancestry,sheet.level?'Nível '+sheet.level:''].filter(Boolean).join(' · ')||'Ficha compartilhada pela campanha'}</p></div>
     <button type="button" className="journey-sheet-close" aria-label="Fechar ficha" onClick={onClose}>×</button>
    </header>

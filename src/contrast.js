@@ -1,0 +1,3 @@
+export function luminance(hex){const raw=String(hex||'').replace(/^#/,'');const expanded=raw.length===3?raw.split('').map(x=>x+x).join(''):raw;if(!/^[a-f0-9]{6}$/i.test(expanded))return null;const ch=expanded.match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*ch[0]+.7152*ch[1]+.0722*ch[2]}
+export function contrast(a,b){const x=luminance(a),y=luminance(b);return x===null||y===null?0:(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+export function readableColor(background,preferred){if(contrast(background,preferred)>=4.5)return preferred;return contrast(background,'#000000')>=contrast(background,'#ffffff')?'#000000':'#ffffff'}

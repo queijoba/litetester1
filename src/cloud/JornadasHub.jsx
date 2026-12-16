@@ -181,7 +181,7 @@ export default function JornadasHub({embedded=false,activeTab}={}){
   })};
  const rotate=group=>run(async()=>{await rotateGroupCode(group.id);await refresh()},'Novo código de convite criado.');
  const activeContent=tab==='campaigns'?'Minhas campanhas':tab==='groups'?'Grupos e convites':'Conta Lite';
- return <main className={'jornadas-site jornadas-clean '+(theme==='dark'||theme==='cyberpunk'||['fabula','jojo4','jojo9','ordem','3det'].includes(theme)?'jornadas-night':'jornadas-classic')+' jornadas-home-theme-'+theme+(embedded?' jornadas-embedded':'')} style={{...backgroundStyle,'--j-custom-accent':customAccent}}>
+ return <main className={'jornadas-site jornadas-clean '+(theme==='dark'||theme==='cyberpunk'||['fabula','jojo4','jojo9','ordem','3det'].includes(theme)||(theme==='custom'&&document.body.dataset.customTone==='dark')?'jornadas-night':'jornadas-classic')+' jornadas-home-theme-'+theme+(embedded?' jornadas-embedded':'')} style={{...backgroundStyle,'--j-custom-accent':customAccent}}>
   {!embedded&&<header className="jornadas-site__topbar">
    <a className="jornadas-site__brand" href="/" title="Voltar para o PJLite"><span className="jornadas-site__brandmark">◆</span><span><strong>PJ LITE</strong><small>CAMPANHAS</small></span></a>
    <nav aria-label="Atalhos principais">

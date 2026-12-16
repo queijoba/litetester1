@@ -1,4 +1,6 @@
 import * as React from 'react';
+import {sheetVisual} from '../cloud/sheetVisual.js';
+import {defaultThreatIcon} from '../cloud/threatIcons.js';
 import BookThreatReference from './BookThreatReference.jsx';
 import PrivateThreatImport from './PrivateThreatImport.jsx';
 import {readPrivateThreats} from './privateThreatPack.js';
@@ -132,8 +134,9 @@ export default function ThreatCatalog({groups,onSelect,system='3det',showReferen
     <small className="text-xs text-zinc-700">{group.items.length} modelo(s)</small>
    </div>
    <div className="grid gap-2 sm:grid-cols-2">{group.items.map((modelo,idx)=>
-    <button key={modelo.nome+'-'+idx} type="button" onClick={()=>onSelect(modelo)}
+    <button key={modelo.nome+'-'+idx} type="button" onClick={()=>onSelect({...modelo,system:modelo.system||system})}
      className={'rounded border-2 bg-white p-3 text-left transition hover:shadow-md '+(dark?'border-[#a5aca5] hover:border-[#42594d]':'border-amber-100 hover:border-amber-500')}>
+     <img className="pj-threat-art" src={sheetVisual(modelo).token||defaultThreatIcon(modelo,system,true)} alt="" loading="lazy" decoding="async"/>
      {isOrdem?<><div className="ordem-catalog-card-heading"><strong>{modelo.nome}</strong><span className="ordem-catalog-vd">VD <b>{modelo.vd}</b></span></div>
       <div className="ordem-catalog-tags"><OrdemTag kind="type" value={modelo.categoria||'Outros'}/>{(ordemElements(modelo).length?ordemElements(modelo):['Não especificado']).map(element=><OrdemTag key={element} value={element==='Nenhum'?'Nenhum':element}/>)}</div></>:<>
       <strong className="block text-sm font-black text-zinc-950">{modelo.nome}</strong>

@@ -1,0 +1,48 @@
+/* Shared interface contrast, without altering system-specific sheet artwork. */
+body{--pj-ui-panel:var(--lite-panel,#fff);--pj-ui-ink:var(--lite-ink,#25313d);--pj-ui-muted:var(--lite-muted,#586574);--pj-ui-soft:var(--lite-soft,#edf1f4);--pj-ui-line:var(--lite-line,#c3ccd6);--pj-ui-focus:#1e65a3}
+body:is(.theme-dark,.theme-fabula,.theme-ordem,.theme-3det,.theme-jojo4,.theme-jojo9,.theme-cyberpunk),body.theme-custom[data-custom-tone=dark]{--pj-ui-focus:#f9d675}
+body.theme-custom{--pj-ui-panel:var(--custom-win-color,#fff);--pj-ui-ink:var(--custom-text-color,#25313d);--pj-ui-muted:var(--pj-ui-ink);--pj-ui-soft:color-mix(in srgb,var(--pj-ui-panel) 96%,var(--pj-ui-ink));--pj-ui-line:color-mix(in srgb,var(--pj-ui-panel) 55%,var(--pj-ui-ink))}
+body.theme-custom[data-custom-tone=dark]{color-scheme:dark}
+body.theme-custom[data-custom-tone=light]{color-scheme:light}
+body :is(.pc-community,.pc-materials-page,.pc-community-box,.lite-threat-catalog,.ordem-threat-catalog,.pj-card-compact,.pjlite-cloud-settings__group,.pp-profile,.pjlite-cloud-settings__content){color:var(--pj-ui-ink)!important;background-color:var(--pj-ui-panel)!important;border-color:var(--pj-ui-line)!important}
+body :is(.lite-threat-catalog,.ordem-threat-catalog,.pj-card-compact,.pc-community,.pjlite-cloud-settings__content) :is(.bg-white,.bg-gray-50,.bg-gray-100,.bg-gray-200,.bg-zinc-50,.bg-zinc-100,.bg-amber-50,.bg-amber-100,.bg-teal-50,.bg-red-50,.bg-stone-50,.bg-slate-100){background-color:var(--pj-ui-soft)!important;color:var(--pj-ui-ink)!important;border-color:var(--pj-ui-line)!important}
+body :is(.lite-threat-catalog,.ordem-threat-catalog,.pj-card-compact,.pc-community,.pjlite-cloud-settings__content) :is(.text-gray-900,.text-gray-800,.text-gray-700,.text-gray-600,.text-zinc-950,.text-zinc-900,.text-zinc-800,.text-zinc-700,.text-zinc-600,.text-black,.text-gray-500,.text-gray-400,.text-zinc-500,.text-zinc-400,.text-indigo-600,.text-teal-800,.text-red-900,.text-amber-800,.text-amber-900,.text-red-700,.text-\[\#7a200d\]){color:var(--pj-ui-ink)!important}
+body :is(.lite-threat-catalog,.ordem-threat-catalog,.pj-card-compact,.pc-community,.pjlite-cloud-settings__content) :is(.text-gray-400,.text-gray-500,.text-zinc-400,.text-zinc-500){color:var(--pj-ui-muted)!important}
+body :is(.pc-community,.pjlite-cloud-settings__content,.lite-threat-catalog,.ordem-threat-catalog,.lite-home-controls,.ca-fields,.ca-action) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select){background:var(--pj-ui-panel)!important;color:var(--pj-ui-ink)!important;border-color:var(--pj-ui-line)!important}
+body :is(.pc-community,.pjlite-cloud-settings__content,.lite-threat-catalog,.ordem-threat-catalog,.lite-home-controls,.ca-fields,.ca-action) :is(input,textarea)::placeholder{color:var(--pj-ui-muted)!important;opacity:1!important}
+body :is(.pc-community,.pjlite-cloud-settings__content,.lite-threat-catalog,.ordem-threat-catalog,.lite-home-controls,.ca-fields,.ca-action) select option{background:var(--pj-ui-panel)!important;color:var(--pj-ui-ink)!important}
+body .pc-community :is(button,a),body .pc-share-pop button{background:#e2eee6!important;color:#173d2a!important;border-color:#779d87!important}
+body .pc-community button[aria-pressed=true]{background:#285c46!important;color:#fff!important}
+body .pc-community [role=alert]{background:#ffeded!important;color:#871c1c!important}
+body :is(.lite-threat-catalog,.ordem-threat-catalog) button[aria-pressed=true]{background:var(--pj-ui-ink)!important;color:var(--pj-ui-panel)!important}
+body :is(.lite-threat-catalog,.ordem-threat-catalog) button:not([aria-pressed=true]){color:var(--pj-ui-ink)!important}
+body :is(.lite-threat-catalog,.ordem-threat-catalog) :is(.ordem-catalog-card-heading,.ordem-catalog-vd,.ordem-catalog-tag){color:var(--pj-ui-ink)!important;background-color:var(--pj-ui-soft)!important;border-color:var(--pj-ui-line)!important}
+body :is(.lite-threat-catalog,.ordem-threat-catalog) button:hover{border-color:var(--pj-ui-focus)!important}
+body :is(.pj-card-compact,.lite-threat-catalog,.ordem-threat-catalog,.pc-community,.pjlite-cloud-settings__content,.lite-home-controls,.ca-shell) :is(button,a,input,textarea,select,summary):focus-visible{outline:2px solid var(--pj-ui-focus)!important;outline-offset:2px}
+body .pj-card-compact .pj-threat-thumb{flex:0 0 78px;min-width:0;align-self:stretch}
+body .pj-card-compact .pj-threat-thumb .journey-portrait{background:transparent!important;border:0!important;width:64px!important;height:64px!important}
+body .pj-threat-art{float:left;width:56px;height:56px;object-fit:contain;margin:0 10px 5px 0;filter:drop-shadow(0 1px 1px #1118)}
+body .pj-threat-art+strong{min-width:0;overflow-wrap:anywhere}
+body :is(.journey-portrait,.ca-token-art) img[src^="/threat-icons/"]{object-fit:contain!important}
+body .sv-dialog{background:#162b25!important;color:#effbf3!important;color-scheme:dark}
+body .sv-dialog :is(h2,h3,p,label,summary){color:#effbf3!important}
+body .sv-dialog small{color:#c9e1d1!important}
+body .sv-dialog :is(.sv-panel,.sv-options select){background:#213a2f!important;color:#effbf3!important;border-color:#769786!important}
+body .sv-dialog button{background:#345643!important;color:#fff!important}
+body .sv-toolbar{background:#142b29!important;color:#fff!important}
+body .pc-share-pop{background:#203a31!important;color:#fff!important}
+body .pc-share-pop input{background:#fff!important;color:#152d22!important}
+body .jornadas-clean{--pj-ui-panel:var(--lite-panel,#fff);--pj-ui-ink:var(--lite-ink,#25313d);--pj-ui-muted:var(--lite-muted,#586574);--pj-ui-soft:var(--lite-soft,#edf1f4);--pj-ui-line:var(--lite-line,#c3ccd6)}
+body .jornadas-clean.jornadas-night{--pj-ui-panel:var(--j-panel,#252c32);--pj-ui-ink:var(--j-text,#f1f5f9);--pj-ui-muted:var(--j-muted,#c4d0d9);--pj-ui-soft:var(--j-panel-alt,#303b42);--pj-ui-line:var(--j-line,#697b87)}
+body .jornadas-clean :is(.pc-community,.pc-community-box,.campaign-workspace__box,.ca-settings,.ca-inspector,.ca-roster .ca-card,.journeys-link-sheet,.journeys-link-sheet__row){background:var(--pj-ui-panel)!important;color:var(--pj-ui-ink)!important;border-color:var(--pj-ui-line)!important}
+body .jornadas-clean :is(.pc-community,.campaign-workspace__box,.ca-settings,.ca-inspector,.ca-roster .ca-card,.journeys-link-sheet) :is(h3,h4,h5,p,label,small,summary,strong){color:inherit!important}
+body .jornadas-clean .ca-shell button:not(.ca-unit):not(.ca-cell-target):not(.ca-next):not(.active):not([aria-pressed=true]){background:#e6eee8!important;color:#173d2a!important}
+body .jornadas-clean .ca-shell button:is(.ca-next,.active,[aria-pressed=true]):not(.ca-unit){background:#265e50!important;color:#fff!important}
+body .jornadas-clean .ca-shell .ca-grid button.ca-cell-target{background:transparent!important;color:inherit!important}
+body .jornadas-clean .ca-shell .ca-unit{color:#c3f6ff!important}
+body .jornadas-clean .ca-shell .ca-unit.enemy{color:#ffd0ce!important}
+body .jornadas-clean .ca-shell .ca-unit small{color:inherit!important}
+body .pj-system-picker-grid>div.bg-white{background:#fff!important;color:#20262a!important}
+body .pj-system-picker-grid>div.bg-white :is(h3,p,small,span,.text-gray-400,.text-gray-500,.text-gray-600,.text-gray-700,.text-zinc-700,.text-zinc-900){color:#20262a!important}
+@media(max-width:600px){body .pj-card-compact .pj-threat-thumb{flex-basis:62px}body .pj-card-compact .pj-threat-thumb .journey-portrait{width:50px!important;height:50px!important}body .pj-threat-art{width:46px;height:46px}body :is(.pc-community,.lite-threat-catalog,.ordem-threat-catalog) button{min-height:40px}}
+@media print{body .pj-threat-art{filter:none}}

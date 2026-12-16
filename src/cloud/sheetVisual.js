@@ -1,17 +1,20 @@
+import {defaultThreatIcon,isThreatAsset} from './threatIcons.js';
 // Portable character media: stored in the authorized sheet payload, not a public bucket.
 export const MAX_VISUAL_LENGTH=120000;
 export function safeSheetImage(value,limit=2000000){
  if(typeof value!=='string'||!value||value.length>limit)return '';
+ if(isThreatAsset(value))return value;
  if(/^data:image\/(?:png|jpeg|webp|gif);base64,[a-z0-9+/=]+$/i.test(value))return value;
  try{const url=new URL(value);return url.protocol==='https:'?url.href:''}catch{return ''}
 }
 export function sheetVisual(data={}){
  const v=data.meta?.visual||{};
  const original=[data.bio?.imagem,data.bio?.foto,data.imagem,data.retrato,data.portrait,data.bio?.portrait,data.identity?.portrait].map(x=>safeSheetImage(x)).find(Boolean)||'';
- const portrait=safeSheetImage(v.portrait,MAX_VISUAL_LENGTH)||original;
+ const fallback=v.hideDefaultIcon?'':defaultThreatIcon(data,data.system);
+ const portrait=safeSheetImage(v.portrait,MAX_VISUAL_LENGTH)||original||fallback;
  const customToken=safeSheetImage(v.token,MAX_VISUAL_LENGTH);
  const usePortrait=v.usePortrait!==false;
- return {portrait,original,customToken,usePortrait,token:usePortrait?portrait:customToken||portrait,shape:['circle','square','full'].includes(v.shape)?v.shape:'full',frame:v.frame==='system'?'system':'none',scale:Math.min(1.5,Math.max(.7,Number(v.scale)||1))};
+ return {portrait,original,customToken,usePortrait,fallback,token:usePortrait?portrait:customToken||portrait,shape:['circle','square','full'].includes(v.shape)?v.shape:'full',frame:v.frame==='system'?'system':'none',scale:Math.min(1.5,Math.max(.7,Number(v.scale)||1))};
 }
 export async function compressSheetImage(file){
  if(!file||!['image/png','image/jpeg','image/webp','image/gif'].includes(file.type)||file.size>12*1024*1024)throw Error('Escolha PNG, JPG, WebP ou GIF de até 12 MB.');

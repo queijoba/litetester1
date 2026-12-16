@@ -1,3 +1,4 @@
+import {readableColor} from './contrast.js';
 import RPGIcon from './systems/shared/RPGIcon.jsx';
 import SheetVisualEditor from './cloud/SheetVisualEditor.jsx';
 import {sheetVisual} from './cloud/sheetVisual.js';
@@ -709,13 +710,7 @@ const { useState, useEffect, useRef } = React;
             return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
         };
 
-        const readableTextColor = (hex) => {
-            try {
-                const [r,g,b] = hexToRgb(hex || '#000000');
-                const luminance = (0.299*r + 0.587*g + 0.114*b) / 255;
-                return luminance > 0.62 ? '#171717' : '#ffffff';
-            } catch { return '#ffffff'; }
-        };
+        const readableTextColor = hex => readableColor(hex);
 
         // Reduz imagens locais antes de armazená-las no localStorage.
         // Isso diminui bastante a chance de exceder a cota do navegador.
@@ -1564,7 +1559,9 @@ const { useState, useEffect, useRef } = React;
                 document.body.style.setProperty('--custom-bar-color', customBarColor);
                 document.body.style.setProperty('--custom-bar-text', readableTextColor(customBarColor));
                 document.body.style.setProperty('--custom-accent-color', customAccentColor);
-                document.body.style.setProperty('--custom-text-color', customTextColor);
+                document.body.style.setProperty('--custom-text-color', readableColor(customWinColor,customTextColor));
+                document.body.style.setProperty('--custom-win-color',customWinColor);
+                document.body.dataset.customTone=readableColor(customWinColor)==='#ffffff'?'dark':'light';
                 document.body.style.setProperty('--custom-opacity', customOpacity);
                 document.body.style.setProperty('--custom-overlay', customOverlay);
                 document.body.style.setProperty('--custom-blur', `${customBlur}px`);
@@ -1584,7 +1581,7 @@ const { useState, useEffect, useRef } = React;
             const getWindowStyle = () => {
                 if (theme !== 'custom') return {};
                 const [r, g, b] = hexToRgb(customWinColor);
-                return { backgroundColor: `rgba(${r}, ${g}, ${b}, ${customOpacity})`, color: customTextColor, backdropFilter: `blur(${customBlur}px)`, WebkitBackdropFilter: `blur(${customBlur}px)` };
+                return { backgroundColor: `rgba(${r}, ${g}, ${b}, ${customOpacity})`, color: readableColor(customWinColor,customTextColor), backdropFilter: `blur(${customBlur}px)`, WebkitBackdropFilter: `blur(${customBlur}px)` };
             };
 
             const getBarStyle = () => {
@@ -2487,7 +2484,7 @@ const { useState, useEffect, useRef } = React;
                                                 {isOrdemSystem(sys)?'Ordem Paranormal • Ameaça':sys==='cyberpunkRed'?'Cyberpunk RED • NPC':sys === 'dnd5e' ? 'D&D 5.5e (Stat Block)' : sys === 'fabula' ? 'Fabula Ultima' : sys === 'somdas6' ? 'O Som das Seis • PDJ' : sys === '3det' ? '3DeT Victory • Ameaça' : threat.type === 'pnj' ? 'PNJ (DB)' : 'Monstro (DB)'}
                                             </div>
                                             <div className={`${dashboardView==='list'?'flex flex-1 min-w-0 h-24 border-r':'flex h-24 border-b'} border-gray-300 cursor-pointer hover:bg-gray-50 transition-colors`} onClick={() => loadThreat(threat.id)}>
-                                                <div className="flex items-center justify-center p-2"><CharacterPortrait url={sheetVisual(threat).token} name={threat.bio?.nome||threat.nome} size="card" shape={sheetVisual(threat).shape} frame={sheetVisual(threat).frame} scale={sheetVisual(threat).scale}/></div>
+                                                <div className="pj-threat-thumb flex items-center justify-center p-2"><CharacterPortrait url={sheetVisual(threat).token||sheetVisual({...threat,type:threat.type||'ameaca'}).token} name={threat.bio?.nome||threat.nome} size="card" shape={sheetVisual(threat).shape} frame={sheetVisual(threat).frame} scale={sheetVisual(threat).scale}/></div>
                                                 <div className="p-3 flex-1 overflow-hidden flex flex-col justify-center">
                                                     <h3 className={`font-title font-bold text-lg truncate ${sys === 'dnd5e' ? 'text-[#7a200d]' : sys === 'fabula' ? 'text-teal-800' : sys === 'somdas6' ? 'text-red-900' : sys === '3det' ? 'text-amber-800' : 'text-gray-900'}`}>{threat.nome || 'Sem Nome'}</h3>
                                                     <p className="text-xs text-gray-600 font-bold uppercase mt-1 truncate">

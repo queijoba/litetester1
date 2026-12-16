@@ -16,6 +16,7 @@ import './systems/ordemParanormal/components/ordem-style-finish.css';
 import './systems/ordemParanormal/components/season-styles.css';
 import './systems/ordemParanormal/components/archive-styles.css';
 import './systems/ordemParanormal/components/ritual-and-card.css';
+import './contrast-finish.css';
 import { installDragonbanePdfExport } from './systems/dragonbane/index.js';
 import { installDndPdfExport } from './systems/dnd5e/index.js';
 import { installFabulaPdfExport } from './systems/fabulaUltima/index.js';

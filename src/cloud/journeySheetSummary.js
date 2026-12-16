@@ -104,9 +104,10 @@ export function getJourneySheetSummary(row){
   {label:'DESL',value:status.deslocamento??data.derivados?.movimento??data.deslocamento}
  ].filter(item=>item.value!==undefined&&item.value!==null&&item.value!=='')
   .map(item=>({label:item.label,value:nice(item.value)}));
+ const visual=sheetVisual({...data,system:sys,type:sheet.sheet_type||data.type,nome:data.nome||displayName});
  return {
   name:displayName,profession,ancestry,level,system:sys,
-  portrait:sheetVisual(data).portrait,token:sheetVisual(data).token,tokenShape:sheetVisual(data).shape,tokenFrame:sheetVisual(data).frame,tokenScale:sheetVisual(data).scale,
+  portrait:visual.portrait,token:visual.token,tokenShape:visual.shape,tokenFrame:visual.frame,tokenScale:visual.scale,
   hp,resource,extraResources,attributes:attrs,skills,equipment,traits,combat,
   conditions:[...conditions,...otherConditions],
   sheetType:nice(sheet.sheet_type||data.type,'pc'),
