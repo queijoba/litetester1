@@ -1,3 +1,4 @@
+import {restoreThreatArt} from './cloud/threatArtPack.js';
 import { createRoot } from 'react-dom/client';
 import './pjlite.css';
 import PJLiteApp from './PJLiteApp.jsx';
@@ -29,7 +30,7 @@ import { installRotaZeroPdfExport } from './systems/rotaZero/index.js';
 normalizeBrowserEntry();
 const demo=new URLSearchParams(window.location.search).get('demo')==='ordem'&&window.location.pathname.replace(/\/$/,'')==='/campanhas';
 const root=createRoot(document.getElementById('root'));
-if(demo)root.render(<OrdemGuestDemo/>);else root.render(<PJLiteApp />);
+Promise.race([restoreThreatArt(),new Promise(resolve=>setTimeout(resolve,1200))]).finally(()=>{if(demo)root.render(<OrdemGuestDemo/>);else root.render(<PJLiteApp />);});
 installDragonbanePdfExport();
 installDndPdfExport();
 installFabulaPdfExport();

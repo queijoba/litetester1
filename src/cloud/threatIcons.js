@@ -1,3 +1,4 @@
+import {threatArtwork} from './threatArtPack.js';
 import {THREAT_ICON_KEYS} from './threatIconKeys.js';
 export {THREAT_ICON_KEYS};
 const valid=new Set(THREAT_ICON_KEYS);
@@ -9,6 +10,7 @@ const rules=[
 ];
 export function defaultThreatIcon(data={},system='',force=false){
  if(!force&&(!data.type||data.type==='pc'))return '';
+ const art=threatArtwork(data,system);if(art)return art;
  const name=fold(data.bio?.nome||data.nome||data.name||'');
  const category=fold([data.elemento,data.categoria,data.grupo,data.especie,data.tipo,data.ancestralidade,data.bio?.ancestralidade].filter(Boolean).join(' '));
  const choose=t=>rules.find(([key,re])=>valid.has(key)&&re.test(t))?.[0];

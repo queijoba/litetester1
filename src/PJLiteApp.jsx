@@ -1,3 +1,5 @@
+import {threatArtwork} from './cloud/threatArtPack.js';
+import ThreatArtImport from './components/ThreatArtImport.jsx';
 import {readableColor} from './contrast.js';
 import RPGIcon from './systems/shared/RPGIcon.jsx';
 import SheetVisualEditor from './cloud/SheetVisualEditor.jsx';
@@ -1947,6 +1949,8 @@ const { useState, useEffect, useRef } = React;
                 templateData = normalizeSom6PdjData(templateData);
                 templateData = normalize3DetPcData(templateData);
                 templateData = normalize3DetThreatData(templateData);
+                const art=templateData.type!=='pc'&&threatArtwork(templateData);
+                if(art&&!templateData.meta?.visual?.portrait&&!templateData.meta?.visual?.token){templateData.meta={...(templateData.meta||{}),visual:{...(templateData.meta?.visual||{}),portrait:art,token:art,usePortrait:true}};}
                 templateData.id = Date.now().toString();
                 if(pendingJourney&&templateData.type!=='pc'){
                     templateData.meta={...(templateData.meta||{}),campaignId:pendingJourney.id,campanha:pendingJourney.name};

@@ -1,4 +1,5 @@
 import * as React from 'react';
+import ThreatArtImport from './ThreatArtImport.jsx';
 import {sheetVisual} from '../cloud/sheetVisual.js';
 import {defaultThreatIcon} from '../cloud/threatIcons.js';
 import BookThreatReference from './BookThreatReference.jsx';
@@ -39,6 +40,7 @@ function OrdemGroupIcon({title}){
 }
 
 export default function ThreatCatalog({groups,onSelect,system='3det',showReferences=true}){
+ const [,refreshArt]=React.useReducer(v=>v+1,0);
  const [query,setQuery]=React.useState('');
  const searchId=React.useId();
  const [visibleCount,setVisibleCount]=React.useState(48);
@@ -127,6 +129,7 @@ export default function ThreatCatalog({groups,onSelect,system='3det',showReferen
     <p role="status" className="col-span-full text-xs font-bold text-zinc-800">{filtered.reduce((n,x)=>n+x.items.length,0)} de {count} modelos encontrados</p>
    </div>}
   </div>
+  {['ordemParanormal','dragonbane'].includes(system)&&<ThreatArtImport onChange={refreshArt}/>}
   {isExtended&&showReferences&&<><PrivateThreatImport system={system} items={privateItems} onChange={setPrivateItems}/><BookThreatReference system={system}/></>}
   {visibleGroups.map(group=><section key={group.title}>
    <div className="mb-2 flex items-baseline justify-between gap-2 border-b border-zinc-300 pb-1">
@@ -136,7 +139,7 @@ export default function ThreatCatalog({groups,onSelect,system='3det',showReferen
    <div className="grid gap-2 sm:grid-cols-2">{group.items.map((modelo,idx)=>
     <button key={modelo.nome+'-'+idx} type="button" onClick={()=>onSelect({...modelo,system:modelo.system||system})}
      className={'rounded border-2 bg-white p-3 text-left transition hover:shadow-md '+(dark?'border-[#a5aca5] hover:border-[#42594d]':'border-amber-100 hover:border-amber-500')}>
-     <img className="pj-threat-art" src={sheetVisual(modelo).token||defaultThreatIcon(modelo,system,true)} alt="" loading="lazy" decoding="async"/>
+     <img className="pj-threat-art" src={sheetVisual({...modelo,system:modelo.system||system,type:modelo.type||'ameaca'}).token||defaultThreatIcon(modelo,system,true)} alt="" loading="lazy" decoding="async"/>
      {isOrdem?<><div className="ordem-catalog-card-heading"><strong>{modelo.nome}</strong><span className="ordem-catalog-vd">VD <b>{modelo.vd}</b></span></div>
       <div className="ordem-catalog-tags"><OrdemTag kind="type" value={modelo.categoria||'Outros'}/>{(ordemElements(modelo).length?ordemElements(modelo):['Não especificado']).map(element=><OrdemTag key={element} value={element==='Nenhum'?'Nenhum':element}/>)}</div></>:<>
       <strong className="block text-sm font-black text-zinc-950">{modelo.nome}</strong>
