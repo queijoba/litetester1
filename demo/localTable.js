@@ -147,3 +147,9 @@ export const saveDmPrivateNotes=async (id,notes)=>writeEntry(db.secrets,id,{note
 
 export async function listCampaignContributions(campaignId,section){return copy((db.contributions||[]).filter(row=>row.campaign_id===campaignId&&row.section===section).slice().reverse().slice(0,100))}
 export async function publishCampaignContribution(campaignId,section,title,body){if(!db.rooms.some(room=>room.id===campaignId))throw new Error('Campanha indisponível.');const row={id:uid(),campaign_id:campaignId,section,author_id:account.id,title,body,created_at:now()};(db.contributions??=[]).push(row);persist();return copy(row)}
+
+// The demo remains isolated: never use a real cloud session or client.
+export const supabase=null;
+export const getSession=async()=>null;
+export async function deleteJourneyMessage(campaignId,id){const item=db.messages.find(m=>m.id===id&&m.campaign_id===campaignId);if(!item||(!isOwner(campaignId)&&item.author_id!==account.id))throw Error('Sem permissão.');db.messages=db.messages.filter(m=>m.id!==id);persist()}
+export async function deleteCampaignContribution(campaignId,id){const item=(db.contributions||[]).find(m=>m.id===id&&m.campaign_id===campaignId);if(!item||(!isOwner(campaignId)&&item.author_id!==account.id))throw Error('Sem permissão.');db.contributions=db.contributions.filter(m=>m.id!==id);persist()}
