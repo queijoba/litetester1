@@ -2,6 +2,8 @@ import * as React from 'react';
 import {journeyTab,JOURNEY_PATHS,navigateLite} from '../appRoutes.js';
 import JornadasPanel from './JornadasPanel.jsx';
 import AccountChatPanel from './AccountChatPanel.jsx';
+import GroupRoom from './GroupRoom.jsx';
+import CommunityPanel from './CommunityPanel.jsx';
 import {getSession,onAuthStateChange,getMyAchievements,getProfile,listGroups,createGroup,joinGroupByCode,rotateGroupCode,signInWithGoogle,signInWithOtp,signOut} from './supabaseCloud.js';
 import {setGroupMaster} from './jornadasCloud.js';
 import './jornadas-hub.css';
@@ -46,6 +48,7 @@ export default function JornadasHub({embedded=false,activeTab}={}){
  const [session,setSession]=React.useState(null);
  const [profile,setProfile]=React.useState(null);
  const [groups,setGroups]=React.useState([]);
+ const [groupRoom,setGroupRoom]=React.useState('');
  const [inviteUrl,setInviteUrl]=React.useState(pendingInvite);
  const clearInvite=()=>{rememberInvite('');setInviteUrl('')};
  React.useEffect(()=>{
@@ -129,7 +132,7 @@ export default function JornadasHub({embedded=false,activeTab}={}){
  React.useEffect(()=>{
   if(embedded)return;
   document.body.classList.add('jornadas-standalone');
-  document.title='Jornadas — PJ Lite 1.4.0v Alpha';
+  document.title='Jornadas — PJ Lite 1.4.4v Alpha';
   return()=>{document.body.classList.remove('jornadas-standalone');document.title='PJ Lite'};
  },[embedded]);
  React.useEffect(()=>{
@@ -178,7 +181,7 @@ export default function JornadasHub({embedded=false,activeTab}={}){
    setInviteUrl(parsed.id?invite.trim():parsed.code);setInvite('');navigate('campaigns');
   })};
  const rotate=group=>run(async()=>{await rotateGroupCode(group.id);await refresh()},'Novo código de convite criado.');
- const activeContent=tab==='campaigns'?'Minhas campanhas':tab==='groups'?'Grupos e convites':tab==='chat'?'Conversas':'Conta Lite';
+ const activeContent=tab==='campaigns'?'Minhas campanhas':tab==='groups'?'Grupos e convites':tab==='chat'?'Conversas':tab==='forum'?'Fórum da comunidade':'Conta Lite';
  return <main className={'jornadas-site jornadas-clean '+(theme==='dark'||theme==='cyberpunk'||['fabula','jojo4','jojo9','ordem','3det'].includes(theme)?'jornadas-night':'jornadas-classic')+' jornadas-home-theme-'+theme+(embedded?' jornadas-embedded':'')} style={{...backgroundStyle,'--j-custom-accent':customAccent}}>
   {!embedded&&<header className="jornadas-site__topbar">
    <a className="jornadas-site__brand" href="/" title="Voltar para o PJLite"><span className="jornadas-site__brandmark">◆</span><span><strong>PJ LITE</strong><small>CAMPANHAS</small></span></a>
@@ -202,14 +205,14 @@ export default function JornadasHub({embedded=false,activeTab}={}){
     <div className="jornadas-site__side-title">SUA JORNADA</div>
     <button className={tab==='campaigns'?'is-active':''} onClick={()=>navigate('campaigns')}>🧭 Campanhas</button>
     <button className={tab==='groups'?'is-active':''} onClick={()=>navigate('groups')}>♟ Grupos e convites</button>
-    <button className={tab==='chat'?'is-active':''} onClick={()=>navigate('chat')}>💬 Chat</button>
+    <button className={tab==='forum'?'is-active':''} onClick={()=>navigate('forum')}>💬 Fórum</button>
     {!embedded&&<button className={tab==='account'?'is-active':''} onClick={()=>navigate('account')}>☁ Conta Lite</button>}
     <a className="jornadas-site__sidebar-home" href="/">← Voltar à Home</a>
     <p className="jornadas-clean__sidebar-note">Campanhas reais ficam na Conta Lite e são compartilhadas apenas com membros dos grupos.</p>
    </aside>
    <div className="jornadas-site__content">
     <div className="jornadas-clean__pagehead">
-     <div><span className="jornadas-site__eyebrow">PJ LITE · 1.4.0v ALPHA</span><h1>{activeContent}</h1>
+     <div><span className="jornadas-site__eyebrow">PJ LITE · 1.4.4v ALPHA</span><h1>{activeContent}</h1>
       <p>{tab==='campaigns'?'Abra uma mesa ou entre com um convite.':tab==='groups'?'Crie um grupo como mestre ou entre em um grupo usando o convite recebido.':tab==='chat'?'Mensagens das campanhas dos seus grupos em um só lugar.':'Seu perfil, conexão e atalhos de organização.'}</p>
      </div>
      <a href="/" className="jornadas-clean__back">← Voltar à Home</a>
@@ -239,15 +242,16 @@ export default function JornadasHub({embedded=false,activeTab}={}){
         night={['dark','cyberpunk','fabula','jojo4','jojo9','ordem','3det'].includes(theme)}/>
         :error?<button type="button" className="jl-action" onClick={()=>{setError('');refresh()}}>Recarregar grupos</button>:<p role="status">Carregando grupos…</p>}
       </div>}
-      {tab==='groups'&&<div className="jornadas-clean__groups">
+      {tab==='groups'&&(groups.find(g=>g.id===groupRoom)?<GroupRoom key={groupRoom} group={groups.find(g=>g.id===groupRoom)} account={account} onBack={()=>setGroupRoom('')}/>:<div className="jornadas-clean__groups">
        <div className="jornadas-clean__group-actions">
         <form className="jornadas-clean__box" onSubmit={register}><h2>♟ Criar grupo de mestre</h2><p>Crie sua mesa e receba um código de convite para compartilhar com os jogadores.</p><label>Nome do grupo<input value={newGroup} maxLength={80} onChange={e=>setNewGroup(e.target.value)} placeholder="Ex.: Mesa do Abismo" required/></label><button className="jornadas-clean__primary" disabled={loading}>+ Criar grupo de mestre</button></form>
         <form className="jornadas-clean__box" onSubmit={join}><h2>✉ Entrar com convite</h2><p>Recebeu um código do mestre? Entre no grupo e abra as campanhas disponíveis.</p><label>Código ou link de convite<input value={invite} onChange={e=>setInvite(e.target.value)} maxLength={512} placeholder="LITE-XXXXXX" required/></label><button disabled={loading}>Continuar</button></form>
        </div>
        <div className="jornadas-clean__box"><div className="jornadas-clean__listhead"><h2>Meus grupos ({groups.length})</h2><button type="button" onClick={refresh}>↻ Atualizar</button></div>
-        {groups.length===0?<p>Nenhum grupo ainda. Crie um ou utilize um convite.</p>:<div className="jornadas-clean__group-list">{groups.map(g=><article key={g.id}><div><strong>♟ {g.name}</strong><small>{g.isOwner?'Você é o mestre':'Você é jogador'} · {g.members?.length||1} membro(s)</small></div>{g.isOwner&&<div className="jornadas-clean__invite"><span>Convide os jogadores com este código:</span><code>{g.invite_code}</code><button type="button" onClick={async()=>{try{if(!navigator.clipboard?.writeText)throw new Error('clipboard');await navigator.clipboard.writeText(g.invite_code);setNotice('Código copiado.')}catch{setError('Copie manualmente o código exibido.')}}}>Copiar</button><button type="button" disabled={loading} onClick={()=>rotate(g)}>Novo código</button></div>}{g.isOwner&&!g.is_dm&&<button type="button" onClick={()=>run(async()=>{await setGroupMaster(g.id,true);await refresh()},'Grupo habilitado para criar campanhas.')}>Ativar mestre</button>}<button type="button" className="jornadas-clean__enter" onClick={()=>navigate('campaigns')}>🧭 Abrir campanhas →</button></article>)}</div>}
+        {groups.length===0?<p>Nenhum grupo ainda. Crie um ou utilize um convite.</p>:<div className="jornadas-clean__group-list">{groups.map(g=><article key={g.id}><div><strong>♟ {g.name}</strong><small>{g.isOwner?'Você é o mestre':'Você é jogador'} · {g.members?.length||1} membro(s)</small></div>{g.isOwner&&<div className="jornadas-clean__invite"><span>Convide os jogadores com este código:</span><code>{g.invite_code}</code><button type="button" onClick={async()=>{try{if(!navigator.clipboard?.writeText)throw new Error('clipboard');await navigator.clipboard.writeText(g.invite_code);setNotice('Código copiado.')}catch{setError('Copie manualmente o código exibido.')}}}>Copiar</button><button type="button" disabled={loading} onClick={()=>rotate(g)}>Novo código</button></div>}{g.isOwner&&!g.is_dm&&<button type="button" onClick={()=>run(async()=>{await setGroupMaster(g.id,true);await refresh()},'Grupo habilitado para criar campanhas.')}>Ativar mestre</button>}<button type="button" className="jornadas-clean__enter" onClick={()=>setGroupRoom(g.id)}>Abrir grupo e chat →</button></article>)}</div>}
        </div>
-      </div>}
+      </div>)}
+      {tab==='forum'&&<CommunityPanel key={account.id} account={account}/>}
       {tab==='chat'&&<div className="jornadas-clean__box jornadas-clean__chat"><AccountChatPanel account={account} showToast={setNotice}/></div>}
       {tab==='account'&&<div className="jornadas-clean__box jornadas-clean__account">
         <div className="jornadas-clean__identity"><div className="jornadas-clean__avatar">{account.avatar?<img src={account.avatar} alt=""/>:account.name.charAt(0).toUpperCase()}</div><div><strong>{account.name}</strong><small>{account.email}</small><span>● Conta conectada</span></div></div>

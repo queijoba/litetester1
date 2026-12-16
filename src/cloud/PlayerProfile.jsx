@@ -1,5 +1,7 @@
 import * as React from 'react';
 import {getMyCloudSheets} from './jornadasCloud.js';
+import {getSocialProfile,saveSocialProfile,SOCIAL_FIELDS} from './socialGroupCloud.js';
+import {saveForumProfile,getForumProfile} from './communityCloud.js';
 import {updatePlayerProfile} from './supabaseCloud.js';
 import {AchievementList} from './AchievementProfile.jsx';
 import './player-profile.css';
@@ -24,6 +26,8 @@ async function exportCard(account,stats,achievements,favorite){
 }
 export default function PlayerProfile({account,achievements,groups,onProfileChange}){
  const [sheets,setSheets]=React.useState(null),[error,setError]=React.useState(''),[busy,setBusy]=React.useState(false),[edit,setEdit]=React.useState(false),[name,setName]=React.useState(account.name),[avatar,setAvatar]=React.useState(account.avatar||'');
+ const [social,setSocial]=React.useState({visible:false});
+ React.useEffect(()=>{let live=true;getSocialProfile(account.id).then(p=>{if(live&&p)setSocial(p)}).catch(()=>{});return()=>{live=false}},[account.id]);
  const favoriteKey='pjlite:favorite-system:'+account.id;
  const [favorite,setFavorite]=React.useState(()=>{try{return localStorage.getItem(favoriteKey)||''}catch{return ''}});
  const refresh=React.useCallback(()=>getMyCloudSheets(),[account.id]);
@@ -32,9 +36,9 @@ export default function PlayerProfile({account,achievements,groups,onProfileChan
  const counts={};for(const sheet of sheets||[]){if(sheet.sheet_type==='pc')counts[sheet.system]=(counts[sheet.system]||0)+1}
  const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]),stats={pc:sheets?sheets.filter(s=>s.sheet_type==='pc').length:null,npc:sheets?sheets.filter(s=>s.sheet_type!=='pc').length:null,groups:groups.length};
  const resolved=favorite?systemLabel(favorite):sorted.length?systemLabel(sorted[0][0]):'';
- const save=async()=>{setBusy(true);setError('');try{const p=await updatePlayerProfile({displayName:name,avatarUrl:avatar});onProfileChange(p);setEdit(false)}catch(e){setError(e.message||'Não foi possível salvar o perfil.')}finally{setBusy(false)}};
+ const save=async()=>{setBusy(true);setError('');try{const p=await updatePlayerProfile({displayName:name,avatarUrl:avatar});onProfileChange(p);await saveSocialProfile(account.id,{...social,nickname:name,avatar});const fp=await getForumProfile(account.id);if(fp)await saveForumProfile(account.id,name.trim().slice(0,40));setEdit(false)}catch(e){setError(e.message||'Não foi possível salvar o perfil.')}finally{setBusy(false)}};
  return <section className="pjlite-cloud-settings__group pp-profile"><header><div className="pp-avatar">{account.avatar?<img src={account.avatar} alt="" referrerPolicy="no-referrer"/>:String(account.name||'J').charAt(0).toUpperCase()}</div><div><small>PJ LITE • PERFIL DE JOGADOR</small><h3>{account.name}</h3><p>{resolved||'Escolha seu sistema favorito'}</p></div><button type="button" onClick={()=>setEdit(v=>!v)}>{edit?'Cancelar':'Editar perfil'}</button></header>
- {edit&&<div className="pp-editor"><label>Apelido<input maxLength={60} value={name} onChange={e=>setName(e.target.value)}/></label><label>Foto de perfil (URL HTTPS)<input value={avatar} maxLength={2048} onChange={e=>setAvatar(e.target.value)}/></label><button type="button" disabled={busy||!name.trim()} onClick={save}>Salvar perfil</button></div>}
+ {edit&&<div className="pp-editor"><label>Apelido<input maxLength={60} value={name} onChange={e=>setName(e.target.value)}/></label><label>Foto de perfil (URL HTTPS)<input value={avatar} maxLength={2048} onChange={e=>setAvatar(e.target.value)}/></label>{SOCIAL_FIELDS.map(([k,label])=><label key={k}>{label}<input maxLength={100} value={social[k]||''} onChange={e=>setSocial(v=>({...v,[k]:e.target.value}))} placeholder="Seu usuário / apelido"/></label>)}<label><input type="checkbox" checked={!!social.visible} onChange={e=>setSocial(v=>({...v,visible:e.target.checked}))}/> Compartilhar perfil social com outras contas Lite</label><small>As redes sociais só ficam visíveis quando você autorizar.</small><button type="button" disabled={busy||name.trim().length<2} onClick={save}>Salvar perfil</button></div>}
  <div className="pp-stats">{[['Personagens',stats.pc],['NPCs / Ameaças',stats.npc],['Grupos',stats.groups],['Conquistas',achievements.length]].map(([k,v])=><div key={k}><strong>{v??'—'}</strong><small>{k}</small></div>)}</div>
  <label className="pp-favorite">Sistema favorito <select value={favorite} onChange={e=>{setFavorite(e.target.value);try{localStorage.setItem(favoriteKey,e.target.value)}catch{}}}><option value="">Automático · mais fichas</option>{Object.entries(names).filter(([id])=>id!=='fabula').map(([id,label])=><option value={id} key={id}>{label}</option>)}</select></label><small>Preferência de sistema salva neste dispositivo.</small>
  {sorted.length>0&&<div className="pp-systems">{sorted.map(([id,count])=><span key={id}>{systemLabel(id)} · {count}</span>)}</div>}

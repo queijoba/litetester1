@@ -294,3 +294,5 @@ export async function listCampaignContributions(campaignId,section){
 export async function publishCampaignContribution(campaignId,section,title,body){
  const actor=await user();return check(await client().from('campaign_contributions').insert({campaign_id:campaignId,author_id:actor.id,section,title,body}).select('id,author_id,title,body,created_at').single());
 }
+
+export async function deleteJourneyMessage(campaignId,id){await user();const rows=check(await client().from('campaign_messages').delete().eq('id',id).eq('campaign_id',campaignId).select('id'));if(!rows?.length)throw Error('Sem permissão ou mensagem inexistente.');}

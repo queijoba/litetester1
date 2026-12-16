@@ -18,7 +18,7 @@ const bookIcon=r=>r.kind==='pdf'?'📕':r.kind==='image'?'🖼️':r.kind==='map
 const asBoard=draft=>draft?.board&&typeof draft.board==='object'?draft.board:{};
 const labelOf=s=>s?.name||s?.payload?.bio?.nome||s?.payload?.nome||'Ficha sem nome';
 const statsOf=s=>s?.sheets?.payload||{};
-export function CampaignLibrary({campaignId,isDm,notify}){
+export function CampaignLibrary({campaignId,system,isDm,notify}){
  const [files,setFiles]=React.useState([]),[busy,setBusy]=React.useState(false),[error,setError]=React.useState('');
  const [title,setTitle]=React.useState(''),[kind,setKind]=React.useState('pdf'),[category,setCategory]=React.useState('livro'),[description,setDescription]=React.useState('');
  const [url,setUrl]=React.useState(''),[file,setFile]=React.useState(null),[visible,setVisible]=React.useState(true);
@@ -27,7 +27,7 @@ export function CampaignLibrary({campaignId,isDm,notify}){
   const rows=await listJourneyResources(campaignId);
   setFiles(rows);setReader(previous=>previous?(rows.find(row=>row.id===previous.id)||null):null);setError('');
  }catch(e){setError(e?.message||'Não foi possível abrir a biblioteca.')}},[campaignId]);
- React.useEffect(()=>{refresh();const timer=setInterval(refresh,15*60*1000);return()=>clearInterval(timer)},[refresh]);
+ React.useEffect(()=>{refresh();const timer=setInterval(refresh,10000);return()=>clearInterval(timer)},[refresh]);
  const submit=async e=>{e.preventDefault();if(busy)return;setBusy(true);setError('');
   try{
    // PDF por link: evita erro de upload e de iframe que o Google Drive bloqueia.
@@ -47,7 +47,7 @@ export function CampaignLibrary({campaignId,isDm,notify}){
  return <section className="campaign-workspace">
   <header className="campaign-workspace__heading"><div><h3>📚 Biblioteca da campanha</h3><p>Compartilhe livros e PDFs por links do Google Drive. Mapas, imagens e outros recursos também podem ser incluídos. Somente itens liberados pelo mestre aparecem para os jogadores.</p></div><span>{files.length} materiais</span></header>
   {isDm&&<button type="button" onClick={()=>setMb(v=>!v)}>{mb?'Fechar catálogo MB Lite':'📚 Buscar livros no MB Lite'}</button>}
-  {isDm&&mb&&<MbLiteMaterials compact busy={busy} existing={files.map(f=>f.url)} onAdd={async(b,url)=>{if(busy||files.some(f=>f.url===url))return;setBusy(true);try{await addJourneyResource(campaignId,b.collection+' — '+b.title,'link',url,{visible_to_players:visible,category:'livro',description:'MB Lite · '+b.type+' · acesso conforme permissões da obra'});await refresh();notify?.('Livro vinculado à campanha.')}catch(e){setError(e.message)}finally{setBusy(false)}}}/>}
+  {isDm&&mb&&<MbLiteMaterials compact system={system} busy={busy} existing={files.map(f=>f.url)} onAdd={async(b,url)=>{if(busy||files.some(f=>f.url===url))return;setBusy(true);try{await addJourneyResource(campaignId,b.collection+' — '+b.title,'link',url,{visible_to_players:visible,category:'livro',description:'MB Lite · '+b.type+' · acesso conforme permissões da obra'});await refresh();notify?.('Livro vinculado à campanha.')}catch(e){setError(e.message)}finally{setBusy(false)}}}/>}
   {isDm&&<form className="campaign-workspace__box campaign-library-form" onSubmit={submit}>
    <strong>＋ Adicionar à biblioteca</strong>
    <div className="campaign-workspace__fields"><label>Nome do material<input maxLength={160} value={title} onChange={e=>setTitle(e.target.value)} placeholder="Ex.: Livro básico, mapa da cidade..." required={!file}/></label><label>Categoria<select value={category} onChange={e=>setCategory(e.target.value)}>{categories.map(([id,l])=><option key={id} value={id}>{l}</option>)}</select></label><label>Formato<select value={kind} onChange={e=>{setKind(e.target.value);if(e.target.value==='pdf')setFile(null)}}><option value="pdf">📕 Livro / PDF (Google Drive)</option><option value="map">Mapa</option><option value="image">Imagem</option><option value="link">Link</option><option value="youtube">Música / YouTube</option><option value="video">Vídeo</option><option value="table">Tabela</option></select></label></div>
