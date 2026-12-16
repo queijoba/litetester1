@@ -1,1 +1,1 @@
-export const THREAT_ICON_KEYS=["bat","bear","beast","demon","dragon","energy","eye","ghost","goblin","human","machine","orc","skeleton","snake","tentacle","wolf","zombie"];
+export const THREAT_ICON_KEYS=["bat","bear","beast","bird","blood","demon","dragon","elemental","energy","eye","fairy","frog","ghost","goblin","horse","human","machine","mask","orc","plant","rat","skeleton","snake","tentacle","wolf","zombie"];

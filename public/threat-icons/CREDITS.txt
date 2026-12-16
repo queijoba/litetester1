@@ -17,3 +17,12 @@ snake.svg — Lorc: https://github.com/game-icons/icons/blob/master/lorc/snake.s
 tentacle.svg — Lorc: https://github.com/game-icons/icons/blob/master/lorc/squid-head.svg
 wolf.svg — Lorc: https://github.com/game-icons/icons/blob/master/lorc/wolf-head.svg
 zombie.svg — Delapouite: https://github.com/game-icons/icons/blob/master/delapouite/shambling-zombie.svg
+rat.svg — Delapouite: https://github.com/game-icons/icons/blob/master/delapouite/rat.svg
+bird.svg — Lorc: https://github.com/game-icons/icons/blob/master/lorc/raven.svg
+plant.svg — Lorc: https://github.com/game-icons/icons/blob/master/lorc/ent-mouth.svg
+blood.svg — Lorc: https://github.com/game-icons/icons/blob/master/lorc/bloody-stash.svg
+elemental.svg — Lorc: https://github.com/game-icons/icons/blob/master/lorc/fire-breath.svg
+mask.svg — Lorc: https://github.com/game-icons/icons/blob/master/lorc/hood.svg
+horse.svg — Delapouite: https://github.com/game-icons/icons/blob/master/delapouite/horse-head.svg
+frog.svg — Lorc: https://github.com/game-icons/icons/blob/master/lorc/frog.svg
+fairy.svg — Delapouite: https://github.com/game-icons/icons/blob/master/delapouite/fairy.svg
