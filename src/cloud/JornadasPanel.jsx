@@ -242,6 +242,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
  },'Material incluído na campanha.');
  const addLinkFrom=id=>run(async()=>{
   if(!current?.id||!id)throw new Error('Selecione uma ficha sincronizada.');
+  if(!localPreview&&!confirm('Ao vincular esta ficha, o mestre terá permissão para editá-la. Continuar?'))return;
   await linkMySheet(current.id,id);
   // Só declarar sucesso quando a ficha estiver realmente visível na campanha.
   const confirmed=await listJourneySheets(current.id);
@@ -388,7 +389,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
       <summary>{myLinks.length?'Gerenciar minhas fichas':'Vincular personagem'}</summary>
       <p>Cada jogador vincula suas próprias fichas. Só você pode permitir a edição pelo mestre.</p>
       {myLinks.map(row=><div key={row.sheet_id} className="journeys-link-sheet__row"><span>{sheetName(row.sheets)}</span>
-       <label className="pjlite-jornadas-check"><input type="checkbox" disabled={busy} checked={!!row.dm_can_edit} onChange={e=>run(async()=>{await setMasterSheetEdit(current.id,row.sheet_id,e.target.checked);await refresh()},'Permissão atualizada.')}/> Permitir edição pelo DM</label>
+       <label className="pjlite-jornadas-check"><input type="checkbox" disabled={busy} checked={!!row.group_can_edit} onChange={e=>run(async()=>{await setMasterSheetEdit(current.id,row.sheet_id,e.target.checked);await refresh()},'Permissão atualizada.')}/> Permitir edição pelos outros membros (o mestre sempre pode editar)</label>
        <button type="button" disabled={busy} onClick={()=>unlinkOwnSheet(row)}>Desvincular</button></div>)}
       {playerSheets.length>0?<div className="journeys-link-sheet__available">
        <strong>{localPreview?'Personagens de exemplo':'Meus personagens na Conta Lite'}</strong>
@@ -400,7 +401,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
       {!localPreview&&<button type="button" className="journeys-threat-create" disabled={busy} onClick={syncLocal}>Enviar fichas deste dispositivo para a Conta Lite</button>}
      </details>}
     </>}
-    {editSheet&&<div className="pjlite-jornadas-sheet-editor"><h4>Edição avançada · {sheetName(editSheet.sheets)}</h4><p>A edição em JSON pode alterar todos os campos. Use somente se conhecer a estrutura desta ficha.</p><textarea spellCheck={false} rows={14} value={sheetDraft} disabled={!(editSheet.owner_id===account.id||(isDm&&editSheet.dm_can_edit))} onChange={e=>setSheetDraft(e.target.value)}/><div className="pjlite-jornadas-fields"><button type="button" onClick={()=>setEditSheet(null)}>Fechar</button>{(editSheet.owner_id===account.id||(isDm&&editSheet.dm_can_edit))&&<button className="pjlite-jornadas-primary" onClick={applySheetEdit} disabled={busy}>Salvar ficha na nuvem</button>}</div></div>}
+    {editSheet&&<div className="pjlite-jornadas-sheet-editor"><h4>Edição avançada · {sheetName(editSheet.sheets)}</h4><p>A edição em JSON pode alterar todos os campos. Use somente se conhecer a estrutura desta ficha.</p><textarea spellCheck={false} rows={14} value={sheetDraft} disabled={!(editSheet.owner_id===account.id||(isDm||editSheet.group_can_edit))} onChange={e=>setSheetDraft(e.target.value)}/><div className="pjlite-jornadas-fields"><button type="button" onClick={()=>setEditSheet(null)}>Fechar</button>{(editSheet.owner_id===account.id||(isDm||editSheet.group_can_edit))&&<button className="pjlite-jornadas-primary" onClick={applySheetEdit} disabled={busy}>Salvar ficha na nuvem</button>}</div></div>}
    </section>}
 
    {tab==='npcs'&&isDm&&<section className="pjlite-jornadas-box journeys-compact-panel">
@@ -426,7 +427,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
      </div>}
    </section>}
    {previewSheet&&<SheetQuickView row={previewSheet} ownerLabel={memberName(previewSheet.owner_id)} onClose={()=>setPreviewSheet(null)}
-      canEdit={previewSheet.owner_id===account.id||(isDm&&previewSheet.dm_can_edit)}
+      canEdit={previewSheet.owner_id===account.id||(isDm||previewSheet.group_can_edit)}
       canUnlink={previewSheet.owner_id===account.id&&!dmLinks.some(row=>row.sheet_id===previewSheet.sheet_id)}
       onUnlink={()=>unlinkOwnSheet(previewSheet)}
       onEdit={()=>openNativeEditor(previewSheet)}/>}

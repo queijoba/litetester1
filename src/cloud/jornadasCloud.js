@@ -189,7 +189,7 @@ export async function linkMySheet(campaignId,sheetId){
 }
 export async function setMasterSheetEdit(campaignId,sheetId,enabled){
  const actor=await user();
- return check(await client().from('campaign_sheet_links').update({dm_can_edit:!!enabled}).eq('campaign_id',campaignId).eq('sheet_id',sheetId).eq('owner_id',actor.id).select().single());
+ return check(await client().from('campaign_sheet_links').update({group_can_edit:!!enabled}).eq('campaign_id',campaignId).eq('sheet_id',sheetId).eq('owner_id',actor.id).select().single());
 }
 export async function unlinkMySheet(campaignId,sheetId){
  const actor=await user();
@@ -208,6 +208,7 @@ export async function getJourneyEditableSheet(sheetId,campaignId){
   .select('id,local_id,owner_id,name,system,sheet_type,payload')
   .eq('id',sheetId).maybeSingle());
  if(!sheet?.payload||typeof sheet.payload!=='object')throw new Error('Ficha não encontrada ou indisponível para sua Conta Lite.');
+ if(campaignId.startsWith('group:')){const gid=campaignId.slice(6),group=check(await client().from('groups').select('id,owner_id,is_dm').eq('id',gid).maybeSingle()),link=check(await client().from('pjlite_group_sheet_links').select('*').eq('group_id',gid).eq('sheet_id',sheetId).maybeSingle());if(!group||!link||!(sheet.owner_id===actor.id||(group.owner_id===actor.id&&group.is_dm)||link.group_can_edit))throw Error('Sem permissão de edição no grupo.');return {...sheet,canEdit:true,isOwner:sheet.owner_id===actor.id};}
  const campaign=check(await client().from('campaigns')
   .select('id,owner_id,group_id').eq('id',campaignId).maybeSingle());
  if(!campaign)throw new Error('Você não tem acesso à campanha.');
@@ -218,10 +219,10 @@ export async function getJourneyEditableSheet(sheetId,campaignId){
   if(!ownLink)throw new Error('A ficha não está mais vinculada a esta campanha.');
   return {...sheet,canEdit:true,isOwner:true};
  }
- if(campaign.owner_id!==actor.id||sheet.sheet_type!=='pc')throw new Error('Somente o dono da ficha ou o mestre autorizado pode editá-la.');
+ if(sheet.sheet_type!=='pc')throw new Error('Ficha indisponível para edição compartilhada.');
  const link=check(await client().from('campaign_sheet_links')
-  .select('sheet_id,dm_can_edit').eq('campaign_id',campaignId).eq('sheet_id',sheetId).maybeSingle());
- if(!link?.dm_can_edit)throw new Error('O proprietário não autorizou a edição pelo mestre.');
+  .select('sheet_id,group_can_edit').eq('campaign_id',campaignId).eq('sheet_id',sheetId).maybeSingle());
+ if(!link||!(campaign.owner_id===actor.id||link.group_can_edit))throw new Error('Sem permissão de edição.');
  return {...sheet,canEdit:true,isOwner:false};
 }
 export async function saveJourneySheet(sheetId,payload){
@@ -298,3 +299,9 @@ export async function publishCampaignContribution(campaignId,section,title,body)
 export async function deleteJourneyMessage(campaignId,id){await user();const rows=check(await client().from('campaign_messages').delete().eq('id',id).eq('campaign_id',campaignId).select('id'));if(!rows?.length)throw Error('Sem permissão ou mensagem inexistente.');}
 
 export async function deleteCampaignContribution(campaignId,id){await user();const rows=check(await client().from('campaign_contributions').delete().eq('id',id).eq('campaign_id',campaignId).select('id'));if(!rows?.length)throw Error('Sem permissão ou postagem inexistente.');}
+
+export async function updateGroupDetails(id,form){await user();const https=v=>{if(!v)return '';const u=new URL(v);if(u.protocol!=='https:')throw Error('Use links HTTPS.');return u.href};return check(await client().from('groups').update({description:String(form.description||'').slice(0,2000),system:String(form.system||'').slice(0,70),discord_url:https(form.discord_url),whatsapp_url:https(form.whatsapp_url)}).eq('id',id).select('id').single())}
+export async function listGroupSheets(id){await user();const rows=check(await client().from('pjlite_group_sheet_links').select('*').eq('group_id',id))||[];if(!rows.length)return [];const sheets=check(await client().from('sheets').select(SHEET_COLUMNS).in('id',rows.map(r=>r.sheet_id)))||[];return rows.map(r=>({...r,sheets:sheets.find(s=>s.id===r.sheet_id)}))}
+export async function linkGroupSheet(id,sheetId){await user();return check(await client().from('pjlite_group_sheet_links').insert({group_id:id,sheet_id:sheetId}).select().single())}
+export async function editGroupSheetAccess(id,sheetId,enabled){await user();return check(await client().from('pjlite_group_sheet_links').update({group_can_edit:!!enabled}).eq('group_id',id).eq('sheet_id',sheetId).select().single())}
+export async function unlinkGroupSheet(id,sheetId){await user();return check(await client().from('pjlite_group_sheet_links').delete().eq('group_id',id).eq('sheet_id',sheetId).select())}

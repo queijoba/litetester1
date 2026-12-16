@@ -153,3 +153,5 @@ export const supabase=null;
 export const getSession=async()=>null;
 export async function deleteJourneyMessage(campaignId,id){const item=db.messages.find(m=>m.id===id&&m.campaign_id===campaignId);if(!item||(!isOwner(campaignId)&&item.author_id!==account.id))throw Error('Sem permissão.');db.messages=db.messages.filter(m=>m.id!==id);persist()}
 export async function deleteCampaignContribution(campaignId,id){const item=(db.contributions||[]).find(m=>m.id===id&&m.campaign_id===campaignId);if(!item||(!isOwner(campaignId)&&item.author_id!==account.id))throw Error('Sem permissão.');db.contributions=db.contributions.filter(m=>m.id!==id);persist()}
+
+export const listGroupSheets=async()=>[];export const updateGroupDetails=async()=>{throw Error('Disponível apenas na Conta Lite')};export const linkGroupSheet=updateGroupDetails,editGroupSheetAccess=updateGroupDetails,unlinkGroupSheet=updateGroupDetails;

@@ -104,7 +104,7 @@ export default function AdminCloudPanel({ account, showToast }) {
       <button type="button" className={view==='overview'?'active':''} onClick={()=>setView('overview')}>▦ Resumo</button>
       <button type="button" className={view==='accounts'?'active':''} onClick={()=>setView('accounts')}>♙ Contas</button>
       <button type="button" className={view==='users'?'active':''} onClick={()=>setView('users')}>◉ Usuários</button>
-      <button type="button" className={view==='campaigns'?'active':''} onClick={()=>setView('campaigns')}>Campanhas e fichas</button><button type="button" className={view==='moderation'?'active':''} onClick={()=>setView('moderation')}>Moderação</button><button type="button" className={view==='materials'?'active':''} onClick={()=>setView('materials')}>Materiais MB Lite</button>
+      <button type="button" className={view==='campaigns'?'active':''} onClick={()=>setView('campaigns')}>Campanhas e fichas</button>
     </div>
 
     {['campaigns','moderation'].includes(view)&&<AdminCommunity key={view} account={account} view={view}/>}

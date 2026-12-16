@@ -11,7 +11,8 @@ export function navigateLite(path,{replace=false}={}){
  if(path==='/campanhas'){
   const from=new URLSearchParams(window.location.search);
   const room=from.get('campaignId');
-  if(from.has('editSheet')&&room&&/^[a-z0-9_-]{1,96}$/i.test(room)){
+  if(from.has('editSheet')&&room?.startsWith('group:')){path='/grupos?grupo='+encodeURIComponent(room.slice(6));replace=true;}
+  else if(from.has('editSheet')&&room&&/^[a-z0-9_-]{1,96}$/i.test(room)){
    const route=new URLSearchParams({mesa:room,secao:from.get('secao')||'fichas'});
    path+='?'+route;
    replace=true;
@@ -20,6 +21,6 @@ export function navigateLite(path,{replace=false}={}){
  const target=new URL(path,window.location.origin);target.pathname=browserPath(target.pathname);if(target.origin!==window.location.origin||!isLitePath(target.pathname))return false;const next=target.pathname+target.search;if(next!==liteLocation()){window.history[replace?'replaceState':'pushState']({},'',next);window.dispatchEvent(new Event('pjlite:navigate'));window.scrollTo(0,0)}return true}
 
 // /app é apenas um endereço legado do site, nunca um destino de redirecionamento por dispositivo.
-export function browserPath(path){return ({'/app':'/','/conta/forum':'/forum','/conta/grupos':'/grupos','/conta/chat':'/grupos','/yconta/forum':'/forum','/yconta/grupos':'/grupos','/yconta/chat':'/grupos'})[clean(path)]||path}
+export function browserPath(path){return ({'/app':'/','/forum':'/','/materiais':'/campanhas','/chat':'/grupos','/conta/forum':'/','/conta/grupos':'/grupos','/conta/chat':'/grupos','/yconta/forum':'/','/yconta/grupos':'/grupos','/yconta/chat':'/grupos'})[clean(path)]||path}
 export function safeBrowserReturn(value,origin){try{if(typeof value!=='string'||!value.startsWith('/')||value.startsWith('//'))return null;const url=new URL(value,origin);if(url.origin!==origin)return null;const path=browserPath(url.pathname);if(!isLitePath(path))return null;return path+url.search+url.hash}catch{return null}}
 export function normalizeBrowserEntry(){const path=browserPath(window.location.pathname);if(path!==window.location.pathname)window.history.replaceState(window.history.state,'',path+window.location.search+window.location.hash)}

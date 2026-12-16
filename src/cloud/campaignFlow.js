@@ -1,7 +1,7 @@
 import {initialCampaignCover} from './campaignExtras.js';
 // Only the navigation is derived here. Cloud permissions remain authoritative.
 const sheet=['minha','Minha ficha'];
-const library=['biblioteca','Biblioteca'];
+const library=['biblioteca','Materiais'];
 const tables=['tabelas','Dados e tabelas'];
 export function campaignSections(isDm,system){
  const op=system==='ordemParanormal';
@@ -44,7 +44,7 @@ export function readInvite(value,origin){
  if(/^https?:\/\//i.test(code)){
   let url;
   try{url=new URL(code)}catch{return null}
-  if(url.origin!==origin||url.pathname.replace(/\/$/,'')!=='/campanhas')return null;
+  if(url.origin!==origin||!['/campanhas','/grupos'].includes(url.pathname.replace(/\/$/,'')))return null;
   const params=new URLSearchParams(url.hash.slice(1));
   code=(params.get('convite')||'').trim();
   id=params.get('mesa')||'';

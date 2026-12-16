@@ -45,7 +45,8 @@ export function CampaignLibrary({campaignId,system,isDm,notify}){
   try{await removeJourneyResource(item.id);await refresh()}catch(e){setError(e?.message||'Erro ao remover material.')}finally{setBusy(false)}};
  const filtered=files.filter(x=>filter==='todos'||x.category===filter);
  return <section className="campaign-workspace">
-  <header className="campaign-workspace__heading"><div><h3>📚 Biblioteca da campanha</h3><p>Compartilhe livros e PDFs por links do Google Drive. Mapas, imagens e outros recursos também podem ser incluídos. Somente itens liberados pelo mestre aparecem para os jogadores.</p></div><span>{files.length} materiais</span></header>
+  <header className="campaign-workspace__heading"><div><h3>📚 Biblioteca da campanha</h3><p>Consulte a biblioteca de RPG do MB Lite ou compartilhe livros e PDFs por links do Google Drive. Mapas, imagens e outros recursos também podem ser incluídos. Somente itens liberados pelo mestre aparecem para os jogadores.</p></div><span>{files.length} materiais</span></header>
+  <a href="https://mblite.vercel.app/rpg" target="_blank" rel="noopener noreferrer">📚 Biblioteca RPG do MB Lite ↗</a>
   {isDm&&<button type="button" onClick={()=>setMb(v=>!v)}>{mb?'Fechar catálogo MB Lite':'📚 Buscar livros no MB Lite'}</button>}
   {isDm&&mb&&<MbLiteMaterials compact system={system} busy={busy} existing={files.map(f=>f.url)} onAdd={async(b,url)=>{if(busy||files.some(f=>f.url===url))return;setBusy(true);try{await addJourneyResource(campaignId,b.collection+' — '+b.title,'link',url,{visible_to_players:visible,category:'livro',description:'MB Lite · '+b.type+' · acesso conforme permissões da obra'});await refresh();notify?.('Livro vinculado à campanha.')}catch(e){setError(e.message)}finally{setBusy(false)}}}/>}
   {isDm&&<form className="campaign-workspace__box campaign-library-form" onSubmit={submit}>

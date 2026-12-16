@@ -24,7 +24,7 @@ assert.ok(editor.includes("cloudLatestSnapshotRef.current===savedSnapshot?'saved
 assert.ok(editor.includes("const hasChanges=cloudEditing&&data&&JSON.stringify(data)!==cloudLastSavedRef.current"),'Avisar antes de sair com mudanças não salvas');
 assert.ok(editor.includes("cloudEditing?'Salvar na campanha':'Salvar'"));
 assert.ok(cloud.includes("sheet.owner_id===actor.id"));
-assert.ok(cloud.includes("!link?.dm_can_edit"),'Não editar personagem de terceiro sem consentimento');
+assert.ok(cloud.includes('campaign.owner_id===actor.id||link.group_can_edit'),'Mestre ou membro autorizado pode editar');
 assert.ok(cloud.includes(".eq('campaign_id',campaignId).eq('sheet_id',sheetId)"));
 assert.ok(editor.includes("if(cloudEditing){leaveCloudEditor();return;}"));
 // Remover vínculo só pelo dono, sem apagar ficha em sheets.

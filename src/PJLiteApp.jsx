@@ -3,7 +3,7 @@ import SheetVisualEditor from './cloud/SheetVisualEditor.jsx';
 import {ordemCardIdentity,isOrdemSystem} from './systems/ordemParanormal/cardIdentity.js';
 import ProjectAbout from './components/ProjectAbout.jsx';
 import JornadasHub from './cloud/JornadasHub.jsx';
-import MbLiteMaterials from './cloud/MbLiteMaterials.jsx';
+import {ShareSheetButton,SharedSheetPreview} from './cloud/SheetShare.jsx';
 import {journeyTab,accountTab,isLitePath,navigateLite,liteLocation} from './appRoutes.js';
 import { dndAddInventory } from './systems/dnd5e/inventory.js';
 import { normalizeDndTheme } from './systems/dnd5e/sheetThemes.js';
@@ -1283,7 +1283,7 @@ const { useState, useEffect, useRef } = React;
             const litePath=liteUrl.pathname;
             const campaignTab=journeyTab(litePath,liteUrl.search);
             const onAccount=!!accountTab(litePath,liteUrl.search);
-            const onMaterials=litePath.replace(/\/+$/,'')==='/materiais';
+            const sharedToken=liteUrl.searchParams.get('ficha');
             const onAbout=['/sobre','/apoio','/suporte'].includes(litePath.replace(/\/+$/,''));
             useEffect(()=>{const sync=()=>setLiteRoute(liteLocation());window.addEventListener('pjlite:navigate',sync);window.addEventListener('popstate',sync);return()=>{window.removeEventListener('pjlite:navigate',sync);window.removeEventListener('popstate',sync)}},[]);
             useEffect(()=>{if(view!=='dashboard')return;const follow=e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest?.('a[href]');if(!a||a.download||a.target&&a.target!=='_self')return;const u=new URL(a.href,location.origin);if(u.origin!==location.origin||u.hash||u.search||!isLitePath(u.pathname))return;e.preventDefault();navigateLite(u.pathname)};document.addEventListener('click',follow);return()=>document.removeEventListener('click',follow)},[view]);
@@ -2286,8 +2286,8 @@ const { useState, useEffect, useRef } = React;
                             <div className="lite-top-actions"><button type="button" onClick={()=>{setGuideTab('inicio');setShowGuideModal(true)}} title="Guias e tutoriais"><SVGIcons.HelpCircle/><span>Guias</span></button><span id="lite-account-slot" className="lite-account-slot"></span></div>
                           </div>
                           <nav className="lite-primary-nav" aria-label="Navegação principal">
-                            {[[ '/', 'Início'],['/campanhas','Campanhas'],['/grupos','Grupos'],['/forum','Fórum'],['/materiais','Materiais'],['/sobre','Sobre']].map(([path,label])=><a key={path} href={path} aria-current={(litePath===path||(path==='/campanhas'&&campaignTab==='campaigns')||(path==='/sobre'&&onAbout))?'page':undefined}>{label}</a>)}
-                            <a href="https://mblite.vercel.app/" target="_blank" rel="noopener noreferrer">Biblioteca MB Lite ↗</a>
+                            {[[ '/', 'Início'],['/campanhas','Campanhas'],['/grupos','Grupos'],['/sobre','Sobre']].map(([path,label])=><a key={path} href={path} aria-current={(litePath===path||(path==='/campanhas'&&campaignTab==='campaigns')||(path==='/sobre'&&onAbout))?'page':undefined}>{label}</a>)}
+                            
                           </nav>
                         </header>
                         <div className="max-w-5xl mx-auto mt-4 md:mt-10 p-4 animate-fade-in-up relative">
@@ -2296,7 +2296,7 @@ const { useState, useEffect, useRef } = React;
                                     <span className="text-red-500">◆</span> PJ Lite
                                 </span>
                             </div>
-                            <div className="lite-dashboard-content" hidden={!!campaignTab||onAccount||onAbout||onMaterials}>
+                            <div className="lite-dashboard-content" hidden={!!campaignTab||onAccount||onAbout||!!sharedToken}>
                             <div className="mb-4 flex flex-wrap items-center gap-2 no-print lite-home-controls">
                                 <div className="flex items-end gap-2 bg-gray-200 border border-gray-300 rounded px-2 py-1.5 shadow-sm">
                                     <div className="pb-1"><SVGIcons.Palette /></div>
@@ -2550,7 +2550,7 @@ const { useState, useEffect, useRef } = React;
                             </div>
                             </div>
                             {campaignTab&&!onAccount&&<JornadasHub embedded activeTab={campaignTab}/>}
-                            {onMaterials&&<div className="pc-materials-page"><MbLiteMaterials/></div>}
+                            {sharedToken&&<SharedSheetPreview key={sharedToken} token={sharedToken} onAccept={payload=>{const copy=normalizeImportedSheet({...payload,id:crypto.randomUUID()});if(!saveToLocal(copy))throw Error("Não foi possível adicionar a ficha.");navigateLite("/");setData(copy);setView("editor");}}/>}
                             {onAbout&&!onAccount&&<ProjectAbout supportFirst={litePath!=='/sobre'}/>}
                             {onAccount&&<div id="lite-account-content-slot"/>}
                         </div>
@@ -3725,7 +3725,7 @@ const { useState, useEffect, useRef } = React;
                                 <SVGIcons.MessageCircle /> Copiar Ficha
                             </button>
                             <button onClick={() => handleExport(data)} className="px-3 py-1 rounded text-xs md:text-sm font-bold transition-colors shadow bg-black/30 hover:bg-black/50 text-white" title="Baixar ZIP">ZIP</button>
-                            <SheetVisualEditor key={data.id||'new-sheet'} data={data} disabled={cloudEditorLoading} onChange={patch=>setData(prev=>({...prev,meta:{...(prev.meta||{}),visual:{...(prev.meta?.visual||{}),...patch}}}))}/>
+                            <ShareSheetButton data={data} disabled={!!cloudEditing&&!cloudEditing.isOwner}/><SheetVisualEditor key={data.id||'new-sheet'} data={data} disabled={cloudEditorLoading} onChange={patch=>setData(prev=>({...prev,meta:{...(prev.meta||{}),visual:{...(prev.meta?.visual||{}),...patch}}}))}/>
                             <button onClick={cloudEditing?saveCloudFromEditor:()=>saveToLocal(data)} disabled={cloudEditorLoading} className="flex items-center gap-1 px-3 py-1 rounded text-xs md:text-sm font-bold transition-colors shadow bg-green-700 hover:bg-green-600 text-white">
                                 <SVGIcons.Save /> {cloudEditing?'Salvar na campanha':'Salvar'}
                             </button>

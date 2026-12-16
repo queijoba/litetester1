@@ -221,7 +221,7 @@ export async function listGroups() {
 
   const { data: groups, error } = await client
     .from('groups')
-    .select('id,name,owner_id,is_dm,invite_code,created_at,updated_at')
+    .select('id,name,owner_id,is_dm,invite_code,created_at,updated_at,description,system,discord_url,whatsapp_url')
     .order('created_at', { ascending: false });
   if (error) throw error;
 
