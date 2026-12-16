@@ -296,3 +296,5 @@ export async function publishCampaignContribution(campaignId,section,title,body)
 }
 
 export async function deleteJourneyMessage(campaignId,id){await user();const rows=check(await client().from('campaign_messages').delete().eq('id',id).eq('campaign_id',campaignId).select('id'));if(!rows?.length)throw Error('Sem permissão ou mensagem inexistente.');}
+
+export async function deleteCampaignContribution(campaignId,id){await user();const rows=check(await client().from('campaign_contributions').delete().eq('id',id).eq('campaign_id',campaignId).select('id'));if(!rows?.length)throw Error('Sem permissão ou postagem inexistente.');}

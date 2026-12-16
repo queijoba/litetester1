@@ -42,6 +42,7 @@ export default function PlayerProfile({account,achievements,groups,onProfileChan
  <div className="pp-stats">{[['Personagens',stats.pc],['NPCs / Ameaças',stats.npc],['Grupos',stats.groups],['Conquistas',achievements.length]].map(([k,v])=><div key={k}><strong>{v??'—'}</strong><small>{k}</small></div>)}</div>
  <label className="pp-favorite">Sistema favorito <select value={favorite} onChange={e=>{setFavorite(e.target.value);try{localStorage.setItem(favoriteKey,e.target.value)}catch{}}}><option value="">Automático · mais fichas</option>{Object.entries(names).filter(([id])=>id!=='fabula').map(([id,label])=><option value={id} key={id}>{label}</option>)}</select></label><small>Preferência de sistema salva neste dispositivo.</small>
  {sorted.length>0&&<div className="pp-systems">{sorted.map(([id,count])=><span key={id}>{systemLabel(id)} · {count}</span>)}</div>}
+ {!edit&&SOCIAL_FIELDS.some(([k])=>social[k])&&<div className="pp-systems">{SOCIAL_FIELDS.map(([k,label])=>social[k]?<span key={k}>{label}: {social[k]}</span>:null)}</div>}
  <AchievementList account={account} achievements={achievements}/>
  {error&&<p role="alert">{error}</p>}
  <button type="button" className="pp-export" disabled={busy} onClick={async()=>{setBusy(true);setError('');try{await exportCard(account,stats,achievements,resolved)}catch(e){setError(e.message||'Falha ao exportar')}finally{setBusy(false)}}}>↓ Baixar card de perfil (PNG)</button>

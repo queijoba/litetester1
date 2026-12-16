@@ -171,14 +171,13 @@ export default function JornadasHub({embedded=false,activeTab}={}){
   run(async()=>{
    const group=await createGroup(newGroup.trim());
    await setGroupMaster(group.id,true);
-   setNewGroup('');await refresh();
-   navigate('campaigns');
+   setNewGroup('');await refresh();setGroupRoom(group.id);navigate('groups');
   },'Seu grupo de mestre está pronto. Crie a primeira campanha abaixo.')};
  const join=e=>{e.preventDefault();if(!invite.trim())return;
   run(async()=>{
    const parsed=readInvite(invite,window.location.origin);
    if(!parsed)throw new Error('Use o código ou um link de convite deste PJLite.');
-   setInviteUrl(parsed.id?invite.trim():parsed.code);setInvite('');navigate('campaigns');
+   if(parsed.id){setInviteUrl(invite.trim());setInvite('');navigate('campaigns');return}await joinGroupByCode(parsed.code);const next=await refresh();const found=next?.find(g=>g.invite_code===parsed.code);setInvite('');if(found)setGroupRoom(found.id);navigate('groups');
   })};
  const rotate=group=>run(async()=>{await rotateGroupCode(group.id);await refresh()},'Novo código de convite criado.');
  const activeContent=tab==='campaigns'?'Minhas campanhas':tab==='groups'?'Grupos e convites':tab==='chat'?'Conversas':tab==='forum'?'Fórum da comunidade':'Conta Lite';
