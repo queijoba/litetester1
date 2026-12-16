@@ -225,7 +225,7 @@ export async function getJourneyEditableSheet(sheetId,campaignId){
  if(sheet.sheet_type!=='pc')throw new Error('Ficha indisponível para edição compartilhada.');
  const link=check(await client().from('campaign_sheet_links')
   .select('sheet_id,group_can_edit').eq('campaign_id',campaignId).eq('sheet_id',sheetId).maybeSingle());
- if(!link||!(campaign.owner_id===actor.id||link.group_can_edit))throw new Error('Sem permissão de edição.');
+ if(!(link||groupLink)||!(campaign.owner_id===actor.id||link?.group_can_edit||groupLink?.group_can_edit))throw new Error('Sem permissão de edição.');
  return {...sheet,canEdit:true,isOwner:false};
 }
 export async function saveJourneySheet(sheetId,payload){
