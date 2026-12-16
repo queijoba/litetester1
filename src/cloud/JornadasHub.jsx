@@ -185,7 +185,7 @@ export default function JornadasHub({embedded=false,activeTab}={}){
   {!embedded&&<header className="jornadas-site__topbar">
    <a className="jornadas-site__brand" href="/" title="Voltar para o PJLite"><span className="jornadas-site__brandmark">◆</span><span><strong>PJ LITE</strong><small>CAMPANHAS</small></span></a>
    <nav aria-label="Atalhos principais">
-    <a className="jornadas-site__home-link" href="/fichas">Fichas</a><button type="button" className={tab==='campaigns'?'is-active':''} onClick={()=>navigate('campaigns')}>Campanhas</button>
+    <a className="jornadas-site__home-link" href="/">Início</a><button type="button" className={tab==='campaigns'?'is-active':''} onClick={()=>navigate('campaigns')}>Campanhas</button>
     <label className="jornadas-theme-picker">◐ <span>Tema</span>
       <select aria-label="Tema de Campanhas — igual à Home" value={theme}
         onChange={event=>setJornadasTheme(event.target.value)}>
@@ -195,7 +195,7 @@ export default function JornadasHub({embedded=false,activeTab}={}){
     </label>
     <button type="button" onClick={()=>setShowBg(v=>!v)} aria-expanded={showBg}>🖼 Fundo</button>
     <button type="button" className={tab==='account'?'is-active':''} onClick={()=>navigate('account')}>☁ Conta Lite</button>
-    <button type="button" className={tab==='chat'?'is-active':''} onClick={()=>navigate('chat')}>💬 Chat</button>
+    <button type="button" className={tab==='groups'?'is-active':''} onClick={()=>navigate('groups')}>♟ Grupos</button>
     {account&&<a className="lite-account-pill" href="/conta">{account.avatar?<img src={account.avatar} alt=""/>:<b>{account.name.charAt(0).toUpperCase()}</b>}<span>{account.name}<small>Conectado</small></span></a>}
    </nav>
   </header>}
