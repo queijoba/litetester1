@@ -60,7 +60,7 @@ const app=text('src/PJLiteApp.jsx');
 assert.ok(app.includes('favorite: !x.meta?.favorite, updatedAt: new Date().toISOString()'),
  'Favoritos alteram timestamp para sincronizar dispositivos');
 const journey=text('src/cloud/jornadasCloud.js');
-assert.ok(journey.includes('saveJourneySheet(sheetId,payload)')&&journey.includes('client_updated_at:now'),
+assert.ok(journey.includes('saveJourneySheet(sheetId,payload,expectedRevision=null,contextId=null)')&&journey.includes('client_updated_at:now')&&journey.includes(".eq('updated_at',expectedRevision||original.updated_at)"),
  'Fichas editadas pelo DM também marcam revisão');
 console.log('✓ Sincronização: 27 casos de PJ/NPC/ameaça e 9 sistemas, versionamento, tombstones, autenticação, foco, concorrência e Campanhas.');
 
