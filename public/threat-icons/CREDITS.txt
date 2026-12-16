@@ -1,0 +1,19 @@
+PJLite — pictogramas ilustrativos, não oficiais. Game-icons.net · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+Modificações: fundo removido, recoloração e contorno.
+bat.svg — Delapouite: https://github.com/game-icons/icons/blob/master/delapouite/bat.svg
+bear.svg — Delapouite: https://github.com/game-icons/icons/blob/master/delapouite/bear-head.svg
+beast.svg — Lorc: https://github.com/game-icons/icons/blob/master/lorc/beast-eye.svg
+demon.svg — Lorc: https://github.com/game-icons/icons/blob/master/lorc/daemon-skull.svg
+dragon.svg — Lorc: https://github.com/game-icons/icons/blob/master/lorc/dragon-head.svg
+energy.svg — Lorc: https://github.com/game-icons/icons/blob/master/lorc/lightning-arc.svg
+eye.svg — Lorc: https://github.com/game-icons/icons/blob/master/lorc/third-eye.svg
+ghost.svg — Lorc: https://github.com/game-icons/icons/blob/master/lorc/ghost.svg
+goblin.svg — Delapouite: https://github.com/game-icons/icons/blob/master/delapouite/goblin-head.svg
+human.svg — Lorc: https://github.com/game-icons/icons/blob/master/lorc/visored-helm.svg
+machine.svg — Lorc: https://github.com/game-icons/icons/blob/master/lorc/robot-golem.svg
+orc.svg — Delapouite: https://github.com/game-icons/icons/blob/master/delapouite/orc-head.svg
+skeleton.svg — Lorc: https://github.com/game-icons/icons/blob/master/lorc/skull-crossed-bones.svg
+snake.svg — Lorc: https://github.com/game-icons/icons/blob/master/lorc/snake.svg
+tentacle.svg — Lorc: https://github.com/game-icons/icons/blob/master/lorc/squid-head.svg
+wolf.svg — Lorc: https://github.com/game-icons/icons/blob/master/lorc/wolf-head.svg
+zombie.svg — Delapouite: https://github.com/game-icons/icons/blob/master/delapouite/shambling-zombie.svg
