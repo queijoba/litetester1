@@ -1,6 +1,8 @@
 import * as React from 'react';
 import {SheetQuickView,CharacterPortrait,CharacterMiniSheet} from './SheetQuickView.jsx';
 import {getJourneySheetSummary} from './journeySheetSummary.js';
+import {safeSheetImage} from './sheetVisual.js';
+const withLinkedTokenImages=(board,rows)=>{if(!board?.combatScene?.tokens)return board;const map=new Map(rows.filter(r=>r.sheets).map(r=>[r.sheet_id,getJourneySheetSummary(r)]));return {...board,combatScene:{...board.combatScene,tokens:board.combatScene.tokens.map(t=>{const s=map.get(t.sheetId);return s?{...t,image:'',sharedImage:safeSheetImage(s.token||s.portrait,120000),tokenShape:s.tokenShape,tokenFrame:s.tokenFrame,tokenScale:s.tokenScale}:t})}}};
 import {navigateLite} from '../appRoutes.js';
 import {allowedPage,campaignPath,campaignSections,createAtTable,joinedCampaigns,readInvite} from './campaignFlow.js';
 import {CampaignControls,InviteActions,RoomIcon} from './CampaignControls.jsx';
@@ -196,7 +198,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
   }
  });
  const save=()=>{if(coverLoading)return;return run(async()=>{
-  const next=await saveJourney(draft,{name:draft.name,system:draft.system,description:draft.description,notes:draft.notes,board:draft.board});
+  const next=await saveJourney(draft,{name:draft.name,system:draft.system,description:draft.description,notes:draft.notes,board:withLinkedTokenImages(draft.board,[...links,...dmLinks])});
   setJourneys(old=>old.map(c=>c.id===next.id?next:c));if(activeCampaignRef.current===next.id)setDraft({...next,board:cleanBoard(next.board)});
  },'Anotações e mesa salvas para o grupo.');};
  const requestDelete=campaign=>{

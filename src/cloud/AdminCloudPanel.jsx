@@ -107,8 +107,8 @@ export default function AdminCloudPanel({ account, showToast }) {
       <button type="button" className={view==='campaigns'?'active':''} onClick={()=>setView('campaigns')}>Campanhas e fichas</button>
     </div>
 
-    {['campaigns','moderation'].includes(view)&&<AdminCommunity key={view} account={account} view={view}/>}
-    {view==='materials'&&<MbLiteMaterials/>}
+    {view==='campaigns'&&<AdminCommunity key={view} account={account} view={view}/>}
+
     {error && <div className="pjlite-admin__error">{error}</div>}
     {!data && loading && <div className="pjlite-admin__empty">Carregando estatísticas…</div>}
 

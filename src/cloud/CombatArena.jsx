@@ -23,7 +23,7 @@ export default function CombatArena({board,system,links,dmLinks,isDm,busy,onChan
  const [die,setDie]=React.useState(20),[tokenImage,setTokenImage]=React.useState('');
  const [chosen,setChosen]=React.useState(''),[name,setName]=React.useState(''),[side,setSide]=React.useState('ally'),[selected,setSelected]=React.useState(''),[amount,setAmount]=React.useState(''),[condition,setCondition]=React.useState(''),[action,setAction]=React.useState('Atacar'),[message,setMessage]=React.useState(''),[mapUrl,setMapUrl]=React.useState(''),[error,setError]=React.useState(''),[loadingMap,setLoadingMap]=React.useState(false);
  const token=scene.tokens.find(t=>t.id===selected),order=sortedTokens(scene),active=scene.tokens.find(t=>t.id===scene.activeId),summary=t=>summaries.get(t?.sheetId),hp=t=>t?.hpOverride??summary(t)?.hp??t?.hp??null,resource=t=>t?.resourceOverride??summary(t)?.resource??t?.resource??null;
- const commit=next=>{if(isDm&&!busy)onChange(scenePatch(next))};
+ const commit=next=>{if(isDm&&!busy)onChange(scenePatch({...next,tokens:next.tokens.map(t=>{const s=summaries.get(t.sheetId);return t.sheetId&&s?{...t,image:'',sharedImage:safeSheetImage(s.token||s.portrait,120000),tokenShape:s.tokenShape,tokenFrame:s.tokenFrame,tokenScale:s.tokenScale}:t})}))};
  const patch=fields=>commit({...scene,...fields});
  const change=(id,fields)=>patch({tokens:scene.tokens.map(t=>t.id===id?{...t,...fields}:t)});
  const add=()=>{

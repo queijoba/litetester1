@@ -177,10 +177,10 @@ export default function JornadasHub({embedded=false,activeTab}={}){
   run(async()=>{
    const parsed=readInvite(invite,window.location.origin);
    if(!parsed)throw new Error('Use o código ou um link de convite deste PJLite.');
-   if(parsed.id){setInviteUrl(invite.trim());setInvite('');navigate('campaigns');return}await joinGroupByCode(parsed.code);const next=await refresh();const found=next?.find(g=>g.invite_code===parsed.code);setInvite('');try{sessionStorage.removeItem('pjlite:group-invite')}catch{}if(found)setGroupRoom(found.id);navigate('groups');
+   if(parsed.id){setInviteUrl(invite.trim());setInvite('');navigate('campaigns');return}const joined=await joinGroupByCode(parsed.code);const next=await refresh();const found=next?.find(g=>g.id===(typeof joined==='string'?joined:joined?.group_id||joined?.id)||g.invite_code===parsed.code);setInvite('');try{sessionStorage.removeItem('pjlite:group-invite')}catch{}if(found)setGroupRoom(found.id);navigate('groups');
   })};
  const rotate=group=>run(async()=>{await rotateGroupCode(group.id);await refresh()},'Novo código de convite criado.');
- const activeContent=tab==='campaigns'?'Minhas campanhas':tab==='groups'?'Grupos e convites':tab==='chat'?'Conversas':tab==='forum'?'Fórum da comunidade':'Conta Lite';
+ const activeContent=tab==='campaigns'?'Minhas campanhas':tab==='groups'?'Grupos e convites':'Conta Lite';
  return <main className={'jornadas-site jornadas-clean '+(theme==='dark'||theme==='cyberpunk'||['fabula','jojo4','jojo9','ordem','3det'].includes(theme)?'jornadas-night':'jornadas-classic')+' jornadas-home-theme-'+theme+(embedded?' jornadas-embedded':'')} style={{...backgroundStyle,'--j-custom-accent':customAccent}}>
   {!embedded&&<header className="jornadas-site__topbar">
    <a className="jornadas-site__brand" href="/" title="Voltar para o PJLite"><span className="jornadas-site__brandmark">◆</span><span><strong>PJ LITE</strong><small>CAMPANHAS</small></span></a>
@@ -199,12 +199,12 @@ export default function JornadasHub({embedded=false,activeTab}={}){
     {account&&<a className="lite-account-pill" href="/conta">{account.avatar?<img src={account.avatar} alt=""/>:<b>{account.name.charAt(0).toUpperCase()}</b>}<span>{account.name}<small>Conectado</small></span></a>}
    </nav>
   </header>}
-  <div className="jornadas-site__layout">
+  <div className="jornadas-site__layout jornadas-single-nav">
 
    <div className="jornadas-site__content">
     <div className="jornadas-clean__pagehead">
      <div><span className="jornadas-site__eyebrow">PJ LITE · 1.4.4v ALPHA</span><h1>{activeContent}</h1>
-      <p>{tab==='campaigns'?'Abra uma mesa ou entre com um convite.':tab==='groups'?'Crie um grupo como mestre ou entre em um grupo usando o convite recebido.':tab==='chat'?'Organize os grupos de RPG.':'Seu perfil, conexão e atalhos de organização.'}</p>
+      <p>{tab==='campaigns'?'Abra uma mesa ou entre com um convite.':tab==='groups'?'Crie um grupo como mestre ou entre em um grupo usando o convite recebido.':'Seu perfil, conexão e atalhos de organização.'}</p>
      </div>
      <a href="/" className="jornadas-clean__back">← Voltar à Home</a>
     </div>
@@ -254,7 +254,7 @@ export default function JornadasHub({embedded=false,activeTab}={}){
           <small>Essa configuração vale também para a Home e não altera nenhuma conquista.</small>
           <AchievementList key={account.id} account={account} achievements={achievements}/>
         </div>
-        <div className="jornadas-clean__account-actions"><button type="button" onClick={()=>navigate('campaigns')}>🧭 Minhas campanhas</button><button type="button" onClick={()=>navigate('groups')}>♟ Meus grupos</button><button type="button" onClick={()=>navigate('chat')}>💬 Abrir Chat</button><a href="/conta">☁ Configurações e sincronização →</a></div>
+        <div className="jornadas-clean__account-actions"><button type="button" onClick={()=>navigate('campaigns')}>🧭 Minhas campanhas</button><button type="button" onClick={()=>navigate('groups')}>♟ Meus grupos</button><a href="/conta">☁ Configurações e sincronização →</a></div>
         <button type="button" className="jornadas-clean__logout" disabled={loading} onClick={logout}>Sair da Conta Lite</button>
        </div>}
      </>}
