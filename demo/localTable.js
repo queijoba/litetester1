@@ -128,7 +128,7 @@ export async function unlinkMySheet(id,sid){
 }
 export const unlinkDmSheet=unlinkMySheet;
 export async function setMasterSheetEdit(id,sid,value){
- db.links.find(r=>r.campaign_id===id&&r.sheet_id===sid).dm_can_edit=value;persist();
+ db.links.find(r=>r.campaign_id===id&&r.sheet_id===sid).group_can_edit=value;persist();
 }
 export async function saveJourneySheet(id,payload){
  const sheet=db.sheets.find(s=>s.id===id);

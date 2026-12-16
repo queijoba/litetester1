@@ -21,8 +21,8 @@ assert.ok(app.includes('✨ {UPDATE_LOG[0].versao} — Rework de Campanhas e Com
 assert.ok(app.includes('Log de Atualizações')&&app.includes('UPDATE_LOG.slice(0, 6)'), 'O histórico deve continuar em Sobre o Projeto');
 assert.ok(app.includes('Conquistas:</strong>')&&!app.includes('Chat e Rota Zero</span>'), 'Novidades devem mencionar apenas conquistas, sem destacar Rota Zero');
 assert.ok(indexHtml.includes('1.4.4v Alpha'),'Metadados devem mostrar a versão 1.1.3');
-assert.ok(account.includes('<AccountChatPanel account={account}'), 'Chat precisa existir na Conta Lite');
-assert.ok(account.includes("accountTab")&&account.includes("tab==='chat'"),'Chat acessível com link e aba');
+assert.ok(!account.includes('<AccountChatPanel account={account}')&&panel.includes("tab==='chat'"),'Chat permanece na campanha, não na conta');
+assert.ok(account.includes('accountTab'),'Conta Lite mantém suas rotas');
 assert.ok(chat.includes('listJourneyMessages')&&chat.includes('sendJourneyMessage'),'Chat deve usar o backend de campanha');
 assert.ok(chat.includes('uploadJourneyMedia'),'Chat deve suportar anexos privados');
 
@@ -59,10 +59,10 @@ assert.ok(!panel.includes('className="jornadas-room-tools"')&&panel.includes('ar
 assert.ok(panel.includes('<CampaignCoverArt board={c.board}/>' )&&readFileSync('src/cloud/CampaignExtras.jsx','utf8').includes('image&&!failed?'),'Capa usa arte personalizada com fallback');
 
 assert.ok(hub.includes('Voltar à Home')&&hubCss.includes('.jornadas-site__home-link'),'Jornadas deve ter retorno visível');
-assert.ok(hub.includes('<JornadasPanel')&&hub.includes('<AccountChatPanel'),'Campanhas e chat reais dentro de Jornadas');
+assert.ok(hub.includes('<JornadasPanel')&&hub.includes('<GroupRoom')&&!hub.includes('<AccountChatPanel'),'Campanhas e grupos independentes sem chat duplicado');
 assert.ok(!hub.includes('JORNADAS-TESTE')&&!hub.includes('JornadasDemoPanel')&&!hub.includes('Mesa de demonstração'),'Interface não deve oferecer mesa simulada');
-for (const word of ['Conta Lite','Chat','Grupos e convites','Criar grupo de mestre','joinGroupByCode','setGroupMaster','onAuthStateChange']) assert.ok(hub.includes(word),'Falta fluxo real: '+word);
-assert.ok(hub.includes('navigate(\'account\')')&&hub.includes('navigate(\'chat\')'),'Abas de Conta e Chat precisam funcionar');
+for (const word of ['Conta Lite','Grupos e convites','Criar grupo de mestre','joinGroupByCode','setGroupMaster','onAuthStateChange']) assert.ok(hub.includes(word),'Falta fluxo real: '+word);
+assert.ok(hub.includes('navigate(\'account\')')&&hub.includes('navigate(\'groups\')'),'Navegação de Conta e Grupos');
 assert.ok(groups.includes("get('jornadas')")===false||groups.includes('jornadas'),'Supabase deve tratar redirecionamento da sessão');
 assert.ok(clean.includes('@media(max-width:710px)'),'Jornadas devem manter navegação no celular');
 assert.ok(app.includes('setCampaignOptions')&&app.includes('data.meta?.campaignId'));
@@ -74,7 +74,7 @@ for(const name of ['setGroupMaster','listJourneys','createJourney','saveJourney'
  assert.ok(api.includes('function '+name+'('),'Ação de nuvem ausente: '+name);
 for(const type of ['resumo','combate','fichas','chat','biblioteca','investigacao','relatorios','anotacoes','mapamental','escudo'])
  assert.ok(flow.includes("['"+type+"'")&&panel.includes("tab==='"+type+"'"),'Aba Jornada ausente: '+type);
-assert.ok(panel.includes('Permitir edição pelo DM'),'Consentimento explícito do jogador');
+assert.ok(panel.includes('Permitir edição pelos outros membros')&&panel.includes('o mestre sempre pode editar'),'Consentimento do jogador para membros e edição do mestre');
 assert.ok(panel.includes('saveJourneySheet(editSheet.sheet_id'),'Mestre deve poder salvar uma ficha autorizada');
 assert.ok(panel.includes('Acompanhe')||panel.includes('iniciativa'),'Guia ou iniciativa básica');
 assert.ok(panel.includes('uploadJourneyMedia'),'Upload de mídia no chat e documentos');

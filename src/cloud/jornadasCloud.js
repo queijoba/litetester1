@@ -136,7 +136,9 @@ async function getLinkedSheetRows(table,campaignId){
  return rows.map(row=>({...row,sheets:byId.get(row.sheet_id)||null}));
 }
 export async function listJourneySheets(campaignId){
- return getLinkedSheetRows('campaign_sheet_links',campaignId);
+ const direct=await getLinkedSheetRows('campaign_sheet_links',campaignId);
+ const room=check(await client().from('campaigns').select('group_id,system').eq('id',campaignId).maybeSingle());
+ if(!room)return direct;const shared=await listGroupSheets(room.group_id);return [...direct,...shared.filter(r=>r.sheets&&!direct.some(d=>d.sheet_id===r.sheet_id)&&(r.sheets.system===room.system||room.system==='Livre')).map(r=>({...r,campaign_id:campaignId,source:'group'}))];
 }
 export async function listJourneyDmSheets(campaignId){
  return getLinkedSheetRows('campaign_dm_sheets',campaignId);
@@ -212,11 +214,12 @@ export async function getJourneyEditableSheet(sheetId,campaignId){
  const campaign=check(await client().from('campaigns')
   .select('id,owner_id,group_id').eq('id',campaignId).maybeSingle());
  if(!campaign)throw new Error('Você não tem acesso à campanha.');
+ const groupLink=sheet.sheet_type==='pc'?check(await client().from('pjlite_group_sheet_links').select('*').eq('group_id',campaign.group_id).eq('sheet_id',sheetId).maybeSingle()):null;
  if(sheet.owner_id===actor.id){
   const ownLink=sheet.sheet_type==='pc'
    ?check(await client().from('campaign_sheet_links').select('sheet_id').eq('campaign_id',campaignId).eq('sheet_id',sheetId).maybeSingle())
    :check(await client().from('campaign_dm_sheets').select('sheet_id').eq('campaign_id',campaignId).eq('sheet_id',sheetId).maybeSingle());
-  if(!ownLink)throw new Error('A ficha não está mais vinculada a esta campanha.');
+  if(!ownLink&&!groupLink)throw new Error('A ficha não está mais vinculada a esta campanha.');
   return {...sheet,canEdit:true,isOwner:true};
  }
  if(sheet.sheet_type!=='pc')throw new Error('Ficha indisponível para edição compartilhada.');
@@ -230,7 +233,7 @@ export async function saveJourneySheet(sheetId,payload){
  const name=String(payload?.bio?.nome||payload?.nome||'Ficha de RPG').slice(0,120);
  const now=new Date().toISOString();
  const safePayload={...payload,meta:{...(payload.meta||{}),updatedAt:now}};
- // Identidade e propriedade nunca são alteradas; RLS exige consentimento do jogador para edição pelo DM.
+ // Identidade e propriedade nunca são alteradas; RLS autoriza o mestre e os membros autorizados.
  return check(await client().from('sheets').update({name,payload:safePayload,client_updated_at:now}).eq('id',sheetId).select('id,name,updated_at').single());
 }
 

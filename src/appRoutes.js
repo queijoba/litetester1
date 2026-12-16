@@ -1,7 +1,7 @@
 export const JOURNEY_PATHS={campaigns:'/campanhas',groups:'/grupos',chat:'/chat',forum:'/forum',account:'/conta'};
 export const ACCOUNT_TABS={sync:'sincronizacao',groups:'grupos',chat:'chat',inbox:'recebidos',forum:'forum',admin:'administracao'};
 const clean=p=>String(p||'/').replace(/\/+$/,'')||'/';
-export function journeyTab(path,search=''){const p=clean(path);const legacy=new URLSearchParams(search);const matched=['campaigns','groups','chat','forum'].find(t=>JOURNEY_PATHS[t]===p);return matched||(legacy.get('jornadas')==='1'&&legacy.get('tab')!=='account'?(['campaigns','groups','chat'].includes(legacy.get('tab'))?legacy.get('tab'):'campaigns'):null)}
+export function journeyTab(path,search=''){const p=clean(path);const legacy=new URLSearchParams(search);const matched=['campaigns','groups'].find(t=>JOURNEY_PATHS[t]===p);return matched||(legacy.get('jornadas')==='1'&&legacy.get('tab')!=='account'?(['campaigns','groups'].includes(legacy.get('tab'))?legacy.get('tab'):'campaigns'):null)}
 export function accountTab(path,search=''){const p=clean(path),legacy=new URLSearchParams(search);if(p==='/conta'||p==='/yconta'||p==='/online'||(legacy.get('jornadas')==='1'&&legacy.get('tab')==='account'))return 'sync';const tab=Object.keys(ACCOUNT_TABS).find(k=>['/conta/','/yconta/'].some(prefix=>p===prefix+ACCOUNT_TABS[k]));return tab||(legacy.get('openAccount')==='1'?(Object.hasOwn(ACCOUNT_TABS,legacy.get('accountTab'))?legacy.get('accountTab'):'sync'):null)}
 
 export function liteLocation(){return window.location.pathname+window.location.search}

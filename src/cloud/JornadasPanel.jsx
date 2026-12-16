@@ -11,7 +11,7 @@ import {createGroup,pushSheets} from './supabaseCloud.js';
 import {
  listJourneys,createJourney,saveJourney,deleteJourney,listJourneyMessages,sendJourneyMessage,deleteJourneyMessage,
  listJourneyResources,addJourneyResource,removeJourneyResource,uploadJourneyMedia,
- getMyCloudSheets,listJourneySheets,linkMySheet,setMasterSheetEdit,unlinkMySheet,saveJourneySheet,
+ getMyCloudSheets,listJourneySheets,linkMySheet,setMasterSheetEdit,editGroupSheetAccess,unlinkMySheet,saveJourneySheet,
  listJourneyDmSheets,linkDmSheet,unlinkDmSheet
 } from './jornadasCloud.js';
 import './jornadas.css';
@@ -389,10 +389,10 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
      </div>}
      {((isDm&&!localPreview)||tab==='minha')&&<details className="journeys-link-sheet" open={myLinks.length===0&&(!isDm||!links.length)}>
       <summary>{myLinks.length?'Gerenciar minhas fichas':'Vincular personagem'}</summary>
-      <p>Cada jogador vincula suas próprias fichas. Só você pode permitir a edição pelo mestre.</p>
-      {myLinks.map(row=><div key={row.sheet_id} className="journeys-link-sheet__row"><span>{sheetName(row.sheets)}</span>
-       <label className="pjlite-jornadas-check"><input type="checkbox" disabled={busy} checked={!!row.group_can_edit} onChange={e=>run(async()=>{await setMasterSheetEdit(current.id,row.sheet_id,e.target.checked);await refresh()},'Permissão atualizada.')}/> Permitir edição pelos outros membros (o mestre sempre pode editar)</label>
-       <button type="button" disabled={busy} onClick={()=>unlinkOwnSheet(row)}>Desvincular</button></div>)}
+      <p>O mestre sempre pode editar fichas vinculadas. Você decide se os demais membros podem editar. Fichas compartilhadas com o grupo e do mesmo sistema também aparecem aqui.</p>
+      {myLinks.map(row=><div key={row.sheet_id} className="journeys-link-sheet__row"><span>{sheetName(row.sheets)}{row.source==='group'?' · Grupo':''}</span>
+       <label className="pjlite-jornadas-check"><input type="checkbox" disabled={busy} checked={!!row.group_can_edit} onChange={e=>run(async()=>{if(row.source==='group')await editGroupSheetAccess(group.id,row.sheet_id,e.target.checked);else await setMasterSheetEdit(current.id,row.sheet_id,e.target.checked);await refresh()},'Permissão atualizada.')}/> Permitir edição pelos outros membros (o mestre sempre pode editar)</label>
+       {row.source==='group'?<a href={'/grupos?grupo='+group.id}>Gerenciar no grupo</a>:<button type="button" disabled={busy} onClick={()=>unlinkOwnSheet(row)}>Desvincular</button>}</div>)}
       {playerSheets.length>0?<div className="journeys-link-sheet__available">
        <strong>{localPreview?'Personagens de exemplo':'Meus personagens na Conta Lite'}</strong>
        {playerSheets.filter(s=>!links.some(row=>row.sheet_id===s.id)).sort((a,b)=>Number(b.system===current.system)-Number(a.system===current.system)).map(s=><div key={s.id} className="journeys-link-sheet__row">
@@ -430,7 +430,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
    </section>}
    {previewSheet&&<SheetQuickView row={previewSheet} ownerLabel={memberName(previewSheet.owner_id)} onClose={()=>setPreviewSheet(null)}
       canEdit={previewSheet.owner_id===account.id||(isDm||previewSheet.group_can_edit)}
-      canUnlink={previewSheet.owner_id===account.id&&!dmLinks.some(row=>row.sheet_id===previewSheet.sheet_id)}
+      canUnlink={previewSheet.source!=='group'&&previewSheet.owner_id===account.id&&!dmLinks.some(row=>row.sheet_id===previewSheet.sheet_id)}
       onUnlink={()=>unlinkOwnSheet(previewSheet)}
       onEdit={()=>openNativeEditor(previewSheet)}/>}
 

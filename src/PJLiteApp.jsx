@@ -1,5 +1,7 @@
 import RPGIcon from './systems/shared/RPGIcon.jsx';
 import SheetVisualEditor from './cloud/SheetVisualEditor.jsx';
+import {sheetVisual} from './cloud/sheetVisual.js';
+import {CharacterPortrait} from './cloud/SheetQuickView.jsx';
 import {ordemCardIdentity,isOrdemSystem} from './systems/ordemParanormal/cardIdentity.js';
 import ProjectAbout from './components/ProjectAbout.jsx';
 import JornadasHub from './cloud/JornadasHub.jsx';
@@ -2437,7 +2439,7 @@ const { useState, useEffect, useRef } = React;
                                             <div className={`${dashboardView==='list'?'bg-gray-100 p-2 flex items-center':'bg-gray-100 p-2 flex justify-between items-center'} ${isRotaZero?'rz-card-footer ':''}text-xs`}>
                                                 <div className="flex gap-1 flex-wrap">
                                                     <button onClick={() => handleExport(char)} className="text-gray-700 hover:text-black font-bold px-2 py-1 bg-gray-200 rounded border border-gray-300 shadow-sm"><SVGIcons.Save/></button>
-                                                    <button onClick={() => openCodeExport(char)} className="text-gray-700 hover:text-black font-bold px-2 py-1 bg-gray-200 rounded border border-gray-300 shadow-sm"><SVGIcons.Code/></button>
+                                                    <ShareSheetButton data={char}/><button onClick={() => openCodeExport(char)} className="text-gray-700 hover:text-black font-bold px-2 py-1 bg-gray-200 rounded border border-gray-300 shadow-sm"><SVGIcons.Code/></button>
                                                     <button onClick={() => openChatOptions(char)} className="text-gray-700 hover:text-black font-bold px-2 py-1 bg-gray-200 rounded border border-gray-300 shadow-sm"><SVGIcons.MessageCircle/></button>
                                                     <button onClick={() => duplicateItem(char, false)} title="Duplicar ficha" className="text-gray-700 hover:text-black font-bold px-2 py-1 bg-gray-200 rounded border border-gray-300 shadow-sm">⧉</button>
                                                     <button onClick={() => toggleFavorite(char.id, false)} title="Favorito" className={`font-bold px-2 py-1 rounded border shadow-sm ${char.meta?.favorite?'bg-yellow-100 border-yellow-400 text-yellow-700':'bg-gray-200 border-gray-300 text-gray-500'}`}>★</button>
@@ -2485,6 +2487,7 @@ const { useState, useEffect, useRef } = React;
                                                 {isOrdemSystem(sys)?'Ordem Paranormal • Ameaça':sys==='cyberpunkRed'?'Cyberpunk RED • NPC':sys === 'dnd5e' ? 'D&D 5.5e (Stat Block)' : sys === 'fabula' ? 'Fabula Ultima' : sys === 'somdas6' ? 'O Som das Seis • PDJ' : sys === '3det' ? '3DeT Victory • Ameaça' : threat.type === 'pnj' ? 'PNJ (DB)' : 'Monstro (DB)'}
                                             </div>
                                             <div className={`${dashboardView==='list'?'flex flex-1 min-w-0 h-24 border-r':'flex h-24 border-b'} border-gray-300 cursor-pointer hover:bg-gray-50 transition-colors`} onClick={() => loadThreat(threat.id)}>
+                                                <div className="flex items-center justify-center p-2"><CharacterPortrait url={sheetVisual(threat).token} name={threat.bio?.nome||threat.nome} size="card" shape={sheetVisual(threat).shape} frame={sheetVisual(threat).frame} scale={sheetVisual(threat).scale}/></div>
                                                 <div className="p-3 flex-1 overflow-hidden flex flex-col justify-center">
                                                     <h3 className={`font-title font-bold text-lg truncate ${sys === 'dnd5e' ? 'text-[#7a200d]' : sys === 'fabula' ? 'text-teal-800' : sys === 'somdas6' ? 'text-red-900' : sys === '3det' ? 'text-amber-800' : 'text-gray-900'}`}>{threat.nome || 'Sem Nome'}</h3>
                                                     <p className="text-xs text-gray-600 font-bold uppercase mt-1 truncate">
@@ -2497,7 +2500,7 @@ const { useState, useEffect, useRef } = React;
                                             <div className={`${dashboardView==='list'?'bg-gray-100 p-2 flex items-center':'bg-gray-100 p-2 flex justify-between items-center'} text-xs`}>
                                                 <div className="flex gap-1 flex-wrap">
                                                     <button onClick={() => handleExport(threat)} className="text-gray-700 hover:text-black font-bold px-2 py-1 bg-gray-200 rounded border border-gray-300 shadow-sm"><SVGIcons.Save/></button>
-                                                    <button onClick={() => openCodeExport(threat)} className="text-gray-700 hover:text-black font-bold px-2 py-1 bg-gray-200 rounded border border-gray-300 shadow-sm"><SVGIcons.Code/></button>
+                                                    <ShareSheetButton data={threat}/><button onClick={() => openCodeExport(threat)} className="text-gray-700 hover:text-black font-bold px-2 py-1 bg-gray-200 rounded border border-gray-300 shadow-sm"><SVGIcons.Code/></button>
                                                     <button onClick={() => openChatOptions(threat)} className="text-gray-700 hover:text-black font-bold px-2 py-1 bg-gray-200 rounded border border-gray-300 shadow-sm"><SVGIcons.MessageCircle/></button>
                                                     <button onClick={() => duplicateItem(threat, true)} title="Duplicar ficha" className="text-gray-700 hover:text-black font-bold px-2 py-1 bg-gray-200 rounded border border-gray-300 shadow-sm">⧉</button>
                                                     <button onClick={() => toggleFavorite(threat.id, true)} title="Favorito" className={`font-bold px-2 py-1 rounded border shadow-sm ${threat.meta?.favorite?'bg-yellow-100 border-yellow-400 text-yellow-700':'bg-gray-200 border-gray-300 text-gray-500'}`}>★</button>

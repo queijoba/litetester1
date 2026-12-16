@@ -1,7 +1,7 @@
 import * as React from 'react';
 import {getMyCloudSheets} from './jornadasCloud.js';
 import {getSocialProfile,saveSocialProfile,SOCIAL_FIELDS} from './socialGroupCloud.js';
-import {saveForumProfile,getForumProfile} from './communityCloud.js';
+
 import {updatePlayerProfile} from './supabaseCloud.js';
 import {AchievementList} from './AchievementProfile.jsx';
 import './player-profile.css';
@@ -38,7 +38,7 @@ export default function PlayerProfile({account,achievements,groups,onProfileChan
  const activeFavorite=['morkBorg','pathfinder2e','alpha3det'].includes(favorite)?'':favorite==='fabulaUltima'?'fabula':favorite;
  const activeSorted=sorted.filter(([id])=>!['morkBorg','pathfinder2e','alpha3det'].includes(id));
  const resolved=activeFavorite?systemLabel(activeFavorite):activeSorted.length?systemLabel(activeSorted[0][0]):'';
- const save=async()=>{setBusy(true);setError('');try{const p=await updatePlayerProfile({displayName:name,avatarUrl:avatar});onProfileChange(p);await saveSocialProfile(account.id,{...social,nickname:name,avatar});const fp=await getForumProfile(account.id);if(fp)await saveForumProfile(account.id,name.trim().slice(0,40));setEdit(false)}catch(e){setError(e.message||'Não foi possível salvar o perfil.')}finally{setBusy(false)}};
+ const save=async()=>{setBusy(true);setError('');try{const p=await updatePlayerProfile({displayName:name,avatarUrl:avatar});onProfileChange(p);await saveSocialProfile(account.id,{...social,nickname:name,avatar});setEdit(false)}catch(e){setError(e.message||'Não foi possível salvar o perfil.')}finally{setBusy(false)}};
  return <section className="pjlite-cloud-settings__group pp-profile"><header><div className="pp-avatar">{account.avatar?<img src={account.avatar} alt="" referrerPolicy="no-referrer"/>:String(account.name||'J').charAt(0).toUpperCase()}</div><div><small>PJ LITE • PERFIL DE JOGADOR</small><h3>{account.name}</h3><p>{resolved||'Escolha seu sistema favorito'}</p></div><button type="button" onClick={()=>setEdit(v=>!v)}>{edit?'Cancelar':'Editar perfil'}</button></header>
  {edit&&<div className="pp-editor"><label>Apelido<input maxLength={60} value={name} onChange={e=>setName(e.target.value)}/></label><label>Foto de perfil (URL HTTPS)<input value={avatar} maxLength={2048} onChange={e=>setAvatar(e.target.value)}/></label>{SOCIAL_FIELDS.map(([k,label])=><label key={k}>{label}<input maxLength={100} value={social[k]||''} onChange={e=>setSocial(v=>({...v,[k]:e.target.value}))} placeholder="Seu usuário / apelido"/></label>)}<label><input type="checkbox" checked={!!social.visible} onChange={e=>setSocial(v=>({...v,visible:e.target.checked}))}/> Compartilhar perfil social com outras contas Lite</label><small>As redes sociais só ficam visíveis quando você autorizar.</small><button type="button" disabled={busy||name.trim().length<2} onClick={save}>Salvar perfil</button></div>}
  <div className="pp-stats">{[['Personagens',stats.pc],['NPCs / Ameaças',stats.npc],['Grupos',stats.groups],['Conquistas',achievements.length]].map(([k,v])=><div key={k}><strong>{v??'—'}</strong><small>{k}</small></div>)}</div>
