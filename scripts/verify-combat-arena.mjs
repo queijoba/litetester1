@@ -15,7 +15,7 @@ assert.equal(readCombat({combatScene:{cols:100,rows:2,tokens:[{id:'a',x:99,y:-5}
 assert.equal(scenePatch(scene).initiative[0].id,'b');
 assert.equal(allowedImage('javascript:alert(1)'),false);assert.equal(allowedImage('https://example.com/map.png'),true);assert.equal(allowedImage('data:image/svg+xml;base64,AA=='),false);
 const arena=readFileSync('src/cloud/CombatArena.jsx','utf8'),panel=readFileSync('src/cloud/JornadasPanel.jsx','utf8'),profile=readFileSync('src/cloud/PlayerProfile.jsx','utf8'),api=readFileSync('src/cloud/supabaseCloud.js','utf8');
-assert.ok(arena.includes('if(isDm&&!busy)onChange(scenePatch(next))'));
+assert.ok(arena.includes('if(isDm&&!busy)onChange(scenePatch({...next,tokens:next.tokens.map')&&arena.includes("t.sheetId&&s?{...t,image:'',sharedImage:safeSheetImage(s.token||s.portrait"));
 assert.ok(arena.includes('onOpenSheet(byId.get(t.sheetId))'));
 assert.ok(arena.includes('hpOverride')&&arena.includes('resourceOverride'));
 assert.ok(panel.includes('<CombatArena')&&panel.includes("sendJourneyMessage(current.id,'text','[Combate] '"));
