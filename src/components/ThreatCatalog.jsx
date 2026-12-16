@@ -41,6 +41,7 @@ function OrdemGroupIcon({title}){
 
 export default function ThreatCatalog({groups,onSelect,system='3det',showReferences=true}){
  const [,refreshArt]=React.useReducer(v=>v+1,0);
+ React.useEffect(()=>{window.addEventListener('pjlite:threat-art',refreshArt);return()=>window.removeEventListener('pjlite:threat-art',refreshArt)},[]);
  const [query,setQuery]=React.useState('');
  const searchId=React.useId();
  const [visibleCount,setVisibleCount]=React.useState(48);

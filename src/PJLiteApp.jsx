@@ -1288,6 +1288,8 @@ const { useState, useEffect, useRef } = React;
             useEffect(()=>{if(view!=='dashboard')return;const follow=e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest?.('a[href]');if(!a||a.download||a.target&&a.target!=='_self')return;const u=new URL(a.href,location.origin);if(u.origin!==location.origin||u.hash||u.search||!isLitePath(u.pathname))return;e.preventDefault();navigateLite(u.pathname)};document.addEventListener('click',follow);return()=>document.removeEventListener('click',follow)},[view]);
             const [savedChars, setSavedChars] = useState(getSavedCharacters());
             const [savedThreats, setSavedThreats] = useState(getSavedThreats());
+            const [,refreshThreatArt]=useState(0);
+            useEffect(()=>{const update=()=>refreshThreatArt(n=>n+1);window.addEventListener('pjlite:threat-art',update);return()=>window.removeEventListener('pjlite:threat-art',update)},[]);
             const [data, setData] = useState(initialData);
             const [cloudEditing,setCloudEditing] = useState(null);
             const [cloudEditorLoading,setCloudEditorLoading] = useState(false);
@@ -1950,7 +1952,7 @@ const { useState, useEffect, useRef } = React;
                 templateData = normalize3DetPcData(templateData);
                 templateData = normalize3DetThreatData(templateData);
                 const art=templateData.type!=='pc'&&threatArtwork(templateData);
-                if(art&&!templateData.meta?.visual?.portrait&&!templateData.meta?.visual?.token){templateData.meta={...(templateData.meta||{}),visual:{...(templateData.meta?.visual||{}),portrait:art,token:art,usePortrait:true}};}
+                if(art&&!sheetVisual(templateData).original&&!templateData.meta?.visual?.portrait&&!templateData.meta?.visual?.token&&!templateData.meta?.visual?.hideDefaultIcon){templateData.meta={...(templateData.meta||{}),visual:{...(templateData.meta?.visual||{}),portrait:art,token:art,usePortrait:true}};}
                 templateData.id = Date.now().toString();
                 if(pendingJourney&&templateData.type!=='pc'){
                     templateData.meta={...(templateData.meta||{}),campaignId:pendingJourney.id,campanha:pendingJourney.name};
@@ -2457,6 +2459,7 @@ const { useState, useEffect, useRef } = React;
                             </section>
                             {/* Ameaças e PNJs */}
                             <section className="lite-collection-section" hidden={litePath==='/fichas'} id="ameacas">
+                            <ThreatArtImport/>
                             <div className="flex flex-col md:flex-row justify-between items-center mt-12 mb-8 gap-4 lite-collection-title">
                                 <h1 className="text-3xl font-title font-bold text-dragon-dark border-b-4 border-gray-700 pb-2">Ameaças e Bestiário</h1>
                                 <div className="flex flex-wrap gap-2 w-full md:w-auto justify-center items-center">

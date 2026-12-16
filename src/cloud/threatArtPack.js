@@ -23,7 +23,7 @@ export async function importThreatArt(file){if(!file||file.size>20*1024*1024)thr
 export async function clearThreatArt(){await dbOp('readwrite',s=>s.delete('art'));install([])}
 export function threatArtCount(){return entries.size}
 export function threatArtwork(data={},system=''){
- const sys=data.system||system;if(!allowed.has(sys))return '';
+ const sys=allowed.has(data.system)?data.system:system;if(!allowed.has(sys))return '';
  const names=[data.bio?.nome,data.nome,data.name,data.nomeOriginal].filter(Boolean);
  for(const n of names){const match=entries.get(key(sys,n));if(match)return match.image}
  // Bestiary NPC variants use suffixes such as "Goblin - Batedor". Match longest

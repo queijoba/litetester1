@@ -1,3 +1,4 @@
+import {sheetVisual} from '../cloud/sheetVisual.js';
 import {cprDerived} from '../systems/cyberpunk/model.js';
 // Adaptadores de visualização para fichas de ameaça; não modificam os dados do jogo.
 const val=(x,f='—')=>x===undefined||x===null||String(x).trim()===''?f:String(x);
@@ -12,7 +13,7 @@ const normalizeItems=(arr,descriptionKeys=['desc','descricao','efeito'])=>list(a
 const stat=(title,value)=>({title,value:val(value)});
 export function buildThreatCardData(data){
  const s=data?.status||{}, a=data?.atributos||{},sys=data?.system||'';
- const common={name:val(data?.nome,'Ameaça sem nome'),image:data?.imagem||data?.bio?.imagem||'',system:sys,subtitle:'',badge:'',stats:[],attributes:[],sections:[],details:[],summary:data?.descricao||data?.conceito||data?.tracos||'',extra:''};
+ const common={name:val(data?.nome,'Ameaça sem nome'),image:sheetVisual({...data,system:sys,type:data?.type||'ameaca'}).token,system:sys,subtitle:'',badge:'',stats:[],attributes:[],sections:[],details:[],summary:data?.descricao||data?.conceito||data?.tracos||'',extra:''};
  if(sys==='dragonbane'){
   if(data?.type==='pnj'){
    const role=data?.tipoPnj==='chefe'?'Chefe':'Lacaio';
