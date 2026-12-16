@@ -132,7 +132,7 @@ export async function setMasterSheetEdit(id,sid,value){
 }
 export async function saveJourneySheet(id,payload){
  const sheet=db.sheets.find(s=>s.id===id);
- sheet.name=payload.bio.nome;sheet.payload=copy(payload);persist();
+ sheet.name=payload.bio?.nome||payload.nome||sheet.name;sheet.payload=copy(payload);sheet.updated_at=now();sheet.client_updated_at=sheet.updated_at;persist();return copy(sheet);
 }
 function writeEntry(rows,id,fields){
  const entry={id,...copy(fields),updated_at:now()};

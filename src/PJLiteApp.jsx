@@ -9,6 +9,7 @@ import {ordemCardIdentity,isOrdemSystem} from './systems/ordemParanormal/cardIde
 import ProjectAbout from './components/ProjectAbout.jsx';
 import JornadasHub from './cloud/JornadasHub.jsx';
 import {ShareSheetButton,SharedSheetPreview} from './cloud/SheetShare.jsx';
+import {receivedSheet} from './cloud/shareSnapshot.js';
 import {journeyTab,accountTab,isLitePath,navigateLite,liteLocation} from './appRoutes.js';
 import { dndAddInventory } from './systems/dnd5e/inventory.js';
 import { normalizeDndTheme } from './systems/dnd5e/sheetThemes.js';
@@ -1294,6 +1295,8 @@ const { useState, useEffect, useRef } = React;
             const [cloudEditing,setCloudEditing] = useState(null);
             const [cloudEditorLoading,setCloudEditorLoading] = useState(false);
             const cloudLastSavedRef=useRef('');
+            const cloudRevisionRef=useRef(null);
+            const cloudSavingRef=useRef(false);
             const cloudLatestSnapshotRef=useRef('');
             
             const [theme, setTheme] = useState(() => { try { return localStorage.getItem(THEME_PREF_KEY) || 'default'; } catch { return 'default'; } });
@@ -1381,6 +1384,7 @@ const { useState, useEffect, useRef } = React;
                     imported=normalize3DetThreatData(imported);
                     imported=normalizeRotaZeroThreatData(imported);
                     if(imported.system==='rotaZero'&&imported.type==='pc')imported=normalizeRotaZeroPcData(imported);
+                    cloudRevisionRef.current=sheet.updated_at||null;
                     cloudLastSavedRef.current=JSON.stringify(imported);
                     cloudLatestSnapshotRef.current=cloudLastSavedRef.current;
                     setSaveStatus('saved');
@@ -1405,21 +1409,24 @@ const { useState, useEffect, useRef } = React;
                 }catch{}
             },[data,cloudEditing,cloudEditorLoading,view]);
             const saveCloudFromEditor=async()=>{
-                if(!cloudEditing||!data)return;
+                if(!cloudEditing||!data||cloudSavingRef.current)return;
+                cloudSavingRef.current=true;
                 setSaveStatus('saving');
                 try{
                     const savedSnapshot=JSON.stringify(data);
                     const updated=persistThreatArtwork({...data,id:cloudEditing.localId,
                       system:cloudEditing.system||data.system,
                       type:cloudEditing.sheetType==='pc'?'pc':data.type});
-                    await saveJourneySheet(cloudEditing.sheetId,updated);
+                    const saved=await saveJourneySheet(cloudEditing.sheetId,updated,cloudRevisionRef.current,cloudEditing.campaignId);
+                    cloudRevisionRef.current=saved.updated_at;
+                    updated.meta={...updated.meta,updatedAt:saved.client_updated_at};
                     cloudLastSavedRef.current=savedSnapshot;
                     // O proprietário atualiza também sua cópia local.
-                    if(cloudEditing.isOwner&&!saveToLocal(updated,true))
+                    if(cloudEditing.isOwner&&!saveToLocal(updated,true,true))
                         showToast('Ficha salva na campanha; não foi possível atualizar a cópia deste dispositivo.');
                     else showToast('Ficha salva na campanha e atualizada na nuvem.');
                     setSaveStatus(cloudLatestSnapshotRef.current===savedSnapshot?'saved':'pending');
-                }catch(error){console.error('Salvar ficha da campanha',error);setSaveStatus('error');showToast(error?.message||'Não foi possível salvar na campanha.')}
+                }catch(error){console.error('Salvar ficha da campanha',error);setSaveStatus('error');showToast(error?.message||'Não foi possível salvar na campanha.')}finally{cloudSavingRef.current=false}
             };
             const leaveCloudEditor=()=>{
                 const hasChanges=cloudEditing&&data&&JSON.stringify(data)!==cloudLastSavedRef.current;
@@ -1642,7 +1649,7 @@ const { useState, useEffect, useRef } = React;
                 } catch {}
             };
 
-            const saveToLocal = (itemData, silent = false) => {
+            const saveToLocal = (itemData, silent = false, preserveTimestamp = false) => {
                 try {
                     let savingData = normalizeMetaItem(itemData);
                     savingData = normalizeDragonbanePcData(savingData);
@@ -1657,7 +1664,7 @@ const { useState, useEffect, useRef } = React;
                     const now = new Date().toISOString();
                     savingData.dataVersion = SCHEMA_VERSION;
                     savingData.meta.createdAt = savingData.meta.createdAt || now;
-                    savingData.meta.updatedAt = now;
+                    savingData.meta.updatedAt = preserveTimestamp&&savingData.meta.updatedAt?savingData.meta.updatedAt:now;
                     setSaveStatus('saving');
                     if (!savingData.id) savingData.id = Date.now().toString();
                     if (!savingData.system) savingData.system = 'dragonbane';
@@ -1686,7 +1693,7 @@ const { useState, useEffect, useRef } = React;
                         if (!silent) showToast(savingData.system === 'dnd5e' ? 'Estatística Salva!' : savingData.system === 'fabula' ? 'Ameaça / PNJ Fabula salvo!' : type === 'pnj' ? 'PNJ salvo!' : 'Ameaça salva!');
                     }
 
-                    if (!silent && (!data.id || data.id === savingData.id)) setData(savingData);
+                    if (!silent && (!data?.id || data.id === savingData.id)) setData(savingData);
                     setSaveStatus('saved');
                     setTimeout(() => setSaveStatus(''), 1800);
                     return true;
@@ -2558,7 +2565,7 @@ const { useState, useEffect, useRef } = React;
                             </div>
                             </div>
                             {campaignTab&&!onAccount&&<JornadasHub embedded activeTab={campaignTab}/>}
-                            {sharedToken&&<SharedSheetPreview key={sharedToken} token={sharedToken} onAccept={payload=>{const copy=normalizeImportedSheet({...payload,id:crypto.randomUUID()});if(!saveToLocal(copy))throw Error("Não foi possível adicionar a ficha.");navigateLite("/");setData(copy);setView("editor");}}/>}
+                            {sharedToken&&<SharedSheetPreview key={sharedToken} token={sharedToken} onAccept={payload=>{const copy=normalizeImportedSheet(receivedSheet(payload,crypto.randomUUID()));if(!saveToLocal(copy))throw Error("Não foi possível adicionar a ficha.");navigateLite("/",{replace:true});setData(copy);setView("editor");showToast('Cópia adicionada às suas fichas.');}}/>}
                             {onAbout&&!onAccount&&<ProjectAbout supportFirst={litePath!=='/sobre'}/>}
                             {onAccount&&<div id="lite-account-content-slot"/>}
                         </div>
@@ -3707,7 +3714,7 @@ const { useState, useEffect, useRef } = React;
                               </select>}
                               {!data.meta?.campaignId&&<input value={data.meta?.campanha || ''} onChange={e=>updateField('meta.campanha', e.target.value)} placeholder="Campanha" className="w-28 md:w-36 px-2 py-1 rounded text-xs text-gray-900 bg-white/90 border border-white/30" title="Campanha / pasta desta ficha" />}
                             </div>
-                            {cloudEditing&&<span className="text-[11px] rounded bg-violet-900 px-2 py-1 text-white font-bold">☁ Editando ficha da campanha</span>}
+                            {cloudEditing&&<span className="text-[11px] rounded bg-violet-900 px-2 py-1 text-white font-bold">☁ Editando ficha vinculada</span>}
                             {saveStatus && <span className={`text-[10px] font-bold px-2 py-1 rounded ${saveStatus==='error'?'bg-red-900':saveStatus==='saving'?'bg-amber-700':'bg-black/30'}`}>{saveStatus==='pending'?'Alterado…':saveStatus==='saving'?'Salvando…':saveStatus==='saved'?'✓ Salvo':'Erro ao salvar'}</span>}
                             {data.system==='cyberpunkRed'&&<button type="button" className="pjlite-toolbar-library" aria-label="Biblioteca Cyberpunk RED" title="Biblioteca Cyberpunk RED" onClick={()=>window.dispatchEvent(new Event('pjlite:cyberpunk-library'))}>📚</button>}
                             {(data.system||'dragonbane')==='dragonbane'&&data.type==='pc'&&<button type="button" onClick={()=>setDragonbaneLibraryFilter({})} className="pjlite-toolbar-library" title="Biblioteca de Dragonbane: habilidades, magias e ancestralidades" aria-label="Biblioteca de Dragonbane">📚</button>}
@@ -3734,7 +3741,7 @@ const { useState, useEffect, useRef } = React;
                             </button>
                             <button onClick={() => handleExport(data)} className="px-3 py-1 rounded text-xs md:text-sm font-bold transition-colors shadow bg-black/30 hover:bg-black/50 text-white" title="Baixar ZIP">ZIP</button>
                             <ShareSheetButton data={data} disabled={!!cloudEditing&&!cloudEditing.isOwner}/><SheetVisualEditor key={data.id||'new-sheet'} data={data} disabled={cloudEditorLoading} onChange={patch=>setData(prev=>({...prev,meta:{...(prev.meta||{}),visual:{...(prev.meta?.visual||{}),...patch}}}))}/>
-                            <button onClick={cloudEditing?saveCloudFromEditor:()=>saveToLocal(data)} disabled={cloudEditorLoading} className="flex items-center gap-1 px-3 py-1 rounded text-xs md:text-sm font-bold transition-colors shadow bg-green-700 hover:bg-green-600 text-white">
+                            <button onClick={cloudEditing?saveCloudFromEditor:()=>saveToLocal(data)} disabled={cloudEditorLoading||!!cloudEditing&&saveStatus==='saving'} className="flex items-center gap-1 px-3 py-1 rounded text-xs md:text-sm font-bold transition-colors shadow bg-green-700 hover:bg-green-600 text-white">
                                 <SVGIcons.Save /> {cloudEditing?'Salvar na campanha':'Salvar'}
                             </button>
                         </div>

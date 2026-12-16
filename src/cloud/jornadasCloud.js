@@ -123,7 +123,7 @@ export async function getMyCloudSheets(){
  const actor=await user();
  return check(await client().from('sheets').select('id,local_id,name,sheet_type,system,owner_id').eq('owner_id',actor.id).order('updated_at',{ascending:false}))||[];
 }
-const SHEET_COLUMNS='id,local_id,name,sheet_type,system,owner_id,payload,client_updated_at';
+const SHEET_COLUMNS='id,local_id,name,sheet_type,system,owner_id,payload,client_updated_at,updated_at';
 async function getLinkedSheetRows(table,campaignId){
  await user();
  const rows=check(await client().from(table).select('*').eq('campaign_id',campaignId))||[];
@@ -138,7 +138,7 @@ async function getLinkedSheetRows(table,campaignId){
 export async function listJourneySheets(campaignId){
  const direct=await getLinkedSheetRows('campaign_sheet_links',campaignId);
  const room=check(await client().from('campaigns').select('group_id,system').eq('id',campaignId).maybeSingle());
- if(!room)return direct;const shared=await listGroupSheets(room.group_id);return [...direct,...shared.filter(r=>r.sheets&&!direct.some(d=>d.sheet_id===r.sheet_id)&&(r.sheets.system===room.system||room.system==='Livre')).map(r=>({...r,campaign_id:campaignId,source:'group'}))];
+ if(!room)return direct;const shared=await listGroupSheets(room.group_id);const byId=new Map(shared.map(r=>[r.sheet_id,r]));return [...direct.map(r=>({...r,effectiveGroupEdit:!!(r.group_can_edit||byId.get(r.sheet_id)?.group_can_edit),alsoGroup:!!byId.get(r.sheet_id)})),...shared.filter(r=>r.sheets&&!direct.some(d=>d.sheet_id===r.sheet_id)&&(r.sheets.system===room.system||room.system==='Livre')).map(r=>({...r,campaign_id:campaignId,source:'group'}))];
 }
 export async function listJourneyDmSheets(campaignId){
  return getLinkedSheetRows('campaign_dm_sheets',campaignId);
@@ -207,7 +207,7 @@ export async function getJourneyEditableSheet(sheetId,campaignId){
  const actor=await user();
  if(!sheetId||!campaignId)throw new Error('Ficha ou campanha não informada.');
  const sheet=check(await client().from('sheets')
-  .select('id,local_id,owner_id,name,system,sheet_type,payload')
+  .select('id,local_id,owner_id,name,system,sheet_type,payload,updated_at,client_updated_at')
   .eq('id',sheetId).maybeSingle());
  if(!sheet?.payload||typeof sheet.payload!=='object')throw new Error('Ficha não encontrada ou indisponível para sua Conta Lite.');
  if(campaignId.startsWith('group:')){const gid=campaignId.slice(6),group=check(await client().from('groups').select('id,owner_id,is_dm').eq('id',gid).maybeSingle()),link=check(await client().from('pjlite_group_sheet_links').select('*').eq('group_id',gid).eq('sheet_id',sheetId).maybeSingle());if(!group||!link||!(sheet.owner_id===actor.id||(group.owner_id===actor.id&&group.is_dm)||link.group_can_edit))throw Error('Sem permissão de edição no grupo.');return {...sheet,canEdit:true,isOwner:sheet.owner_id===actor.id};}
@@ -228,13 +228,18 @@ export async function getJourneyEditableSheet(sheetId,campaignId){
  if(!(link||groupLink)||!(campaign.owner_id===actor.id||link?.group_can_edit||groupLink?.group_can_edit))throw new Error('Sem permissão de edição.');
  return {...sheet,canEdit:true,isOwner:false};
 }
-export async function saveJourneySheet(sheetId,payload){
+export async function saveJourneySheet(sheetId,payload,expectedRevision=null,contextId=null){
  await user();
+ const original=contextId?await getJourneyEditableSheet(sheetId,contextId):check(await client().from('sheets').select('payload,updated_at,owner_id').eq('id',sheetId).maybeSingle());
+ if(!original)throw Error('Ficha indisponível.');
+ if(expectedRevision&&original.updated_at!==expectedRevision)throw Error('A ficha mudou em outro dispositivo. Copie suas alterações antes de sair e reabra a ficha atualizada.');
  const name=String(payload?.bio?.nome||payload?.nome||'Ficha de RPG').slice(0,120);
  const now=new Date().toISOString();
  const safePayload={...payload,meta:{...(payload.meta||{}),updatedAt:now}};
+ for(const key of ['id','system','type']){if(Object.hasOwn(original.payload,key))safePayload[key]=original.payload[key];else delete safePayload[key];}
  // Identidade e propriedade nunca são alteradas; RLS autoriza o mestre e os membros autorizados.
- return check(await client().from('sheets').update({name,payload:safePayload,client_updated_at:now}).eq('id',sheetId).select('id,name,updated_at').single());
+ const saved=check(await client().from('sheets').update({name,payload:safePayload,client_updated_at:now}).eq('id',sheetId).eq('updated_at',expectedRevision||original.updated_at).select('id,name,updated_at,client_updated_at').maybeSingle());
+ if(!saved)throw Error('A ficha mudou ou sua permissão de edição foi revogada. Nenhuma alteração foi sobrescrita.');return saved;
 }
 
 export async function setJourneyResourceVisibility(resourceId,visible){

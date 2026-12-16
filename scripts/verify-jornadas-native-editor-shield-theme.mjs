@@ -16,7 +16,7 @@ assert.ok(editor.includes('getJourneyEditableSheet(sheetId,campaignId)'));
 assert.ok(editor.includes("setView('editor')"));
 assert.ok(editor.includes('if (view !== \'editor\' || !data || cloudEditing || cloudEditorLoading) return;'),
  'Edição compartilhada não deve ser salva silenciosamente na biblioteca local do mestre');
-assert.ok(editor.includes('await saveJourneySheet(cloudEditing.sheetId,updated)'));
+assert.ok(editor.includes('await saveJourneySheet(cloudEditing.sheetId,updated,cloudRevisionRef.current,cloudEditing.campaignId)'));
 assert.ok(editor.includes("cloudLastSavedRef.current=JSON.stringify(imported)"),'Registrar estado inicial antes de editar ficha de campanha');
 assert.ok(editor.includes("if(snapshot!==cloudLastSavedRef.current)"),'Marcar mudanças pendentes no editor original');
 assert.ok(editor.includes("cloudLastSavedRef.current=savedSnapshot"),'Só marcar ficha salva após retorno da nuvem');

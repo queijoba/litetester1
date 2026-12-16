@@ -3,6 +3,7 @@ import {getJourneySheetSummary} from './journeySheetSummary.js';
 import './sheet-quick-view.css';
 import {safeSheetImage} from './sheetVisual.js';
 import './sheet-visual.css';
+import {ShareSheetButton} from './SheetShare.jsx';
 
 const displaySystem={dragonbane:'Dragonbane',dnd5e:'D&D 5.5e',fabula:'Fábula Última',ordemParanormal:'Ordem Paranormal',skyfall:'Skyfall',somdas6:'O Som das Seis','3det':'3D&T Victory',rotaZero:'Rota Zero'};
 const safeImage=safeSheetImage;
@@ -71,7 +72,7 @@ export function CharacterMiniSheet({row,ownerLabel,onView}){
  </article>;
 }
 
-export function SheetQuickView({row,ownerLabel,onClose,onEdit,onUnlink,canEdit=false,canUnlink=false}){
+export function SheetQuickView({row,ownerLabel,onClose,onEdit,onUnlink,canEdit=false,canUnlink=false,canShare=false}){
  const [details,setDetails]=React.useState(false);
  const [transferNotice,setTransferNotice]=React.useState('');
  const transfer=async(download)=>{try{const payload=row?.sheets?.payload;if(!payload||typeof payload!=='object')throw new Error('Ficha indisponível');const json=JSON.stringify(payload,null,2);if(download){const url=URL.createObjectURL(new Blob([json],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=(String(row.sheets?.name||'ficha').replace(/[^a-zA-Z0-9_-]+/g,'-').slice(0,70)||'ficha')+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setTransferNotice('Ficha exportada.')}else{await navigator.clipboard.writeText(json);setTransferNotice('Código da ficha copiado.')}}catch(e){setTransferNotice('Não foi possível copiar ou baixar. Tente baixar o JSON.')}};
@@ -106,10 +107,10 @@ export function SheetQuickView({row,ownerLabel,onClose,onEdit,onUnlink,canEdit=f
     </div>}
    </>}
    <footer className="journey-sheet-modal__footer">
-    <small>Consulta da ficha sincronizada. Edição depende da permissão do dono.</small>
+    <small>Ficha sincronizada. O mestre pode editar; outros jogadores precisam de autorização.</small>
     <div><button type="button" onClick={onClose}>Fechar</button>
      {sheet.hasPayload&&<><button type="button" onClick={()=>transfer(false)}>Copiar código</button><button type="button" onClick={()=>transfer(true)}>Baixar JSON</button></>}
-     {transferNotice&&<small role="status">{transferNotice}</small>}
+     {canShare&&sheet.hasPayload&&<ShareSheetButton data={row.sheets.payload}/>}{transferNotice&&<small role="status">{transferNotice}</small>}
      {canUnlink&&<button className="journey-sheet-unlink" type="button" onClick={onUnlink}>Desvincular da campanha</button>}
      {canEdit&&sheet.hasPayload&&<button className="journey-sheet-edit" type="button" onClick={onEdit}>✎ Editar no PJLite</button>}</div>
    </footer>

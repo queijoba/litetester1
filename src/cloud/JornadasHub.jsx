@@ -54,7 +54,7 @@ export default function JornadasHub({embedded=false,activeTab}={}){
  React.useEffect(()=>{
   const capture=()=>{
    const url=window.location.href;
-   if(window.location.pathname==='/grupos'){const code=new URLSearchParams(window.location.hash.slice(1)).get('convite');if(code){try{sessionStorage.setItem('pjlite:group-invite',code)}catch{}setInvite(code)}return}if(!readInvite(url,window.location.origin))return;
+   if(window.location.pathname==='/grupos'){const code=new URLSearchParams(window.location.hash.slice(1)).get('convite');if(code&&readInvite(code,window.location.origin)){try{sessionStorage.setItem('pjlite:group-invite',code)}catch{}setInvite(code);window.history.replaceState(window.history.state,'',window.location.pathname+window.location.search)}return}if(!readInvite(url,window.location.origin))return;
    rememberInvite(url);setInviteUrl(url);
    window.history.replaceState(window.history.state,'',window.location.pathname+window.location.search);
   };
@@ -177,7 +177,7 @@ export default function JornadasHub({embedded=false,activeTab}={}){
   run(async()=>{
    const parsed=readInvite(invite,window.location.origin);
    if(!parsed)throw new Error('Use o código ou um link de convite deste PJLite.');
-   if(parsed.id){setInviteUrl(invite.trim());setInvite('');navigate('campaigns');return}const joined=await joinGroupByCode(parsed.code);const next=await refresh();const found=next?.find(g=>g.id===(typeof joined==='string'?joined:joined?.group_id||joined?.id)||g.invite_code===parsed.code);setInvite('');try{sessionStorage.removeItem('pjlite:group-invite')}catch{}if(found)setGroupRoom(found.id);navigate('groups');
+   if(parsed.id){setInviteUrl(invite.trim());setInvite('');navigate('campaigns');return}const joined=await joinGroupByCode(parsed.code);const next=await refresh();const found=next?.find(g=>g.id===(typeof joined==='string'?joined:joined?.group_id||joined?.id)||g.invite_code===parsed.code);setInvite('');try{sessionStorage.removeItem('pjlite:group-invite')}catch{}if(found){setGroupRoom(found.id);setTab('groups');window.history.replaceState(window.history.state,'','/grupos');navigateLite('/grupos?grupo='+encodeURIComponent(found.id),{replace:true});setNotice('Você entrou no grupo.');}else{navigate('groups');setNotice('Convite aceito. Abra o grupo na lista.');}
   })};
  const rotate=group=>run(async()=>{await rotateGroupCode(group.id);await refresh()},'Novo código de convite criado.');
  const activeContent=tab==='campaigns'?'Minhas campanhas':tab==='groups'?'Grupos e convites':'Conta Lite';
