@@ -1,0 +1,9 @@
+alter table public.pjlite_forum_topics drop constraint pjlite_forum_topics_category_check;
+alter table public.pjlite_forum_topics add constraint pjlite_forum_topics_category_check check(category in ('Mesas e campanhas','Fichas e personagens','Ideias e aventuras','Dúvidas e regras','Feedback','Momentos de mesa','Procurando grupo','Divulgação de mesas','Materiais e recursos'));
+create or replace function public.pjlite_admin_community_stats() returns jsonb language plpgsql stable security definer set search_path='' as $$
+begin
+ if not pjlite_private.is_forum_admin() then raise exception 'forbidden' using errcode='42501'; end if;
+ return jsonb_build_object('campaigns',(select count(*) from public.campaigns),'linkedSheets',(select count(*) from public.campaign_sheet_links),'resources',(select count(*) from public.campaign_resources),'contributions',(select count(*) from public.campaign_contributions),'topics',(select count(*) from public.pjlite_forum_topics),'replies',(select count(*) from public.pjlite_forum_replies),'pendingReports',(select count(*) from public.pjlite_forum_reports where status='pending'),'systems',(select coalesce(jsonb_agg(to_jsonb(s)),'[]'::jsonb) from (select system,count(*) as total from public.campaigns group by system order by total desc) s),'sheetSystems',(select coalesce(jsonb_agg(to_jsonb(s)),'[]'::jsonb) from (select system,count(*) as total from public.sheets group by system order by total desc) s));
+end $$;
+revoke all on function public.pjlite_admin_community_stats() from public,anon,authenticated;
+grant execute on function public.pjlite_admin_community_stats() to authenticated;

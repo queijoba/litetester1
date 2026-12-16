@@ -1,6 +1,8 @@
 import * as React from 'react';
 import { getAdminDashboard } from './supabaseCloud.js';
 import './admin.css';
+import {AdminCommunity} from './CommunityPanel.jsx';
+import MbLiteMaterials from './MbLiteMaterials.jsx';
 
 const ADMIN_EMAIL = 'nickreisgg55@gmail.com';
 
@@ -102,8 +104,11 @@ export default function AdminCloudPanel({ account, showToast }) {
       <button type="button" className={view==='overview'?'active':''} onClick={()=>setView('overview')}>▦ Resumo</button>
       <button type="button" className={view==='accounts'?'active':''} onClick={()=>setView('accounts')}>♙ Contas</button>
       <button type="button" className={view==='users'?'active':''} onClick={()=>setView('users')}>◉ Usuários</button>
+      <button type="button" className={view==='campaigns'?'active':''} onClick={()=>setView('campaigns')}>Campanhas e fichas</button><button type="button" className={view==='moderation'?'active':''} onClick={()=>setView('moderation')}>Moderação</button><button type="button" className={view==='materials'?'active':''} onClick={()=>setView('materials')}>Materiais MB Lite</button>
     </div>
 
+    {['campaigns','moderation'].includes(view)&&<AdminCommunity key={view} account={account} view={view}/>}
+    {view==='materials'&&<MbLiteMaterials/>}
     {error && <div className="pjlite-admin__error">{error}</div>}
     {!data && loading && <div className="pjlite-admin__empty">Carregando estatísticas…</div>}
 

@@ -4,6 +4,8 @@ import {
  uploadJourneyMedia,setJourneyResourceVisibility,getDmMindmap,saveDmMindmap,getDmPrivateNotes,saveDmPrivateNotes
 } from './jornadasCloud.js';
 import './campaign-workspace.css';
+import MbLiteMaterials from './MbLiteMaterials.jsx';
+import {isMbBookUrl} from './mbLiteCatalog.js';
 import {isGoogleDriveResourceUrl} from './driveResourceLinks.js';
 import GmShieldReference from './GmShieldReference.jsx';
 import {getJourneySheetSummary} from './journeySheetSummary.js';
@@ -20,7 +22,7 @@ export function CampaignLibrary({campaignId,isDm,notify}){
  const [files,setFiles]=React.useState([]),[busy,setBusy]=React.useState(false),[error,setError]=React.useState('');
  const [title,setTitle]=React.useState(''),[kind,setKind]=React.useState('pdf'),[category,setCategory]=React.useState('livro'),[description,setDescription]=React.useState('');
  const [url,setUrl]=React.useState(''),[file,setFile]=React.useState(null),[visible,setVisible]=React.useState(true);
- const [filter,setFilter]=React.useState('todos'),[reader,setReader]=React.useState(null);
+ const [filter,setFilter]=React.useState('todos'),[reader,setReader]=React.useState(null),[mb,setMb]=React.useState(false);
  const refresh=React.useCallback(async()=>{try{
   const rows=await listJourneyResources(campaignId);
   setFiles(rows);setReader(previous=>previous?(rows.find(row=>row.id===previous.id)||null):null);setError('');
@@ -44,6 +46,8 @@ export function CampaignLibrary({campaignId,isDm,notify}){
  const filtered=files.filter(x=>filter==='todos'||x.category===filter);
  return <section className="campaign-workspace">
   <header className="campaign-workspace__heading"><div><h3>📚 Biblioteca da campanha</h3><p>Compartilhe livros e PDFs por links do Google Drive. Mapas, imagens e outros recursos também podem ser incluídos. Somente itens liberados pelo mestre aparecem para os jogadores.</p></div><span>{files.length} materiais</span></header>
+  {isDm&&<button type="button" onClick={()=>setMb(v=>!v)}>{mb?'Fechar catálogo MB Lite':'📚 Buscar livros no MB Lite'}</button>}
+  {isDm&&mb&&<MbLiteMaterials compact busy={busy} existing={files.map(f=>f.url)} onAdd={async(b,url)=>{if(busy||files.some(f=>f.url===url))return;setBusy(true);try{await addJourneyResource(campaignId,b.collection+' — '+b.title,'link',url,{visible_to_players:visible,category:'livro',description:'MB Lite · '+b.type+' · acesso conforme permissões da obra'});await refresh();notify?.('Livro vinculado à campanha.')}catch(e){setError(e.message)}finally{setBusy(false)}}}/>}
   {isDm&&<form className="campaign-workspace__box campaign-library-form" onSubmit={submit}>
    <strong>＋ Adicionar à biblioteca</strong>
    <div className="campaign-workspace__fields"><label>Nome do material<input maxLength={160} value={title} onChange={e=>setTitle(e.target.value)} placeholder="Ex.: Livro básico, mapa da cidade..." required={!file}/></label><label>Categoria<select value={category} onChange={e=>setCategory(e.target.value)}>{categories.map(([id,l])=><option key={id} value={id}>{l}</option>)}</select></label><label>Formato<select value={kind} onChange={e=>{setKind(e.target.value);if(e.target.value==='pdf')setFile(null)}}><option value="pdf">📕 Livro / PDF (Google Drive)</option><option value="map">Mapa</option><option value="image">Imagem</option><option value="link">Link</option><option value="youtube">Música / YouTube</option><option value="video">Vídeo</option><option value="table">Tabela</option></select></label></div>
@@ -62,7 +66,7 @@ export function CampaignLibrary({campaignId,isDm,notify}){
    <div className="campaign-library-cover">{item.kind==='image'&&secureUrl(item.displayUrl)?<img src={item.displayUrl} alt="" loading="lazy"/>:<span>{bookIcon(item)}</span>}<small>{categories.find(x=>x[0]===item.category)?.[1]||item.kind}</small></div>
    <div className="campaign-library-card__info"><strong>{item.title}</strong>{item.description&&<p>{item.description}</p>}{isDm&&<small>{item.visible_to_players?'👁 Compartilhado com jogadores':'🔒 Somente mestre'}</small>}</div>
    <div className="campaign-library-card__actions">
-    {externalPdf(item)?secureUrl(item.displayUrl)?
+    {isMbBookUrl(item.displayUrl)?<a href={item.displayUrl} target="_blank" rel="noopener noreferrer" className="campaign-library-card__external">📚 Abrir no MB Lite ↗</a>:externalPdf(item)?secureUrl(item.displayUrl)?
       <a href={item.displayUrl} target="_blank" rel="noopener noreferrer" className="campaign-library-card__external">{driveLink(item.displayUrl)?'📁 Abrir no Drive ↗':'📄 Abrir PDF ↗'}</a>:
       <span className="campaign-library-card__unavailable">⚠ Link indisponível</span>:
       <button type="button" onClick={()=>setReader(item)}>📖 Abrir</button>}

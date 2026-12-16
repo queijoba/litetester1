@@ -1,0 +1,16 @@
+import {supabase} from './supabaseCloud.js';
+const db=()=>{if(!supabase)throw Error('Nuvem indisponível');return supabase};
+const result=({data,error})=>{if(error)throw error;return data};
+export const FORUM_CATEGORIES=['Momentos de mesa','Divulgação de mesas','Procurando grupo','Mesas e campanhas','Fichas e personagens','Ideias e aventuras','Dúvidas e regras','Materiais e recursos','Feedback'];
+export async function listForumTopics(){return result(await db().from('pjlite_forum_topics').select('id,author_id,category,system,title,body,created_at,pjlite_forum_profiles(nickname)').order('created_at',{ascending:false}).limit(100))||[]}
+export async function listForumReplies(id){return result(await db().from('pjlite_forum_replies').select('id,author_id,body,created_at,pjlite_forum_profiles(nickname)').eq('topic_id',id).order('created_at').limit(150))||[]}
+export async function getForumProfile(id){return result(await db().from('pjlite_forum_profiles').select('nickname').eq('user_id',id).maybeSingle())}
+export async function saveForumProfile(id,nickname){return result(await db().from('pjlite_forum_profiles').upsert({user_id:id,nickname:nickname.trim()},{onConflict:'user_id'}).select('nickname').single())}
+export async function publishForumTopic(form){return result(await db().from('pjlite_forum_topics').insert({title:form.title.trim(),body:form.body.trim(),category:form.category,system:form.system.trim()||'Geral'}).select('id').single())}
+export async function replyForumTopic(id,body){return result(await db().from('pjlite_forum_replies').insert({topic_id:id,body:body.trim()}).select('id').single())}
+export async function removeForumTopic(id){const rows=result(await db().from('pjlite_forum_topics').delete().eq('id',id).select('id'));if(!rows?.length)throw Error('Sem permissão ou tópico inexistente.')}
+export async function removeForumReply(id){const rows=result(await db().from('pjlite_forum_replies').delete().eq('id',id).select('id'));if(!rows?.length)throw Error('Sem permissão ou resposta inexistente.')}
+export async function reportForumTopic(id,reason){return result(await db().from('pjlite_forum_reports').insert({topic_id:id,reason:reason.trim()}))}
+export async function listForumReports(){return result(await db().from('pjlite_forum_reports').select('id,topic_id,reason,status,created_at').order('created_at',{ascending:false}).limit(100))||[]}
+export async function resolveForumReport(id){const rows=result(await db().from('pjlite_forum_reports').update({status:'resolved'}).eq('id',id).select('id'));if(!rows?.length)throw Error('Sem permissão ou denúncia inexistente.')}
+export async function getCommunityStats(){return result(await db().rpc('pjlite_admin_community_stats'))}
