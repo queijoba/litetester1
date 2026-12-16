@@ -242,9 +242,8 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
   await addJourneyResource(current.id,resourceTitle||resourceFile?.name||'',kind,media||resourceUrl);
   setResourceTitle('');setResourceUrl('');setResourceFile(null);await refresh();
  },'Material incluído na campanha.');
- const addLinkFrom=id=>run(async()=>{
+ const addLinkFrom=id=>{if(!localPreview&&!confirm('Ao vincular esta ficha, o mestre terá permissão para editá-la. Continuar?'))return;return run(async()=>{
   if(!current?.id||!id)throw new Error('Selecione uma ficha sincronizada.');
-  if(!localPreview&&!confirm('Ao vincular esta ficha, o mestre terá permissão para editá-la. Continuar?'))return;
   await linkMySheet(current.id,id);
   // Só declarar sucesso quando a ficha estiver realmente visível na campanha.
   const confirmed=await listJourneySheets(current.id);
@@ -252,7 +251,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
   if(activeCampaignRef.current!==current.id)return;
   setLinks(confirmed);setSheetError('');
   await refresh();
- },'Ficha vinculada e disponível na campanha.');
+ },'Ficha vinculada e disponível na campanha.');};
  const addDmLink=id=>run(async()=>{
   if(!isDm||!current?.id||!id)throw new Error('Abra sua campanha como mestre e escolha uma ameaça ou NPC sincronizado.');
   await linkDmSheet(current.id,id);

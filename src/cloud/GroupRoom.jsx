@@ -13,7 +13,7 @@ export default function GroupRoom({group,account,onBack,onRefresh}){
  const [rows,S]=React.useState([]),[mine,M]=React.useState([]),[campaigns,C]=React.useState([]),[social,P]=React.useState([]),[chosen,H]=React.useState(''),[edit,V]=React.useState(false),[busy,B]=React.useState(false),[error,E]=React.useState(''),[notice,N]=React.useState(''),[form,F]=React.useState(()=>({description:group.description||'',system:group.system||'',discord_url:group.discord_url||'',whatsapp_url:group.whatsapp_url||''}));
  const owner=group.owner_id===account.id,master=owner&&group.is_dm;
  const refresh=async()=>{const [r,m,c]=await Promise.all([listGroupSheets(group.id),getMyCloudSheets(),listJourneys()]);S(r);M(m.filter(x=>x.sheet_type==='pc'));C(c.filter(x=>x.group_id===group.id))};
- React.useEffect(()=>{refresh().catch(e=>E(e.message));listSocialProfiles((group.members||[]).map(m=>m.userId)).then(P).catch(()=>{})},[group.id]);
+ React.useEffect(()=>{refresh().catch(e=>E(e.message));const timer=setInterval(()=>refresh().catch(()=>{}),12000);listSocialProfiles((group.members||[]).map(m=>m.userId)).then(P).catch(()=>{});return()=>clearInterval(timer)},[group.id]);
  const run=async fn=>{if(busy)return;B(true);E('');N('');try{await fn();await refresh()}catch(e){E(e.message)}finally{B(false)}};
  const invite=()=>{const u=new URL('/grupos',location.origin);u.hash=new URLSearchParams({convite:group.invite_code}).toString();return u.href};
  return <section className="pc-community"><button type="button" onClick={onBack}>← Meus grupos</button><header><small>GRUPO PRIVADO</small><h3>{group.name}</h3><p>{group.description||'Organize sua mesa, canais e personagens.'}</p><small>{systems[group.system]||group.system||'Sistema livre'}</small></header>

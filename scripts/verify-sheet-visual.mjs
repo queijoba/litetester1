@@ -14,6 +14,6 @@ const summary=getJourneySheetSummary({sheets:{payload:JSON.parse(JSON.stringify(
 assert.equal(summary.token,token);assert.equal(summary.tokenShape,'circle');assert.equal(summary.tokenFrame,'system');assert.equal(summary.tokenScale,1.2);
 const app=readFileSync('src/PJLiteApp.jsx','utf8'),arena=readFileSync('src/cloud/CombatArena.jsx','utf8'),quick=readFileSync('src/cloud/SheetQuickView.jsx','utf8'),panel=readFileSync('src/cloud/JornadasPanel.jsx','utf8');
 assert.ok(app.includes('<SheetVisualEditor')&&app.includes('visual:{...(prev.meta?.visual||{}),...patch}'));
-assert.ok(arena.includes('safeSheetImage(summary?.token)')&&arena.includes('Enviar token da cena'));
+assert.ok(arena.includes('safeSheetImage(summary.token)')&&arena.includes('Enviar token da cena'));
 assert.ok(quick.includes('sheet.token||sheet.portrait')&&panel.includes('sv-roster-characters'));
 console.log('✓ Imagens de ficha: token independente, fallback, limite, compartilhamento por payload e integração nos modos de combate.');
