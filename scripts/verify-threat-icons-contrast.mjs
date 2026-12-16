@@ -2,3 +2,14 @@ import assert from 'node:assert/strict';import {existsSync,readFileSync} from 'n
 import {parseThreatArtPack,threatArtwork} from '../src/cloud/threatArtPack.js';const validPack={format:'pjlite-threat-art-v1',entries:[{system:'dragonbane',name:'Goblin',image:'data:image/webp;base64,AAAA'}]};assert.equal(parseThreatArtPack(validPack).length,1);assert.throws(()=>parseThreatArtPack({...validPack,entries:[{...validPack.entries[0],image:'https://example.com/image.png'}]}));assert.equal(threatArtwork({system:'dragonbane',nome:'Goblin'}),'');assert(readFileSync('src/components/ThreatCatalog.jsx','utf8').includes('<ThreatArtImport'));assert(readFileSync('src/main.jsx','utf8').includes('restoreThreatArt'));console.log('✓ Pacotes pessoais de arte, persistência local e prioridade sobre ícones genéricos.');
 
 assert(readFileSync('src/PJLiteApp.jsx','utf8').includes('<ThreatArtImport/>'));assert(readFileSync('src/components/threatCardData.js','utf8').includes('image:sheetVisual'));console.log('✓ Arte pessoal na coleção, editor, minificha, card de ameaça e tokens vinculados.');
+
+import {parseCssRgb,blendRgb,contrastCorrection,rgbContrast} from '../src/contrast.js';
+import {persistThreatArtwork} from '../src/cloud/sheetVisual.js';
+assert.equal(contrastCorrection(parseCssRgb('rgb(200, 200, 200)'),parseCssRgb('rgb(255, 255, 255)')),'dark');
+assert.equal(contrastCorrection(parseCssRgb('rgb(34, 34, 34)'),parseCssRgb('rgb(20, 20, 20)')),'light');
+assert.equal(contrastCorrection(parseCssRgb('rgb(255, 255, 255)'),parseCssRgb('rgb(20, 20, 20)')),'');
+assert.deepEqual(blendRgb([0,0,0,.5],[255,255,255,1]),[127.5,127.5,127.5,1]);
+assert.equal(rgbContrast([0,0,0,1],[255,255,255,1]),21);
+const generic={type:'ameaca',nome:'Lobo'};assert.equal(persistThreatArtwork(generic),generic);
+assert(readFileSync('src/main.jsx','utf8').includes('installLiveContrast()'));assert(readFileSync('src/PJLiteApp.jsx','utf8').includes('savingData=persistThreatArtwork(savingData)'));
+console.log('✓ Contraste medido em superfícies sólidas e persistência de arte pessoal na ficha.');

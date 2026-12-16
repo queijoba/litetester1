@@ -4,6 +4,7 @@ const allowed=new Set(['dragonbane','ordemParanormal','dnd5e','skyfall','fabula'
 let entries=new Map();
 const fold=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const key=(system,name)=>system+':'+fold(name);
+const alias=(system,name)=>{const f=fold(name);if(system==='ordemParanormal')return ({'diabo':'o diabo','deus da morte':'o deus da morte','cultista iniciante':'cultista','cultista veterano':'cultista','cultista fanatico':'cultista','policial comum':'policial','policial de elite':'policial'})[f]||f;return f};
 export function parseThreatArtPack(raw){
  const pack=typeof raw==='string'?JSON.parse(raw):raw;
  if(pack?.format!==FORMAT||!Array.isArray(pack.entries)||pack.entries.length>500||!pack.entries.length)throw Error('Pacote de ícones inválido.');
@@ -24,10 +25,10 @@ export async function clearThreatArt(){await dbOp('readwrite',s=>s.delete('art')
 export function threatArtCount(){return entries.size}
 export function threatArtwork(data={},system=''){
  const sys=allowed.has(data.system)?data.system:system;if(!allowed.has(sys))return '';
- const names=[data.bio?.nome,data.nome,data.name,data.nomeOriginal].filter(Boolean);
- for(const n of names){const match=entries.get(key(sys,n));if(match)return match.image}
+ const names=[data.nomeOriginal,data.nome,data.bio?.nome,data.name].filter(Boolean);
+ for(const n of names){const match=entries.get(key(sys,n))||entries.get(key(sys,alias(sys,n)));if(match)return match.image}
  // Bestiary NPC variants use suffixes such as "Goblin - Batedor". Match longest
  // known name, only in Dragonbane, and only recognized role suffixes.
- if(sys==='dragonbane'){for(const n of names){const f=fold(n);for(const e of [...entries.values()].filter(e=>e.system===sys).sort((a,b)=>b.name.length-a.name.length)){const base=fold(e.name);if(f.startsWith(base+' ')&&/^(batedor|guerreiro|ladrao|chefe|lider|mago|cacador|xama|archeiro|arqueiro|soldado|guardiao|veterano)( |$)/.test(f.slice(base.length+1)))return e.image}}}
+ if(sys==='dragonbane'){for(const n of names){const f=fold(n);for(const e of [...entries.values()].filter(e=>e.system===sys).sort((a,b)=>b.name.length-a.name.length)){const base=fold(e.name);if(f.startsWith(base+' ')&&/^(batedor|guerreiro|ladrao|chefe|lider|mago|cacador|xama|archeiro|arqueiro|soldado|guardiao|veterano|comum|capitao|sacerdote)( |$)/.test(f.slice(base.length+1)))return e.image}}}
  return '';
 }

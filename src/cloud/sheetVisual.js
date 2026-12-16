@@ -34,3 +34,10 @@ export async function compressSheetImage(file){
   throw Error('Não foi possível compactar a imagem. Escolha outra.');
  }finally{URL.revokeObjectURL(url)}
 }
+
+export function persistThreatArtwork(data={}){
+ if(!data.type||data.type==='pc')return data;
+ const v=data.meta?.visual||{},art=sheetVisual(data);
+ if(v.hideDefaultIcon||v.portrait||v.token||art.original||!art.fallback||isThreatAsset(art.fallback))return data;
+ return {...data,meta:{...(data.meta||{}),visual:{...v,portrait:art.fallback,usePortrait:true}}}
+}

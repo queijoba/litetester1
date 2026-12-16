@@ -3,7 +3,7 @@ import ThreatArtImport from './components/ThreatArtImport.jsx';
 import {readableColor} from './contrast.js';
 import RPGIcon from './systems/shared/RPGIcon.jsx';
 import SheetVisualEditor from './cloud/SheetVisualEditor.jsx';
-import {sheetVisual} from './cloud/sheetVisual.js';
+import {sheetVisual,persistThreatArtwork} from './cloud/sheetVisual.js';
 import {CharacterPortrait} from './cloud/SheetQuickView.jsx';
 import {ordemCardIdentity,isOrdemSystem} from './systems/ordemParanormal/cardIdentity.js';
 import ProjectAbout from './components/ProjectAbout.jsx';
@@ -1409,9 +1409,9 @@ const { useState, useEffect, useRef } = React;
                 setSaveStatus('saving');
                 try{
                     const savedSnapshot=JSON.stringify(data);
-                    const updated={...data,id:cloudEditing.localId,
+                    const updated=persistThreatArtwork({...data,id:cloudEditing.localId,
                       system:cloudEditing.system||data.system,
-                      type:cloudEditing.sheetType==='pc'?'pc':data.type};
+                      type:cloudEditing.sheetType==='pc'?'pc':data.type});
                     await saveJourneySheet(cloudEditing.sheetId,updated);
                     cloudLastSavedRef.current=savedSnapshot;
                     // O proprietário atualiza também sua cópia local.
@@ -1661,6 +1661,7 @@ const { useState, useEffect, useRef } = React;
                     setSaveStatus('saving');
                     if (!savingData.id) savingData.id = Date.now().toString();
                     if (!savingData.system) savingData.system = 'dragonbane';
+                    savingData=persistThreatArtwork(savingData);
                     const type = savingData.type || 'pc';
 
                     if (type === 'pc') {

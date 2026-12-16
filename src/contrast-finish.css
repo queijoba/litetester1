@@ -68,3 +68,19 @@ body .jornadas-clean select option{background:var(--pj-ui-panel)!important;color
 body .pj-threat-art{object-fit:contain;max-width:100%;filter:drop-shadow(0 1px 2px #1118)}
 body .journey-portrait img[src^="data:image/"]{object-fit:contain}
 @media(max-width:640px){.pj-art-import summary{min-height:36px}.pj-art-import input{font-size:16px!important}.pj-art-import button{min-height:44px}}
+
+/* Keep foreground and surface paired in modals, collection filters and controls.
+   The measured fallback below only fixes text that fails on an actual solid surface. */
+body :is(.lite-editor-toolbar,.lite-home-controls,.jornadas-clean,.lite-account-shell,.pj-system-picker-grid,.lite-threat-catalog,.ordem-threat-catalog) :is(select,textarea,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file])):not(:disabled){background-color:var(--pj-ui-panel,var(--lite-panel,#fff))!important;color:var(--pj-ui-ink,var(--lite-ink,#25313d))!important}
+body :is(.lite-editor-toolbar,.lite-home-controls,.jornadas-clean,.lite-account-shell,.pj-system-picker-grid) :is(input,textarea)::placeholder{color:var(--pj-ui-muted,#586574)!important;opacity:1!important}
+body :is(.lite-threat-catalog,.ordem-threat-catalog) button:not([aria-pressed=true]){background-color:var(--pj-ui-soft)!important;color:var(--pj-ui-ink)!important}
+body :is(.lite-threat-catalog,.ordem-threat-catalog) button[aria-pressed=true] :is(span,strong,small){color:inherit!important}
+body .lite-editor-toolbar :is(button,a).bg-green-700,body .lite-editor-toolbar :is(button,a).bg-gray-700{color:#fff!important}
+body .pj-threat-art,body .pj-threat-thumb .journey-portrait img{object-fit:contain!important;filter:drop-shadow(0 0 1px #ffffff65) drop-shadow(0 1px 2px #0009)}
+body .pj-threat-art{width:64px;height:64px}
+body .pj-art-import .pj-art-help{font-size:11px;line-height:1.5}
+@media(max-width:600px){body .pj-threat-art{width:52px;height:52px}}
+@media screen{
+ #root [data-pj-contrast="dark"],body .sv-dialog [data-pj-contrast="dark"],body [role="dialog"] [data-pj-contrast="dark"]{color:#000!important;-webkit-text-fill-color:currentColor!important}
+ #root [data-pj-contrast="light"],body .sv-dialog [data-pj-contrast="light"],body [role="dialog"] [data-pj-contrast="light"]{color:#fff!important;-webkit-text-fill-color:currentColor!important}
+}
