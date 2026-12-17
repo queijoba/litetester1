@@ -2299,7 +2299,7 @@ const { useState, useEffect, useRef } = React;
                             <div className="lite-top-actions"><button type="button" onClick={()=>{setGuideTab('inicio');setShowGuideModal(true)}} title="Guias e tutoriais"><SVGIcons.HelpCircle/><span>Guias</span></button><span id="lite-account-slot" className="lite-account-slot"></span></div>
                           </div>
                           <nav className="lite-primary-nav" aria-label="Navegação principal">
-                            {[[ '/', 'Início'],['/campanhas','Campanhas'],['/grupos','Grupos'],['/sobre','Sobre']].map(([path,label])=><a key={path} href={path} aria-current={(litePath===path||(path==='/campanhas'&&campaignTab==='campaigns')||(path==='/sobre'&&onAbout))?'page':undefined}>{label}</a>)}
+                            {[[ '/', 'Início'],['/campanhas','Campanhas'],['/grupos','Grupos'],['/forum','Fórum'],['/sobre','Sobre']].map(([path,label])=><a key={path} href={path} aria-current={(litePath===path||(path==='/campanhas'&&campaignTab==='campaigns')||(path==='/sobre'&&onAbout))?'page':undefined}>{label}</a>)}
                             
                           </nav>
                         </header>

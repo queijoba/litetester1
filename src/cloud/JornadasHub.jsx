@@ -3,6 +3,7 @@ import {journeyTab,JOURNEY_PATHS,navigateLite} from '../appRoutes.js';
 import JornadasPanel from './JornadasPanel.jsx';
 
 import GroupRoom from './GroupRoom.jsx';
+import CommunityPanel from './CommunityPanel.jsx';
 
 import {getSession,onAuthStateChange,getMyAchievements,getProfile,listGroups,createGroup,joinGroupByCode,rotateGroupCode,signInWithGoogle,signInWithOtp,signOut} from './supabaseCloud.js';
 import {setGroupMaster} from './jornadasCloud.js';
@@ -37,7 +38,7 @@ const compressBackground=file=>new Promise((resolve,reject)=>{
  img.onerror=()=>{URL.revokeObjectURL(object);reject(new Error('Não foi possível abrir a imagem.'))};img.src=object;
 });
 
-const TABS=['campaigns','groups','account'];
+const TABS=['campaigns','groups','forum','account'];
 const startTab=()=>{
  try{return journeyTab(window.location.pathname,window.location.search)||'campaigns'}catch{return 'campaigns'}
 };
@@ -181,7 +182,7 @@ export default function JornadasHub({embedded=false,activeTab}={}){
    if(parsed.id){setInviteUrl(invite.trim());setInvite('');navigate('campaigns');return}const joined=await joinGroupByCode(parsed.code);const next=await refresh();const found=next?.find(g=>g.id===(typeof joined==='string'?joined:joined?.group_id||joined?.id)||g.invite_code===parsed.code);setInvite('');try{sessionStorage.removeItem('pjlite:group-invite')}catch{}if(found){setGroupRoom(found.id);setTab('groups');window.history.replaceState(window.history.state,'','/grupos');navigateLite('/grupos?grupo='+encodeURIComponent(found.id),{replace:true});setNotice('Você entrou no grupo.');}else{navigate('groups');setNotice('Convite aceito. Abra o grupo na lista.');}
   })};
  const rotate=group=>run(async()=>{await rotateGroupCode(group.id);await refresh()},'Novo código de convite criado.');
- const activeContent=tab==='campaigns'?'Minhas campanhas':tab==='groups'?'Grupos e convites':'Conta Lite';
+ const activeContent=tab==='campaigns'?'Minhas campanhas':tab==='groups'?'Grupos e convites':tab==='forum'?'Fórum':'Conta Lite';
  return <main className={'jornadas-site jornadas-clean '+(theme==='dark'||theme==='cyberpunk'||['fabula','jojo4','jojo9','ordem','3det'].includes(theme)||(theme==='custom'&&document.body.dataset.customTone==='dark')?'jornadas-night':'jornadas-classic')+' jornadas-home-theme-'+theme+(embedded?' jornadas-embedded':'')} style={{...backgroundStyle,'--j-custom-accent':customAccent}}>
   {!embedded&&<header className="jornadas-site__topbar">
    <a className="jornadas-site__brand" href="/" title="Voltar para o PJLite"><span className="jornadas-site__brandmark">◆</span><span><strong>PJ LITE</strong><small>CAMPANHAS</small></span></a>
@@ -244,6 +245,7 @@ export default function JornadasHub({embedded=false,activeTab}={}){
        </div>
       </div>)}
 
+      {tab==='forum'&&<CommunityPanel key={account.id} account={account}/>}
       {tab==='account'&&<div className="jornadas-clean__box jornadas-clean__account">
         <div className="jornadas-clean__identity"><div className="jornadas-clean__avatar">{account.avatar?<img src={account.avatar} alt=""/>:account.name.charAt(0).toUpperCase()}</div><div><strong>{account.name}</strong><small>{account.email}</small><span>● Conta conectada</span></div></div>
         <p>Suas campanhas e conversas são compartilhadas com os grupos aos quais você pertence. As fichas são criadas e sincronizadas na Home.</p>
