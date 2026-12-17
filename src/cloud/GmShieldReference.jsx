@@ -8,7 +8,7 @@ export default function GmShieldReference({system,board={},campaignId,onPatch,on
  const [chosen,setChosen]=React.useState(getGmShieldKey(system)||''),[source,setSource]=React.useState(''),[query,Q]=React.useState(''),[localPdf,LP]=React.useState(''),[opened,O]=React.useState(['base-0']),[manage,M]=React.useState(false);
  const store=useCustomShieldTabs(campaignId),pdfRef=React.useRef(null),gridRef=React.useRef(null),tableDialog=React.useRef(null);
  const [columnCount,C]=React.useState(2),[largeTable,LT]=React.useState(null);
- React.useEffect(()=>{const el=gridRef.current;if(!el)return;const update=()=>C(shieldColumnCount(el.clientWidth,window.innerWidth));update();const ro=typeof ResizeObserver!=='undefined'?new ResizeObserver(update):null;ro?.observe(el);window.addEventListener('resize',update);return()=>{ro?.disconnect();window.removeEventListener('resize',update)}},[]);
+ React.useEffect(()=>{const el=gridRef.current;if(!el)return;const update=()=>C(shieldColumnCount(el.clientWidth,window.matchMedia('(pointer: coarse) and (hover: none)').matches?Math.min(window.innerWidth,767):window.innerWidth));update();const ro=typeof ResizeObserver!=='undefined'?new ResizeObserver(update):null;ro?.observe(el);window.addEventListener('resize',update);return()=>{ro?.disconnect();window.removeEventListener('resize',update)}},[]);
  React.useEffect(()=>{if(largeTable&&!tableDialog.current?.open)tableDialog.current?.showModal()},[largeTable]);
  React.useEffect(()=>{setChosen(getGmShieldKey(system)||'');setSource('');LP('');Q('');O(['base-0'])},[system]);
  React.useEffect(()=>()=>{if(localPdf)URL.revokeObjectURL(localPdf)},[localPdf]);
