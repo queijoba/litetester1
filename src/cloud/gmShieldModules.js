@@ -32,6 +32,11 @@ export const GM_MODULES={
  cyberpunkRed:[module('red-net','Netrunning','Consulte ações de rede, arquiteturas e programas.'),module('red-wounds','Ferimentos críticos e recuperação','Consulte as tabelas e procedimentos médicos.'),module('red-vehicle','Veículos e perseguições','Referência de combate e movimentação com veículos.')],
  tormenta20:[module('t20-travel','Viagens e perigos','Consulte regras de deslocamento e perigos.'),module('t20-options','Regras alternativas','Seleção de referência para variantes adotadas pelo mestre.')]
 };
+const opDetails={
+ 'sh-invest':[['Busca obstinada','A investigação obsessiva concede um bônus no teste, mas custa 1d4 SAN na primeira utilização da cena; a perda aumenta em mais 1d4 a cada uso.'],['Recapitular','Após recontar as pistas em personagem, um teste de Intelecto DT 15 pode revelar informação nova. Depois de um sucesso, não se repete na cena.'],['Compartilhar','Explique uma pista a um aliado. O interlocutor testa Intelecto DT 15 como ação livre; no sucesso, o mestre indica a informação relevante. Um sucesso por cena.']],
+ 'sh-chase':[['Resolução','Teste estendido: 3 sucessos antes de 3 falhas. Use Atletismo a pé, Pilotagem em veículo ou Adestramento em montaria.'],['Esforço extra','O esforço concede um bônus e custa PV progressivos: 1d4, 2d4, 3d4 etc. por utilização na cena.'],['Atalho','Quando o ambiente permitir, aceite maior dificuldade para tentar obter dois sucessos de uma vez.']]
+};
+for(const tab of GM_MODULES.ordemParanormal){if(opDetails[tab.id])tab.items=opDetails[tab.id]}
 for(const [key,tabs] of Object.entries(EXTRA_SHIELD_TABS))GM_MODULES[key]=[...(GM_MODULES[key]||[]),...tabs];
 export function enabledShieldModules(board,system){const allowed=new Set((GM_MODULES[system]||[]).map(m=>m.id));return (Array.isArray(board?.shieldModules?.[system])?board.shieldModules[system]:[]).filter(id=>allowed.has(id))}
 export function drivePreview(url){try{const u=new URL(url);const id=u.pathname.match(/^\/file\/d\/([A-Za-z0-9_-]+)\/(?:view|preview)$/)?.[1];return u.protocol==='https:'&&u.hostname==='drive.google.com'&&id?'https://drive.google.com/file/d/'+id+'/preview':''}catch{return ''}}
