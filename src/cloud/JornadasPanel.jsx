@@ -338,7 +338,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
    <div className="jl-room-head">
     <button type="button" className="jl-action jl-icon" title="Voltar às campanhas" aria-label="Voltar às campanhas" disabled={busy} onClick={leave}><RoomIcon name="back"/></button>
     <div className="jl-title"><strong>{current.name}</strong><small>{systemLabel[current.system]||current.system} · {isDm?'Mestre':'Jogador'}</small></div>
-    {isDm&&group?.invite_code&&<InviteActions id={current.id} code={group.invite_code}/>}
+    {isDm&&group?.invite_code&&<InviteActions id={current.id} code={group.invite_code} image={current.board?.coverImage||current.board?.coverUrl}/>}
     <button type="button" className="jl-action jl-icon" title="Atualizar mesa" aria-label="Atualizar mesa" disabled={busy} onClick={refreshRoom}><RoomIcon name="refresh"/></button>
    </div>
    <CampaignRoomBanner board={draft.board} name={draft.name} isDm={isDm} onEdit={()=>setTab('resumo')}/>

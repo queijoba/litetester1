@@ -4,7 +4,7 @@ export const validShareToken=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[
 export function shareSnapshot(sheet){
  if(!record(sheet)||sheet.pjLiteBackup||typeof sheet.system!=='string'||!sheet.system.trim()||typeof sheet.type!=='string'||!sheet.type.trim())throw Error('Formato de ficha inválido.');
  const copy=JSON.parse(JSON.stringify(sheet));
- for(const k of ['id','owner_id','local_id','sheet_id','campaignId','groupId','campaign_id','group_id','sharedFrom','cloudId'])delete copy[k];
+ for(const k of ['id','owner_id','local_id','sheet_id','campaignId','groupId','campaign_id','group_id','sharedFrom','cloudId','publicPreviewImage'])delete copy[k];
  if(record(copy.meta))for(const k of ['sharedFrom','campaignId','campanha','groupId','ownerId','owner_id','cloudId','createdAt','updatedAt'])delete copy.meta[k];
  if(new TextEncoder().encode(JSON.stringify(copy)).length>1800000)throw Error('A ficha é grande demais para um link. Reduza as imagens ou baixe o JSON.');
  return copy;

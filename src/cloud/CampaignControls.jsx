@@ -2,6 +2,7 @@ import * as React from 'react';
 import {createPortal} from 'react-dom';
 import {campaignInvite,selectedSection} from './campaignFlow.js';
 import {supabase} from './supabaseCloud.js';
+import {createShareThumbnail} from './shareThumbnail.js';
 
 const icons={
  mesa:'M3 10 12 3l9 7v10H3z M9 20v-7h6v7',
@@ -19,12 +20,12 @@ export function RoomIcon({name}){
  return <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icons[name]}/></svg>;
 }
 
-export function InviteActions({code,id}){
+export function InviteActions({code,id,image}){
  const [open,toggle]=React.useState(false);
  const [feedback,setFeedback]=React.useState('');
  const [previewToken,P]=React.useState(''),[preparing,B]=React.useState(false);
  const url=campaignInvite(window.location.origin,code,id,previewToken);
- const openInvite=async()=>{if(open){toggle(false);return}toggle(true);P('');setFeedback('');B(true);try{if(!supabase)throw Error('Conta indisponível');const {data,error}=await supabase.rpc('pjlite_create_campaign_preview',{p_campaign_id:id,p_code:code});if(error||!data)throw error||Error('Prévia indisponível');P(data)}catch{setFeedback('O convite continua válido, mas a prévia personalizada está indisponível.')}finally{B(false)}};
+ const openInvite=async()=>{if(open){toggle(false);return}toggle(true);P('');setFeedback('');B(true);try{if(!supabase)throw Error('Conta indisponível');const jpeg=await createShareThumbnail(image,'campanha');const {data,error}=await supabase.rpc('pjlite_create_campaign_preview_with_image',{p_campaign_id:id,p_code:code,p_image:jpeg});if(error||!data)throw error||Error('Prévia indisponível');P(data)}catch{setFeedback('O convite continua válido, mas a prévia personalizada está indisponível.')}finally{B(false)}};
  const field=React.useRef(null);
  const copy=async value=>{
   try{
