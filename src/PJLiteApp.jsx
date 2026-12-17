@@ -8,6 +8,7 @@ import {CharacterPortrait} from './cloud/SheetQuickView.jsx';
 import {ordemCardIdentity,isOrdemSystem} from './systems/ordemParanormal/cardIdentity.js';
 import ProjectAbout from './components/ProjectAbout.jsx';
 import JornadasHub from './cloud/JornadasHub.jsx';
+import ForumNotifications from './cloud/ForumNotifications.jsx';
 import {ShareSheetButton,SharedSheetPreview} from './cloud/SheetShare.jsx';
 import {receivedSheet} from './cloud/shareSnapshot.js';
 import {journeyTab,accountTab,isLitePath,navigateLite,liteLocation} from './appRoutes.js';
@@ -2564,6 +2565,7 @@ const { useState, useEffect, useRef } = React;
                                 </div>
                             </div>
                             </div>
+                            <ForumNotifications/>
                             {campaignTab&&!onAccount&&<JornadasHub embedded activeTab={campaignTab}/>}
                             {sharedToken&&<SharedSheetPreview key={sharedToken} token={sharedToken} onAccept={payload=>{const copy=normalizeImportedSheet(receivedSheet(payload,crypto.randomUUID()));if(!saveToLocal(copy))throw Error("Não foi possível adicionar a ficha.");navigateLite("/",{replace:true});setData(copy);setView("editor");showToast('Cópia adicionada às suas fichas.');}}/>}
                             {onAbout&&!onAccount&&<ProjectAbout supportFirst={litePath!=='/sobre'}/>}

@@ -1,38 +1,23 @@
 import * as React from 'react';
 import {GM_SHIELDS,getGmShieldKey} from './gmShieldCatalog.js';
-
-// Escudo de consulta: apenas resumo editorial e referência ao PDF do Drive.
-// Links externos mantêm as permissões originais do proprietário.
-export default function GmShieldReference({system}){
- const initial=getGmShieldKey(system);
- const [chosen,setChosen]=React.useState(initial||'');
- React.useEffect(()=>{setChosen(getGmShieldKey(system)||'')},[system]);
- const entry=chosen?GM_SHIELDS[chosen]:null;
+import {GM_MODULES,enabledShieldModules,drivePreview} from './gmShieldModules.js';
+export default function GmShieldReference({system,board={},onPatch,onSave,busy=false}){
+ const [chosen,setChosen]=React.useState(getGmShieldKey(system)||''),[source,setSource]=React.useState(''),[query,Q]=React.useState(''),[localPdf,LP]=React.useState('');
+ React.useEffect(()=>{setChosen(getGmShieldKey(system)||'');setSource('');Q('')},[system]);
+ React.useEffect(()=>()=>{if(localPdf)URL.revokeObjectURL(localPdf)},[localPdf]);
+ const entry=chosen?GM_SHIELDS[chosen]:null,modules=GM_MODULES[chosen]||[],enabled=enabledShieldModules(board,chosen);
+ const change=(id,checked)=>onPatch?.({shieldModules:{...(board.shieldModules||{}),[chosen]:checked?[...new Set([...enabled,id])]:enabled.filter(v=>v!==id)}});
+ const showPdf=url=>{LP('');setSource(url)};
+ const displayed=localPdf||drivePreview(source);
+ const groups=(entry?.groups||[]).map(g=>({...g,items:g.items.filter(([l,d])=>!query||[g.title,l,d].join(' ').toLowerCase().includes(query.toLowerCase()))})).filter(g=>g.items.length);
  return <section className="campaign-workspace__box gm-rules-panel" aria-label="Referência de regras do Escudo do Mestre">
-  <div className="gm-rules-panel__head">
-   <div><h4>📖 Escudo de regras • consulta rápida</h4><p>Referências do sistema da campanha, sem substituir o material completo.</p></div>
-   <label htmlFor="gm-rule-system">Sistema do escudo
-    <select id="gm-rule-system" value={chosen} onChange={event=>setChosen(event.target.value)}>
-     {!entry&&<option value="">Selecionar sistema de RPG</option>}
-     {Object.entries(GM_SHIELDS).map(([key,value])=><option key={key} value={key}>{value.label}</option>)}
-    </select>
-   </label>
-  </div>
-  {!entry?<p role="status" className="gm-rules-panel__notice">Este sistema ainda não possui escudo cadastrado. Selecione um sistema na lista para consultar as referências disponíveis, sem substituir automaticamente por regras de outro RPG.</p>:<>
-  <div className="gm-rules-panel__source">
-   <span>{entry.source}</span>
-   {entry.url?<a href={entry.url} target="_blank" rel="noopener noreferrer">📄 Abrir PDF do escudo no Drive ↗</a>:
-    <small>Não foi localizado PDF de escudo específico deste sistema no acervo consultado.</small>}
-  </div>
-  <div className="gm-rules-panel__groups">
-   {entry.groups.map((group,index)=><details key={chosen+'-'+group.title} open={index===0}>
-    <summary>{group.title}</summary>
-    <dl>{group.items.map(([label,description])=><div key={label}>
-     <dt>{label}</dt><dd>{description}</dd>
-    </div>)}</dl>
-   </details>)}
-  </div>
-  <p className="gm-rules-panel__notice">Os lembretes são resumos originais para a mesa. Para consultar regras integrais, use o PDF e verifique suas permissões no Drive.</p>
-  </>}
- </section>;
+ <div className="gm-rules-panel__head"><div><h4>Escudo de regras</h4><p>PDF integral, consulta rápida e módulos de referência.</p></div><label htmlFor="gm-rule-system">Sistema do escudo<select id="gm-rule-system" value={chosen} onChange={e=>{setChosen(e.target.value);setSource('');LP('');Q('')}}>{!entry&&<option value="">Selecionar sistema de RPG</option>}{Object.entries(GM_SHIELDS).map(([key,v])=><option key={key} value={key}>{v.label}</option>)}</select></label></div>
+ {!entry?<p role="status" className="gm-rules-panel__notice">Selecione um sistema para consultar suas referências.</p>:<>
+ <div className="gm-rules-panel__source"><span>{entry.source}</span>{entry.url&&<><button type="button" onClick={()=>showPdf(entry.url)}>{entry.book?'Consultar livro':'Ver escudo completo'}</button><a href={entry.url} target="_blank" rel="noopener noreferrer">Abrir PDF no Drive ↗</a></>}<label>Consultar meu PDF local<input type="file" accept="application/pdf,.pdf" onChange={e=>{const f=e.target.files?.[0];if(f&&(f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf'))){LP(URL.createObjectURL(f));setSource('')}e.target.value=''}}/></label><small>O PDF local não é enviado ao servidor. O Drive conserva suas permissões de acesso.</small></div>
+ {displayed&&<div className="gm-pdf-view"><div className="gm-pdf-actions"><strong>{localPdf?'PDF local':'Documento original do Drive'}</strong><button type="button" onClick={()=>{LP('');setSource('')}}>Fechar PDF</button></div><iframe title="PDF de referência do mestre" src={displayed} referrerPolicy="no-referrer" allowFullScreen/><small>Use as ferramentas do leitor para ampliar e navegar. Se não abrir neste navegador, use o PDF no Drive ou selecione seu arquivo local.</small>{source&&<a href={source} target="_blank" rel="noopener noreferrer">Abrir documento original ↗</a>}</div>}
+ <label>Buscar regras rápidas<input value={query} onChange={e=>Q(e.target.value)} placeholder="Ex.: cobertura, descanso, investigação"/></label>
+ <div className="gm-rules-panel__groups">{groups.map((g,i)=><details key={chosen+'-'+g.title} open={!!query||i===0}><summary>{g.title}</summary><dl>{g.items.map(([l,d])=><div key={l}><dt>{l}</dt><dd>{d}</dd></div>)}</dl></details>)}{!groups.length&&<small>Nenhuma referência encontrada.</small>}</div>
+ <div className="gm-optional-rules"><h4>Regras opcionais e módulos de consulta</h4><p>Ative os módulos que deseja consultar nesta campanha. Isso não modifica automaticamente as fichas ou o combate.</p><details><summary>Selecionar módulos ({enabled.length}/{modules.length})</summary>{modules.map(v=><label key={v.id} className="gm-module-toggle"><input type="checkbox" checked={enabled.includes(v.id)} disabled={!onPatch||busy} onChange={e=>change(v.id,e.target.checked)}/><span>{v.title}{v.page?' · p. '+v.page:''}</span></label>)}</details>{modules.filter(v=>enabled.includes(v.id)).map(v=><details key={v.id}><summary>{v.title}</summary><p>{v.description}</p>{v.source&&<small>{v.source} · página {v.page} (numeração impressa)</small>}{(v.url||entry.url)&&<button type="button" onClick={()=>showPdf(v.url||entry.url)}>Consultar referência integral</button>}</details>)}{onSave&&<button type="button" disabled={busy} onClick={onSave}>Salvar módulos da campanha</button>}</div>
+ <p className="gm-rules-panel__notice">Os resumos são apoio editorial. Consulte o documento original para tabelas e regras completas. Módulos de consulta não significam que toda regra indicada seja uma variante oficial.</p></>}
+ </section>
 }

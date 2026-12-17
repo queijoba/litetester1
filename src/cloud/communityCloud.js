@@ -24,3 +24,9 @@ export async function updateTableStatus(id,status){const rows=result(await db().
 
 export async function getCommunityProfile(id){return result(await db().rpc('pjlite_community_profile_card',{p_user_id:id}))}
 export async function saveFavoriteSystem(id,system){return result(await db().from('profiles').update({favorite_system:String(system||'').slice(0,70)}).eq('id',id).select('favorite_system').single())}
+
+export async function getForumTopic(id){if(!/^[0-9a-f-]{36}$/i.test(id))return null;return result(await db().from('pjlite_forum_topics').select('id,author_id,category,system,title,body,created_at,table_status,schedule,slots,image_data,pjlite_forum_profiles(nickname)').eq('id',id).maybeSingle())}
+export async function listForumNotifications(){return result(await db().from('pjlite_forum_notifications').select('id,actor_id,topic_id,kind,created_at,read_at').order('created_at',{ascending:false}).limit(80))||[]}
+export async function unreadForumNotifications(){const {count,error}=await db().from('pjlite_forum_notifications').select('id',{count:'exact',head:true}).is('read_at',null);if(error)throw error;return count||0}
+export async function markForumNotification(id){return result(await db().from('pjlite_forum_notifications').update({read_at:new Date().toISOString()}).eq('id',id).is('read_at',null))}
+export async function markAllForumNotifications(){return result(await db().from('pjlite_forum_notifications').update({read_at:new Date().toISOString()}).is('read_at',null))}

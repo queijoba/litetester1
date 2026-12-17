@@ -40,7 +40,7 @@ assert.ok(workspace.includes('export class CampaignSectionBoundary'));
 assert.ok(workspace.includes('componentDidCatch(error,info)'));
 const shield=workspace.slice(workspace.indexOf('export function CampaignShield'));
 assert.ok(shield.includes('if(!isDm)return null'));
-assert.ok(shield.includes('<GmShieldReference system={draft?.system}/>'));
+assert.ok(shield.includes('<GmShieldReference system={draft?.system} board={draft?.board}'));
 assert.ok(!shield.includes('Rolagem rápida')&&!shield.includes('campaign-shield-stats'),
  'O escudo não deve duplicar rolagens/contador da campanha');
 assert.ok(panel.includes('<CampaignSectionBoundary'));

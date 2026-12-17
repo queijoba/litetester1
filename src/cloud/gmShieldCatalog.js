@@ -104,9 +104,10 @@ export const GM_SHIELDS={
     ['Fuga primeiro','Esconder, distrair e escapar são alternativas esperadas antes de lutar.']
    ]}
   ]},
+ cyberpunkRed:{label:'Cyberpunk RED',source:'Livro de referência • tradução de fãs (sem escudo específico localizado)',url:'https://drive.google.com/file/d/1q5Kj8vuMkUkcuR8zDGbIJreFVkUGtpWn/view',book:true,groups:[{title:'Combate e testes',items:[['Testes','Atributo + perícia + 1d10 contra a dificuldade ou teste oposto.'],['Iniciativa','REF + 1d10.'],['Armadura','Compare dano com SP e acompanhe a redução da proteção quando penetrada.']]},{title:'Preparação',items:[['Ferimentos','Consulte condições, ferimentos críticos e estabilização no livro.'],['Netrunning','Consulte arquitetura, ações de rede e programas no livro.']]}]},
  skyfall:{
-  label:'Skyfall RPG',source:'Resumo de apoio • sem PDF de escudo localizado',
-  url:null,groups:[
+  label:'Skyfall RPG',source:'Livro básico 1.25 • sem PDF de escudo localizado',book:true,
+  url:'https://drive.google.com/file/d/1vNRJS-kipHn0tfR9v7fc7kscxlvcfCuA/view',groups:[
    {title:'Preparação rápida',items:[
     ['Combates','Consulte PV, iniciativa, proteção, redução de dano, ataques e reações da ameaça.'],
     ['Exploração','Registre ameaças ambientais e pontos de interesse em Investigação e Anotações.'],
@@ -114,8 +115,8 @@ export const GM_SHIELDS={
    ]}
   ]},
  somdas6:{
-  label:'O Som das Seis',source:'Resumo de apoio • sem PDF de escudo localizado',
-  url:null,groups:[
+  label:'O Som das Seis',source:'Livro de referência • sem PDF de escudo localizado',book:true,
+  url:'https://drive.google.com/file/d/1T-9OGFSb9uIBT8fVMpFmvzbfkUC-32or/view',groups:[
    {title:'Preparação rápida',items:[
     ['Confronto','Acompanhe PV, Defesa, ataque, iniciativa e armas dos PDJs vinculados.'],
     ['Narrativa','Use Investigação e Anotações para manter pistas, cenas e consequências.'],
