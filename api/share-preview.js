@@ -16,6 +16,12 @@ function dataImage(value){
  return valid?{type:'image/'+type,bytes}:null;
 }
 function httpsImage(value){try{if(typeof value!=='string'||value.length>2048)return '';const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}}
+export async function socialJpeg(image,kind){
+ const img=dataImage(image);if(!img)return null;
+ const {default:sharp}=await import('sharp');
+ const width=kind==='campanha'?1200:512,height=kind==='campanha'?630:512;
+ return sharp(img.bytes,{limitInputPixels:16000000,failOn:'error',animated:false}).rotate().resize(width,height,{fit:'contain',background:'#101820'}).flatten({background:'#101820'}).jpeg({quality:78,mozjpeg:true}).toBuffer();
+}
 export function previewFields(kind,data){
  if(!data||typeof data!=='object')return null;
  const campaign=kind==='campanha',v=data.meta?.visual||{};
@@ -36,7 +42,7 @@ export function previewHtml({kind,token,origin,fields}){
  const tw=(name,content)=>'<meta name="'+name+'" content="'+escapeHtml(content)+'">';
  // Hash is kept entirely in the browser. It is never returned by the database or embedded in server metadata.
  const script=campaign?"const a=document.getElementById('open');const h=location.hash;const p=new URLSearchParams(h.slice(1));if(/^[a-z0-9_-]{1,40}$/i.test(p.get('convite')||'')){a.href='/campanhas'+h;location.replace(a.href);}":'location.replace('+JSON.stringify(destination)+');';
- return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>'+escapeHtml(title)+'</title>'+meta('og:type','website')+meta('og:site_name','PJ Lite')+meta('og:title',title)+meta('og:description',description)+meta('og:image',image)+meta('og:image:alt',fields?.name||'PJ Lite')+meta('og:url',canonical)+meta('og:locale','pt_BR')+tw('twitter:card',campaign?'summary_large_image':'summary')+tw('twitter:title',title)+tw('twitter:description',description)+tw('twitter:image',image)+'</head><body style="background:#101820;color:#e7edf3;font:16px system-ui;padding:2rem"><h1>'+escapeHtml(title)+'</h1><p>'+escapeHtml(description)+'</p><a style="color:#9fe2ca" id="open" href="'+escapeHtml(destination)+'">Abrir no PJ Lite</a><script>'+script+'</script></body></html>';
+ return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>'+escapeHtml(title)+'</title>'+meta('og:type','website')+meta('og:site_name','PJ Lite')+meta('og:title',title)+meta('og:description',description)+meta('og:image',image)+(fields?.image&&dataImage(fields.image)?meta('og:image:type','image/jpeg')+meta('og:image:width',campaign?'1200':'512')+meta('og:image:height',campaign?'630':'512'):'')+meta('og:image:alt',fields?.name||'PJ Lite')+meta('og:url',canonical)+meta('og:locale','pt_BR')+tw('twitter:card',campaign?'summary_large_image':'summary')+tw('twitter:title',title)+tw('twitter:description',description)+tw('twitter:image',image)+'</head><body style="background:#101820;color:#e7edf3;font:16px system-ui;padding:2rem"><h1>'+escapeHtml(title)+'</h1><p>'+escapeHtml(description)+'</p><a style="color:#9fe2ca" id="open" href="'+escapeHtml(destination)+'">Abrir no PJ Lite</a><script>'+script+'</script></body></html>';
 }
 async function readPreview(kind,token){
  const rpc=kind==='campanha'?'pjlite_read_campaign_preview':'pjlite_read_sheet_link';
@@ -51,7 +57,7 @@ export default async function handler(req,res){
  if(!['GET','HEAD'].includes(req.method)){res.setHeader('Allow','GET, HEAD');return res.status(405).end()}
  if(!validRequest(kind,token))return res.status(404).end('Link inválido.');
  let fields=null,failed=false;try{fields=await readPreview(kind,token)}catch{failed=true}
- if(image){const img=dataImage(fields?.image);if(!img)return res.status(failed?503:404).end();res.setHeader('Content-Type',img.type);res.setHeader('Content-Length',String(img.bytes.length));return res.status(200).end(req.method==='HEAD'?undefined:img.bytes)}
+ if(image){if(!dataImage(fields?.image))return res.status(failed?503:404).end();try{const bytes=await socialJpeg(fields.image,kind);res.setHeader('Content-Type','image/jpeg');res.setHeader('Content-Length',String(bytes.length));return res.status(200).end(req.method==='HEAD'?undefined:bytes)}catch{return res.status(422).end('Imagem indisponível.')}}
  res.setHeader('Content-Type','text/html; charset=utf-8');
  // Even an unavailable preview can open the old app route so its normal invite/expiry handling stays in place.
  return res.status(200).end(req.method==='HEAD'?undefined:previewHtml({kind,token,origin:requestOrigin(req),fields}));
