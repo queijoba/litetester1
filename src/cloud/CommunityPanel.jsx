@@ -22,7 +22,7 @@ export default function CommunityPanel({account,admin=false}){
  React.useEffect(()=>{let live=true;R([]);B('');K(false);H('');if(selected)listForumReplies(selected).then(x=>{if(live)R(x)}).catch(e=>{if(live)E(e.message)});return()=>{live=false}},[selected]);
  const run=async(fn,message)=>{if(busy)return;U(true);E('');V('');try{await fn();if(message)V(message)}catch(e){E(e.message||'Não foi possível concluir.')}finally{U(false)}};
  const ensureProfile=async()=>{const name=String(account.name||'Jogador').trim().slice(0,40);const p=await getForumProfile(account.id);if(!p||p.nickname!==name)await saveForumProfile(account.id,name)};
- const author=r=>r.author_id===account.id?{user_id:account.id,nickname:account.name,avatar:account.avatar}:directoryRows.find(p=>p.user_id===r.author_id);
+ const author=r=>r.author_id===account.id?{user_id:account.id,nickname:account.name,avatar:account.avatar}:directoryRows.find(p=>p.user_id===r.author_id)||{user_id:r.author_id,nickname:nick(r),avatar:''};
  const active=rows.find(r=>r.id===selected),score=id=>recs.filter(r=>r.topic_id===id).length,shown=rows.filter(r=>(filter==='Todas'||r.category===filter)).sort((a,b)=>sort==='top'?(score(b.id)-score(a.id)||b.created_at.localeCompare(a.created_at)):b.created_at.localeCompare(a.created_at));
  const patch=(k,v)=>D(x=>({...x,[k]:v}));const table=form.category===TABLE;
  const viewProfile=p=>DP(p.user_id);

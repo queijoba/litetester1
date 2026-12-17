@@ -102,7 +102,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
  },[account?.id]);
  React.useEffect(()=>{load().catch(()=>setStatus('Não foi possível carregar as campanhas. Tente atualizar.'))},[load]);
  React.useEffect(()=>{
-  setPreviewSheet(null);setEditSheet(null);setMessages([]);setHasOlderMessages(false);
+  setPlayerCard(null);setPreviewSheet(null);setEditSheet(null);setMessages([]);setHasOlderMessages(false);
   setMessage('');setMessageUrl('');setChatFile(null);setMessageKind('text');setRollResult('');
   setInitiativeName('');setInitiativeScore('');setTableTitle('');setTableEntries('');
   setResources([]);setResourceFile(null);setActiveResource('');
@@ -429,6 +429,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
        <div className="pjlite-jornadas-fields"><button type="button" onClick={()=>setEditSheet(null)}>Fechar</button><button type="button" className="pjlite-jornadas-primary" disabled={busy||editSheet.owner_id!==account.id} onClick={applySheetEdit}>Salvar ficha</button></div>
      </div>}
    </section>}
+   {playerCard&&<PublicPlayerCard key={playerCard.userId} userId={playerCard.userId} account={account} localPreview={!!localPreview} fallback={playerCard} onClose={()=>setPlayerCard(null)}/>}
    {previewSheet&&<SheetQuickView row={previewSheet} ownerLabel={memberName(previewSheet.owner_id)} onClose={()=>setPreviewSheet(null)}
       canEdit={previewSheet.owner_id===account.id||(isDm||previewSheet.effectiveGroupEdit||previewSheet.group_can_edit)}
       canUnlink={previewSheet.source!=='group'&&previewSheet.owner_id===account.id&&!dmLinks.some(row=>row.sheet_id===previewSheet.sheet_id)}
