@@ -33,6 +33,10 @@ const SYSTEM_ICONS = {
     fontFamily: 'Arial Black, Arial, sans-serif',
     letterSpacing: '-0.8px',
   },
+  'Skyfall RPG': {mode:'text',text:'SKY',color:'#f4edff',background:'#331362',fontSize:'16px'},
+  'Ordem Paranormal RPG': {mode:'text',text:'OP',color:'#ff7777',background:'#090909',fontSize:'20px'},
+  'Ordem Paranormal': {mode:'text',text:'OP',color:'#ff7777',background:'#090909',fontSize:'20px'},
+  'Rota Zero': {mode:'text',text:'RZ',color:'#dce9da',background:'#18201c',fontSize:'18px'},
   'O Som das Seis': {
     mode: 'text',
     text: '🌵',
@@ -99,13 +103,16 @@ function polishCard(card, title) {
   }
 
   if (normalize(title.textContent) === 'o som das seis') {
-    title.style.whiteSpace = 'nowrap';
+    title.style.whiteSpace = 'normal';
     title.style.fontSize = '17px';
   }
 }
 
 function prepareIconBox(icon, config) {
   icon.textContent = '';
+  icon.style.setProperty('--pj-system-icon-bg',config.background||'#17202c');
+  icon.style.setProperty('--pj-system-icon-ink',config.color||'#fff');
+  icon.dataset.noContrast='true';
   icon.style.position = 'relative';
   icon.style.background = config.background || '#111827';
   icon.style.border = '1px solid rgba(17,24,39,.20)';

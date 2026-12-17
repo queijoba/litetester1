@@ -68,15 +68,10 @@ body.theme-ordem .ordem-sheet:not(.ordem-paper-sheet){color-scheme:dark}
 
 /* Seletor geral: oito cartões disponíveis, rolagem em telas pequenas, sem herdar
    estilos de ficha. Cyberpunk mantém seu próprio cartão. */
-body .pj-system-picker-dialog{max-height:88dvh!important;min-height:0;color-scheme:light}
+body .pj-system-picker-dialog{max-height:88dvh!important;min-height:0}
 body .pj-system-picker-grid{flex:1 1 auto;min-height:0;overflow-y:auto!important;overscroll-behavior:contain;align-content:start}
 body .pj-system-picker-grid>div{min-width:0}
 body .pj-system-picker-grid>div .flex-1{min-width:0}
 body .pj-system-picker-grid>div h3{overflow-wrap:anywhere}
 body .pj-system-picker-dialog>div:first-child{flex-shrink:0}
-body:is(.theme-ordem,.theme-jojo4,.theme-jojo9,.theme-fabula,.theme-cyberpunk,.theme-dark) .pj-system-picker-dialog{background:#f8f7f3!important;color:#242a2b!important;border-color:var(--lite-line,#64748b)!important}
-body:is(.theme-ordem,.theme-jojo4,.theme-jojo9,.theme-fabula,.theme-cyberpunk,.theme-dark) .pj-system-picker-grid{background:#f1f1ef!important;color:#242a2b!important}
-body:is(.theme-ordem,.theme-jojo4,.theme-jojo9,.theme-fabula,.theme-cyberpunk,.theme-dark) .pj-system-picker-grid>div.bg-white{background:#fff!important;color:#242a2b!important;border-color:#b6bfc3!important}
-body:is(.theme-ordem,.theme-jojo4,.theme-jojo9,.theme-fabula,.theme-cyberpunk,.theme-dark) .pj-system-picker-grid>div h3{color:#242a2b!important}
-body:is(.theme-ordem,.theme-jojo4,.theme-jojo9,.theme-fabula,.theme-cyberpunk,.theme-dark) .pj-system-picker-grid>div p{color:#47545a!important}
 @media(max-width:640px){body .pj-system-picker-dialog{max-height:90dvh!important}body .pj-system-picker-grid{padding:9px!important;gap:8px!important}}

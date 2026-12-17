@@ -13,3 +13,13 @@ assert.equal(rgbContrast([0,0,0,1],[255,255,255,1]),21);
 const generic={type:'ameaca',nome:'Lobo'};assert.equal(persistThreatArtwork(generic),generic);
 assert(readFileSync('src/main.jsx','utf8').includes('installLiveContrast()'));assert(readFileSync('src/PJLiteApp.jsx','utf8').includes('savingData=persistThreatArtwork(savingData)'));
 console.log('✓ Contraste medido em superfícies sólidas e persistência de arte pessoal na ficha.');
+
+const pickerCss=readFileSync('src/contrast-finish.css','utf8');
+const oldPicker=readFileSync('src/banner-inspired-themes.css','utf8');
+assert(!oldPicker.includes('.pj-system-picker-grid>div.bg-white{background:#fff!important'));
+assert(!pickerCss.includes('.pj-system-picker-grid>div.bg-white :is(h3,p,small,span'));
+assert(pickerCss.includes('var(--pj-system-icon-ink,#f1f5f9)')&&pickerCss.includes('h3+span.bg-amber-100'));
+assert(pickerCss.includes('color-scheme:dark;--picker-focus')&&pickerCss.includes('calc(100dvh - 32px)'));
+for(const [bg,fg] of [['#123c34','#b8f9df'],['#493810','#ffe5a1'],['#402b65','#efe1ff'],['#52252e','#ffd4d8'],['#d7f4e8','#134e3a'],['#fff0bb','#654400'],['#ede5ff','#42207d'],['#ffe0e0','#862326'],['#17202c','#abb8c7'],['#f3ead8','#b91c1c'],['#090909','#f5b000'],['#151923','#e6f85b'],['#151923','#c4d0dc'],['#090909','#ff7777'],['#331362','#f4edff']])assert(contrast(bg,fg)>=4.5,bg+' / '+fg);
+assert(readFileSync('src/system-icons.js','utf8').includes("icon.style.setProperty('--pj-system-icon-ink'"));
+console.log('✓ Seletor de sistemas: paletas independentes para ícones, badges, títulos e superfícies em todos os temas.');
