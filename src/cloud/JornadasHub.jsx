@@ -110,7 +110,7 @@ export default function JornadasHub({embedded=false,activeTab}={}){
  const account=session?.user?{
   id:session.user.id,email:session.user.email||'',
   name:profile?.display_name||session.user.user_metadata?.full_name||session.user.user_metadata?.name||session.user.email?.split('@')[0]||'Jogador',
-  avatar:profile?.avatar_url||session.user.user_metadata?.avatar_url||''
+  avatar:profile?.avatar_url??session.user.user_metadata?.avatar_url??session.user.user_metadata?.picture??''
  }:null;
  React.useEffect(()=>{
    if(!account?.id){setAchievements([]);return}
@@ -156,6 +156,7 @@ export default function JornadasHub({embedded=false,activeTab}={}){
   setError(result[1].reason?.message||'Não foi possível carregar os grupos.');
  },[session?.user?.id]);
  React.useEffect(()=>{if(session?.user)refresh();else{setProfile(null);setGroups([]);setGroupsFor('')}},[refresh,session?.user?.id]);
+ React.useEffect(()=>{if(!session?.user)return;const update=()=>{if(!document.hidden)refresh()};window.addEventListener('pjlite:profile-changed',update);window.addEventListener('focus',update);const timer=setInterval(update,30000);return()=>{window.removeEventListener('pjlite:profile-changed',update);window.removeEventListener('focus',update);clearInterval(timer)}},[refresh,session?.user?.id]);
  const run=async(action,success)=>{
   if(loading)return;
   setLoading(true);setError('');setNotice('');
