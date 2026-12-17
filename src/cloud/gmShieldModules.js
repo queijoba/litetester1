@@ -34,6 +34,8 @@ export const GM_MODULES={
  tormenta20:[module('t20-travel','Viagens e perigos','Consulte regras de deslocamento e perigos.'),module('t20-options','Regras alternativas','Seleção de referência para variantes adotadas pelo mestre.')]
 };
 const opDetails={
+ 'sh-field':[['Materiais','A fabricação durante interlúdio depende de acesso a ferramentas e matéria-prima; sem esses recursos, o mestre pode impedir a ação.']],
+ 'sh-narrative':[['Distâncias','A variante simplificada usa quatro faixas: toque, curta, média e longa. Gaste o turno para mudar de faixa.'],['Disputa','Se o alvo gastar o turno para manter distância, resolva com perícias opostas apropriadas.'],['Iniciativa fixa','Bônus da perícia +3 por d20 que seria lançado; ordem decrescente, sem teste de iniciativa.']],
  'sh-invest':[['Busca obstinada','A investigação obsessiva concede um bônus no teste, mas custa 1d4 SAN na primeira utilização da cena; a perda aumenta em mais 1d4 a cada uso.'],['Recapitular','Após recontar as pistas em personagem, um teste de Intelecto DT 15 pode revelar informação nova. Depois de um sucesso, não se repete na cena.'],['Compartilhar','Explique uma pista a um aliado. O interlocutor testa Intelecto DT 15 como ação livre; no sucesso, o mestre indica a informação relevante. Um sucesso por cena.']],
  'sh-chase':[['Resolução','Teste estendido: 3 sucessos antes de 3 falhas. Use Atletismo a pé, Pilotagem em veículo ou Adestramento em montaria.'],['Esforço extra','O esforço concede um bônus e custa PV progressivos: 1d4, 2d4, 3d4 etc. por utilização na cena.'],['Atalho','Quando o ambiente permitir, aceite maior dificuldade para tentar obter dois sucessos de uma vez.']]
 };

@@ -7,7 +7,7 @@ const make=(source,file,kind='Consulta complementar')=>(id,title,page,items)=>re
 const op=make('Sobrevivendo ao Horror',sh),dragon=make('Dragonbane • Livro de Regras',db),ds=make('Dragonbane • Sozinho em Fenda de Quedafunda',solo,'Regra opcional'),dd=make('D&D 2024 • Livro do Mestre',dnd),hf=make('Atlas High Fantasy',high),nf=make('Atlas Natural Fantasy',natural),tf=make('Atlas Techno Fantasy',tech),victory=make('3D&T Victory • Livro básico',v),gr=make('Grids e Arcas v1.0 • Lungas Neto',grid,'Homebrew'),sk=make('Skyfall RPG 1.25',sky),six=make('O Som das Seis • Ramon Mineiro (CC BY-SA 4.0: regras)',som),cp=make('Cyberpunk RED • Livro básico (tradução de fãs)',red),zero=make('Rota Zero v0.5 • material autoral',rz);
 export const EXPANDED_SHIELD_MODULES={
  ordemParanormal:[
- op('sh-events','Eventos de investigação',82,[['Preparação','Anote o acontecimento, o momento de disparo e suas consequências; consulte os eventos do capítulo para a resolução.'],['Controle','Registre as rodadas restantes, pistas descobertas e alterações no cenário.']]),
+ op('sh-events','Eventos de investigação',82,[['Preparação','Anote o acontecimento, o momento de disparo e suas consequências; consulte os eventos do capítulo para a resolução.'],['Controle','Registre as rodadas restantes, pistas descobertas e alterações no cenário.'],['Exemplo: interrupção','Um personagem gasta sua ação para resolver a interrupção; caso ninguém o faça, a investigação perde uma rodada.'],['Pressão psicológica','Um dos eventos faz os investigadores perderem 1 PE a cada falha em ação de investigação até o fim da cena.']]),
  op('sh-terror','Condução de horror',63,[['Tom','Combine limites de conteúdo antes da sessão. Alterne tensão com momentos de alívio e deixe pistas suficientes para escolhas significativas.']]),
  op('sh-survivor','Sobreviventes e progressão',30,[['Consulta','Verifique os recursos da classe e as opções de evolução antes de ajustar ameaças para personagens iniciantes.']]),
  ref('as4-chaos','Regras caóticas','Arquivos Secretos #04','1k5KA26LTJJlEt231cTxR3vlL0xXWbp7f',62,[['Consulta','Separe efeitos caóticos autorizados, seus gatilhos, duração e consequências.']], 'Regra opcional'),
@@ -64,12 +64,12 @@ export const EXPANDED_SHIELD_MODULES={
  zero('rz-access','Acesso restrito',33,[['Controle','Registre o local, as condições de acesso e as consequências da intrusão.']]),
  zero('rz-upgrades','Upgrades de veículos',26,[['Controle','Registre cada upgrade adquirido, o preço e o efeito na ficha veicular.']]),
  zero('rz-delivery-gen','Gerador de entregas',28,[['Preparação','Defina coleta, destino, prazo, pagamento, carga e regra especial do contrato.']]),
- zero('rz-threat-gen','Ameaças e gerador de anomalias',42,[['Preparação','Escolha comportamento, sinais, risco e uma forma de contornar a anomalia; o objetivo não precisa ser derrotá-la.']]),
+ zero('rz-threat-gen','Ameaças e gerador de anomalias',42,[['Preparação','Escolha comportamento, sinais, risco e uma forma de contornar a anomalia; o objetivo não precisa ser derrotá-la.'],['Gerador d6','Role quatro dados separados: sinal, regra impossível, desejo e saída.'],['Sinais (1–6)','Som repetido; luz imóvel; temperatura cai; reflexo errado; rádio chia; algo acompanha.'],['Regra (1–6)','Distância não diminui; nome muda; tempo volta; interior maior que exterior; GPS contradiz mapa; objeto ganha peso.'],['Desejo (1–6)','Ser seguido; receber um objeto; ouvir uma frase; separar o grupo; obter um nome; chegar a um lugar.'],['Saída (1–6)','Apagar uma luz; deixar algo para trás; mudar de rota; permanecer juntos; usar identidade falsa; falhar de propósito.'],['Finalização','Pressão 1–3, defesa e consequência. Antecipe uma pista da saída.']]),
  zero('rz-operation','Ficha operacional e turno',30,[['Controle','Acompanhe segmentos, recursos, deslocamento e eventos de cada turno.']])
  ],
  skyfall:[
- sk('sky-catharsis','Catarse',21,[['Controle','Registre os gatilhos e o uso da Catarse de cada personagem. Consulte os efeitos da edição 1.25.']]),
- sk('sky-emphasis','Ênfase',23,[['Consulta','Verifique quando se aplica a Ênfase e como altera a resolução do teste.']]),
+ sk('sky-catharsis','Catarse',21,[['Intervenção','Antes de o mestre anunciar o resultado, gaste Catarse para somar ou subtrair 1d6 de um teste ou dano. Escolha o sinal antes de rolar.'],['Limite','Até 5 pontos; se ganhar além do limite, repasse o ponto a outro personagem envolvido.'],['Ênfase temporária','Ação livre: converta pontos de Catarse em pontos temporários de Ênfase na proporção de 1 para 1.']]),
+ sk('sky-emphasis','Ênfase',23,[['Modificações','O gasto adicional em modificações de magia ou habilidade não pode exceder a proficiência; o custo básico é separado.'],['Tipos','ADICIONA pode admitir repetição; MUDA normalmente não se repete; REMOVE retira uma característica conforme o efeito.']]),
  sk('sky-points','Pontos de Sombra',24,[['Controle','Acompanhe os pontos disponíveis e as consequências conforme a regra do livro.']]),
  sk('sky-challenge','Cenas de desafio',47,[['Preparação','Defina objetivo, obstáculos, progresso e consequências.']]),
  sk('sky-social','Interação social',53,[['Preparação','Defina a intenção, as atitudes dos PNJs e o resultado possível.']]),
@@ -77,7 +77,7 @@ export const EXPANDED_SHIELD_MODULES={
  sk('sky-curses','Maldições',111,[['Controle','Consulte os efeitos próprios de Aetherídeos, Górgons, Retornados e Sombrios; mantenha-os vinculados às fichas.']])
  ],
  somdas6:[
- six('som-sina','Cartas de Sina',53,[['Controle','Acompanhe as cartas disponíveis e o procedimento de utilização indicado no livro.']]),
+ six('som-sina','Cartas de Sina',53,[['Uso','Gaste uma carta para repetir um teste ou reduzir dano recebido em 1d6. É permitido ajudar um companheiro da mesma maneira.'],['Limites','Até duas cartas recebidas por personagem por sessão; devolva as cartas restantes ao baralho ao final.']]),
  six('som-torment','Tormento',28,[['Controle','Registre o Tormento do personagem e quando interfere nas cenas.']]),
  six('som-mount','Montarias e equipamento',44,[['Consulta','Acompanhe as características da montaria e o equipamento transportado.']]),
  six('som-duel-extra','Duelos: resolução',68,[['Consulta','Use o procedimento próprio de duelo, distinto da resolução geral de combate.']]),
