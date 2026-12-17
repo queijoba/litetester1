@@ -202,7 +202,7 @@ export function CampaignShield({draft,isDm,onPatch,onSave,busy}){
    <div><h3>🛡 Escudo do Mestre</h3><p>Consulte regras, suplementos e suas próprias abas de referência.</p></div>
    <span className="campaign-workspace__private">🔒 Somente mestre</span>
   </header>
-  <GmShieldReference key={draft?.id} system={draft?.system} board={draft?.board} campaignId={draft?.id} onPatch={onPatch} onSave={onSave} busy={busy}/>
+  <GmShieldReference system={draft?.system} board={draft?.board} key={draft?.id} campaignId={draft?.id} onPatch={onPatch} onSave={onSave} busy={busy}/>
  </section>;
 }
 

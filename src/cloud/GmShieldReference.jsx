@@ -13,15 +13,16 @@ export default function GmShieldReference({system,board={},campaignId,onPatch,on
  const displayed=localPdf||drivePreview(source);
  const basic=(entry?.groups||[]).map((g,i)=>({...g,id:'base-'+i}));
  const extras=modules.filter(v=>enabled.includes(v.id)).map(v=>({...v,id:'extra-'+v.id}));
- const custom=store.tabs.map(t=>({...t,id:'custom-'+t.id,customId:t.id}));
+ const custom=store.tabs.map(t=>({...t,title:t.title||'Nova aba',id:'custom-'+t.id,customId:t.id}));
  const tabs=[...basic,...extras,...custom,{id:'pdf',title:'PDF original'}];
- const selected=tabs.find(t=>t.id===active)||basic[0]||tabs[0];
+ const selected=tabs.find(t=>t.id===active)||basic[0]||custom[0]||(entry?tabs[0]:null);
  const select=id=>{A(id);Q('');if(id==='pdf'&&!source&&!localPdf)setSource(entry?.url||'')};
  const matches=(item,words)=>words.toLowerCase().includes(query.trim().toLowerCase());
  const results=query.trim()?tabs.filter(t=>t.id!=='pdf').map(t=>({...t,items:(t.items||[]).filter(([l,d])=>matches(t,[t.title,l,d].join(' ')))})).filter(t=>t.items.length||matches(t,[t.title,t.description,t.body].join(' '))):[];
  const ruleTable=items=><dl className="gm-rule-table">{items.map(([l,d],i)=><div key={i}><dt>{l}</dt><dd>{d}</dd></div>)}</dl>;
  return <section className="campaign-workspace__box gm-rules-panel gm-tabbed-shield" aria-label="Referência de regras do Escudo do Mestre">
- <div className="gm-rules-panel__head"><div><h4>Escudo de regras</h4><p>Referências por abas · personalize o escudo da sua mesa.</p></div><label htmlFor="gm-rule-system">Sistema<select id="gm-rule-system" value={chosen} onChange={e=>{setChosen(e.target.value);setSource('');LP('');Q('');A('')}}>{!entry&&<option value="">Selecionar sistema de RPG</option>}{Object.entries(GM_SHIELDS).map(([key,v])=><option key={key} value={key}>{v.label}</option>)}</select></label></div>
+ <div className="gm-rules-panel__head"><div><h4>Escudo de regras</h4><p>Referências por abas · personalize o escudo da sua mesa.</p></div><label htmlFor="gm-rule-system">Sistema<select id="gm-rule-system" value={chosen} onChange={e=>{setChosen(e.target.value);setSource('');LP('');Q('');A('')}}>{!entry?<option value="">Selecionar sistema de RPG</option>:null}{Object.entries(GM_SHIELDS).map(([key,v])=><option key={key} value={key}>{v.label}</option>)}</select></label></div>
+ {!entry&&<p role="status">Selecione um sistema para consultar suas regras. As abas particulares continuam disponíveis.</p>}
  <div className="gm-tab-actions"><button type="button" aria-expanded={manage} onClick={()=>M(v=>!v)}>⚙ Regras extras ({enabled.length})</button><button type="button" disabled={!store.ready||store.busy||store.tabs.length>=24} onClick={()=>{const id=store.add();if(id){A('custom-'+id);Q('')}}}>＋ Nova aba</button>{store.dirty&&<button type="button" disabled={store.busy} onClick={store.save}>Salvar abas privadas *</button>}</div>
  {store.notice&&<small role="status">{store.notice}</small>}{store.error&&<p role="alert">{store.error}</p>}
  {manage&&<section className="gm-optional-rules"><h4>Regras adicionais</h4><p>Selecione os suplementos e referências que devem aparecer como abas. Isso não altera as regras automaticamente.</p>{modules.map(v=><label key={v.id} className="gm-module-toggle"><input type="checkbox" checked={enabled.includes(v.id)} disabled={!onPatch||busy} onChange={e=>change(v.id,e.target.checked)}/><span>{v.title}{v.source?' · '+v.source:''}{v.page?' · p. '+v.page:''}</span></label>)}{onSave&&<button type="button" disabled={busy} onClick={onSave}>Salvar seleção da campanha</button>}</section>}
