@@ -206,7 +206,7 @@ export default function JornadasHub({embedded=false,activeTab}={}){
    <div className="jornadas-site__content">
     <div className="jornadas-clean__pagehead">
      <div><span className="jornadas-site__eyebrow">PJ LITE · 1.4.4v ALPHA</span><h1>{activeContent}</h1>
-      <p>{tab==='campaigns'?'Abra uma mesa ou entre com um convite.':tab==='groups'?'Crie um grupo como mestre ou entre em um grupo usando o convite recebido.':'Seu perfil, conexão e atalhos de organização.'}</p>
+      <p>{tab==='campaigns'?'Abra uma mesa ou entre com um convite.':tab==='groups'?'Crie um grupo como mestre ou entre em um grupo usando o convite recebido.':tab==='forum'?'Conheça jogadores, compartilhe sessões e descubra mesas.':'Seu perfil, conexão e atalhos de organização.'}</p>
      </div>
      <a href="/" className="jornadas-clean__back">← Voltar à Home</a>
     </div>
