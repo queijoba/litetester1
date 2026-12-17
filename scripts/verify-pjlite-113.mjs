@@ -35,15 +35,14 @@ for(const system of ['dragonbane','dnd5e','tormenta20','ordemParanormal','fabula
 assert.ok(GM_SHIELDS.rotaZero.groups.flatMap(g=>g.items).some(([k])=>k==='Pressão'),
  'O escudo Rota Zero inclui Pressão/Pânico do PDF');
 
-assert.equal(GM_SHIELDS.skyfall.url,null);
-assert.equal(GM_SHIELDS.somdas6.url,null);
-assert.ok(component.includes("target=\"_blank\" rel=\"noopener noreferrer\""),'Referências só em nova guia');
+for(const system of ['skyfall','somdas6','cyberpunkRed']){assert.equal(GM_SHIELDS[system].book,true);assert.ok(GM_SHIELDS[system].url.startsWith('https://drive.google.com/file/d/'));}
+assert.ok(component.includes("target=\"_blank\" rel=\"noopener noreferrer\""),'Fallback de referência em nova guia');
 assert.ok(component.includes("getGmShieldKey(system)")&&component.includes('!entry?'),
  'O seletor de regras deve usar chave canônica e exibir aviso neutro quando não reconhecer o sistema');
-assert.ok(component.includes('open={index===0}'),'Abrir primeiro painel de consulta ao iniciar');
+assert.ok(component.includes('open={!!query||i===0}'),'Abrir primeiro painel de consulta ao iniciar');
 
-assert.ok(shield.includes('<GmShieldReference system={draft?.system}/>'),'Escudo usa o sistema da campanha');
-assert.ok(shield.includes('<GmShieldReference system={draft?.system}/>'),'Escudo enxuto mantém regras do sistema; fichas estão nas abas próprias');
+assert.ok(shield.includes('<GmShieldReference system={draft?.system} board={draft?.board}'),'Escudo usa o sistema da campanha');
+assert.ok(shield.includes('<GmShieldReference system={draft?.system} board={draft?.board}'),'Escudo enxuto mantém regras do sistema; fichas estão nas abas próprias');
 assert.ok(!shield.slice(shield.indexOf('export function CampaignShield')).includes('Rolagem rápida'),'Rolagem não duplicada no escudo');
 const rota=getJourneySheetSummary({sheets:{name:'Funcionário',system:'rotaZero',sheet_type:'pc',payload:{
  system:'rotaZero',type:'pc',bio:{nome:'CABLE'},atributos:{pulso:1,tecnica:2,firmeza:2},

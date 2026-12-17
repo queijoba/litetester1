@@ -3,7 +3,7 @@ import {GM_SHIELDS,getGmShieldKey} from './gmShieldCatalog.js';
 import {GM_MODULES,enabledShieldModules,drivePreview} from './gmShieldModules.js';
 export default function GmShieldReference({system,board={},onPatch,onSave,busy=false}){
  const [chosen,setChosen]=React.useState(getGmShieldKey(system)||''),[source,setSource]=React.useState(''),[query,Q]=React.useState(''),[localPdf,LP]=React.useState('');
- React.useEffect(()=>{setChosen(getGmShieldKey(system)||'');setSource('');Q('')},[system]);
+ React.useEffect(()=>{setChosen(getGmShieldKey(system)||'');setSource('');LP('');Q('')},[system]);
  React.useEffect(()=>()=>{if(localPdf)URL.revokeObjectURL(localPdf)},[localPdf]);
  const entry=chosen?GM_SHIELDS[chosen]:null,modules=GM_MODULES[chosen]||[],enabled=enabledShieldModules(board,chosen);
  const change=(id,checked)=>onPatch?.({shieldModules:{...(board.shieldModules||{}),[chosen]:checked?[...new Set([...enabled,id])]:enabled.filter(v=>v!==id)}});
