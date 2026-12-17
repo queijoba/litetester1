@@ -1,3 +1,4 @@
+import {SHIELD_COVERAGE} from './gmShieldCoverage.js';
 import {GM_SHIELD_ADDITIONAL_GROUPS} from './gmShieldExtraRules.js';
 // Resumos ORIGINAIS para consulta durante a sessão. Os PDFs de origem são
 // abertos no Drive (não são copiados para o acervo público do PJLite).
@@ -128,6 +129,7 @@ export const GM_SHIELDS={
 for(const [key,groups] of Object.entries(GM_SHIELD_ADDITIONAL_GROUPS)){
  if(GM_SHIELDS[key])GM_SHIELDS[key].groups=[...GM_SHIELDS[key].groups,...groups];
 }
+for(const [key,groups] of Object.entries(SHIELD_COVERAGE))if(GM_SHIELDS[key])GM_SHIELDS[key].groups=[...GM_SHIELDS[key].groups,...groups];
 export const getGmShieldKey=(system)=>{
  const name=String(system||'').trim();
  const aliases={fabulaUltima:'fabula',t20:'tormenta20',tormenta:'tormenta20',
