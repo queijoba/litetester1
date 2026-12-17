@@ -16,6 +16,7 @@ import {
 } from './jornadasCloud.js';
 import './jornadas.css';
 import {SocialIdentity} from './GroupRoom.jsx';
+import PublicPlayerCard from './PublicPlayerCard.jsx';
 import {CampaignLibrary,CampaignMindmap,CampaignRecords,CampaignNotes,CampaignContributions,CampaignShield,CampaignSectionBoundary} from './CampaignWorkspace.jsx';
 import OrdemCampaign from './ordemCampaign/OrdemCampaign.jsx';
 import CombatArena from './CombatArena.jsx';
@@ -59,6 +60,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
  const [resourceTitle,setResourceTitle]=React.useState(''),[resourceKind,setResourceKind]=React.useState('map'),[resourceUrl,setResourceUrl]=React.useState('');
  const [chatFile,setChatFile]=React.useState(null),[resourceFile,setResourceFile]=React.useState(null);
  const [editSheet,setEditSheet]=React.useState(null),[sheetDraft,setSheetDraft]=React.useState('');
+ const [playerCard,setPlayerCard]=React.useState(null);
  const [previewSheet,setPreviewSheet]=React.useState(null),[sheetError,setSheetError]=React.useState('');
  const [initiativeName,setInitiativeName]=React.useState(''),[initiativeScore,setInitiativeScore]=React.useState(''),[status,setStatus]=React.useState('');
  const [tableTitle,setTableTitle]=React.useState(''),[tableEntries,setTableEntries]=React.useState(''),[rollResult,setRollResult]=React.useState('');
@@ -78,7 +80,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
  const sections=campaignSections(isDm,current?.system);
  const tab=allowedPage(sections,params.get('secao')||'fichas');
  const setTab=key=>{
-  setPreviewSheet(null);setEditSheet(null);setStatus('');
+  setPlayerCard(null);setPreviewSheet(null);setEditSheet(null);setStatus('');
   navigateLite(campaignPath(active,allowedPage(sections,key)),{replace:true});
   requestAnimationFrame(()=>anchor.current?.scrollIntoView({block:'start'}));
  };
@@ -366,10 +368,10 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
     <div className="journeys-roster-grid">{(members.length?members:[{userId:account.id,name:account.name||'Você',role:'owner',avatar:account.avatar||''}]).map(m=>{
       const owned=links.filter(link=>link.owner_id===m.userId),name=m.userId===account.id?(account.name||'Você'):(m.name||'Jogador');
       return <article className="journeys-player-card" key={m.userId}>
-       <CharacterPortrait name={name} url={m.avatar}/>
+       <button type="button" className="pc-player-profile-button" aria-label={'Ver perfil de '+name} onClick={()=>setPlayerCard(m)}><CharacterPortrait name={name} url={m.userId===account.id?account.avatar:m.avatar}/></button>
        <div className="journeys-player-info"><strong>{name}</strong><small>{m.userId===ownerId?'🛡 Mestre':'Jogador'}{m.userId===account.id?' · Você':''}</small>
         {owned.length?<div className="sv-roster-characters">{owned.map(link=>{const s=getJourneySheetSummary(link);return <button type="button" key={link.sheet_id} onClick={()=>openSheet(link)}><CharacterPortrait name={s.name} url={s.token||s.portrait} shape={s.tokenShape} frame={s.tokenFrame} scale={s.tokenScale}/><span>{s.name}</span></button>})}</div>:<span>Sem ficha vinculada</span>}</div>
-       {owned.length>0&&<button type="button" onClick={()=>{setTab('fichas');setPreviewSheet(owned[0]);}} aria-label={'Ver ficha de '+name}>Ver ficha →</button>}
+       <button type="button" onClick={()=>setPlayerCard(m)}>Ver perfil</button>{owned.length>0&&<button type="button" onClick={()=>{setTab('fichas');setPreviewSheet(owned[0]);}} aria-label={'Ver ficha de '+name}>Ver ficha →</button>}
       </article>;
      })}</div>
     {members.length===0&&<small>Não foi possível carregar os demais perfis. Atualize a seção Grupos e convites para sincronizar os membros.</small>}

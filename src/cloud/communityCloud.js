@@ -21,3 +21,6 @@ export async function setDirectoryPreference(id,visible){return result(await db(
 export async function listRecommendations(ids){if(!ids.length)return [];return result(await db().from('pjlite_forum_recommendations').select('topic_id,user_id').in('topic_id',ids).limit(1000))||[]}
 export async function toggleRecommendation(id,uid,active){return result(await (active?db().from('pjlite_forum_recommendations').delete().eq('topic_id',id).eq('user_id',uid):db().from('pjlite_forum_recommendations').insert({topic_id:id})))}
 export async function updateTableStatus(id,status){const rows=result(await db().from('pjlite_forum_topics').update({table_status:status}).eq('id',id).select('id'));if(!rows?.length)throw Error('Sem permissão para atualizar a mesa.')}
+
+export async function getCommunityProfile(id){return result(await db().rpc('pjlite_community_profile_card',{p_user_id:id}))}
+export async function saveFavoriteSystem(id,system){return result(await db().from('profiles').update({favorite_system:String(system||'').slice(0,70)}).eq('id',id).select('favorite_system').single())}
