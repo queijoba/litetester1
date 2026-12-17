@@ -199,10 +199,10 @@ export function CampaignShield({draft,isDm,onPatch,onSave,busy}){
  if(!isDm)return null;
  return <section className="campaign-workspace campaign-shield-safe">
   <header className="campaign-workspace__heading">
-   <div><h3>🛡 Escudo do Mestre</h3><p>Consulte as regras rápidas e o PDF do sistema da campanha, sem atalhos duplicados.</p></div>
+   <div><h3>🛡 Escudo do Mestre</h3><p>Consulte regras, suplementos e suas próprias abas de referência.</p></div>
    <span className="campaign-workspace__private">🔒 Somente mestre</span>
   </header>
-  <GmShieldReference system={draft?.system} board={draft?.board} onPatch={onPatch} onSave={onSave} busy={busy}/>
+  <GmShieldReference key={draft?.id} system={draft?.system} board={draft?.board} campaignId={draft?.id} onPatch={onPatch} onSave={onSave} busy={busy}/>
  </section>;
 }
 

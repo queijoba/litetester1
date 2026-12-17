@@ -1,0 +1,19 @@
+// Editorial index: no reproduced tables or artwork from licensed books.
+const ref=(id,title,description,source,page,file,items)=>({id,title,description,source,page,url:'https://drive.google.com/file/d/'+file+'/view',items});
+const high='1MyJMpZ6dGtNxHswtQGXlcHkxYuVUMUy7',natural='1fP_nr0Go8KNEPDq5Jmg61CxN5HuYZAqb',tech='1TGmxxJEexHVYs66KGfx-nl_PfVugAgSv',codex='1ouymNiTgAgEyFb0QIlP_0NMlYSW0L0rT';
+export const EXTRA_SHIELD_TABS={
+ ordemParanormal:[
+ ref('as1-ritos','Ritos e maldições','Opções adicionais para personagens e cultos.','Arquivos Secretos #01',42,'1CMewX2rgX7Qpp1-E-1TWkJxoQU82RzqM',[['Preparação','Confira as novas opções de Agatha e dos Transtornados antes de autorizar sua utilização.'],['Controle da mesa','Anote personagem, poder autorizado, custo, pré-requisitos e duração.']]),
+ ref('as2-hex','Hexatombe','Estrutura especial da campanha e do ritual.','Arquivos Secretos #02',4,'1doGyNmrdEvL7zk0SGiblLkBnek4f_5TS',[['Estrutura','A disputa ficcional é organizada em seis dias e seis equipes. Cada equipe possui um participante marcado pelo ritual.'],['Painel de acompanhamento','Registre dia, equipe, participante marcado, alianças e estado das bases. Consulte os critérios de conclusão e falha no capítulo.']]),
+ ref('as2-intencao','Poderes de intenção e máscaras','Referências de poderes e máscaras dos personagens.','Arquivos Secretos #02',98,'1doGyNmrdEvL7zk0SGiblLkBnek4f_5TS',[['Consulta','Confira os bônus do pacote e os requisitos dos poderes antes de aplicá-los.']]),
+ ref('as3-batalha','Batalhas de intenções e veículos','Referências de regras adicionais do Hexatombe.','Arquivos Secretos #03',106,'1MiiIGyZRjlr4lI_MCoNZbbJvDjOvNxD0',[['Intenções','Registre as intenções em disputa e os resultados conforme o capítulo.'],['Veículos','Acompanhe veículo, estado, participantes e consequências de cada ação.']]),
+ ref('as11-estradas','Mestrando nas estradas','Viagens como parte da missão.','Arquivos Secretos #11',34,'1mnN-xpsRLzxVhqWOj-f9uivkgPWBAZKP',[['Preparação','Defina percurso, pontos de parada, condições dos veículos e encontros.'],['Exemplo','O pacote inclui a missão Carcaças Vermelhas para utilizar as mecânicas de estrada.']])],
+ fabula:[
+ ref('fu-high-zero','Poderes Zero','Variante para momentos extraordinários.','Atlas High Fantasy',124,high,[['Uso na campanha','Combine com o grupo se usará poderes Zero e acompanhe seus requisitos e gatilhos.']]),
+ ref('fu-high-magia','Arcanos e rituais','Referências de fantasia épica.','Atlas High Fantasy',66,high,[['Consulta','Arcanos, invocações, rituais e cosmologia. Registre as regras adotadas pelo grupo.']]),
+ ref('fu-natural-camp','Acampamento','Atividades opcionais de descanso e convivência.','Atlas Natural Fantasy',130,natural,[['Acampamento','Prepare as atividades escolhidas, participantes e efeitos de cada atividade.']]),
+ ref('fu-natural-craft','Materiais e fabricação','Coleta e criação de equipamentos.','Atlas Natural Fantasy',74,natural,[['Fabricação','Consulte o processo e registre materiais disponíveis, receitas e itens produzidos.'],['Gerador de materiais','Referência adicional na página 78.']]),
+ ref('fu-tech-vehicle','Batalhas veiculares','Conflitos com veículos e mechas.','Atlas Techno Fantasy',65,tech,[['Escala veicular','Confira a escala do conflito e os participantes antes de aplicar os procedimentos.'],['Veículo de grupo','Referência na página 66.']]),
+ ref('fu-tech-spheres','Tecnosferas','Opções de tecnologia e evolução dos personagens.','Atlas Techno Fantasy',130,tech,[['Consulta','Registre as tecnosferas permitidas, os efeitos e os requisitos conforme o atlas.']]),
+ ref('fu-codex','Codex Extra','Novas opções de classes, poderes, arcanos e peculiaridades.','Codex Extra',8,codex,[['Índice rápido','Arcanos p. 8; poderes heroicos p. 15; peculiaridades p. 26; classes p. 36.'],['Mestre','Confirme as opções autorizadas para esta campanha.']])]
+};
