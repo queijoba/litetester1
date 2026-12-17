@@ -84,3 +84,12 @@ export const GM_SHIELD_TABLES={
 };
 export function shieldColumnCount(width,viewport=width){if(width<320)return 1;if(viewport<=767)return width>=570?3:2;if(width>=1350)return 5;if(width>=900)return 4;if(width>=570)return 3;return 2}
 export function splitShieldColumns(items,count){return Array.from({length:count},(_,i)=>items.filter((_,n)=>n%count===i))}
+
+export function shieldSectionSpan(section,isOpen,count){
+ if(!isOpen||count<2)return 1;
+ const rows=section.rows||[],items=section.items||[];
+ const title=String(section.title||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const length=[section.description,section.body,...items.flat(),...rows.flat()].filter(v=>v!=null).join(' ').length;
+ return section.customId||/condic|ferimentos criticos/.test(title)||rows.length>=10||(section.columns||[]).length>=4||items.length>=8||length>=1200?2:1;
+}
+export function shieldRowSpan(height,row=4,gap=8){return Math.max(1,Math.ceil((Math.max(0,height)+gap)/(row+gap)))}

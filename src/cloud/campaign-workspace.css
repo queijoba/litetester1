@@ -147,3 +147,23 @@
 
 /* Responsive independent columns; expanding a card never forces its neighbours to grow. */
 .gm-multi-shield .gm-multi-list.gm-multi-columns{grid-template-columns:repeat(var(--gm-column-count,2),minmax(0,1fr));align-items:start;gap:8px}.gm-multi-column{display:flex;flex-direction:column;gap:8px;min-width:0}.gm-multi-shield .gm-multi-column .gm-rule-table>div{grid-template-columns:minmax(0,1fr);gap:4px;padding:7px 0}.gm-multi-shield .gm-multi-column .gm-multi-body{padding:8px;min-width:0;font-size:12px}.gm-multi-shield .gm-multi-column summary{padding:9px;min-height:42px;font-size:13px}.gm-multi-shield .gm-multi-column summary small{display:block;margin:4px 0 0;font-size:10px}.gm-multi-shield .gm-native-table table{width:100%;font-size:12px}.gm-multi-shield .gm-native-table :is(th,td){padding:5px;min-width:40px;vertical-align:top}.gm-multi-shield .gm-native-table th{font-weight:700}.gm-shield-source{min-width:0;width:100%}.gm-table-dialog{width:min(1000px,94vw);max-height:88dvh;overflow:auto;box-sizing:border-box;padding:16px;border:1px solid var(--pj-ui-line,#82958b);border-radius:10px;background:var(--pj-ui-panel,#fff);color:var(--pj-ui-ink,#25313d)}.gm-table-dialog::backdrop{background:#0009}.gm-table-dialog .gm-table-scroll table{font-size:14px}.gm-table-dialog .gm-table-scroll :is(th,td){padding:10px;min-width:70px}.gm-table-dialog .gm-tab-actions{margin-bottom:12px}.gm-multi-shield .gm-multi-column button{max-width:100%;white-space:normal;overflow-wrap:anywhere;padding:6px;font-size:12px}.gm-multi-shield .gm-multi-column .gm-custom-tab{padding:6px}.gm-multi-shield .gm-multi-column .gm-custom-tab input{min-width:0;width:100%}@media(max-width:767px){.gm-multi-shield .gm-multi-list.gm-multi-columns{gap:5px}.gm-multi-column{gap:5px}.gm-multi-shield .gm-multi-column summary{font-size:12px;padding:8px;min-height:44px}.gm-multi-shield .gm-multi-column .gm-multi-body{padding:6px}.gm-table-dialog{padding:10px}.gm-table-dialog .gm-table-scroll table{font-size:13px}}
+
+/* Compact optional-rule selection and wider expanded reference cards. */
+.gm-multi-shield .gm-module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+.gm-multi-shield .gm-module-grid .gm-module-toggle{display:flex;align-items:flex-start;gap:7px;margin:0;min-width:0;min-height:44px;padding:8px;border:1px solid var(--pj-ui-line,#82958b);border-radius:6px;background:var(--pj-ui-soft,#e9eee9);color:var(--pj-ui-ink,#25313d);cursor:pointer}
+.gm-multi-shield .gm-module-grid .gm-module-toggle:has(input:checked){border-color:#589471}
+.gm-multi-shield .gm-module-grid .gm-module-toggle input{margin:2px 0 0;flex:0 0 18px}
+.gm-multi-shield .gm-module-grid .gm-module-toggle span{min-width:0;overflow-wrap:anywhere;font-size:12px;line-height:1.35}
+.gm-multi-shield .gm-module-grid .gm-module-toggle strong{display:block;font-weight:700}
+.gm-multi-shield .gm-module-grid .gm-module-toggle small{display:block;font-size:10px;margin-top:3px;color:inherit}
+.gm-multi-shield .gm-multi-list.gm-multi-columns{grid-auto-rows:4px;grid-auto-flow:row dense;align-items:start}
+.gm-multi-shield .gm-multi-columns>.gm-multi-section{align-self:start;min-width:0;max-width:100%}
+.gm-multi-shield .gm-multi-columns .gm-rule-table>div{grid-template-columns:minmax(0,1fr);gap:4px;padding:7px 0}
+.gm-multi-shield .gm-multi-columns .gm-multi-body{padding:8px;min-width:0;font-size:12px}
+.gm-multi-shield .gm-multi-columns summary{padding:9px;min-height:42px;font-size:13px}
+.gm-multi-shield .gm-multi-columns summary small{display:block;margin:4px 0 0;font-size:10px}
+.gm-multi-shield .gm-multi-columns button{max-width:100%;white-space:normal;overflow-wrap:anywhere;padding:6px;font-size:12px}
+.gm-multi-shield .gm-multi-columns .gm-custom-tab{padding:6px}
+.gm-multi-shield .gm-multi-columns .gm-custom-tab input{min-width:0;width:100%}
+@media(max-width:767px),(pointer:coarse) and (hover:none){.gm-multi-shield .gm-module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.gm-multi-shield .gm-module-grid .gm-module-toggle{padding:7px;min-height:44px}}
+@media(max-width:767px){.gm-multi-shield .gm-multi-columns summary{font-size:12px;padding:8px;min-height:44px}.gm-multi-shield .gm-multi-columns .gm-multi-body{padding:6px}}
