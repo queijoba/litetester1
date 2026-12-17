@@ -1,0 +1,4 @@
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('pjlite-avatars','pjlite-avatars',true,262144,array['image/webp','image/png','image/jpeg']) on conflict(id) do nothing;
+create policy pjlite_avatar_upload_own on storage.objects for insert to authenticated with check(bucket_id='pjlite-avatars' and (storage.foldername(name))[1]=(select auth.uid())::text and name ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}\.(webp|png|jpg)$');
+create policy pjlite_avatar_select_own on storage.objects for select to authenticated using(bucket_id='pjlite-avatars' and (storage.foldername(name))[1]=(select auth.uid())::text);
+create policy pjlite_avatar_delete_own on storage.objects for delete to authenticated using(bucket_id='pjlite-avatars' and (storage.foldername(name))[1]=(select auth.uid())::text);;
