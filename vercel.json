@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/compartilhar/:kind/:token",
+      "destination": "/api/share-preview?kind=:kind&token=:token"
+    },
+    {
       "source": "/fichas",
       "destination": "/index.html"
     },
@@ -54,6 +58,10 @@
     },
     {
       "source": "/suporte",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/forum",
       "destination": "/index.html"
     }
   ]

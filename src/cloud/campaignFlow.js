@@ -1,4 +1,5 @@
 import {initialCampaignCover} from './campaignExtras.js';
+import {validShareToken} from './shareSnapshot.js';
 // Only the navigation is derived here. Cloud permissions remain authoritative.
 const sheet=['minha','Minha ficha'];
 const library=['biblioteca','Materiais'];
@@ -32,8 +33,8 @@ export function campaignPath(id,page){
  if(validId(page)&&page!=='fichas')query.set('secao',page);
  return '/campanhas?'+query;
 }
-export function campaignInvite(origin,code,id){
- const url=new URL('/campanhas',origin);
+export function campaignInvite(origin,code,id,previewToken=''){
+ const url=new URL(validShareToken(previewToken)?'/compartilhar/campanha/'+previewToken:'/campanhas',origin);
  // A fragment keeps the invitation out of HTTP request paths and referrers.
  url.hash=new URLSearchParams({convite:code,mesa:id}).toString();
  return url.href;
@@ -44,7 +45,7 @@ export function readInvite(value,origin){
  if(/^https?:\/\//i.test(code)){
   let url;
   try{url=new URL(code)}catch{return null}
-  if(url.origin!==origin||!['/campanhas','/grupos'].includes(url.pathname.replace(/\/$/,'')))return null;
+  if(url.origin!==origin||!(['/campanhas','/grupos'].includes(url.pathname.replace(/\/$/,''))||(/^\/compartilhar\/campanha\//.test(url.pathname)&&validShareToken(url.pathname.split('/').pop()))))return null;
   const params=new URLSearchParams(url.hash.slice(1));
   code=(params.get('convite')||'').trim();
   id=params.get('mesa')||'';

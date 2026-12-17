@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {createPortal} from 'react-dom';
 import {campaignInvite,selectedSection} from './campaignFlow.js';
+import {supabase} from './supabaseCloud.js';
 
 const icons={
  mesa:'M3 10 12 3l9 7v10H3z M9 20v-7h6v7',
@@ -21,7 +22,9 @@ export function RoomIcon({name}){
 export function InviteActions({code,id}){
  const [open,toggle]=React.useState(false);
  const [feedback,setFeedback]=React.useState('');
- const url=campaignInvite(window.location.origin,code,id);
+ const [previewToken,P]=React.useState(''),[preparing,B]=React.useState(false);
+ const url=campaignInvite(window.location.origin,code,id,previewToken);
+ const openInvite=async()=>{if(open){toggle(false);return}toggle(true);P('');setFeedback('');B(true);try{if(!supabase)throw Error('Conta indisponível');const {data,error}=await supabase.rpc('pjlite_create_campaign_preview',{p_campaign_id:id,p_code:code});if(error||!data)throw error||Error('Prévia indisponível');P(data)}catch{setFeedback('O convite continua válido, mas a prévia personalizada está indisponível.')}finally{B(false)}};
  const field=React.useRef(null);
  const copy=async value=>{
   try{
@@ -33,12 +36,12 @@ export function InviteActions({code,id}){
   }
  };
  return <div className="jl-invites">
-  <button className="jl-action" type="button" onClick={()=>{toggle(v=>!v);setFeedback('')}} aria-expanded={open}><RoomIcon name="invite"/>Convidar</button>
+  <button className="jl-action" type="button" onClick={openInvite} disabled={preparing} aria-expanded={open}><RoomIcon name="invite"/>Convidar</button>
   {open&&<div className="jl-invite-box">
     <strong>Convite para o grupo</strong>
-    <p>Quem entrar terá acesso às campanhas desse grupo.</p>
-    <input ref={field} aria-label="Link de convite" value={url} readOnly onFocus={e=>e.target.select()}/>
-    <div className="jl-line"><button type="button" className="jl-action jl-main" onClick={()=>copy(url)}>Copiar link</button>
+    <p>Quem entrar terá acesso às campanhas desse grupo. O link mostra o nome, o sistema e o banner da campanha em aplicativos de mensagem.</p>
+    <input ref={field} aria-label="Link de convite" value={preparing?"Preparando prévia…":url} readOnly onFocus={e=>e.target.select()}/>
+    <div className="jl-line"><button type="button" className="jl-action jl-main" disabled={preparing} onClick={()=>copy(url)}>Copiar link</button>
      <button type="button" className="jl-action" onClick={()=>copy(code)}>Copiar código</button><code>{code}</code></div>
     <span role="status">{feedback}</span>
   </div>}

@@ -10,5 +10,5 @@ export function shareSnapshot(sheet){
  return copy;
 }
 export function receivedSheet(sheet,id,now=new Date().toISOString()){const copy=shareSnapshot(sheet);return {...copy,id,meta:{...(record(copy.meta)?copy.meta:{}),createdAt:now,updatedAt:now}}}
-export function shareUrl(token,origin){if(!validShareToken(token))throw Error('Link inválido.');return new URL('/?ficha='+token,origin).href}
+export function shareUrl(token,origin){if(!validShareToken(token))throw Error('Link inválido.');return new URL('/compartilhar/ficha/'+token,origin).href}
 export function effectiveGroupEdit(direct,group){return !!(direct?.group_can_edit||group?.group_can_edit)}
