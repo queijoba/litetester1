@@ -167,3 +167,6 @@
 .gm-multi-shield .gm-multi-columns .gm-custom-tab input{min-width:0;width:100%}
 @media(max-width:767px),(pointer:coarse) and (hover:none){.gm-multi-shield .gm-module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.gm-multi-shield .gm-module-grid .gm-module-toggle{padding:7px;min-height:44px}}
 @media(max-width:767px){.gm-multi-shield .gm-multi-columns summary{font-size:12px;padding:8px;min-height:44px}.gm-multi-shield .gm-multi-columns .gm-multi-body{padding:6px}}
+
+/* Book art uses a portrait-friendly frame and never crops the title or illustration. */
+.campaign-library-cover.campaign-library-cover--book{height:clamp(150px,15vw,212px);padding:10px;background:var(--pj-ui-soft,#e9eee9)}.campaign-library-cover--book img.mb-book-cover-art{display:block;width:100%;height:100%;min-height:0;object-fit:contain;filter:drop-shadow(0 3px 5px #0003)}.campaign-library-cover--book small{z-index:1}.campaign-library-cover--book .mb-book-cover-fallback{font-size:42px}@media(max-width:570px){.campaign-library-cover.campaign-library-cover--book{height:158px;padding:7px}}

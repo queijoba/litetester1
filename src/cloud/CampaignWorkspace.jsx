@@ -5,7 +5,8 @@ import {
 } from './jornadasCloud.js';
 import './campaign-workspace.css';
 import MbLiteMaterials from './MbLiteMaterials.jsx';
-import {isMbBookUrl} from './mbLiteCatalog.js';
+import {isMbBookUrl,mbBookId} from './mbLiteCatalog.js';
+import MbBookCover from './MbBookCover.jsx';
 import {isGoogleDriveResourceUrl} from './driveResourceLinks.js';
 import GmShieldReference from './GmShieldReference.jsx';
 import {getJourneySheetSummary} from './journeySheetSummary.js';
@@ -64,7 +65,7 @@ export function CampaignLibrary({campaignId,system,isDm,notify}){
   <div className="campaign-workspace__filter">{[['todos','Tudo'],...categories].map(([id,label])=><button key={id} type="button" className={filter===id?'active':''} onClick={()=>setFilter(id)}>{label}</button>)}<button type="button" onClick={refresh}>↻ Atualizar</button></div>
   {error&&<p className="campaign-workspace__error" role="alert">{error}</p>}
   <div className="campaign-library-grid">{filtered.map(item=><article key={item.id} className="campaign-library-card">
-   <div className="campaign-library-cover">{item.kind==='image'&&secureUrl(item.displayUrl)?<img src={item.displayUrl} alt="" loading="lazy"/>:<span>{bookIcon(item)}</span>}<small>{categories.find(x=>x[0]===item.category)?.[1]||item.kind}</small></div>
+   <div className={"campaign-library-cover"+(isMbBookUrl(item.displayUrl||item.url)?" campaign-library-cover--book":"")}>{isMbBookUrl(item.displayUrl||item.url)?<MbBookCover key={mbBookId(item.displayUrl||item.url)} bookId={mbBookId(item.displayUrl||item.url)} title={item.title}/>:item.kind==='image'&&secureUrl(item.displayUrl)?<img src={item.displayUrl} alt="" loading="lazy"/>:<span>{bookIcon(item)}</span>}<small>{categories.find(x=>x[0]===item.category)?.[1]||item.kind}</small></div>
    <div className="campaign-library-card__info"><strong>{item.title}</strong>{item.description&&<p>{item.description}</p>}{isDm&&<small>{item.visible_to_players?'👁 Compartilhado com jogadores':'🔒 Somente mestre'}</small>}</div>
    <div className="campaign-library-card__actions">
     {isMbBookUrl(item.displayUrl)?<a href={item.displayUrl} target="_blank" rel="noopener noreferrer" className="campaign-library-card__external">📚 Abrir no MB Lite ↗</a>:externalPdf(item)?secureUrl(item.displayUrl)?
