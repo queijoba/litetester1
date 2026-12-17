@@ -54,6 +54,6 @@ export default function PlayerProfile({account,achievements,groups,onProfileChan
  <AchievementList account={account} achievements={achievements}/>
  {notice&&<p role="status">{notice}</p>}{error&&<p role="alert">{error}</p>}
  <button type="button" className="pp-export" disabled={busy} onClick={async()=>{setBusy(true);setError('');try{await exportCard(account,stats,achievements,resolved)}catch(e){setError(e.message||'Falha ao exportar')}finally{setBusy(false)}}}>↓ Baixar card de perfil (PNG)</button>
- <small>O card não inclui e-mail nem informações privadas da conta.</small><a href="/forum">Conhecer a comunidade e configurar a exibição do perfil ↗</a><details className="pp-link-settings" onToggle={e=>setShowLinks(e.currentTarget.open)}><summary>Gerenciar links de fichas</summary>{showLinks&&<SharedLinkManager/>}</details>
+ <small>O card não inclui e-mail nem informações privadas da conta.</small><a href="/forum">Conhecer os jogadores da comunidade ↗</a><details className="pp-link-settings" onToggle={e=>setShowLinks(e.currentTarget.open)}><summary>Gerenciar links de fichas</summary>{showLinks&&<SharedLinkManager/>}</details>
  </section>
 }
