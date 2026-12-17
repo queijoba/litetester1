@@ -2297,7 +2297,7 @@ const { useState, useEffect, useRef } = React;
                         <header className="lite-site-header no-print" data-lite-theme={theme}>
                           <div className="lite-site-top">
                             <a className="lite-main-brand" href="/" onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();navigateLite("/");window.scrollTo(0,0)}} aria-label="PJ Lite início"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 43 14 43 34 24 45 5 34 5 14Z M24 3 14 29 43 34 M5 14 34 14 24 45 M14 29 34 14 43 34 M5 34 14 29 24 45" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/></svg><span>PJ <b>Lite</b><small>FICHAS · MESAS · AVENTURAS</small></span></a>
-                            <div className="lite-top-actions"><button type="button" onClick={()=>{setGuideTab('inicio');setShowGuideModal(true)}} title="Guias e tutoriais"><SVGIcons.HelpCircle/><span>Guias</span></button><span id="lite-account-slot" className="lite-account-slot"></span></div>
+                            <div className="lite-top-actions"><button type="button" onClick={()=>{setGuideTab('inicio');setShowGuideModal(true)}} title="Guias e tutoriais"><SVGIcons.HelpCircle/><span>Guias</span></button><ForumNotifications/><span id="lite-account-slot" className="lite-account-slot"></span></div>
                           </div>
                           <nav className="lite-primary-nav" aria-label="Navegação principal">
                             {[[ '/', 'Início'],['/campanhas','Campanhas'],['/grupos','Grupos'],['/forum','Fórum'],['/sobre','Sobre']].map(([path,label])=><a key={path} href={path} aria-current={(litePath===path||(path==='/campanhas'&&campaignTab==='campaigns')||(path==='/sobre'&&onAbout))?'page':undefined}>{label}</a>)}
@@ -2565,7 +2565,6 @@ const { useState, useEffect, useRef } = React;
                                 </div>
                             </div>
                             </div>
-                            <ForumNotifications/>
                             {campaignTab&&!onAccount&&<JornadasHub embedded activeTab={campaignTab}/>}
                             {sharedToken&&<SharedSheetPreview key={sharedToken} token={sharedToken} onAccept={payload=>{const copy=normalizeImportedSheet(receivedSheet(payload,crypto.randomUUID()));if(!saveToLocal(copy))throw Error("Não foi possível adicionar a ficha.");navigateLite("/",{replace:true});setData(copy);setView("editor");showToast('Cópia adicionada às suas fichas.');}}/>}
                             {onAbout&&!onAccount&&<ProjectAbout supportFirst={litePath!=='/sobre'}/>}

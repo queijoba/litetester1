@@ -1,3 +1,4 @@
+import {EXPANDED_SHIELD_MODULES} from './gmShieldExpandedModules.js';
 import {EXTRA_SHIELD_TABS} from './gmShieldSupplementTabs.js';
 // Módulos de consulta, não alterações automáticas nas regras das fichas.
 // Páginas impressas do sumário de Sobrevivendo ao Horror, 1ª edição (2024).
@@ -38,5 +39,6 @@ const opDetails={
 };
 for(const tab of GM_MODULES.ordemParanormal){if(opDetails[tab.id])tab.items=opDetails[tab.id]}
 for(const [key,tabs] of Object.entries(EXTRA_SHIELD_TABS))GM_MODULES[key]=[...(GM_MODULES[key]||[]),...tabs];
+for(const [key,tabs] of Object.entries(EXPANDED_SHIELD_MODULES))GM_MODULES[key]=[...(GM_MODULES[key]||[]),...tabs];
 export function enabledShieldModules(board,system){const allowed=new Set((GM_MODULES[system]||[]).map(m=>m.id));return (Array.isArray(board?.shieldModules?.[system])?board.shieldModules[system]:[]).filter(id=>allowed.has(id))}
 export function drivePreview(url){try{const u=new URL(url);const id=u.pathname.match(/^\/file\/d\/([A-Za-z0-9_-]+)\/(?:view|preview)$/)?.[1];return u.protocol==='https:'&&u.hostname==='drive.google.com'&&id?'https://drive.google.com/file/d/'+id+'/preview':''}catch{return ''}}
