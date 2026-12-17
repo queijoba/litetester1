@@ -39,7 +39,7 @@ for(const system of ['skyfall','somdas6','cyberpunkRed']){assert.equal(GM_SHIELD
 assert.ok(component.includes("target=\"_blank\" rel=\"noopener noreferrer\""),'Fallback de referência em nova guia');
 assert.ok(component.includes("getGmShieldKey(system)")&&component.includes('!entry?'),
  'O seletor de regras deve usar chave canônica e exibir aviso neutro quando não reconhecer o sistema');
-assert.ok(component.includes('tabs.find(t=>t.id===active)||basic[0]')&&component.includes('aria-current={selected?.id===t.id'),'Abrir primeiro painel de consulta ao iniciar');
+assert.ok(component.includes("React.useState(['base-0'])")&&component.includes('opened.includes(t.id)')&&component.includes('prev=>prev.includes(id)?prev.filter'),'Abrir primeiro painel ao iniciar e permitir expansão independente');
 
 assert.ok(shield.includes('<GmShieldReference system={draft?.system} board={draft?.board}'),'Escudo usa o sistema da campanha');
 assert.ok(shield.includes('<GmShieldReference system={draft?.system} board={draft?.board}'),'Escudo enxuto mantém regras do sistema; fichas estão nas abas próprias');
