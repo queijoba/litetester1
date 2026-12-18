@@ -10,6 +10,9 @@ import '../src/cloud/jornadas-cris.css';
 import '../src/cloud/jornadas-night.css';
 import '../src/cloud/campaign-room.css';
 import './demo.css';
+import '../src/theme-audit.css';
+import {installLiveContrast} from '../src/live-contrast.js';
+installLiveContrast();
 
 const initial=new URLSearchParams(location.search);
 const invitation=readInvite(location.href,location.origin)?location.href:'';
