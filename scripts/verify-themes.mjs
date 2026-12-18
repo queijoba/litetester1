@@ -58,3 +58,5 @@ assert(parseCssRgb('color(srgb 0 0.5 1 / 0.5)')?.join(',')==='0,127.5,255,0.5','
 assert(contrastCorrection(parseCssRgb('color(srgb 0.1 0.1 0.1)'),parseCssRgb('rgb(20, 20, 20)'))==='light','Corrigir texto escuro sobre superfície escura');
 for(const [bg,ink] of [["#41252d","#ffd7dc"],["#3d321b","#ffe7aa"],["#173a30","#c7f3df"],["#22354a","#d0e9ff"],["#352a4c","#e9dcff"]])assert(contrast(bg,ink)>=4.5,'Paletas sem contraste suficiente: '+bg+' / '+ink);
 console.log('Auditoria geral: portais, guias, paletas semânticas, campos, campanhas e contraste dinâmico verificados.');
+
+assert(!integration.includes("version.textContent = 'PJ Lite 0.8.0v Alpha'"),'A integração legada não deve sobrescrever a versão atual do guia.');

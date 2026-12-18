@@ -197,8 +197,7 @@ const ensureGuideShortcut = () => {
     return;
   }
 
-  const version = heading.parentElement?.querySelector('.text-\\[9px\\]');
-  if (version && version.textContent?.includes('PJ Lite')) version.textContent = 'PJ Lite 0.8.0v Alpha';
+  // O cabeçalho do guia usa a versão atual renderizada pelo React.
 
   let button = tabBar.querySelector(`[${GUIDE_BUTTON_ATTR}]`);
   if (!button) {
