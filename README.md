@@ -1,6 +1,13 @@
 # LiteTester1 — PJ Lite React Preview
 
-**Versão atual:** 1.3.4v Alpha
+**Versão atual:** 1.4.9v Alpha
+
+### Compartilhamento, comunidade e mesa
+
+Compartilhamento por links com prévia personalizada: campanhas exibem banner, nome e sistema; fichas exibem nome, sistema e retrato quando disponível, com consulta no navegador, opção de adicionar uma cópia e baixar JSON. Grupos reorganizados com descrição, sistema, convite, fichas vinculadas e canais externos (Discord ou WhatsApp), sem chat próprio. Campanhas com organização por seções, edição colaborativa autorizada, atualização das fichas e tokens, Combate 2.0, Quests, anotações, relatórios e investigação. Fórum comunitário com publicações, anúncios de mesas, comentários, recomendações, perfis e notificações. Materiais com capas e Escudo do Mestre com busca, tabelas ampliáveis, suplementos, PDFs e abas privadas personalizadas. Ícones e tokens de ameaças, importação de artes pessoais por JSON, revisão de contraste dos temas e ajustes para celular. Guias, novidades e histórico revisados.
+
+O guia integrado explica o fluxo de jogadores e mestres, permissões, grupos, fórum, perfis, notificações, compartilhamento, Escudo, materiais, combate e os sistemas. O histórico completo está em Sobre.
+
 
 ### Cyberpunk RED — Night City Update
 
