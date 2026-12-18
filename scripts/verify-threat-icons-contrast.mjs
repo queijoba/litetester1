@@ -39,3 +39,6 @@ const opThreat=readFileSync('src/systems/ordemParanormal/components/ThreatEditor
 assert(opThreat.includes('ordem-dark-sheet ordem-threat-dossier')&&opThreat.includes('document.body.matches')&&opThreat.includes('aria-pressed={!paperMode}'));
 for(const [bg,fg] of [['#17202c','#e6edf7'],['#20243b','#f4f1ff'],['#343044','#fff5dc'],['#33204e','#f8f0ff'],['#1b2628','#e7eeeb'],['#292723','#fff8df'],['#fffaf0','#352b21'],['#fff8ea','#3b2e27'],['#1b1d20','#eff3f0'],['#252a32','#bfc9c7'],['#f5eee8','#505b53'],['#202427','#f2eee7']])assert(contrast(bg,fg)>=4.5,bg+' / '+fg);
 console.log('✓ Superfícies dos temas, modo escuro local, gradientes seguros e contraste no editor, modais e mapas mentais.');
+
+assert(themeAudit.includes('.pj-threat-workspace-preview-scroll > .pj-threat-card:not(.pj-threat-card--cyberpunkred)'));
+assert(readFileSync('src/components/ThreatCardWorkspace.jsx','utf8').includes('Prévia no tema atual'));

@@ -10,11 +10,11 @@ export default function ThreatCardWorkspace({data,onOpen,children,enabled=true})
   <main className="pj-threat-workspace-editor" aria-label="Editor da ameaça">{children}</main>
   <aside className={"pj-threat-workspace-preview"+(mobilePreview?" is-mobile-expanded":"")} aria-label="Prévia em card">
    <div className="pj-threat-workspace-bar">
-    <div><strong>🃏 Card da ameaça</strong><small>Atualizado enquanto você edita</small></div>
+    <div><strong>🃏 Card da ameaça</strong><small>Prévia no tema atual</small></div>
     <div className="pj-threat-workspace-actions"><button type="button" className="pj-threat-mobile-toggle" aria-expanded={mobilePreview} onClick={()=>setMobilePreview(v=>!v)}>{mobilePreview?"Ocultar prévia":"Mostrar prévia"}</button><button type="button" onClick={onOpen}>Ampliar card <span aria-hidden="true">↗</span></button></div>
    </div>
    <div className="pj-threat-workspace-preview-scroll"><ThreatStatCard data={data} compact /></div>
-   <p className="pj-threat-workspace-tip">Para compartilhar com a mesa, amplie e baixe o card em PNG. As anotações privadas do mestre não aparecem na imagem.</p>
+   <p className="pj-threat-workspace-tip">Ao ampliar, confira o estilo de exportação e baixe o card em PNG. As anotações privadas do mestre não aparecem na imagem.</p>
   </aside>
  </div>;
 }

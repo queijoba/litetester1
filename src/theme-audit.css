@@ -152,7 +152,7 @@ body :is(.lite-editor-shell,.pjlite-home-shell,.jornadas-clean,.pj-guide-dialog,
 body :is(.lite-editor-shell,.pjlite-home-shell,.jornadas-clean,.pj-guide-dialog,.lite-account-shell,.demo-dialog,.sv-dialog,.pc-share-pop) input[type=file]::file-selector-button{
  background:var(--pj-surface-raised);color:var(--pj-text);border:1px solid var(--pj-edge);border-radius:5px;padding:5px 8px
 }
-body :is(.lite-home-summary strong,.lite-eyebrow,.lite-about a,.lite-footer a){color:var(--pj-link)!important}
+body :is(.lite-home-summary strong,.lite-about a,.lite-footer a),body .lite-eyebrow:not(:where(.lite-home-hero *,.lite-feature-carousel *)){color:var(--pj-link)!important}
 body .lite-news-card :is(button.font-bold.underline,a.font-bold.underline){color:var(--news-link,var(--pj-link))!important}
 body .lite-news-card .lite-news-toggle{background:var(--pj-surface-raised)!important;color:var(--pj-text)!important;border-color:var(--pj-edge)!important}
 body .lite-editor-shell .lite-editor-toolbar{color:var(--lite-bar-ink,#fff)!important;background-color:var(--lite-bar,#263241)!important}
@@ -179,4 +179,19 @@ body .jornadas-clean.jornadas-night :is(.ca-inspector,.ca-settings,.journeys-lin
 body .jornadas-clean.jornadas-classic{color-scheme:light}
 /* The measured fallback never rewrites the PNG/PDF artwork or explicit logos. */
 :is(#root,body) :is(input,textarea)[data-pj-contrast]::placeholder{color:currentColor!important;opacity:1!important}
+}
+
+@media screen{
+/* Compact on-screen card follows the current theme; the separate modal
+   capture continues to use the original system palette for export/printing. */
+body:is(.theme-dark,.theme-fabula,.theme-ordem,.theme-3det,.theme-jojo4,.theme-jojo9,.theme-cyberpunk,.theme-custom[data-custom-tone="dark"]) .pj-threat-workspace-preview-scroll > .pj-threat-card:not(.pj-threat-card--cyberpunkred){
+ --tc-paper:var(--pj-surface);--tc-ink:color-mix(in srgb,var(--pj-text) 86%,var(--tw-accent,#415d51));
+ --tc-edge:color-mix(in srgb,var(--pj-text) 52%,var(--tw-accent,#415d51));
+ background:var(--tc-paper)!important;color:var(--pj-text)!important;border-color:var(--tc-edge)!important;outline-color:var(--tc-edge)!important
+}
+body:is(.theme-dark,.theme-fabula,.theme-ordem,.theme-3det,.theme-jojo4,.theme-jojo9,.theme-cyberpunk,.theme-custom[data-custom-tone="dark"]) .pj-threat-workspace-preview-scroll > .pj-threat-card:not(.pj-threat-card--cyberpunkred) :is(.pj-threat-card-credit,.pj-threat-card-head p){color:var(--pj-secondary)!important}
+body:is(.theme-dark,.theme-fabula,.theme-ordem,.theme-3det,.theme-jojo4,.theme-jojo9,.theme-cyberpunk,.theme-custom[data-custom-tone="dark"]) .pj-threat-workspace-preview-scroll > .pj-threat-card:not(.pj-threat-card--cyberpunkred) .pj-threat-card-badge{background:var(--pj-surface-raised)!important;color:var(--tc-ink)!important;border-color:var(--tc-edge)!important}
+body .lite-home-hero .lite-eyebrow,body .lite-feature-carousel .lite-eyebrow{color:var(--lite-art,#f5d675)!important}
+body .ce-room-banner,body .ce-cover-preview{background-color:#18262d!important}
+body .ce-room-banner .ce-room-copy :is(small,strong){color:#fff!important;text-shadow:0 1px 4px #000}
 }
