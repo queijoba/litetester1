@@ -7,10 +7,10 @@ const home=text('src/PJLiteApp.jsx'),hub=text('src/cloud/JornadasHub.jsx');
 const shield=text('src/cloud/CampaignWorkspace.jsx'),component=text('src/cloud/GmShieldReference.jsx');
 const modal=text('src/components/ThreatCardModal.jsx'),css=text('src/components/threat-card.css');
 const night=text('src/cloud/jornadas-night.css');
-assert.ok(home.includes("versao: '1.4.4v Alpha'"),'Registro de versão atual');
-assert.ok(home.includes('{UPDATE_LOG[0].versao} — Rework de Campanhas e Combate 2.0'),'Novidades do release');
-assert.ok(text('index.html').includes('1.4.4v Alpha'),'Metadados versão');
-assert.ok(text('.github/workflows/ci.yml').includes('PJ Lite 1.4.4v Alpha'),'Snapshot etiquetado 1.1.3');
+assert.ok(home.includes("versao: '1.4.9v Alpha'"),'Registro de versão atual');
+assert.ok(home.includes('{UPDATE_LOG[0].versao} — Compartilhamento, comunidade e mesa'),'Novidades do release');
+assert.ok(text('index.html').includes('1.4.9v Alpha'),'Metadados versão');
+assert.ok(text('.github/workflows/ci.yml').includes('PJ Lite 1.4.9v Alpha'),'Snapshot etiquetado com a versão atual');
 for(const system of ['dragonbane','dnd5e','tormenta20','ordemParanormal','fabula','3det','rotaZero','skyfall','somdas6']){
  assert.ok(GM_SHIELDS[system],'Escudo faltando para '+system);
  assert.ok(GM_SHIELDS[system].groups.flatMap(g=>g.items).length>=2,'Escudo incompleto: '+system);
@@ -94,5 +94,5 @@ assert.ok(hub.includes('pjlite:theme-changed')&&hub.includes("window.addEventLis
 assert.ok(night.includes('.jornadas-night .journey-sheet-modal'),'Contraste do modal de ficha no escuro');
 assert.ok(night.includes('.jornadas-night .journey-sheet-sections>div'),'Seções legíveis no escuro');
 assert.ok(home.includes('58 mm')&&home.includes('80 mm'),'Guia térmico');
-assert.ok(home.includes('Escudo do Mestre:</strong>'),'Guia escudos');
+assert.ok(home.includes('06 · Escudo do Mestre'),'Guia escudos');
 console.log('✓ PJLite 1.1.3v Alpha: escudos, RZ público, temas, minifichas e PNG térmico verificados.');
