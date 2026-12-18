@@ -1,9 +1,11 @@
 import * as React from 'react';
 import {
  listJourneyResources,addJourneyResource,removeJourneyResource,listCampaignContributions,publishCampaignContribution,deleteCampaignContribution,
- uploadJourneyMedia,setJourneyResourceVisibility,getDmMindmap,saveDmMindmap,getDmPrivateNotes,saveDmPrivateNotes
+ uploadJourneyMedia,setJourneyResourceVisibility,getDmMindmap,saveDmMindmap,getDmPrivateNotes,saveDmPrivateNotes,
+ uploadDmMindmapImage,getDmMindmapImageUrls,removeDmMindmapImages
 } from './jornadasCloud.js';
 import './campaign-workspace.css';
+import {MINDMAP_LINK_LIMIT,mindmapHttps,mindmapImageRef,mindmapImagePaths,mindmapReferences,cleanMindmapReference,mindmapCardRect} from './mindmapMedia.js';
 import MbLiteMaterials from './MbLiteMaterials.jsx';
 import {isMbBookUrl,mbBookId} from './mbLiteCatalog.js';
 import MbBookCover from './MbBookCover.jsx';
@@ -85,16 +87,60 @@ export function CampaignLibrary({campaignId,system,isDm,notify}){
 
 const types=[['pessoa','👤 Pessoa'],['local','🗺 Local'],['pista','🔎 Pista'],['grupo','♟ Facção'],['evento','⏳ Evento'],['objeto','💎 Objeto'],['segredo','◆ Segredo']];
 const uuid=()=>crypto?.randomUUID?.()||Math.random().toString(36).slice(2);
+function MindmapImage({src,title,compact=false}){
+ const [failed,F]=React.useState(false);
+ if(!src||failed)return <span className="campaign-mindmap-image-placeholder">{compact?'🖼 Imagem':'Imagem indisponível ou carregando.'}</span>;
+ return <img className={compact?'campaign-mindmap-thumb':'campaign-mindmap-image-preview'} src={src} alt={compact?'':'Imagem de '+title} loading="lazy" referrerPolicy="no-referrer" draggable={false} onError={()=>F(true)}/>;
+}
+function MindmapAttachments({node,campaignId,src,disabled,change,upload,refreshImages}){
+ const [imageUrl,I]=React.useState(''),[linkUrl,U]=React.useState(''),[linkLabel,L]=React.useState(''),[editing,E]=React.useState(''),[error,X]=React.useState('');
+ const refs=mindmapReferences(node),image=mindmapImageRef(campaignId,node.image);
+ const resetLink=()=>{U('');L('');E('')};
+ const setImage=()=>{const url=mindmapHttps(imageUrl);if(!url){X('Cole uma URL HTTPS direta da imagem.');return}change(node.id,{image:url});I('');X('')};
+ const putLink=()=>{try{
+  if(!editing&&refs.length>=MINDMAP_LINK_LIMIT)throw Error('Limite de 12 links por cartão.');
+  const next=cleanMindmapReference({url:linkUrl,label:linkLabel},editing||uuid());
+  change(node.id,{references:editing?refs.map(r=>r.id===editing?next:r):[...refs,next]});resetLink();X('');
+ }catch(e){X(e.message)}};
+ return <div className="campaign-mindmap-attachments">
+  <h4>Imagem do cartão</h4>
+  {image&&<div className="campaign-mindmap-preview-box"><MindmapImage key={src||image} src={src} title={node.title}/><div className="campaign-workspace__actions">{src&&<a href={src} target="_blank" rel="noopener noreferrer">Abrir imagem ↗</a>}{!src&&image.startsWith('storage:')&&<button type="button" onClick={refreshImages}>↻ Atualizar imagem</button>}<button type="button" disabled={disabled} onClick={()=>change(node.id,{image:''})}>Remover</button></div></div>}
+  <label>Enviar imagem (até 12 MB)<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" disabled={disabled} onChange={e=>{const file=e.target.files?.[0];e.target.value='';if(file)upload(node.id,file)}}/></label>
+  <label>Ou endereço direto da imagem (HTTPS)<input type="url" value={imageUrl} disabled={disabled} onChange={e=>I(e.target.value)} placeholder="https://..." maxLength={2048}/></label>
+  <button type="button" disabled={disabled||!imageUrl.trim()} onClick={setImage}>＋ Usar imagem do link</button>
+  <h4>Links e referências</h4>
+  {refs.length>0&&<div className="campaign-mindmap-references">{refs.map(r=><div className="campaign-mindmap-reference" key={r.id}><a href={r.url} title={r.url} target="_blank" rel="noopener noreferrer">{r.label} ↗</a><div><button type="button" disabled={disabled} onClick={()=>{E(r.id);L(r.label);U(r.url);X('')}} aria-label={'Editar link '+r.label}>✎</button><button type="button" disabled={disabled} onClick={()=>{change(node.id,{references:refs.filter(x=>x.id!==r.id)});if(editing===r.id)resetLink()}} aria-label={'Remover link '+r.label}>×</button></div></div>)}</div>}
+  <label>Nome do link (opcional)<input value={linkLabel} disabled={disabled} onChange={e=>L(e.target.value)} placeholder="Ex.: Documento, mapa, música..." maxLength={80}/></label>
+  <label>Endereço HTTPS<input type="url" value={linkUrl} disabled={disabled} onChange={e=>U(e.target.value)} placeholder="https://..." maxLength={2048}/></label>
+  <div className="campaign-workspace__actions"><button type="button" disabled={disabled||!linkUrl.trim()||(!editing&&refs.length>=MINDMAP_LINK_LIMIT)} onClick={putLink}>{editing?'✓ Atualizar link':'＋ Adicionar link'}</button>{editing&&<button type="button" disabled={disabled} onClick={resetLink}>Cancelar</button>}</div>
+  {error&&<p className="campaign-workspace__error" role="alert">{error}</p>}
+  <small>Arquivos enviados ficam privados na campanha. Links externos dependem das permissões do site de origem.</small>
+ </div>;
+}
 export function CampaignMindmap({campaignId,isDm}){
  const [nodes,setNodes]=React.useState([]),[links,setLinks]=React.useState([]),[selected,setSelected]=React.useState('');
  const [from,setFrom]=React.useState(''),[to,setTo]=React.useState('');
  const [busy,setBusy]=React.useState(false),[dirty,setDirty]=React.useState(false),[error,setError]=React.useState(''),[loaded,setLoaded]=React.useState(false);
- const [revision,setRevision]=React.useState(null),[retry,setRetry]=React.useState(0);
- React.useEffect(()=>{if(!isDm)return;let active=true;setLoaded(false);setError('');setDirty(false);
-  getDmMindmap(campaignId).then(data=>{if(active){setNodes(data.nodes||[]);setLinks(data.links||[]);setRevision(data.updated_at||null);setLoaded(true)}})
+ const [revision,setRevision]=React.useState(null),[retry,setRetry]=React.useState(0),[imageBusy,setImageBusy]=React.useState(false);
+ const [signed,setSigned]=React.useState({}),[refreshKey,setRefreshKey]=React.useState(0),[imageError,setImageError]=React.useState('');
+ const [size,setSize]=React.useState({width:680,height:580});
+ const boardRef=React.useRef(null),dragRef=React.useRef(null),alive=React.useRef(false),savedImages=React.useRef(new Set()),pendingImages=React.useRef(new Set()),saving=React.useRef(false),uploading=React.useRef(false);
+ React.useEffect(()=>{if(!isDm)return;let active=true;alive.current=true;setLoaded(false);setError('');setDirty(false);setSelected('');setFrom('');setTo('');setSigned({});
+  getDmMindmap(campaignId).then(data=>{if(active){setNodes(data.nodes||[]);setLinks(data.links||[]);setRevision(data.updated_at||null);savedImages.current=new Set(mindmapImagePaths(campaignId,data.nodes).map(path=>'storage:'+path));setLoaded(true)}})
    .catch(e=>{if(active){setError(e?.message||'Não foi possível abrir o mapa mental.');setLoaded(false)}});
-  return()=>{active=false};
+  return()=>{active=false;alive.current=false;if(!saving.current){const unused=[...pendingImages.current];pendingImages.current.clear();if(unused.length)removeDmMindmapImages(campaignId,unused).catch(()=>{})}};
  },[campaignId,isDm,retry]);
+ const pathKey=JSON.stringify(mindmapImagePaths(campaignId,nodes));
+ React.useEffect(()=>{if(!isDm||!loaded)return;const refs=JSON.parse(pathKey).map(path=>'storage:'+path);let active=true;
+  if(!refs.length){setSigned({});setImageError('');return}
+  const refresh=async()=>{try{const urls=await getDmMindmapImageUrls(campaignId,refs);if(active){setSigned(urls);setImageError(refs.some(ref=>!urls[ref])?'Algumas imagens privadas não puderam ser abertas.':'')}}catch(e){if(active)setImageError('Não foi possível atualizar as imagens privadas.')}};
+  refresh();const timer=setInterval(refresh,20*60*1000);return()=>{active=false;clearInterval(timer)};
+ },[campaignId,isDm,loaded,pathKey,refreshKey]);
+ React.useLayoutEffect(()=>{if(!loaded||!boardRef.current)return;const board=boardRef.current;
+  const measure=()=>{const width=board.clientWidth,height=board.clientHeight;if(width&&height)setSize(old=>old.width===width&&old.height===height?old:{width,height})};
+  measure();const observer=new ResizeObserver(measure);observer.observe(board);return()=>observer.disconnect();
+ },[loaded,campaignId]);
+ React.useEffect(()=>{if(!dirty&&!imageBusy)return;const warn=e=>{e.preventDefault();e.returnValue=''};window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn)},[dirty,imageBusy]);
  if(!isDm)return null;
  if(!loaded)return <section className="campaign-workspace">
   <h3>🧠 Mapa mental do mestre</h3>
@@ -102,31 +148,57 @@ export function CampaignMindmap({campaignId,isDm}){
   {error&&<button type="button" onClick={()=>setRetry(value=>value+1)}>↻ Tentar novamente</button>}
   <small>Nenhuma alteração pode ser salva enquanto a leitura não for concluída.</small>
  </section>;
- const node=nodes.find(x=>x.id===selected);
- const change=(id,patch)=>{setNodes(prev=>prev.map(x=>x.id===id?{...x,...patch}:x));setDirty(true)};
- const add=()=>{const id=uuid();setNodes(prev=>[...prev,{id,title:'Novo elemento',type:'pista',note:'',x:20+(prev.length%4)*17,y:20+(Math.floor(prev.length/4)%4)*20}]);setSelected(id);setDirty(true)};
- const remove=()=>{setNodes(p=>p.filter(x=>x.id!==selected));setLinks(p=>p.filter(x=>x.from!==selected&&x.to!==selected));setSelected('');setDirty(true)};
- const connect=()=>{if(!from||!to||from===to||links.some(l=>l.from===from&&l.to===to))return;setLinks(p=>[...p,{id:uuid(),from,to}]);setDirty(true)};
- const save=async()=>{if(!loaded||busy)return;setBusy(true);setError('');
-  try{const saved=await saveDmMindmap(campaignId,nodes,links,revision);setNodes(saved.nodes);setLinks(saved.links);setRevision(saved.updated_at);setDirty(false)}
-  catch(e){setError(e?.message||'Falha ao salvar o mapa.')}finally{setBusy(false)}};
- const onDragEnd=(e,id)=>{const board=document.getElementById('dm-mindmap-board');if(!board)return;const b=board.getBoundingClientRect();change(id,{x:Math.max(2,Math.min(83,100*(e.clientX-b.left)/b.width-5)),y:Math.max(3,Math.min(82,100*(e.clientY-b.top)/b.height-5))})};
- return <section className="campaign-workspace">
-  <header className="campaign-workspace__heading"><div><h3>🧠 Mapa mental do mestre</h3><p>Organize mistérios, NPCs, locais e pistas com conexões. Este mural fica armazenado separadamente e <strong>não é acessível pelos jogadores</strong>.</p></div><span className="campaign-workspace__private">🔒 Somente DM</span></header>
-  <div className="campaign-workspace__actions"><button onClick={add}>＋ Novo cartão</button><button onClick={save} disabled={busy||!loaded||!dirty} className="campaign-workspace__primary">{busy?'Salvando…':dirty?'💾 Salvar mapa *':'✓ Mapa salvo'}</button></div>
+ const node=nodes.find(x=>x.id===selected),locked=busy||imageBusy;
+ const imageRef=n=>mindmapImageRef(campaignId,n?.image);
+ const imageSrc=n=>{const ref=imageRef(n);return ref.startsWith('storage:')?mindmapHttps(signed[ref]):ref};
+ const rect=n=>mindmapCardRect(n,size.width,size.height,!!imageRef(n));
+ const change=(id,patch)=>{if(saving.current||uploading.current)return;setNodes(prev=>prev.map(x=>x.id===id?{...x,...patch}:x));setDirty(true)};
+ const add=()=>{if(locked||nodes.length>=200)return;const id=uuid();setNodes(prev=>[...prev,{id,title:'Novo elemento',type:'pista',note:'',x:20+(prev.length%4)*17,y:20+(Math.floor(prev.length/4)%4)*20}]);setSelected(id);setDirty(true)};
+ const remove=()=>{if(locked)return;setNodes(p=>p.filter(x=>x.id!==selected));setLinks(p=>p.filter(x=>x.from!==selected&&x.to!==selected));if(from===selected)setFrom('');if(to===selected)setTo('');setSelected('');setDirty(true)};
+ const connect=()=>{if(locked||links.length>=400||!nodes.some(n=>n.id===from)||!nodes.some(n=>n.id===to)||from===to||links.some(l=>l.from===from&&l.to===to))return;setLinks(p=>[...p,{id:uuid(),from,to}]);setDirty(true)};
+ const upload=async(id,file)=>{if(saving.current||uploading.current)return;uploading.current=true;setImageBusy(true);setError('');
+  try{const ref=await uploadDmMindmapImage(campaignId,file);
+   if(!alive.current){await removeDmMindmapImages(campaignId,[ref]).catch(()=>{});return}
+   pendingImages.current.add(ref);setNodes(prev=>prev.map(n=>n.id===id?{...n,image:ref}:n));setDirty(true);
+  }catch(e){if(alive.current)setError(e?.message||'Não foi possível enviar a imagem.')}
+  finally{uploading.current=false;if(alive.current)setImageBusy(false)}
+ };
+ const save=async()=>{if(!loaded||saving.current||uploading.current||!dirty)return;saving.current=true;setBusy(true);setError('');
+  try{const saved=await saveDmMindmap(campaignId,nodes,links,revision);
+   const keep=new Set(mindmapImagePaths(campaignId,saved.nodes).map(path=>'storage:'+path));
+   const unused=[...new Set([...savedImages.current,...pendingImages.current])].filter(ref=>!keep.has(ref));
+   savedImages.current=keep;pendingImages.current.clear();
+   if(alive.current){setNodes(saved.nodes);setLinks(saved.links);setRevision(saved.updated_at);setDirty(false)}
+   if(unused.length)removeDmMindmapImages(campaignId,unused).catch(()=>{if(alive.current)setImageError('Mapa salvo; não foi possível limpar um arquivo de imagem removido.')});
+  }catch(e){if(alive.current)setError(e?.code==='23514'?'O mapa atingiu o limite de texto e links. Reduza as anotações ou referências.':e?.message||'Falha ao salvar o mapa.')}
+  finally{saving.current=false;if(alive.current)setBusy(false)}};
+ const dragStart=(e,n)=>{const b=e.currentTarget.getBoundingClientRect();dragRef.current={id:n.id,x:e.clientX-b.left,y:e.clientY-b.top};e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',n.id)};
+ const onDragEnd=(e,n)=>{const board=boardRef.current,drag=dragRef.current;dragRef.current=null;if(!board||!drag||drag.id!==n.id||locked||(!e.clientX&&!e.clientY))return;
+  const b=board.getBoundingClientRect(),r=rect(n),x=Math.max(0,Math.min(size.width-r.width,e.clientX-b.left-drag.x)),y=Math.max(0,Math.min(size.height-r.height,e.clientY-b.top-drag.y));change(n.id,{x:100*x/size.width,y:100*y/size.height});
+ };
+ const move=(dx,dy)=>{if(!node||locked)return;const r=rect(node);change(node.id,{x:100*Math.max(0,Math.min(size.width-r.width,r.x+dx))/size.width,y:100*Math.max(0,Math.min(size.height-r.height,r.y+dy))/size.height})};
+ return <section className="campaign-workspace campaign-mindmap-workspace">
+  <header className="campaign-workspace__heading"><div><h3>🧠 Mapa mental do mestre</h3><p>Organize mistérios, NPCs, lugares e pistas com conexões, imagens e links. O mural e os arquivos enviados são privados do mestre.</p></div><span className="campaign-workspace__private">🔒 Somente DM</span></header>
+  <div className="campaign-workspace__actions"><button type="button" onClick={add} disabled={locked||nodes.length>=200}>＋ Novo cartão</button><button type="button" onClick={save} disabled={locked||!loaded||!dirty} className="campaign-workspace__primary">{imageBusy?'Enviando imagem…':busy?'Salvando…':dirty?'💾 Salvar mapa *':'✓ Mapa salvo'}</button></div>
   {error&&<p role="alert" className="campaign-workspace__error">{error}</p>}
+  {imageError&&<div className="campaign-workspace__error" role="status">{imageError} <button type="button" onClick={()=>setRefreshKey(k=>k+1)}>↻ Atualizar</button></div>}
   <div className="campaign-mindmap-layout">
-   <div className="campaign-mindmap-board" id="dm-mindmap-board">
-    <svg aria-hidden="true" viewBox="0 0 1000 640" preserveAspectRatio="none" className="campaign-mindmap-lines">{links.map(link=>{const a=nodes.find(x=>x.id===link.from),b=nodes.find(x=>x.id===link.to);if(!a||!b)return null;return <line key={link.id} x1={(a.x+6)*10} y1={(a.y+5)*6.4} x2={(b.x+6)*10} y2={(b.y+5)*6.4} stroke="#8ba899" strokeWidth="2" strokeDasharray="7 5"/>})}</svg>
-    {nodes.map(n=><button type="button" draggable onDragEnd={e=>onDragEnd(e,n.id)} onClick={()=>setSelected(n.id)} key={n.id} className={'campaign-mindmap-node '+(selected===n.id?'is-selected':'')} style={{left:n.x+'%',top:n.y+'%'}}><span>{types.find(x=>x[0]===n.type)?.[1]||'🔎 Pista'}</span><strong>{n.title}</strong></button>)}
-    {nodes.length===0&&<div className="campaign-workspace__empty">Adicione um cartão para começar a conectar os segredos da campanha.</div>}
+   <div className="campaign-mindmap-scroll" tabIndex={0} aria-label="Mural do mapa mental">
+    <div className="campaign-mindmap-board" id="dm-mindmap-board" ref={boardRef}>
+     <svg aria-hidden="true" viewBox={'0 0 '+size.width+' '+size.height} preserveAspectRatio="none" className="campaign-mindmap-lines">{links.map(link=>{const a=nodes.find(x=>x.id===link.from),b=nodes.find(x=>x.id===link.to);if(!a||!b)return null;const ar=rect(a),br=rect(b);return <line key={link.id} x1={ar.x+ar.width/2} y1={ar.y+ar.height/2} x2={br.x+br.width/2} y2={br.y+br.height/2} stroke="var(--mm-connection)" strokeWidth="2" strokeDasharray="7 5"/>})}</svg>
+     {nodes.map(n=>{const r=rect(n),image=imageRef(n),src=imageSrc(n),refs=mindmapReferences(n);return <button type="button" draggable={!locked} onDragStart={e=>dragStart(e,n)} onDragEnd={e=>onDragEnd(e,n)} onClick={()=>setSelected(n.id)} key={n.id} aria-pressed={selected===n.id} title={n.title} className={'campaign-mindmap-node '+(selected===n.id?'is-selected':'')+(image?' has-image':'')} style={{left:r.x,top:r.y,width:r.width,height:r.height}}>{image&&<MindmapImage key={src||image} src={src} title={n.title} compact/>}<span>{types.find(x=>x[0]===n.type)?.[1]||'🔎 Pista'}</span><strong>{n.title||'Sem título'}</strong>{refs.length>0&&<small className="campaign-mindmap-linkcount">🔗 {refs.length} {refs.length===1?'link':'links'}</small>}</button>})}
+     {nodes.length===0&&<div className="campaign-workspace__empty">Adicione um cartão para começar a conectar os segredos da campanha.</div>}
+    </div>
    </div>
    <aside className="campaign-workspace__box campaign-mindmap-editor">
     <h4>Editar elemento</h4>
-    {node?<><label>Nome<input value={node.title} maxLength={90} onChange={e=>change(node.id,{title:e.target.value})}/></label><label>Tipo<select value={node.type} onChange={e=>change(node.id,{type:e.target.value})}>{types.map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label><label>Notas secretas<textarea rows={7} value={node.note||''} maxLength={3000} onChange={e=>change(node.id,{note:e.target.value})}/></label><div className="campaign-workspace__actions"><button onClick={()=>change(node.id,{x:Math.max(0,node.x-4)})}>←</button><button onClick={()=>change(node.id,{y:Math.max(0,node.y-4)})}>↑</button><button onClick={()=>change(node.id,{y:Math.min(85,node.y+4)})}>↓</button><button onClick={()=>change(node.id,{x:Math.min(85,node.x+4)})}>→</button></div><button onClick={remove} className="campaign-workspace__danger">Excluir elemento</button></>:<p>Selecione um cartão no mural para escrever notas e movê-lo.</p>}
-    <h4>Conectar pistas</h4><label>Origem<select value={from} onChange={e=>setFrom(e.target.value)}><option value="">Escolha...</option>{nodes.map(n=><option key={n.id} value={n.id}>{n.title}</option>)}</select></label><label>Destino<select value={to} onChange={e=>setTo(e.target.value)}><option value="">Escolha...</option>{nodes.map(n=><option key={n.id} value={n.id}>{n.title}</option>)}</select></label><button onClick={connect} disabled={!from||!to||from===to}>＋ Criar ligação</button>
-    {links.map(l=><div key={l.id} className="campaign-mindmap-edge"><small>{nodes.find(n=>n.id===l.from)?.title} → {nodes.find(n=>n.id===l.to)?.title}</small><button onClick={()=>{setLinks(p=>p.filter(x=>x.id!==l.id));setDirty(true)}} title="Remover ligação">×</button></div>)}
-    <small>Arraste os cartões no computador ou use as setas no celular. Salve antes de sair.</small>
+    {node?<><label>Nome<input value={node.title} maxLength={90} disabled={locked} onChange={e=>change(node.id,{title:e.target.value})}/></label><label>Tipo<select value={node.type} disabled={locked} onChange={e=>change(node.id,{type:e.target.value})}>{types.map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label><label>Notas secretas<textarea rows={5} value={node.note||''} maxLength={3000} disabled={locked} onChange={e=>change(node.id,{note:e.target.value})}/></label>
+     <MindmapAttachments key={node.id} node={node} campaignId={campaignId} src={imageSrc(node)} disabled={locked} change={change} upload={upload} refreshImages={()=>setRefreshKey(k=>k+1)}/>
+     <div className="campaign-workspace__actions campaign-mindmap-move"><button type="button" disabled={locked} onClick={()=>move(-24,0)} aria-label="Mover para esquerda">←</button><button type="button" disabled={locked} onClick={()=>move(0,-24)} aria-label="Mover para cima">↑</button><button type="button" disabled={locked} onClick={()=>move(0,24)} aria-label="Mover para baixo">↓</button><button type="button" disabled={locked} onClick={()=>move(24,0)} aria-label="Mover para direita">→</button></div>
+     <button type="button" onClick={remove} disabled={locked} className="campaign-workspace__danger">Excluir elemento</button></>:<p>Selecione um cartão no mural para editar notas, imagens, links e posição.</p>}
+    <h4>Conectar pistas</h4><label>Origem<select value={from} disabled={locked} onChange={e=>setFrom(e.target.value)}><option value="">Escolha...</option>{nodes.map(n=><option key={n.id} value={n.id}>{n.title}</option>)}</select></label><label>Destino<select value={to} disabled={locked} onChange={e=>setTo(e.target.value)}><option value="">Escolha...</option>{nodes.map(n=><option key={n.id} value={n.id}>{n.title}</option>)}</select></label><button type="button" onClick={connect} disabled={locked||!from||!to||from===to||links.length>=400}>＋ Criar ligação</button>
+    {links.map(l=><div key={l.id} className="campaign-mindmap-edge"><small>{nodes.find(n=>n.id===l.from)?.title} → {nodes.find(n=>n.id===l.to)?.title}</small><button type="button" disabled={locked} onClick={()=>{setLinks(p=>p.filter(x=>x.id!==l.id));setDirty(true)}} title="Remover ligação">×</button></div>)}
+    <small>Arraste os cartões no computador ou use as setas. No celular, deslize o mural para os lados. Salve antes de sair.</small>
    </aside>
   </div>
  </section>;

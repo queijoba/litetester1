@@ -1,4 +1,5 @@
 import {initialCampaignCover} from './campaignExtras.js';
+import {mindmapStoragePath,mindmapImageExtension} from './mindmapMedia.js';
 import {supabase} from './supabaseCloud.js';
 
 const client=()=>{if(!supabase)throw new Error('Nuvem indisponível');return supabase;};
@@ -247,6 +248,35 @@ export async function setJourneyResourceVisibility(resourceId,visible){
  return check(await client().from('campaign_resources')
   .update({visible_to_players:!!visible}).eq('id',resourceId).eq('owner_id',actor.id).select('id,visible_to_players').single());
 }
+// Uploads do mural têm pasta própria, sem entrada em materiais ou mensagens.
+async function assertMindmapOwner(campaignId){
+ const actor=await user();
+ const row=check(await client().from('campaigns').select('id').eq('id',campaignId).eq('owner_id',actor.id).maybeSingle());
+ if(!row)throw Error('Somente o mestre pode acessar imagens privadas do mapa.');
+}
+export async function uploadDmMindmapImage(campaignId,file){
+ const extension=mindmapImageExtension(file);
+ await assertMindmapOwner(campaignId);
+ const path=campaignId+'/mindmap/'+crypto.randomUUID()+'.'+extension;
+ if(!mindmapStoragePath(campaignId,'storage:'+path))throw Error('Campanha inválida.');
+ const {error}=await client().storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});
+ if(error)throw error;
+ return 'storage:'+path;
+}
+export async function getDmMindmapImageUrls(campaignId,refs){
+ const paths=[...new Set(refs.map(ref=>mindmapStoragePath(campaignId,ref)).filter(Boolean))];
+ if(!paths.length)return {};
+ await assertMindmapOwner(campaignId);
+ const rows=check(await client().storage.from(BUCKET).createSignedUrls(paths,30*60))||[];
+ return Object.fromEntries(rows.filter(row=>row.signedUrl&&paths.includes(row.path)).map(row=>['storage:'+row.path,row.signedUrl]));
+}
+export async function removeDmMindmapImages(campaignId,refs){
+ const paths=[...new Set(refs.map(ref=>mindmapStoragePath(campaignId,ref)).filter(Boolean))];
+ if(!paths.length)return;
+ await assertMindmapOwner(campaignId);
+ check(await client().storage.from(BUCKET).remove(paths));
+}
+
 export async function getDmMindmap(campaignId){
  const actor=await user();
  const {data,error}=await client().from('campaign_dm_mindmaps')
@@ -258,6 +288,7 @@ export async function saveDmMindmap(campaignId,nodes,links,expectedRevision=null
  const actor=await user();
  if(!Array.isArray(nodes)||nodes.length>200||!Array.isArray(links)||links.length>400)
   throw new Error('O mapa mental aceita até 200 cartões e 400 ligações.');
+ if(new TextEncoder().encode(JSON.stringify(nodes)+JSON.stringify(links)).length>250000)throw new Error('O mapa atingiu o limite de texto e links. Reduza as anotações ou a quantidade de referências.');
  const values={nodes,links,updated_at:new Date().toISOString()};
  if(!expectedRevision){
   const {data,error}=await client().from('campaign_dm_mindmaps')

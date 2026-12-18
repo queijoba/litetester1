@@ -353,7 +353,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
    {tab==='quests'&&<CampaignQuests key={current.id} board={draft.board} isDm={isDm} busy={busy} onPatch={setBoard} onSave={save}/>}
    {tab==='ordem-operacoes'&&current.system==='ordemParanormal'&&<CampaignSectionBoundary resetKey={current.id+':'+tab} onTab={setTab}><OrdemCampaign key={current.id} campaignId={current.id} accountId={account.id} campaignName={current.name} isDm={isDm}/></CampaignSectionBoundary>}
    {tab==='biblioteca'&&<CampaignLibrary campaignId={current.id} system={current.system} isDm={isDm} notify={notify}/>}
-   {tab==='mapamental'&&isDm&&<CampaignMindmap campaignId={current.id} isDm={isDm}/>}
+   {tab==='mapamental'&&isDm&&<CampaignMindmap campaignId={current.id} isDm={isDm} key={current.id}/>}
    {tab==='investigacao'&&<CampaignRecords mode="investigacao" draft={draft} setDraft={setDraft} isDm={isDm} onSave={save} busy={busy}/>}
    {tab==='relatorios'&&<CampaignRecords mode="relatorios" draft={draft} setDraft={setDraft} isDm={isDm} onSave={save} busy={busy}/>}
    {tab==='anotacoes'&&<CampaignNotes campaignId={current.id} draft={draft} setDraft={setDraft} isDm={isDm} onSave={save} busy={busy}/>}

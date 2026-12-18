@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {mindmapHttps,mindmapStoragePath,mindmapImagePaths,mindmapImageRef,mindmapImageExtension,cleanMindmapReference,mindmapReferences,mindmapCardRect} from '../src/cloud/mindmapMedia.js';
 
 const read=path=>readFileSync(path,'utf8');
 const api=read('src/cloud/jornadasCloud.js');
@@ -42,3 +43,31 @@ must(workspace,/setInterval\(refresh,10000\)/,'Biblioteca deve renovar links tem
 must(hub,/PJ LITE · 1\.4\.9v ALPHA/,'Cabeçalho de campanhas deve refletir a versão atual');
 assert.ok(!panel.includes("tormenta20:'Tormenta20'"),'Tormenta20 não deve ser habilitado nesta alteração');
 console.log('✓ Revisão DM Lite: segurança de anexos, acesso privado, concorrência, chat, biblioteca, interface e T20 preservado fora do seletor.');
+
+const cc='aa000000-0000-4000-8000-000000000000',other='bb000000-0000-4000-8000-000000000000';
+const ref='storage:'+cc+'/mindmap/cc000000-0000-4000-8000-000000000000.webp';
+assert.equal(mindmapStoragePath(cc,ref),ref.slice(8));
+assert.equal(mindmapStoragePath(other,ref),'');
+assert.equal(mindmapStoragePath(cc,'storage:'+cc+'/cc000000-0000-4000-8000-000000000000.webp'),'');
+assert.equal(mindmapImageRef(cc,'javascript:alert(1)'),'');
+assert.equal(mindmapHttps('https://example.com/arquivo'), 'https://example.com/arquivo');
+for(const bad of ['javascript:alert(1)','data:text/html,abc','http://example.com','https://demo:senha@example.com','https://example.com/'+'a'.repeat(2100)])assert.equal(mindmapHttps(bad),'');
+assert.deepEqual(mindmapImagePaths(cc,[{image:ref},{image:ref},{image:'https://example.com/img.png'},{image:ref.replace(cc,other)}]),[ref.slice(8)]);
+assert.equal(mindmapImageExtension({size:2000,type:'image/webp'}),'webp');
+assert.throws(()=>mindmapImageExtension({size:1,type:'application/pdf'}));
+assert.throws(()=>mindmapImageExtension({size:13*1024*1024,type:'image/png'}));
+assert.deepEqual(cleanMindmapReference({url:'https://example.com/',label:' Referência '},'1'),{id:'1',label:'Referência',url:'https://example.com/'});
+assert.equal(mindmapReferences({references:[{id:'a',url:'https://example.com'},{id:'b',url:'javascript:alert(1)'}]}).length,1);
+for(const [w,h] of [[520,480],[900,580]])for(const hasImage of [true,false]){
+ const r=mindmapCardRect({x:100,y:100},w,h,hasImage);assert(r.x>=0&&r.y>=0&&r.x+r.width<=w&&r.y+r.height<=h);
+}
+const css=read('src/cloud/campaign-workspace.css');
+must(css,/\.jornadas-night \.campaign-mindmap-workspace\{[\s\S]*?--mm-canvas:var\(--j-bg/,'O mapa deve respeitar o tema escuro');
+must(css,/\.campaign-mindmap-workspace \.campaign-mindmap-node\{[\s\S]*?background:var\(--mm-card\)!important/,'O cartão deve respeitar a cor do tema');
+must(api,/uploadDmMindmapImage[\s\S]*?assertMindmapOwner\(campaignId\)[\s\S]*?\/mindmap\//,'Imagens do mural usam pasta privada e validação do mestre');
+must(api,/getDmMindmapImageUrls[\s\S]*?createSignedUrls\(paths,30\*60\)/,'Imagens privadas usam URLs temporárias');
+must(workspace,/uploadDmMindmapImage\(campaignId,file\)/,'Editor aceita arquivo local');
+must(workspace,/cleanMindmapReference/,'Editor valida endereços externos');
+must(workspace,/imageRef\(n\)/,'Cartões mostram imagem');
+must(workspace,/savedImages\.current=keep;pendingImages\.current\.clear\(\)/,'Salvar conserva apenas os anexos referenciados');
+console.log('✓ Mapa mental: tema escuro, imagens privadas, links HTTPS, limites e cartões dentro do mural.');
