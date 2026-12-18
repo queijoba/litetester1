@@ -1,3 +1,4 @@
+import {readMindmapBoards,packMindmapBoards} from './mindmapBoards.js';
 import {initialCampaignCover} from './campaignExtras.js';
 import {mindmapStoragePath,mindmapImageExtension} from './mindmapMedia.js';
 import {supabase} from './supabaseCloud.js';
@@ -280,26 +281,26 @@ export async function removeDmMindmapImages(campaignId,refs){
 export async function getDmMindmap(campaignId){
  const actor=await user();
  const {data,error}=await client().from('campaign_dm_mindmaps')
-  .select('campaign_id,owner_id,nodes,links,updated_at').eq('campaign_id',campaignId).maybeSingle();
+  .select('campaign_id,owner_id,nodes,links,main_title,boards,updated_at').eq('campaign_id',campaignId).maybeSingle();
  if(error)throw error;
- return data||{campaign_id:campaignId,owner_id:actor.id,nodes:[],links:[]};
+ return data||{campaign_id:campaignId,owner_id:actor.id,nodes:[],links:[],main_title:'Mapa principal',boards:[]};
 }
-export async function saveDmMindmap(campaignId,nodes,links,expectedRevision=null){
+export async function saveDmMindmap(campaignId,nodes,links,expectedRevision=null,tabState=null){
  const actor=await user();
  if(!Array.isArray(nodes)||nodes.length>200||!Array.isArray(links)||links.length>400)
   throw new Error('O mapa mental aceita até 200 cartões e 400 ligações.');
  if(new TextEncoder().encode(JSON.stringify(nodes)+JSON.stringify(links)).length>250000)throw new Error('O mapa atingiu o limite de texto e links. Reduza as anotações ou a quantidade de referências.');
- const values={nodes,links,updated_at:new Date().toISOString()};
+ const values={...(tabState?packMindmapBoards(readMindmapBoards({nodes,links,main_title:tabState.main_title,boards:tabState.boards})):{nodes,links}),updated_at:new Date().toISOString()};
  if(!expectedRevision){
   const {data,error}=await client().from('campaign_dm_mindmaps')
    .insert({campaign_id:campaignId,owner_id:actor.id,...values})
-   .select('campaign_id,owner_id,nodes,links,updated_at').single();
+   .select('campaign_id,owner_id,nodes,links,main_title,boards,updated_at').single();
   if(error?.code==='23505')throw new Error('O mapa mental foi criado em outra aba. Atualize antes de salvar.');
   return check({data,error});
  }
  const saved=check(await client().from('campaign_dm_mindmaps').update(values)
   .eq('campaign_id',campaignId).eq('owner_id',actor.id).eq('updated_at',expectedRevision)
-  .select('campaign_id,owner_id,nodes,links,updated_at').maybeSingle());
+  .select('campaign_id,owner_id,nodes,links,main_title,boards,updated_at').maybeSingle());
  if(!saved)throw new Error('O mapa mental mudou em outra aba. Copie suas anotações e atualize antes de salvar.');
  return saved;
 }

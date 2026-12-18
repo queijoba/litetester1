@@ -5,6 +5,7 @@ import {
  uploadDmMindmapImage,getDmMindmapImageUrls,removeDmMindmapImages
 } from './jornadasCloud.js';
 import './campaign-workspace.css';
+import {MAIN_MINDMAP_ID,MINDMAP_BOARD_LIMIT,readMindmapBoards,packMindmapBoards,updateMindmapBoard,mindmapAllNodes,mindmapBoardTitle} from './mindmapBoards.js';
 import {MINDMAP_LINK_LIMIT,mindmapHttps,mindmapImageRef,mindmapImagePaths,mindmapReferences,cleanMindmapReference,mindmapCardRect} from './mindmapMedia.js';
 import MbLiteMaterials from './MbLiteMaterials.jsx';
 import {isMbBookUrl,mbBookId} from './mbLiteCatalog.js';
@@ -118,7 +119,10 @@ function MindmapAttachments({node,campaignId,src,disabled,change,upload,refreshI
  </div>;
 }
 export function CampaignMindmap({campaignId,isDm}){
- const [nodes,setNodes]=React.useState([]),[links,setLinks]=React.useState([]),[selected,setSelected]=React.useState('');
+ const [boards,setBoards]=React.useState(()=>readMindmapBoards()),[activeId,setActiveId]=React.useState(MAIN_MINDMAP_ID),[selected,setSelected]=React.useState('');
+ const activeBoard=boards.find(b=>b.id===activeId)||boards[0],{nodes,links}=activeBoard;
+ const setNodes=change=>setBoards(prev=>updateMindmapBoard(prev,activeBoard.id,b=>({...b,nodes:change(b.nodes)})));
+ const setLinks=change=>setBoards(prev=>updateMindmapBoard(prev,activeBoard.id,b=>({...b,links:change(b.links)})));
  const [from,setFrom]=React.useState(''),[to,setTo]=React.useState('');
  const [busy,setBusy]=React.useState(false),[dirty,setDirty]=React.useState(false),[error,setError]=React.useState(''),[loaded,setLoaded]=React.useState(false);
  const [revision,setRevision]=React.useState(null),[retry,setRetry]=React.useState(0),[imageBusy,setImageBusy]=React.useState(false);
@@ -126,7 +130,7 @@ export function CampaignMindmap({campaignId,isDm}){
  const [size,setSize]=React.useState({width:680,height:580});
  const boardRef=React.useRef(null),dragRef=React.useRef(null),alive=React.useRef(false),savedImages=React.useRef(new Set()),pendingImages=React.useRef(new Set()),saving=React.useRef(false),uploading=React.useRef(false);
  React.useEffect(()=>{if(!isDm)return;let active=true;alive.current=true;setLoaded(false);setError('');setDirty(false);setSelected('');setFrom('');setTo('');setSigned({});
-  getDmMindmap(campaignId).then(data=>{if(active){setNodes(data.nodes||[]);setLinks(data.links||[]);setRevision(data.updated_at||null);savedImages.current=new Set(mindmapImagePaths(campaignId,data.nodes).map(path=>'storage:'+path));setLoaded(true)}})
+  getDmMindmap(campaignId).then(data=>{if(active){const incoming=readMindmapBoards(data);setBoards(incoming);setActiveId(MAIN_MINDMAP_ID);setRevision(data.updated_at||null);savedImages.current=new Set(mindmapImagePaths(campaignId,mindmapAllNodes(incoming)).map(path=>'storage:'+path));setLoaded(true)}})
    .catch(e=>{if(active){setError(e?.message||'Não foi possível abrir o mapa mental.');setLoaded(false)}});
   return()=>{active=false;alive.current=false;if(!saving.current){const unused=[...pendingImages.current];pendingImages.current.clear();if(unused.length)removeDmMindmapImages(campaignId,unused).catch(()=>{})}};
  },[campaignId,isDm,retry]);
@@ -149,6 +153,16 @@ export function CampaignMindmap({campaignId,isDm}){
   <small>Nenhuma alteração pode ser salva enquanto a leitura não for concluída.</small>
  </section>;
  const node=nodes.find(x=>x.id===selected),locked=busy||imageBusy;
+ const selectBoard=id=>{if(saving.current||uploading.current)return;setActiveId(id);setSelected('');setFrom('');setTo('');dragRef.current=null};
+ const addBoard=()=>{if(locked||boards.length>=MINDMAP_BOARD_LIMIT)return;const id=uuid();let number=2;
+  while(boards.some(b=>b.title==='Mapa '+number))number++;
+  setBoards(prev=>[...prev,{id,title:'Mapa '+number,nodes:[],links:[]}]);selectBoard(id);setDirty(true)};
+ const renameBoard=title=>{if(locked)return;setBoards(prev=>updateMindmapBoard(prev,activeBoard.id,b=>({...b,title})));setDirty(true)};
+ const deleteBoard=()=>{if(locked||activeBoard.id===MAIN_MINDMAP_ID)return;
+  if(!window.confirm('Excluir a aba "'+mindmapBoardTitle(activeBoard.title)+'" com todos os seus cartões e conexões? A exclusão será confirmada ao salvar.'))return;
+  const index=boards.findIndex(b=>b.id===activeBoard.id);
+  setBoards(prev=>prev.filter(b=>b.id!==activeBoard.id));selectBoard(boards[Math.max(0,index-1)].id);setDirty(true)};
+
  const imageRef=n=>mindmapImageRef(campaignId,n?.image);
  const imageSrc=n=>{const ref=imageRef(n);return ref.startsWith('storage:')?mindmapHttps(signed[ref]):ref};
  const rect=n=>mindmapCardRect(n,size.width,size.height,!!imageRef(n));
@@ -164,13 +178,15 @@ export function CampaignMindmap({campaignId,isDm}){
   finally{uploading.current=false;if(alive.current)setImageBusy(false)}
  };
  const save=async()=>{if(!loaded||saving.current||uploading.current||!dirty)return;saving.current=true;setBusy(true);setError('');
-  try{const saved=await saveDmMindmap(campaignId,nodes,links,revision);
-   const keep=new Set(mindmapImagePaths(campaignId,saved.nodes).map(path=>'storage:'+path));
+  try{const payload=packMindmapBoards(boards);
+   const saved=await saveDmMindmap(campaignId,payload.nodes,payload.links,revision,{main_title:payload.main_title,boards:payload.boards});
+   const incoming=readMindmapBoards(saved);
+   const keep=new Set(mindmapImagePaths(campaignId,mindmapAllNodes(incoming)).map(path=>'storage:'+path));
    const unused=[...new Set([...savedImages.current,...pendingImages.current])].filter(ref=>!keep.has(ref));
    savedImages.current=keep;pendingImages.current.clear();
-   if(alive.current){setNodes(saved.nodes);setLinks(saved.links);setRevision(saved.updated_at);setDirty(false)}
+   if(alive.current){setBoards(incoming);setRevision(saved.updated_at);setDirty(false)}
    if(unused.length)removeDmMindmapImages(campaignId,unused).catch(()=>{if(alive.current)setImageError('Mapa salvo; não foi possível limpar um arquivo de imagem removido.')});
-  }catch(e){if(alive.current)setError(e?.code==='23514'?'O mapa atingiu o limite de texto e links. Reduza as anotações ou referências.':e?.message||'Falha ao salvar o mapa.')}
+  }catch(e){if(alive.current)setError(e?.code==='23514'?'Uma aba atingiu o limite de armazenamento. Reduza as anotações ou referências.':e?.message||'Falha ao salvar o mapa.')}
   finally{saving.current=false;if(alive.current)setBusy(false)}};
  const dragStart=(e,n)=>{const b=e.currentTarget.getBoundingClientRect();dragRef.current={id:n.id,x:e.clientX-b.left,y:e.clientY-b.top};e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',n.id)};
  const onDragEnd=(e,n)=>{const board=boardRef.current,drag=dragRef.current;dragRef.current=null;if(!board||!drag||drag.id!==n.id||locked||(!e.clientX&&!e.clientY))return;
@@ -178,8 +194,19 @@ export function CampaignMindmap({campaignId,isDm}){
  };
  const move=(dx,dy)=>{if(!node||locked)return;const r=rect(node);change(node.id,{x:100*Math.max(0,Math.min(size.width-r.width,r.x+dx))/size.width,y:100*Math.max(0,Math.min(size.height-r.height,r.y+dy))/size.height})};
  return <section className="campaign-workspace campaign-mindmap-workspace">
-  <header className="campaign-workspace__heading"><div><h3>🧠 Mapa mental do mestre</h3><p>Organize mistérios, NPCs, lugares e pistas com conexões, imagens e links. O mural e os arquivos enviados são privados do mestre.</p></div><span className="campaign-workspace__private">🔒 Somente DM</span></header>
-  <div className="campaign-workspace__actions"><button type="button" onClick={add} disabled={locked||nodes.length>=200}>＋ Novo cartão</button><button type="button" onClick={save} disabled={locked||!loaded||!dirty} className="campaign-workspace__primary">{imageBusy?'Enviando imagem…':busy?'Salvando…':dirty?'💾 Salvar mapa *':'✓ Mapa salvo'}</button></div>
+  <header className="campaign-workspace__heading"><div><h3>🧠 Mapa mental do mestre</h3><p>Organize mistérios, NPCs, lugares e pistas em abas com conexões, imagens e links. Todos os murais e arquivos enviados são privados do mestre.</p></div><span className="campaign-workspace__private">🔒 Somente DM</span></header>
+  <div className="campaign-mindmap-tabs-shell">
+   <div className="campaign-mindmap-tabs" role="group" aria-label="Abas do mapa mental">
+    {boards.map(b=><button type="button" key={b.id} className={'campaign-mindmap-tab'+(b.id===activeBoard.id?' is-active':'')} aria-pressed={b.id===activeBoard.id} disabled={locked} onClick={()=>selectBoard(b.id)} title={mindmapBoardTitle(b.title)}><span>{mindmapBoardTitle(b.title)}</span><small>{b.nodes.length}</small></button>)}
+   </div>
+   <button type="button" className="campaign-mindmap-new-tab" disabled={locked||boards.length>=MINDMAP_BOARD_LIMIT} onClick={addBoard}>＋ Nova aba</button>
+  </div>
+  <div className="campaign-mindmap-tab-tools">
+   <label>Nome da aba<input value={activeBoard.title} maxLength={80} disabled={locked} onChange={e=>renameBoard(e.target.value)} /></label>
+   <small>{boards.length}/{MINDMAP_BOARD_LIMIT} abas · {nodes.length}/200 cartões</small>
+   {activeBoard.id!==MAIN_MINDMAP_ID&&<button type="button" disabled={locked} className="campaign-workspace__danger" onClick={deleteBoard}>Excluir aba</button>}
+  </div>
+  <div className="campaign-workspace__actions"><button type="button" onClick={add} disabled={locked||nodes.length>=200}>＋ Novo cartão</button><button type="button" onClick={save} disabled={locked||!loaded||!dirty} className="campaign-workspace__primary">{imageBusy?'Enviando imagem…':busy?'Salvando…':dirty?'💾 Salvar todos os mapas *':'✓ Mapas salvos'}</button></div>
   {error&&<p role="alert" className="campaign-workspace__error">{error}</p>}
   {imageError&&<div className="campaign-workspace__error" role="status">{imageError} <button type="button" onClick={()=>setRefreshKey(k=>k+1)}>↻ Atualizar</button></div>}
   <div className="campaign-mindmap-layout">
@@ -187,7 +214,7 @@ export function CampaignMindmap({campaignId,isDm}){
     <div className="campaign-mindmap-board" id="dm-mindmap-board" ref={boardRef}>
      <svg aria-hidden="true" viewBox={'0 0 '+size.width+' '+size.height} preserveAspectRatio="none" className="campaign-mindmap-lines">{links.map(link=>{const a=nodes.find(x=>x.id===link.from),b=nodes.find(x=>x.id===link.to);if(!a||!b)return null;const ar=rect(a),br=rect(b);return <line key={link.id} x1={ar.x+ar.width/2} y1={ar.y+ar.height/2} x2={br.x+br.width/2} y2={br.y+br.height/2} stroke="var(--mm-connection)" strokeWidth="2" strokeDasharray="7 5"/>})}</svg>
      {nodes.map(n=>{const r=rect(n),image=imageRef(n),src=imageSrc(n),refs=mindmapReferences(n);return <button type="button" draggable={!locked} onDragStart={e=>dragStart(e,n)} onDragEnd={e=>onDragEnd(e,n)} onClick={()=>setSelected(n.id)} key={n.id} aria-pressed={selected===n.id} title={n.title} className={'campaign-mindmap-node '+(selected===n.id?'is-selected':'')+(image?' has-image':'')} style={{left:r.x,top:r.y,width:r.width,height:r.height}}>{image&&<MindmapImage key={src||image} src={src} title={n.title} compact/>}<span>{types.find(x=>x[0]===n.type)?.[1]||'🔎 Pista'}</span><strong>{n.title||'Sem título'}</strong>{refs.length>0&&<small className="campaign-mindmap-linkcount">🔗 {refs.length} {refs.length===1?'link':'links'}</small>}</button>})}
-     {nodes.length===0&&<div className="campaign-workspace__empty">Adicione um cartão para começar a conectar os segredos da campanha.</div>}
+     {nodes.length===0&&<div className="campaign-workspace__empty">Esta aba está vazia. Adicione um cartão para começar.</div>}
     </div>
    </div>
    <aside className="campaign-workspace__box campaign-mindmap-editor">

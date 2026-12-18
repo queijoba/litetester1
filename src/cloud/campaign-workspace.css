@@ -203,3 +203,17 @@
 
 /* Book art uses a portrait-friendly frame and never crops the title or illustration. */
 .campaign-library-cover.campaign-library-cover--book{height:clamp(150px,15vw,212px);padding:10px;background:var(--pj-ui-soft,#e9eee9)}.campaign-library-cover--book img.mb-book-cover-art{display:block;width:100%;height:100%;min-height:0;object-fit:contain;filter:drop-shadow(0 3px 5px #0003)}.campaign-library-cover--book small{z-index:1}.campaign-library-cover--book .mb-book-cover-fallback{font-size:42px}@media(max-width:570px){.campaign-library-cover.campaign-library-cover--book{height:158px;padding:7px}}
+
+/* Independent, theme-aware mindmap tabs. */
+.campaign-mindmap-tabs-shell{display:flex;align-items:center;gap:8px;min-width:0;padding:7px;background:var(--mm-soft);border:1px solid var(--mm-border);border-radius:10px}
+.campaign-mindmap-tabs{display:flex;align-items:stretch;gap:6px;flex:1;min-width:0;overflow:auto;padding:2px 2px 5px;scrollbar-width:thin}
+.campaign-mindmap-workspace :is(.campaign-mindmap-tab,.campaign-mindmap-new-tab){display:flex;align-items:center;justify-content:center;gap:8px;flex:none;min-height:36px;max-width:220px;background:var(--mm-card)!important;color:var(--mm-ink)!important;border:1px solid var(--mm-border)!important;border-radius:7px;padding:7px 11px!important}
+.campaign-mindmap-tab>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
+.campaign-mindmap-tab>small{font-size:11px;color:var(--mm-muted);font-variant-numeric:tabular-nums}
+.campaign-mindmap-workspace .campaign-mindmap-tab.is-active{border-color:var(--mm-focus)!important;box-shadow:inset 0 -3px var(--mm-focus);font-weight:700}
+.campaign-mindmap-workspace :is(.campaign-mindmap-tab,.campaign-mindmap-new-tab):focus-visible{outline:2px solid var(--mm-focus);outline-offset:1px}
+.campaign-mindmap-tab-tools{display:flex;align-items:end;flex-wrap:wrap;gap:10px 14px;min-width:0}
+.campaign-mindmap-tab-tools>label{display:grid;gap:4px;flex:1 1 180px;max-width:340px;color:var(--mm-muted);font-size:12px}
+.campaign-mindmap-workspace .campaign-mindmap-tab-tools input{min-width:0;width:100%;background:var(--mm-card)!important;color:var(--mm-ink)!important;border-color:var(--mm-border)!important}
+.campaign-mindmap-tab-tools>small{align-self:center;color:var(--mm-muted);white-space:nowrap}
+@media(max-width:540px){.campaign-mindmap-tabs-shell{gap:5px;padding:5px}.campaign-mindmap-workspace :is(.campaign-mindmap-tab,.campaign-mindmap-new-tab){padding:6px 8px!important;max-width:166px}.campaign-mindmap-tab>span{max-width:110px}.campaign-mindmap-tab-tools>label{max-width:none}.campaign-mindmap-tab-tools>small{font-size:11px}}

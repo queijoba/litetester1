@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readMindmapBoards,packMindmapBoards,updateMindmapBoard,mindmapAllNodes,MINDMAP_BOARD_LIMIT} from '../src/cloud/mindmapBoards.js';
 import {readFileSync} from 'node:fs';
 import {mindmapHttps,mindmapStoragePath,mindmapImagePaths,mindmapImageRef,mindmapImageExtension,cleanMindmapReference,mindmapReferences,mindmapCardRect} from '../src/cloud/mindmapMedia.js';
 
@@ -34,7 +35,7 @@ must(panel,/Atualização parcial: falha em/,'Falha de refresh não pode emitir 
 must(panel,/<CampaignNotes campaignId=\{current\.id\}/,'Anotações privadas precisam de ID da campanha');
 
 must(workspace,/if\(!loaded\)return <section className="campaign-workspace">/,'Mapa deve bloquear edições após falha de leitura');
-must(workspace,/saveDmMindmap\(campaignId,nodes,links,revision\)/,'Mapa deve salvar apenas sobre revisão conhecida');
+must(workspace,/saveDmMindmap\(campaignId,payload\.nodes,payload\.links,revision,/,'Mapa deve salvar apenas sobre revisão conhecida');
 must(workspace,/getDmPrivateNotes\(campaignId\)/,'Campo privado deve ler local próprio');
 must(workspace,/saveDmPrivateNotes\(campaignId,secret,revision\)/,'Campo privado deve salvar separadamente');
 must(workspace,/isDm&&<div className="campaign-workspace__box">[\s\S]*?Planejamento privado do mestre/,'Campo privado deve ficar oculto aos jogadores');
@@ -73,3 +74,22 @@ must(workspace,/savedImages\.current=keep;pendingImages\.current\.clear\(\)/,'Sa
 console.log('✓ Mapa mental: tema escuro, imagens privadas, links HTTPS, limites e cartões dentro do mural.');
 
 const demo=read('demo/localTable.js');for(const name of ['uploadDmMindmapImage','getDmMindmapImageUrls','removeDmMindmapImages'])assert(demo.includes(name),'Demonstração deve manter contrato de mídia: '+name);
+
+const original={nodes:[{id:'a',title:'Pista original',image:ref}],links:[{id:'l',from:'a',to:'b'}]};
+const initial=readMindmapBoards(original);
+assert.deepEqual(initial,[{id:'main',title:'Mapa principal',...original}]);
+const expanded=[...initial,{id:'map-2',title:'NPCs',nodes:[{id:'second',title:'NPC',image:'https://example.com/npc.webp'}],links:[]}];
+const updated=updateMindmapBoard(expanded,'map-2',b=>({...b,title:'Sessão 2',nodes:[...b.nodes,{id:'third'}]}));
+assert.deepEqual(updated[0],initial[0]);
+assert.equal(updated[1].nodes.length,2);
+assert.deepEqual(readMindmapBoards(packMindmapBoards(updated)),updated);
+assert.deepEqual(mindmapImagePaths(cc,mindmapAllNodes(updated)),[ref.slice(8)]);
+assert.deepEqual(packMindmapBoards(updated.filter(b=>b.id==='main')).nodes,original.nodes);
+assert.throws(()=>packMindmapBoards([...initial,...Array.from({length:MINDMAP_BOARD_LIMIT},(_,i)=>({id:'b'+i,title:'Mapa',nodes:[],links:[]}))]));
+assert.throws(()=>packMindmapBoards([...initial,{id:'map-2',title:'Mapa cheio',nodes:Array(201).fill({}),links:[]}]));
+assert.throws(()=>packMindmapBoards([...initial,{id:'map-2',title:'Mapa cheio',nodes:[],links:Array(401).fill({})}]));
+assert.throws(()=>packMindmapBoards([...initial,{id:'map-2',title:'Mapa cheio',nodes:[{note:'a'.repeat(250001)}],links:[]}]));
+must(workspace,/mindmapImagePaths\(campaignId,mindmapAllNodes\(incoming\)\)/,'Limpeza deve preservar imagens de todas as abas');
+must(workspace,/activeBoard\.id===MAIN_MINDMAP_ID\)return/,'Mapa principal não pode ser excluído');
+must(workspace,/Salvar todos os mapas/,'Um salvamento deve abranger todas as abas');
+console.log('Abas do mapa mental: legado, isolamento, limites e persistência OK');
