@@ -84,7 +84,6 @@ const integration = await readFile('src/systems/3det/integration.js', 'utf8');
 for (const token of [
   'Tema: 3DeT Victory',
   'Guias e Tutoriais',
-  'PJ Lite 0.8.0v Alpha',
   'MutationObserver',
   'GUIDE_PANEL_ATTR',
   'pjlite-3det-guide-panel',

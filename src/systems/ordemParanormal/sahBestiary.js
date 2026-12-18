@@ -1,3 +1,4 @@
+import {withOrdemThreatDetails} from './threatDetails.js';
 // Sobrevivendo ao Horror (2024): consulta de ameaças a partir do PDF do Drive.
 // Seções de novas criaturas, ameaças da Realidade e encontro da missão O Terminal do Fim.
 // Não inclui longas transcrições de poderes; ações e exceções permanecem nas páginas citadas.
@@ -40,4 +41,4 @@ export const ORDEM_SAH_BESTIARY=rows.map(([nome,elemento,vd,pagina,pv,defesa,att
  status:{pvAtual:pv,pvMax:pv,defesa},
  descricao:'Referência resumida de Sobrevivendo ao Horror, p. '+pagina+'. Consulte o livro para ações, rituais, enigmas, condições e alterações especiais.',
  dadosParciais:true,type:'ameaca'
-}));
+})).map(model=>withOrdemThreatDetails(model,'sah'));

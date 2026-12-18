@@ -55,3 +55,6 @@ for(const key of ['sangue','morte','conhecimento','energia','medo','nenhum','cri
 assert.ok(catalogCss.includes('background:#f4ecd9!important;color:#282219!important'),'Modal tem fundo claro e texto escuro explícitos');
 assert.ok(catalogCss.includes('.ordem-threat-catalog>section>div:first-child'),'Cabeçalhos dos grupos contrastantes');
 console.log('✓ Ordem: bestiário claro e pictogramas acessíveis por elemento e tipo.');
+
+for(const m of [...ORDEM_BASIC_BESTIARY,...ORDEM_SAH_BESTIARY]){assert.ok(m.ataques?.length||m.habilidades?.length,'Ficha sem ações: '+m.nome);assert.ok(Object.values(m.pericias).every(Boolean),'Perícias básicas ausentes: '+m.nome);assert.ok(m.referenciaMecanica);assert.equal(normalizeOrdemThreatData(m).ataques.length,m.ataques.length);}
+const cacador=MODELOS_ORDEM_AMEACAS.find(m=>m.nome==='Caçador de Gente');assert.equal(cacador.ataques.length,3);assert.equal(cacador.habilidades.length,7);assert.equal(cacador.ataques.find(a=>a.nome==='Machado').dano,'2d8+15 corte');assert.ok(cacador.periciasExtras.includes('Atletismo'));assert.equal(cacador.status.pvMax,80);assert.equal(cacador.status.defesa,23);

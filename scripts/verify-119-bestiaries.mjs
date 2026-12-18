@@ -20,3 +20,7 @@ const dndCatalog119=readFileSync('src/components/ThreatCatalog.jsx','utf8');
 assert.ok(dndCatalog119.includes('React.useId()')&&dndCatalog119.includes('visibleGroups.map')&&dndCatalog119.includes('setVisibleCount(n=>n+48)'));
 const dndEditor119=readFileSync('src/systems/dnd5e/components/ThreatEditor.jsx','utf8');
 assert.ok(dndEditor119.includes("updateField('iniciativa'")&&dndEditor119.includes('data.dadosParciais')&&dndEditor119.includes('lg:overflow-y-auto'));
+
+for(const m of BOOK_THREAT_MODELS.dnd5e)assert.ok(m.acoes.length||m.tracos.length,'D&D sem dados de uso: '+m.nome);
+for(const m of BOOK_THREAT_MODELS.fabula)assert.ok(Object.keys(m.afinidades).length,'Fábula sem afinidades: '+m.nome);
+for(const m of BOOK_THREAT_MODELS.skyfall)assert.ok(m.ataques.length||m.habilidades.length,'Skyfall sem ações: '+m.nome);

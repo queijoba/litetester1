@@ -95,7 +95,7 @@ export default function OrdemThreatEditor({scope}){
       </div>
      </div>
     </div>
-    {data.dadosParciais&&<p className="ordem-threat-source-notice"><strong>FICHA RESUMIDA · FONTE VERIFICADA</strong> VD, PV, Defesa e atributos foram conferidos no livro; ataques, poderes, condições e enigmas devem ser consultados na página indicada antes da sessão. {sourceUrl&&<a href={sourceUrl} target="_blank" rel="noopener noreferrer">Abrir livro no Google Drive</a>}</p>}
+    {data.dadosParciais&&<p className="ordem-threat-source-notice"><strong>FICHA RESUMIDA · FONTE VERIFICADA</strong> {data.referenciaMecanica?'Atributos, recursos, perícias, ataques e ações especiais de consulta foram revisados. Confira a fonte para efeitos completos e exceções.':'VD, PV, Defesa e atributos foram conferidos no livro; confira os demais efeitos na fonte.'} {sourceUrl&&<a href={sourceUrl} target="_blank" rel="noopener noreferrer">Abrir livro no Google Drive</a>}</p>}
     {String(data.fonte||'').includes('Arquivos Secretos #03')&&<p className="ordem-threat-source-notice"><strong>HEXATOMBE · PARTE 2</strong> Referência parcial da v1.1. Máscaras, rituais e outras modificações temporárias não são aplicados automaticamente; confira as páginas indicadas. <a href="https://drive.google.com/file/d/1MiiIGyZRjlr4lI_MCoNZbbJvDjOvNxD0/view" target="_blank" rel="noopener noreferrer">Consultar suplemento #03</a></p>}
     {String(data.fonte||'').includes('Arquivos Secretos #02')&&<p className="ordem-threat-source-notice"><strong>HEXATOMBE · PARTE 1</strong> Suplemento de regras v1.1 recebido. Confira estatísticas e habilidades na página da sua cópia; as ameaças deste pacote ainda não foram integradas ao catálogo.</p>}
     <div className="ordem-dossier-footer"><span>ORDEM PARANORMAL · USO EXCLUSIVO DO MESTRE</span><span>AVALIAÇÃO DE RISCO / CONTENÇÃO</span></div>
@@ -118,6 +118,7 @@ export default function OrdemThreatEditor({scope}){
      {[['percepcao','Percepção'],['iniciativa','Iniciativa'],['fortitude','Fortitude'],['reflexos','Reflexos'],['vontade','Vontade']].map(([key,label])=>
       <Field key={key} label={label} value={skills[key]} onChange={v=>updateField('pericias.'+key,v)}/>)}
     </div>
+    <Field label="Outras perícias" value={data.periciasExtras} onChange={v=>updateField('periciasExtras',v)} placeholder="Ex.: Atletismo 3d20+10"/>
    </section>
    </div>
   </div>}

@@ -1,3 +1,4 @@
+import {withOrdemThreatDetails} from './threatDetails.js';
 // Índice de fichas do Livro Básico Ordem Paranormal RPG v1.3.
 // Conferência na edição PDF do Drive: capítulo 7, páginas impressas 182–289.
 // Dados resumidos para seleção; ações, enigmas e condições completas ficam no livro.
@@ -85,4 +86,4 @@ const make=(name,elemento,vd,pagina,pv,defesa,attrs,deslocamento,categoria)=>({
 export const ORDEM_BASIC_BESTIARY=[
  ...cri.map(x=>make(...x,'Criatura')),
  ...rea.map(([nome,vd,pagina,pv,defesa,attrs,deslocamento,categoria])=>make(nome,'Nenhum',vd,pagina,pv,defesa,attrs,deslocamento,categoria))
-];
+].map(model=>withOrdemThreatDetails(model,'basic'));

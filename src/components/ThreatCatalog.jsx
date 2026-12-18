@@ -146,7 +146,7 @@ export default function ThreatCatalog({groups,onSelect,system='3det',showReferen
       <strong className="block text-sm font-black text-zinc-950">{modelo.nome}</strong>
       <span className="text-xs text-zinc-700">{modelo.categoria||modelo.especie||modelo.tipo}{isExtended&&ratingOf(modelo)?' · '+(system==='fabula'?'Nível ':'ND ')+ratingOf(modelo):''}{modelo.patente?' · '+modelo.patente:''}{modelo.hierarquia?' · '+modelo.hierarquia:''}{modelo.papel?' · '+modelo.papel:''}{Number.isFinite(modelo.pontos)?' · '+modelo.pontos+' pts':''}</span></>}
      <p className="mt-1 line-clamp-2 text-xs text-zinc-700">{modelo.descricao||modelo.conceito||'Modelo personalizável para a mesa.'}</p>
-     {modelo.dadosParciais&&isExtended&&<small className="block text-xs text-zinc-700">Ficha editável • revisar efeitos no livro</small>}
+     {modelo.dadosParciais&&<small className="block text-xs text-zinc-700">{modelo.referenciaMecanica?"Dados mecânicos revisados • confira efeitos especiais":"Ficha de referência • revisar efeitos no livro"}</small>}
      {modelo.fonte&&<small className="mt-1 block text-xs text-zinc-600">{modelo.fonte}{modelo.pagina?' · p. '+modelo.pagina:''}</small>}
      {modelo.grupo&&<small className="block text-xs text-zinc-600">{modelo.grupo}</small>}
     </button>)}</div>
