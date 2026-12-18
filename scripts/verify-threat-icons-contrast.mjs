@@ -23,3 +23,19 @@ assert(pickerCss.includes('color-scheme:dark;--picker-focus')&&pickerCss.include
 for(const [bg,fg] of [['#123c34','#b8f9df'],['#493810','#ffe5a1'],['#402b65','#efe1ff'],['#52252e','#ffd4d8'],['#d7f4e8','#134e3a'],['#fff0bb','#654400'],['#ede5ff','#42207d'],['#ffe0e0','#862326'],['#17202c','#abb8c7'],['#f3ead8','#b91c1c'],['#090909','#f5b000'],['#151923','#e6f85b'],['#151923','#c4d0dc'],['#090909','#ff7777'],['#331362','#f4edff']])assert(contrast(bg,fg)>=4.5,bg+' / '+fg);
 assert(readFileSync('src/system-icons.js','utf8').includes("icon.style.setProperty('--pj-system-icon-ink'"));
 console.log('✓ Seletor de sistemas: paletas independentes para ícones, badges, títulos e superfícies em todos os temas.');
+
+
+import {gradientColors,contrastCorrectionAcrossSurfaces} from '../src/contrast.js';
+const stops=gradientColors('linear-gradient(135deg, rgb(20, 20, 20), rgb(40, 40, 40))');
+assert.equal(stops.length,2);
+assert.equal(contrastCorrectionAcrossSurfaces([100,100,100,1],stops),'light');
+assert.equal(contrastCorrectionAcrossSurfaces([255,255,255,1],stops),'');
+assert.equal(contrastCorrectionAcrossSurfaces([160,160,160,1],[[244,244,244,1],[255,255,255,1]]),'dark');
+assert.equal(contrastCorrectionAcrossSurfaces([127,127,127,1],[[10,10,10,1],[250,250,250,1]]),'');
+assert.equal(gradientColors('linear-gradient(rgb(20,20,20),rgb(30,30,30)), url("/image.png")'),null);
+const themeAudit=readFileSync('src/theme-audit.css','utf8');
+for(const token of ['.lite-editor-shell,.fixed.inset-0','.pj-threat-workspace-preview','.pj-threat-card-scroll','.sv-dialog,.pc-share-pop,.demo-dialog','.campaign-mindmap-board','--pj-surface-raised','transition-property:opacity,transform,box-shadow','[data-pj-contrast]::placeholder']) assert(themeAudit.includes(token),'Missing paired theme surface: '+token);
+const opThreat=readFileSync('src/systems/ordemParanormal/components/ThreatEditor.jsx','utf8');
+assert(opThreat.includes('ordem-dark-sheet ordem-threat-dossier')&&opThreat.includes('document.body.matches')&&opThreat.includes('aria-pressed={!paperMode}'));
+for(const [bg,fg] of [['#17202c','#e6edf7'],['#20243b','#f4f1ff'],['#343044','#fff5dc'],['#33204e','#f8f0ff'],['#1b2628','#e7eeeb'],['#292723','#fff8df'],['#fffaf0','#352b21'],['#fff8ea','#3b2e27'],['#1b1d20','#eff3f0'],['#252a32','#bfc9c7'],['#f5eee8','#505b53'],['#202427','#f2eee7']])assert(contrast(bg,fg)>=4.5,bg+' / '+fg);
+console.log('✓ Superfícies dos temas, modo escuro local, gradientes seguros e contraste no editor, modais e mapas mentais.');

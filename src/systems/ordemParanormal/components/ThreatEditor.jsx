@@ -16,7 +16,7 @@ function NotesField({label,value,onChange,rows=3}){
 export default function OrdemThreatEditor({scope}){
  const {data,updateField,setData,optimizeImageFile,showToast}=scope;
  const [tab,setTab]=useState('perfil');
- const [paperMode,setPaperMode]=useState(true);
+ const [paperMode,setPaperMode]=useState(()=>typeof document==='undefined'||!document.body.matches('.theme-dark,.theme-ordem,.theme-fabula,.theme-3det,.theme-jojo4,.theme-jojo9,.theme-cyberpunk,.theme-custom[data-custom-tone="dark"]'));
  if(data?.system!=='ordemParanormal'||data?.type==='pc')return null;
  const attributes=data.atributos||{},status=data.status||{},skills=data.pericias||{};
  const threatName=data.nome||'IDENTIDADE NÃO CLASSIFICADA';
@@ -40,7 +40,7 @@ export default function OrdemThreatEditor({scope}){
    showToast?.('Retrato da ameaça atualizado.');
   }catch{showToast?.('Não foi possível carregar este retrato.');}
  };
- return <div className={paperMode?'ordem-sheet ordem-paper-sheet ordem-threat-dossier p-3 sm:p-5':'ordem-sheet ordem-threat-dossier p-3 sm:p-5'}>
+ return <div className={paperMode?'ordem-sheet ordem-paper-sheet ordem-threat-dossier p-3 sm:p-5':'ordem-sheet ordem-dark-sheet ordem-threat-dossier p-3 sm:p-5'}>
   <header className="ordem-hero ordem-threat-hero ordem-dossier-hero">
    <div className="ordem-seal" aria-hidden="true"><span>O</span><small>R</small></div>
    <div className="ordem-dossier-brand">
@@ -53,7 +53,7 @@ export default function OrdemThreatEditor({scope}){
   <div className="ordem-file-ribbon">
    <span>DOCUMENTO SIGILOSO</span><span>AMEAÇA / NPC</span>
    <span className="ordem-file-agent-name">{threatName}</span>
-   <button className="ordem-view-toggle" type="button" aria-pressed={paperMode}
+   <button className="ordem-view-toggle" type="button" aria-pressed={!paperMode}
     onClick={()=>setPaperMode(v=>!v)} title="Alternar dossiê claro e tema escuro">
      {paperMode?'◐ Escuro':'▤ Dossiê'}
    </button>
