@@ -217,3 +217,5 @@
 .campaign-mindmap-workspace .campaign-mindmap-tab-tools input{min-width:0;width:100%;background:var(--mm-card)!important;color:var(--mm-ink)!important;border-color:var(--mm-border)!important}
 .campaign-mindmap-tab-tools>small{align-self:center;color:var(--mm-muted);white-space:nowrap}
 @media(max-width:540px){.campaign-mindmap-tabs-shell{gap:5px;padding:5px}.campaign-mindmap-workspace :is(.campaign-mindmap-tab,.campaign-mindmap-new-tab){padding:6px 8px!important;max-width:166px}.campaign-mindmap-tab>span{max-width:110px}.campaign-mindmap-tab-tools>label{max-width:none}.campaign-mindmap-tab-tools>small{font-size:11px}}
+
+.campaign-mindmap-workspace .campaign-mindmap-tab-tools>label,.campaign-mindmap-workspace .campaign-mindmap-tab-tools>small{color:var(--mm-muted)!important}
