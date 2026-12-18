@@ -142,6 +142,10 @@ function writeEntry(rows,id,fields){
 }
 export const getDmMindmap=async id=>copy(db.maps.find(m=>m.id===id)||{nodes:[],links:[]});
 export const saveDmMindmap=async (id,nodes,links)=>writeEntry(db.maps,id,{nodes,links});
+// A demonstração não envia arquivos para a nuvem; referências HTTPS continuam disponíveis.
+export async function uploadDmMindmapImage(){throw new Error('O envio de arquivos está disponível na campanha conectada. Nesta demonstração, use o endereço HTTPS direto de uma imagem.')}
+export const getDmMindmapImageUrls=async()=>({});
+export const removeDmMindmapImages=async()=>{};
 export const getDmPrivateNotes=async id=>copy(db.secrets.find(s=>s.id===id)||{notes:''});
 export const saveDmPrivateNotes=async (id,notes)=>writeEntry(db.secrets,id,{notes});
 

@@ -71,3 +71,5 @@ must(workspace,/cleanMindmapReference/,'Editor valida endereços externos');
 must(workspace,/imageRef\(n\)/,'Cartões mostram imagem');
 must(workspace,/savedImages\.current=keep;pendingImages\.current\.clear\(\)/,'Salvar conserva apenas os anexos referenciados');
 console.log('✓ Mapa mental: tema escuro, imagens privadas, links HTTPS, limites e cartões dentro do mural.');
+
+const demo=read('demo/localTable.js');for(const name of ['uploadDmMindmapImage','getDmMindmapImageUrls','removeDmMindmapImages'])assert(demo.includes(name),'Demonstração deve manter contrato de mídia: '+name);
