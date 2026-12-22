@@ -7,6 +7,7 @@ const tables=['tabelas','Dados e tabelas'];
 export function campaignSections(isDm,system,adventurePreview=false){
  const op=system==='ordemParanormal';
  const extras=[
+  ...(adventurePreview&&isDm&&system==='dragonbane'?[['aventura','Aventuras']]:[]),
   ...(op?[['ordem-operacoes','Central OP']]:[]),
   ['anotacoes','Anotações'],['investigacao','Investigação'],['relatorios','Relatórios'],
   ...(isDm?[['mapamental','Mapa mental']]:[library,tables]),['resumo','Configurações']
@@ -14,7 +15,7 @@ export function campaignSections(isDm,system,adventurePreview=false){
  const table={id:'mesa',label:'Mesa',pages:[['fichas','Personagens'],['quests','Quests'],['jogadores','Jogadores']]};
  const fight={id:'luta',label:'Combate',pages:[['combate','Iniciativa'],...(isDm?[['npcs','NPCs/Ameaças']]:[])]};
  const personal={id:'perfil',label:'Minha ficha',pages:[sheet]};
- const master={id:'mestre',label:'Mestre',pages:[...(adventurePreview&&isDm&&system==='dragonbane'?[['aventura','Aventura']]:[]),['escudo','Escudo'],library,tables]};
+ const master={id:'mestre',label:'Mestre',pages:[['escudo','Escudo'],library,tables]};
  return [table,...(isDm?[fight,master]:[personal,fight]),
   {id:'conversa',label:'Chat',pages:[['chat','Chat']]},
   {id:'mais',label:'Mais',pages:[['mais','Mais'],...extras]}];

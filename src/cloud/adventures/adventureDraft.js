@@ -1,4 +1,12 @@
 export const DEMO_ADVENTURE_ID='castelo-demo';
+// Titles are references to the user's Dragonbane materials; preparation cards are original and editable.
+export const ADVENTURE_OPTIONS=[
+ {id:'castelo',title:'Castelo do Cavaleiro Gatuno',reference:'Dragonbane · Livro de Aventuras v1.1'},
+ {id:'torre',title:'A Torre Submersa',reference:'Dragonbane · A Torre Submersa v1.1'},
+ {id:'fenda',title:'Sozinho em Fenda de Quedafunda',reference:'Dragonbane · Sozinho em Fenda de Quedafunda v1.1'},
+ {id:'gloria',title:'Caminho da Glória',reference:'Dragonbane · Caminho da Glória v1.1'},
+ {id:'personalizada',title:'Aventura personalizada',reference:''}
+];
 export const sceneStates=['Pendente','Em andamento','Concluída','Ignorada'];
 export function originalAdventure(example=false){
  return {
@@ -11,14 +19,35 @@ export function originalAdventure(example=false){
    {id:'desafio',title:'Encontro opcional',type:'evento',note:'Exemplo: uma sentinela protege um objeto. Os jogadores podem evitar o encontro, negociar quando possível ou enfrentar o obstáculo.',state:'Pendente',next:['fim'],sheets:['db-sentinela']},
    {id:'fim',title:'Desfecho e consequências',type:'evento',note:'Anote resultados, novos ganchos, recompensas e o que mudou na região.',state:'Pendente',next:[],sheets:[]}
   ]:[],
-  locations:'',clues:'',rewards:'',notes:''
+  locations:'',clues:'',rewards:'',notes:'',sheetIds:example?['db-viajante','db-sentinela']:[]
  };
 }
-export const demoAdventureKey=id=>'pjlite:demo:adventure:v1:'+id;
-export function readAdventure(id,storage){
- try{const data=JSON.parse(storage.getItem(demoAdventureKey(id)));if(data&&Array.isArray(data.scenes))return data}catch{}
- return originalAdventure(id===DEMO_ADVENTURE_ID);
+// Keep the original sample key for Castle, so older demo work is not lost.
+export const demoAdventureKey=(id,option='castelo')=>'pjlite:demo:adventure:v1:'+id+(option==='castelo'?'':':'+option);
+export const adventureSelectionKey=id=>'pjlite:demo:adventure:v1:selection:'+id;
+export function readSelection(id,storage){
+ try{const chosen=storage.getItem(adventureSelectionKey(id));if(ADVENTURE_OPTIONS.some(a=>a.id===chosen))return chosen}catch{}
+ return id===DEMO_ADVENTURE_ID?'castelo':'personalizada';
 }
+export function readAdventure(id,storage,option='castelo'){
+ try{
+  const data=JSON.parse(storage.getItem(demoAdventureKey(id,option)));
+  if(data&&Array.isArray(data.scenes))return {...data,sheetIds:[...new Set([...(data.sheetIds||[]),...data.scenes.flatMap(s=>s.sheets||[])])]};
+ }catch{}
+ if(option==='castelo'&&id===DEMO_ADVENTURE_ID)return originalAdventure(true);
+ const choice=ADVENTURE_OPTIONS.find(a=>a.id===option)||ADVENTURE_OPTIONS.at(-1);
+ const base=originalAdventure(false);
+ if(choice.id==='personalizada')return {...base,title:'Nova aventura'};
+ const stages=[
+  {id:'inicio',title:'Introdução',type:'evento',note:'Registre o gancho, o objetivo e como os personagens começam a aventura.',next:['exploracao']},
+  {id:'exploracao',title:'Exploração',type:'local',note:'Adicione os locais, as descobertas e os caminhos disponíveis consultando o material.',next:['encontro','desfecho']},
+  {id:'encontro',title:'Encontros',type:'evento',note:'Associe os NPCs, ameaças e outros desafios que pretende usar.',next:['desfecho']},
+  {id:'desfecho',title:'Desfecho',type:'evento',note:'Anote as consequências, recompensas e próximos ganchos.',next:[]}
+ ].map(s=>({...s,state:'Pendente',sheets:[]}));
+ return {...base,title:choice.title,reference:choice.reference,summary:'',scenes:stages};
+}
+export function adventureSheetIds(data){return [...new Set([...(data.sheetIds||[]),...data.scenes.flatMap(s=>s.sheets||[])])]}
+
 export function newScene(id){return {id,title:'Nova etapa',type:'evento',note:'',state:'Pendente',next:[],sheets:[]}}
 export function removeScene(adventure,id){return {...adventure,scenes:adventure.scenes.filter(s=>s.id!==id).map(s=>({...s,next:s.next.filter(n=>n!==id)}))}}
 export function adventureBoard(adventure,id){

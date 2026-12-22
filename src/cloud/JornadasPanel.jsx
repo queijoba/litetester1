@@ -168,7 +168,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
   },12000);
   return()=>clearInterval(timer);
  },[current?.id,tab,isDm]);
- const run=async(action,success)=>{if(busy)return;setStatus('');setBusy(true);try{await action();if(success)notify(success);}catch(error){console.error('Jornadas',error);notify(error?.message||'Não foi possível concluir a operação.')}finally{setBusy(false)}};
+ const run=async(action,success)=>{if(busy)return;setStatus('');setBusy(true);try{const result=await action();if(success)notify(success);return result;}catch(error){console.error('Jornadas',error);notify(error?.message||'Não foi possível concluir a operação.')}finally{setBusy(false)}};
  const newCampaign=()=>{if(coverLoading)return;return run(async()=>{
   if(!system)throw new Error('Escolha o sistema da campanha.');
   const created=await createAtTable({name:campaignName,groupId,system,groups,retry:retryGroup,cover:newCover},
@@ -262,14 +262,14 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
   const confirmed=await listJourneyDmSheets(current.id);
   if(!confirmed.some(row=>row.sheet_id===id&&row.sheets))throw new Error('O NPC foi enviado, mas não foi possível confirmar a ficha. Atualize a sala.');
   if(activeCampaignRef.current!==current.id)return;
-  setDmLinks(confirmed);await refresh();
+  setDmLinks(confirmed);await refresh();return id;
  },'NPC ou ameaça adicionado à área privada do mestre.');
  const importAdventureModel=model=>run(async()=>{
   if(!isDm||!localPreview?.importAdventureModel||current.system!=='dragonbane')throw Error('Disponível apenas na demonstração Dragonbane.');
   const id=await localPreview.importAdventureModel(current.id,model);
   const confirmed=await listJourneyDmSheets(current.id);
   if(!confirmed.some(r=>r.sheet_id===id))throw Error('Não foi possível confirmar a ficha.');
-  await refresh();
+  await refresh();return id;
  },'Cópia criada e vinculada à campanha.');
  const removeDmLink=id=>run(async()=>{
   if(!isDm)throw new Error('Área exclusiva do mestre.');
