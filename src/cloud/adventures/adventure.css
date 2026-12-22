@@ -30,3 +30,11 @@
 .adventure-workspace .adv-details li,.adventure-workspace .adv-details p{font-size:.82rem;overflow-wrap:anywhere;white-space:pre-wrap}
 .adventure-workspace .adv-remove{justify-self:end;font-size:.78rem}
 @media(max-width:680px){.adventure-workspace .adv-overview,.adventure-workspace .adv-scenes,.adventure-workspace .adv-sheets{grid-template-columns:minmax(0,1fr)}.adventure-workspace .adv-header>button{width:100%}}
+
+/* Match the campaign's accessible foreground instead of its legacy label accent. */
+.jornadas-night .adventure-workspace label,.jornadas-night .adventure-workspace label>span,.jornadas-night .adventure-workspace .adv-stats strong{color:#e4e8ed!important}
+.jornadas-night .adventure-workspace small,.jornadas-night .adventure-workspace .adv-progress small{color:#c4cbd3!important;opacity:1}
+.jornadas-night .adventure-workspace input,.jornadas-night .adventure-workspace textarea,.jornadas-night .adventure-workspace select{color:#f1f4f8!important;background:#202227!important;border-color:#555b65!important}
+.jornadas-night .adventure-workspace select option{background:#202227!important;color:#f1f4f8!important}
+.jornadas-classic .adventure-workspace label{color:#253b34!important}
+.jornadas-classic .adventure-workspace small{color:#43554e!important;opacity:1}
