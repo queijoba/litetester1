@@ -6,6 +6,7 @@ import BookThreatReference from './BookThreatReference.jsx';
 import PrivateThreatImport from './PrivateThreatImport.jsx';
 import {readPrivateThreats} from './privateThreatPack.js';
 import {BOOK_THREAT_MODELS} from './bookThreatModels.js';
+import {MODELOS_DRAGONBANE_AVENTURAS} from '../systems/dragonbane/adventureThreatCatalog.js';
 
 // Seleciona modelos sem copiar fichas para a Conta Lite automaticamente.
 // O fluxo "Escolher modelo -> editar -> Salvar" continua sob controle do usuário.
@@ -47,11 +48,13 @@ export default function ThreatCatalog({groups,onSelect,system='3det',showReferen
  const [visibleCount,setVisibleCount]=React.useState(48);
  const [type,setType]=React.useState('todos');
  const [source,setSource]=React.useState('Todas as fontes');
+ const [adventure,setAdventure]=React.useState('Todas as aventuras');
  const [element,setElement]=React.useState('Todos os elementos');
  const [vdMin,setVdMin]=React.useState('');
  const [vdMax,setVdMax]=React.useState('');
  const [vdOrder,setVdOrder]=React.useState('asc');
  const isOrdem=system==='ordemParanormal';
+ const isDragonbane=system==='dragonbane';
  const isExtended=['dnd5e','fabula','skyfall'].includes(system);
  const [category,setCategory]=React.useState('Todas');
  const [rating,setRating]=React.useState('Todos');
@@ -60,18 +63,23 @@ export default function ThreatCatalog({groups,onSelect,system='3det',showReferen
  const [privateItems,setPrivateItems]=React.useState(()=>readPrivateThreats(system));
  React.useEffect(()=>{setVisibleCount(48);},[system,query,type,source,category,rating]);
  const bookItems=isExtended&&showReferences?(BOOK_THREAT_MODELS[system]||[]):[];
- const catalogGroups=[...groups,...(bookItems.length?[{title:'Livro • fichas mecânicas de referência',items:bookItems}]:[]),...(isExtended&&showReferences&&privateItems.length?[{title:'Meu bestiário particular',items:privateItems}]:[])];
+ const catalogGroups=[...(isDragonbane?[{title:'Aventuras · Fichas prontas',items:MODELOS_DRAGONBANE_AVENTURAS}]:[]),...groups,...(bookItems.length?[{title:'Livro • fichas mecânicas de referência',items:bookItems}]:[]),...(isExtended&&showReferences&&privateItems.length?[{title:'Meu bestiário particular',items:privateItems}]:[])];
  const all=catalogGroups.flatMap(group=>group.items||[]);
  const count=all.length;
  const categories=[...new Set(all.map(categoryOf))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
  const ratings=[...new Set(all.map(ratingOf).filter(Boolean))].sort((a,b)=>{const n=x=>x.includes('/')?Number(x.split('/')[0])/Number(x.split('/')[1]):Number(x);return n(a)-n(b);});
- const sources=[...new Set(all.map(x=>String(x.fonte||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));
+ const sources=[...new Set(all.flatMap(x=>[String(x.fonte||'').trim(),...(isDragonbane?(x.referenciasAventura||[]).map(r=>r.book):[])]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));
+ const adventures=[...new Set(all.flatMap(x=>Array.isArray(x.aventuras)?x.aventuras:[]))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
  const elements=['Sangue','Morte','Conhecimento','Energia','Medo','Nenhum'];
  const filtered=catalogGroups.map(group=>{
   const items=(group.items||[]).filter(item=>{
    const isNpc=item.type==='pnj'||item.categoria==='NPC'||item.papel==='Aliado';
    if(type==='ameacas'&&isNpc)return false;
    if(type==='npcs'&&!isNpc)return false;
+   if(isDragonbane){
+    if(adventure!=='Todas as aventuras'&&!(item.aventuras||[]).includes(adventure))return false;
+    if(source!=='Todas as fontes'&&item.fonte!==source&&!(item.referenciasAventura||[]).some(r=>r.book===source))return false;
+   }
    if(isExtended){if(category!=='Todas'&&categoryOf(item)!==category)return false;if(rating!=='Todos'&&ratingOf(item)!==rating)return false;if(source!=='Todas as fontes'&&item.fonte!==source)return false;}
    if(isOrdem){
     if(source!=='Todas as fontes'&&item.fonte!==source)return false;
@@ -81,7 +89,7 @@ export default function ThreatCatalog({groups,onSelect,system='3det',showReferen
     if(vdMin!==''&&(!Number.isFinite(vd)||vd<Number(vdMin)))return false;
     if(vdMax!==''&&(!Number.isFinite(vd)||vd>Number(vdMax)))return false;
    }
-   return !query.trim()||fold([item.nome,item.descricao,item.conceito,item.grupo,item.papel,item.categoria,item.elemento,item.vd,item.fonte,item.codigo,item.nomeOriginal,item.tipo,item.especie,item.nivel,item.nivelDesafio,item.desafio,group.title].join(' ')).includes(fold(query.trim()));
+   return !query.trim()||fold([item.nome,item.descricao,item.conceito,item.grupo,item.papel,item.categoria,item.elemento,item.vd,item.fonte,item.codigo,item.nomeOriginal,item.tipo,item.especie,item.nivel,item.nivelDesafio,item.desafio,group.title,...(isDragonbane?(item.aventuras||[]):[]),...(isDragonbane?(item.referenciasAventura||[]).map(r=>r.book):[])].join(' ')).includes(fold(query.trim()));
   }).sort((a,b)=>isOrdem?((vdOrder==='asc'?1:-1)*(Number(a.vd||0)-Number(b.vd||0))||String(a.nome).localeCompare(String(b.nome),'pt-BR')):0);
   return {...group,items};
  }).filter(group=>group.items.length);
@@ -95,12 +103,17 @@ export default function ThreatCatalog({groups,onSelect,system='3det',showReferen
     Pesquisar modelos ({count})
    </label>
    <input id={searchId} type="search" value={query} onChange={e=>setQuery(e.target.value)}
-    placeholder="Nome, livro, categoria ou grupo..." className="mt-2 w-full rounded border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900"/>
+    placeholder={isDragonbane?'Nome, aventura, livro ou categoria...':'Nome, livro, categoria ou grupo...'} className="mt-2 w-full rounded border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900"/>
    <div className="mt-2 flex gap-2">
     {[['todos','Todos'],['ameacas','Ameaças'],['npcs','NPCs']].map(([id,label])=>
      <button key={id} type="button" aria-pressed={type===id} onClick={()=>setType(id)}
       className={'rounded px-3 py-1 text-xs font-bold '+(type===id?'bg-zinc-900 text-white':'border border-zinc-400 bg-white text-zinc-800')}>{label}</button>)}
    </div>
+   {isDragonbane&&<div className="lite-catalog-filters mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2" aria-label="Filtros de aventuras Dragonbane">
+    <label className="text-xs font-bold text-zinc-800">Aventura / missão<select aria-label="Filtrar por aventura" value={adventure} onChange={e=>{setAdventure(e.target.value);setSource('Todas as fontes')}} className="mt-1 block w-full rounded border border-zinc-400 bg-white px-2 py-2 text-zinc-900"><option>Todas as aventuras</option>{adventures.map(x=><option key={x}>{x}</option>)}</select></label>
+    <label className="text-xs font-bold text-zinc-800">Livro / suplemento<select aria-label="Filtrar por livro ou suplemento" value={source} onChange={e=>setSource(e.target.value)} className="mt-1 block w-full rounded border border-zinc-400 bg-white px-2 py-2 text-zinc-900"><option>Todas as fontes</option>{sources.map(x=><option key={x}>{x}</option>)}</select></label>
+    <p className="text-xs text-zinc-800 self-center" role="status">{matchCount} de {count} modelos</p><button type="button" onClick={()=>{setAdventure('Todas as aventuras');setSource('Todas as fontes');setType('todos');setQuery('')}} className="rounded border border-zinc-400 bg-white px-2 py-1 text-xs font-bold text-zinc-900">Limpar filtros</button>
+   </div>}
    {isExtended&&<div className="lite-catalog-filters mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2"><label className="text-xs font-bold">Categoria<select value={category} onChange={e=>setCategory(e.target.value)} className="mt-1 block w-full rounded border bg-white p-2"><option>Todas</option>{categories.map(x=><option key={x}>{x}</option>)}</select></label><label className="text-xs font-bold">{system==='fabula'?'Nível':'ND'}<select value={rating} onChange={e=>setRating(e.target.value)} className="mt-1 block w-full rounded border bg-white p-2"><option>Todos</option>{ratings.map(x=><option key={x}>{x}</option>)}</select></label><label className="text-xs font-bold">Fonte<select value={source} onChange={e=>setSource(e.target.value)} className="mt-1 block w-full rounded border bg-white p-2"><option>Todas as fontes</option>{sources.map(x=><option key={x}>{x}</option>)}</select></label><button type="button" className="rounded border bg-white p-2 text-xs font-bold self-end" onClick={()=>{setQuery('');setType('todos');setSource('Todas as fontes');setCategory('Todas');setRating('Todos');}}>Limpar filtros</button><p className="col-span-full text-xs" role="status">{filtered.reduce((n,g)=>n+g.items.length,0)} de {count} modelos</p></div>}
    {isOrdem&&<div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2" aria-label="Filtros do bestiário de Ordem Paranormal">
     <label className="text-xs font-bold text-zinc-800">Livro / suplemento
@@ -146,6 +159,12 @@ export default function ThreatCatalog({groups,onSelect,system='3det',showReferen
       <strong className="block text-sm font-black text-zinc-950">{modelo.nome}</strong>
       <span className="text-xs text-zinc-700">{modelo.categoria||modelo.especie||modelo.tipo}{isExtended&&ratingOf(modelo)?' · '+(system==='fabula'?'Nível ':'ND ')+ratingOf(modelo):''}{modelo.patente?' · '+modelo.patente:''}{modelo.hierarquia?' · '+modelo.hierarquia:''}{modelo.papel?' · '+modelo.papel:''}{Number.isFinite(modelo.pontos)?' · '+modelo.pontos+' pts':''}</span></>}
      <p className="mt-1 line-clamp-2 text-xs text-zinc-700">{modelo.descricao||modelo.conceito||'Modelo personalizável para a mesa.'}</p>
+     {isDragonbane&&modelo.aventuras?.length>0&&<div className="mt-2 flex flex-wrap gap-1" aria-label="Aventuras associadas" title={modelo.aventuras.join(' · ')}>
+      {(adventure==='Todas as aventuras'?modelo.aventuras.slice(0,2):[adventure]).map(a=><span key={a} className="rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-zinc-800">{a}</span>)}
+      {adventure==='Todas as aventuras'&&modelo.aventuras.length>2&&<span className="rounded border border-zinc-300 px-1.5 py-0.5 text-[10px] font-bold text-zinc-700">+{modelo.aventuras.length-2}</span>}
+     </div>}
+     {isDragonbane&&modelo.modeloAdaptado&&<small className="mt-1 block text-xs text-zinc-700">Ficha adaptada PJLite · jogável e editável</small>}
+     {isDragonbane&&adventure!=='Todas as aventuras'&&modelo.referenciasAventura?.filter(r=>r.title===adventure).map(r=><small key={r.id} className="mt-1 block text-xs text-zinc-700">{r.book}{r.page?' · capítulo p. '+r.page:''}</small>)}
      {modelo.dadosParciais&&<small className="block text-xs text-zinc-700">{modelo.referenciaMecanica?"Dados mecânicos revisados • confira efeitos especiais":"Ficha de referência • revisar efeitos no livro"}</small>}
      {modelo.fonte&&<small className="mt-1 block text-xs text-zinc-600">{modelo.fonte}{modelo.pagina?' · p. '+modelo.pagina:''}</small>}
      {modelo.grupo&&<small className="block text-xs text-zinc-600">{modelo.grupo}</small>}
