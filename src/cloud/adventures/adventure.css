@@ -1,0 +1,32 @@
+.adventure-workspace{display:grid;gap:14px;min-width:0}
+.adventure-workspace *{box-sizing:border-box}
+.adventure-workspace .adv-header,.adventure-workspace .adv-section-head,.adventure-workspace .adv-scene-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.adventure-workspace h3,.adventure-workspace h4,.adventure-workspace p{margin:0}
+.adventure-workspace .adv-header>div{flex:1;min-width:210px}
+.adventure-workspace .adv-header h3{font-size:1.35rem;margin:3px 0}
+.adventure-workspace small{opacity:.8}
+.adventure-workspace .adv-overview,.adventure-workspace .adv-catalog,.adventure-workspace .adv-scene,.adventure-workspace .adv-sheet,.adventure-workspace .adv-note{border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 20%,transparent);background:color-mix(in srgb,currentColor 3%,transparent);border-radius:12px;padding:14px;display:grid;gap:10px;min-width:0}
+.adventure-workspace .adv-overview{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.adventure-workspace .adv-wide{grid-column:1/-1}
+.adventure-workspace label{display:grid;gap:5px;font-size:.84rem;font-weight:600;min-width:0}
+.adventure-workspace input,.adventure-workspace textarea,.adventure-workspace select{width:100%;min-width:0;font:inherit;font-weight:400;padding:8px 10px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:7px;background:transparent;color:inherit}
+.adventure-workspace select option{background:Canvas;color:CanvasText}
+.adventure-workspace textarea{resize:vertical;line-height:1.45}
+.adventure-workspace .adv-tabs{display:flex;gap:6px;overflow-x:auto;padding:3px 0}
+.adventure-workspace button{min-height:36px;max-width:100%;white-space:normal}
+.adventure-workspace .adv-tabs button{white-space:nowrap}
+.adventure-workspace .adv-tabs button[aria-pressed=true]{box-shadow:inset 0 -3px currentColor;font-weight:700}
+.adventure-workspace .adv-scenes,.adventure-workspace .adv-sheets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.adventure-workspace .adv-scene-head select{width:auto;max-width:100%}
+.adventure-workspace .adv-chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.adventure-workspace .adv-chip{display:flex;gap:2px;align-items:center;max-width:100%}
+.adventure-workspace .adv-chip button,.adventure-workspace .adv-chips>button{min-height:30px;font-size:.78rem;overflow-wrap:anywhere}
+.adventure-workspace .adv-notice{border-left:3px solid currentColor;padding:9px 12px;font-size:.82rem;background:color-mix(in srgb,currentColor 5%,transparent)}
+.adventure-workspace .adv-progress{display:grid;gap:4px;font-size:.82rem}
+.adventure-workspace progress{width:100%;height:8px;accent-color:#698f61}
+.adventure-workspace .adv-stats{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}
+.adventure-workspace .adv-stats>div{display:grid;gap:2px;font-size:.8rem}
+.adventure-workspace .adv-details summary{cursor:pointer;font-size:.85rem}
+.adventure-workspace .adv-details li,.adventure-workspace .adv-details p{font-size:.82rem;overflow-wrap:anywhere;white-space:pre-wrap}
+.adventure-workspace .adv-remove{justify-self:end;font-size:.78rem}
+@media(max-width:680px){.adventure-workspace .adv-overview,.adventure-workspace .adv-scenes,.adventure-workspace .adv-sheets{grid-template-columns:minmax(0,1fr)}.adventure-workspace .adv-header>button{width:100%}}

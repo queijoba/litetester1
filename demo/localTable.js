@@ -42,16 +42,32 @@ function initial(){
   messages,files:[],secrets:[{id,notes:'A voz responde com oito segundos de atraso. O sinal vem do túnel sob a estação.'}],
   maps:[{id,nodes:[{id:'f',type:'pista',title:'Fita 07',note:'Gravada amanhã',x:8,y:18},{id:'s',type:'local',title:'Estação',note:'A porta está aberta',x:49,y:55}],links:[{id:'a',from:'f',to:'s'}]}]};
 }
+function seedDragonbane(db){
+ if(db.adventureDemoSeeded)return db;
+ const id='castelo-demo',sys='dragonbane',group={id:'db-expedicao',name:'Expedição Dragonbane',is_dm:true,owner_id:host,invite_code:'DEMO-CASTELO',members};
+ const build=(id,owner_id,name,type,bio,status,extra)=>({id,owner_id,name,sheet_type:type,system:sys,payload:{id,system:sys,type,nome:name,bio:{nome:name,...bio},status,...extra}});
+ const sample=[
+  build('db-heroi',hero,'Nina, exploradora','pc',{profissao:'Caçadora'},{pv:{atual:12,max:12},pd:{atual:10,max:10}},{atributos:{for:12,con:12,agl:14,int:11,von:10,car:10},pericias:[{nome:'Percepção',valor:14},{nome:'Furtividade',valor:12}],equipamentos:['Corda','Tocha']}),
+  build('db-viajante',host,'Viajante da estrada','pnj',{profissao:'Mercador'},{pv:{atual:9,max:9},pd:{atual:10,max:10}},{categoria:'NPC',movimento:'10',armaduraTipica:{nome:'Sem armadura',valor:'0'},armas:[{nome:'Bastão',pericia:9,dano:'D8'}],pericias:[{nome:'Persuasão',valor:12},{nome:'Percepção',valor:10}],notas:'NPC original de demonstração. Pode trocar informações por ajuda.'}),
+  build('db-sentinela',host,'Sentinela de bronze','ameaca',{classe:'Construto'},{pv:{atual:18,max:18}},{ferocidade:1,movimento:'8',armadura:'2',categoria:'Monstro',ataques:[{descricao:'1–2: Golpe de braço · 2D6 contundente.'},{descricao:'3–4: Empurrão · teste de AGL para evitar cair.'},{descricao:'5–6: Pausa defensiva · não ataca neste turno.'}],notas:'Ameaça original de demonstração, não é um encontro oficial do livro.'})
+ ];
+ db.groups.push(group);db.rooms.push({id,owner_id:host,group_id:group.id,name:'Castelo — teste de aventura',description:'Dragonbane · preparação de aventura e exemplo de roteiro privado.',system:sys,board:{round:1,initiative:[]},created_at:now(),updated_at:now()});
+ db.sheets.push(...sample);
+ db.links.push(...sample.map(s=>({campaign_id:id,sheet_id:s.id,dm_can_edit:false})));
+ db.adventureDemoSeeded=true;
+ return db;
+}
 function restore(){
  try{const db=JSON.parse(sessionStorage.getItem(key));if(Array.isArray(db?.rooms)&&db.rooms.length)return db}catch{}
  return initial();
 }
-const db=restore();
+const db=seedDragonbane(restore());
+persist();
 function persist(){
  try{sessionStorage.setItem(key,JSON.stringify(db))}catch{}
 }
 export function resetDemo(){
- try{sessionStorage.removeItem(key)}catch{}
+ try{sessionStorage.removeItem(key);for(const k of Object.keys(sessionStorage)){if(k.startsWith('pjlite:demo:adventure:v1:'))sessionStorage.removeItem(k)}}catch{}
  try{
   for(const k of Object.keys(localStorage)){
    if(k.startsWith('pjlite:tools:demo-mestre:')||k.startsWith('pjlite:op-case:v1:demo-mestre:'))localStorage.removeItem(k);
@@ -123,6 +139,12 @@ export async function linkMySheet(campaign_id,sheet_id){
  persist();
 }
 export const linkDmSheet=linkMySheet;
+export async function importAdventureModel(campaign_id,model){
+ if(!isOwner(campaign_id)||!db.rooms.some(r=>r.id===campaign_id&&r.system==='dragonbane')||model?.system!=='dragonbane'||!['pnj','ameaca'].includes(model.type))throw Error('Modelo indisponível nesta campanha.');
+ const id=uid(),name=String(model.nome||'Ficha de exemplo').slice(0,120),payload={...copy(model),id,nome:name,bio:{...(model.bio||{}),nome:name}};
+ db.sheets.push({id,owner_id:account.id,name,system:'dragonbane',sheet_type:model.type,payload});
+ db.links.push({campaign_id,sheet_id:id,dm_can_edit:false});persist();return id;
+}
 export async function unlinkMySheet(id,sid){
  db.links=db.links.filter(r=>r.campaign_id!==id||r.sheet_id!==sid);persist();
 }

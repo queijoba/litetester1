@@ -1,7 +1,7 @@
 import * as React from 'react';
 import {createRoot} from 'react-dom/client';
 import JornadasPanel from '../src/cloud/JornadasPanel.jsx';
-import {account,getGroups,firstRoom,joinGroupByCode,resetDemo,saveJourneySheet} from './localTable.js';
+import {account,getGroups,firstRoom,joinGroupByCode,resetDemo,saveJourneySheet,importAdventureModel} from './localTable.js';
 import {screen,player,navigateLite} from './navigation.js';
 import {readInvite} from './flow.js';
 import '../src/cloud/jornadas-hub.css';
@@ -30,14 +30,14 @@ function switchRole(next){
 }
 function SampleEditor({row,finish}){
  const dialog=React.useRef(null);
- const [draft,edit]=React.useState(()=>structuredClone(row.sheets.payload));
+ const [draft,edit]=React.useState(()=>{const data=structuredClone(row.sheets.payload);return {...data,bio:{nome:data.nome||row.sheets.name,...data.bio},status:data.status||{}}});
  const [error,warn]=React.useState('');
  React.useEffect(()=>{dialog.current.showModal()},[]);
  const save=async event=>{
   event.preventDefault();
   if(!draft.bio.nome.trim()){warn('Digite um nome.');return}
   try{
-   await saveJourneySheet(row.sheet_id,draft);
+   await saveJourneySheet(row.sheet_id,{...draft,nome:draft.bio.nome});
    finish(true);
   }catch{warn('Não foi possível atualizar a ficha de exemplo.')}
  };
@@ -48,6 +48,7 @@ function SampleEditor({row,finish}){
    {Object.entries({pvAtual:'Vida atual',pvMax:'Vida máxima',defesa:'Defesa',sanidadeAtual:'Sanidade atual'}).filter(([key])=>key in draft.status).map(([key,title])=>
     <label key={key}>{title}<input required type="number" min="0" max="999" value={draft.status[key]} onChange={e=>edit({...draft,status:{...draft.status,[key]:e.target.value===''?'':Number(e.target.value)}})}/></label>
    )}
+   {['pv','pd'].filter(k=>draft.status[k]&&typeof draft.status[k]==='object').flatMap(k=>['atual','max'].map(part=><label key={k+part}>{k.toUpperCase()} {part==='atual'?'atual':'máximo'}<input type="number" min="0" max="999" required value={draft.status[k][part]??0} onChange={e=>edit({...draft,status:{...draft.status,[k]:{...draft.status[k],[part]:Number(e.target.value)}}})}/></label>))}
    {error&&<p role="alert">{error}</p>}
    <div><button type="button" onClick={()=>finish(false)}>Cancelar</button><button type="submit">Salvar ficha</button></div>
   </form>
@@ -90,7 +91,7 @@ function Demo(){
   </div>
   <main className={'jornadas-site jornadas-clean demo-body '+(dark?'jornadas-night':'jornadas-classic')}>
    <JornadasPanel key={revision} account={account} groups={groups} onRefreshGroups={reloadGroups} onJoin={joinGroupByCode}
-    inviteUrl={invite} clearInvite={clear} night={dark} localPreview={{edit,player}}/>
+    inviteUrl={invite} clearInvite={clear} night={dark} localPreview={{edit,player,importAdventureModel}}/>
   </main>
   {editor&&<SampleEditor row={editor} finish={saved=>{edit(null);if(saved)bump(x=>x+1)}}/>}
  </div>
