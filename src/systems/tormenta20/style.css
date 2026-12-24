@@ -27,3 +27,95 @@ body .t20-sheet .t20-vital progress::-moz-progress-bar{background:var(--t20-acce
 body .t20-sheet .t20-mana progress::-moz-progress-bar{background:var(--t20-mana)!important}
 body.theme-dark .t20-picker,body.theme-cyberpunk .t20-picker,body.theme-jojo9 .t20-picker,body.theme-fabula .t20-picker,body.theme-rotazero .t20-picker,body.theme-custom[data-custom-tone=dark] .t20-picker{background:#342329!important;color:#f8d6d7!important;border-color:#a4515c!important}
 body.theme-dark .t20-picker small,body.theme-cyberpunk .t20-picker small,body.theme-jojo9 .t20-picker small,body.theme-fabula .t20-picker small,body.theme-rotazero .t20-picker small,body.theme-custom[data-custom-tone=dark] .t20-picker small{color:#e7bfc1!important}
+
+/* Legião — original dark-fantasy visual identity; theme-scoped, no game rule changes. */
+body .t20-sheet[data-t20-style="legiao"]{
+ --t20-bg:#eae3d8;--t20-surface:#faf6ed;--t20-fg:#272322;--t20-muted:#5f544a;
+ --t20-border:#bdb09a;--t20-accent:#8b2835;--t20-accentText:#fff8ec;--t20-tint:#eee0d2;
+ --t20-mana:#265777;--t20-gold:#73562d;--t20-life-color:#a2313c;
+ background:linear-gradient(135deg,#dfd4c4 0%,var(--t20-bg) 30%,#f3ede3 100%)!important;
+ border-top:3px solid var(--t20-gold);color:var(--t20-fg)!important;color-scheme:light;
+}
+body:is(.theme-dark,.theme-cyberpunk,.theme-rotazero,.theme-fabula,.theme-jojo9,.theme-ordem) .t20-sheet[data-t20-style="legiao"],
+body.theme-custom[data-custom-tone="dark"] .t20-sheet[data-t20-style="legiao"]{
+ --t20-bg:#161c22;--t20-surface:#22282d;--t20-fg:#f2e9d9;--t20-muted:#c7baaa;
+ --t20-border:#504b46;--t20-accent:#f1a2a8;--t20-accentText:#33141a;--t20-tint:#32272a;
+ --t20-mana:#9ac7df;--t20-gold:#d6b476;--t20-life-color:#cf6671;
+ background:linear-gradient(135deg,#13191f 0%,var(--t20-bg) 48%,#211c21 100%)!important;color-scheme:dark;
+}
+body .t20-sheet .t20-heading{position:relative}
+body .t20-sheet .t20-heading-copy{flex:1;min-width:0}
+body .t20-sheet .t20-style-control{display:grid;gap:4px;width:min(205px,100%);flex-shrink:0}
+body .t20-sheet .t20-style-control>span{font-size:11px;color:var(--t20-muted)!important;font-weight:750}
+body .t20-sheet .t20-style-control select{font-size:12px;min-height:35px}
+body .t20-sheet[data-t20-style="legiao"] .t20-heading{
+ min-height:186px;padding:24px 22px;align-items:center;isolation:isolate;
+ background:#17191d!important;background-image:linear-gradient(90deg,rgba(17,17,19,.96) 0%,rgba(17,17,19,.80) 32%,rgba(17,17,19,.30) 70%,rgba(17,17,19,.52) 100%),url("/tormenta20-legiao.webp")!important;
+ background-size:cover!important;background-position:center 52%!important;
+ color:#f7ead5!important;border:1px solid #8b7654!important;border-left:4px solid #c3a06c!important;border-radius:3px 12px 3px 12px;
+ box-shadow:0 8px 16px #0b090a24;
+}
+body .t20-sheet[data-t20-style="legiao"] .t20-heading h1{font-family:Georgia,"Times New Roman",serif!important;font-size:clamp(25px,4.3vw,40px);font-weight:800;letter-spacing:.015em;color:#fff5e8!important;margin:6px 0;line-height:1.06;text-shadow:0 2px 6px #000}
+body .t20-sheet[data-t20-style="legiao"] .t20-heading p,body .t20-sheet[data-t20-style="legiao"] .t20-heading .t20-beta{color:#e2d2bd!important;text-shadow:0 1px 4px #000}
+body .t20-sheet[data-t20-style="legiao"] .t20-overline{color:#edcb92!important;letter-spacing:.13em}
+body .t20-sheet[data-t20-style="legiao"] .t20-monogram{
+ width:66px;height:76px;padding-top:0;flex-shrink:0;letter-spacing:-1px;color:#f9e1ae!important;
+ background:linear-gradient(140deg,#ad8b56,#6a4e31 48%,#a18151)!important;clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%);
+ position:relative;isolation:isolate;font:bold 24px/1 Georgia,serif;text-shadow:0 2px 2px #160f0a;
+}
+body .t20-sheet[data-t20-style="legiao"] .t20-monogram:before{content:"";position:absolute;inset:3px;background:linear-gradient(150deg,#53262c,#21191d 74%);clip-path:inherit;z-index:-1}
+body .t20-sheet[data-t20-style="legiao"] .t20-style-control>span{color:#e2cfb2!important;text-shadow:0 1px 6px #000}
+body .t20-sheet[data-t20-style="legiao"] .t20-style-control select{background:#191d22!important;border-color:#8f7756!important;color:#fff0dd!important;color-scheme:dark}
+body .t20-sheet[data-t20-style="legiao"] .t20-panel,body .t20-sheet[data-t20-style="legiao"] .t20-vital{
+ border-radius:3px 9px 3px 9px;border:1px solid var(--t20-border)!important;
+ background:var(--t20-surface)!important;color:var(--t20-fg)!important;
+ box-shadow:0 3px 9px #08060711
+}
+body .t20-sheet[data-t20-style="legiao"] .t20-panel-head{border-bottom:1px solid var(--t20-border);padding:0 0 9px;position:relative}
+body .t20-sheet[data-t20-style="legiao"] .t20-panel-head:after{content:"";width:43px;height:2px;position:absolute;bottom:-1px;left:0;background:var(--t20-gold)}
+body .t20-sheet[data-t20-style="legiao"] .t20-panel-head h3{font-family:Georgia,"Times New Roman",serif!important;letter-spacing:.012em;font-size:18px;color:var(--t20-fg)!important}
+body .t20-sheet[data-t20-style="legiao"] .t20-entry,body .t20-sheet[data-t20-style="legiao"] .t20-library-card,body .t20-sheet[data-t20-style="legiao"] .t20-attr{border-radius:3px 7px 3px 7px;background:var(--t20-bg)!important;color:var(--t20-fg)!important}
+body .t20-sheet[data-t20-style="legiao"] .t20-field>span,body .t20-sheet[data-t20-style="legiao"] .t20-vital>span,body .t20-sheet[data-t20-style="legiao"] .t20-muted,body .t20-sheet[data-t20-style="legiao"] .t20-library-card small,body .t20-sheet[data-t20-style="legiao"] .t20-library-card p,body .t20-sheet[data-t20-style="legiao"] .t20-library-result{color:var(--t20-muted)!important}
+body .t20-sheet[data-t20-style="legiao"] .t20-vital.t20-life{border-top:3px solid var(--t20-life-color)!important}
+body .t20-sheet[data-t20-style="legiao"] .t20-vital.t20-mana{border-top:3px solid var(--t20-mana)!important}
+body .t20-sheet[data-t20-style="legiao"] .t20-vital.t20-defense{border-top:3px solid var(--t20-gold)!important}
+body .t20-sheet[data-t20-style="legiao"] .t20-vital strong{color:var(--t20-fg)!important;font-family:Georgia,serif;font-variant-numeric:tabular-nums}
+body .t20-sheet[data-t20-style="legiao"] .t20-vital.t20-defense strong{font-size:32px;color:var(--t20-gold)!important}
+body .t20-sheet[data-t20-style="legiao"] .t20-life progress::-webkit-progress-value{background:var(--t20-life-color)!important}
+body .t20-sheet[data-t20-style="legiao"] .t20-life progress::-moz-progress-bar{background:var(--t20-life-color)!important}
+body .t20-sheet[data-t20-style="legiao"] .t20-tabs{gap:6px;border-bottom:1px solid var(--t20-border);padding:1px 0 8px}
+body .t20-sheet[data-t20-style="legiao"] .t20-tabs button{border-radius:2px 6px 2px 6px;min-height:38px;letter-spacing:.01em}
+body .t20-sheet[data-t20-style="legiao"] .t20-tabs button[aria-pressed=true]{box-shadow:inset 0 -3px var(--t20-gold)}
+body .t20-sheet[data-t20-style="legiao"] input:not([type=checkbox]),body .t20-sheet[data-t20-style="legiao"] select,body .t20-sheet[data-t20-style="legiao"] textarea{border-radius:3px!important;border-color:var(--t20-border)!important;color:var(--t20-fg)!important;background:var(--t20-bg)!important}
+body .t20-sheet[data-t20-style="legiao"] .t20-heading .t20-style-control select{background:#191d22!important;border-color:#8f7756!important;color:#fff0dd!important}
+body .t20-sheet[data-t20-style="legiao"] input::placeholder,body .t20-sheet[data-t20-style="legiao"] textarea::placeholder{color:var(--t20-muted)!important;opacity:.85}
+body .t20-sheet[data-t20-style="legiao"] .t20-delete{color:var(--t20-accent)!important}
+body .t20-picker{background-color:#211e22!important;background-image:linear-gradient(90deg,#201c20 15%,#201c20dd 57%,#201c2044),url("/tormenta20-legiao.webp")!important;background-size:cover!important;background-position:center!important;color:#fff1d9!important;border:1px solid #a68c62!important;border-radius:3px 8px 3px 8px!important}
+body .t20-picker b{background:#65242e!important;border:1px solid #c2a06d!important;color:#fff0d4!important;border-radius:2px 5px 2px 5px}
+body .t20-picker strong{color:#fff1d9!important;font-family:Georgia,serif!important}
+body .t20-picker small{color:#e6cda9!important}
+body .lite-feature-carousel .t20-feature-banner{
+ background:#17191e!important;background-image:linear-gradient(90deg,#111316f7 0%,#151518ca 37%,#17161955 68%,#12131619 100%),url("/tormenta20-legiao.webp")!important;
+ background-position:center!important;background-size:cover!important;color:#f9ecda!important;
+ display:flex;align-items:center;border:0!important;isolation:isolate;
+}
+body .lite-feature-carousel .t20-feature-copy{width:min(480px,75%);z-index:1;padding:4px 0}
+body .lite-feature-carousel .t20-feature-copy>span{font-size:11px;font-weight:800;color:#e7c68e!important;letter-spacing:.14em}
+body .lite-feature-carousel .t20-feature-copy h2{color:#faedda!important;font:800 clamp(31px,5vw,56px)/1 Georgia,serif!important;letter-spacing:-.025em;margin:8px 0;text-shadow:0 2px 8px #070505}
+body .lite-feature-carousel .t20-feature-copy h2 span{color:#e48d92!important}
+body .lite-feature-carousel .t20-feature-copy p{color:#f2e5d2!important;font-size:13px;line-height:1.45;max-width:41ch}
+body .lite-feature-carousel .t20-feature-copy button{padding:9px 14px!important;background:#782631!important;border:1px solid #c6a16d!important;border-radius:3px 7px 3px 7px;color:#fff3df!important;font-weight:800;font-size:12px;cursor:pointer}
+body .lite-feature-carousel .t20-feature-copy button:hover{background:#953746!important;color:#fff!important}
+@media(max-width:760px){
+ body .t20-sheet[data-t20-style="legiao"] .t20-heading{flex-wrap:wrap;min-height:168px;padding:15px;gap:10px;background-position:66% center!important}
+ body .t20-sheet[data-t20-style="legiao"] .t20-heading-copy{flex:1}
+ body .t20-sheet[data-t20-style="legiao"] .t20-monogram{width:49px;height:58px;font-size:19px}
+ body .t20-sheet .t20-style-control{width:100%;max-width:none;grid-template-columns:auto minmax(0,1fr);align-items:center}
+ body .t20-sheet .t20-heading{flex-wrap:wrap}
+ body .lite-feature-carousel .t20-feature-banner{background-image:linear-gradient(90deg,#111316f2 0%,#151518d9 50%,#17161969 85%),url("/tormenta20-legiao.webp")!important;background-position:65% center!important}
+ body .lite-feature-carousel .t20-feature-copy{width:96%;padding:0}body .lite-feature-carousel .t20-feature-copy h2{margin:5px 0;font-size:clamp(28px,7.5vw,38px)!important}body .lite-feature-carousel .t20-feature-copy p{font-size:11px;margin:5px 0 9px}
+}
+@media print{
+ body .t20-sheet[data-t20-style="legiao"]{background:#fff!important;border:0!important;color:#111!important}
+ body .t20-sheet[data-t20-style="legiao"] .t20-print{color:#111!important;background:#fff!important}
+}

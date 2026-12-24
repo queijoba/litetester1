@@ -5,7 +5,7 @@ import {T20_LIBRARY,T20_THREATS,T20_SOURCES,EDITIONS} from '../src/systems/torme
 import {getJourneySheetSummary} from '../src/cloud/journeySheetSummary.js';
 import {shareSnapshot,receivedSheet} from '../src/cloud/shareSnapshot.js';
 const base=createT20Sheet();
-assert.equal(base.system,'tormenta20');assert.equal(base.status.pvMax,20);assert.equal(base.status.pmMax,3);
+assert.equal(base.system,'tormenta20');assert.equal(base.t20.estilo,'legiao');assert.equal(syncT20({...base,t20:{...base.t20,estilo:'classico'}}).t20.estilo,'classico');assert.equal(base.status.pvMax,20);assert.equal(base.status.pmMax,3);
 assert.equal(T20_CLASSES.length,14);assert.equal(T20_RACES.length,17);
 assert.equal(trainingBonus(6),2);assert.equal(trainingBonus(7),4);assert.equal(trainingBonus(15),6);
 const level7=syncT20({...base,atributos:{...base.atributos,for:3,con:2,des:1},t20:{...base.t20,classes:[{nome:'Guerreiro',nivel:7}],armadura:4,escudo:2}});
@@ -24,4 +24,9 @@ const shared=receivedSheet(shareSnapshot(level7),'t20-test');assert.equal(shared
 const summary=getJourneySheetSummary({sheets:{system:'tormenta20',payload:level7}});assert.equal(summary.hp.max,'64');assert.equal(summary.resource.max,'21');assert.equal(summary.attributes.length,6);
 const app=readFileSync('src/PJLiteApp.jsx','utf8');
 assert(app.includes('T20_FINAL_PATCH')&&app.includes('T20Editor key={data.id}')&&app.includes('T20ThreatPicker')&&app.includes('value="tormenta20"'));
+const editor=readFileSync('src/systems/tormenta20/Editor.jsx','utf8'), css=readFileSync('src/systems/tormenta20/style.css','utf8'), carousel=readFileSync('src/systems/cyberpunk/Editor.jsx','utf8');
+assert(editor.includes('data-t20-style=')&&editor.includes('aria-label="Estilo da ficha"')&&editor.includes("rule('estilo',ev.target.value)"));
+assert(css.includes('tormenta20-legiao.webp')&&css.includes('.theme-custom[data-custom-tone="dark"]')&&css.includes('@media print'));
+assert(readFileSync('public/tormenta20-legiao.webp').subarray(0,4).toString()==='RIFF');
+assert(carousel.includes('<T20Banner onCreate={onCreateT20}/>')&&app.includes('onCreateT20={()=>loadTemplate(createT20Sheet'));
 console.log('Tormenta20: fórmulas, multiclasse, fichas, fontes, compartilhamento e minificha verificados.');

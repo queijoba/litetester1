@@ -52,7 +52,7 @@ export function createT20Sheet(type='pc'){
  const base={id:'',system:'tormenta20',type,nome:'',bio:{nome:pc?'Novo aventureiro':type==='pnj'?'Novo NPC':'Nova ameaça',jogador:'',classe:pc?'Guerreiro':'',raca:'',origem:'',divindade:'',nivel:1,imagem:'',historia:'',conceito:'',tamanho:'Médio'},atributos:attrs,
  status:{pvAtual:pc?20:12,pvMax:pc?20:12,pmAtual:3,pmMax:3,defesa:10,deslocamento:'9 m',iniciativa:0},
  pericias:T20_SKILLS.map(([nome,atributo,penalidade])=>({nome,atributo,treinada:pc&&['Luta','Fortitude'].includes(nome),bonus:0,penalidade:!!penalidade,manual:''})),
- poderes:[],magias:[],ataques:[],inventario:[],condicoes:{},notas:'',t20:{classes:[{nome:'Guerreiro',nivel:1}],manualRecursos:!pc,manualDefesa:!pc,pvExtra:0,pmExtra:0,armadura:0,escudo:0,defesaExtra:0,armaduraPesada:false,penalidadeArmadura:0,cdExtra:0,magicAttr:'int',cargaExtra:0,money:0,ouro:0,platina:0,xp:0,nd:'1/2',categoria:'Solo',tipoCriatura:'Humanoide',fontes:['basico'],notasRegra:''}};
+ poderes:[],magias:[],ataques:[],inventario:[],condicoes:{},notas:'',t20:{estilo:'legiao',classes:[{nome:'Guerreiro',nivel:1}],manualRecursos:!pc,manualDefesa:!pc,pvExtra:0,pmExtra:0,armadura:0,escudo:0,defesaExtra:0,armaduraPesada:false,penalidadeArmadura:0,cdExtra:0,magicAttr:'int',cargaExtra:0,money:0,ouro:0,platina:0,xp:0,nd:'1/2',categoria:'Solo',tipoCriatura:'Humanoide',fontes:['basico'],notasRegra:''}};
  return syncT20(base);
 }
 export function t20Roll(bonus=0,roll=()=>Math.floor(Math.random()*20)+1){const dado=roll();return {dado,total:dado+integer(bonus),bonus:integer(bonus)}}
