@@ -7,7 +7,7 @@ import {shareSnapshot,receivedSheet} from '../src/cloud/shareSnapshot.js';
 const base=createT20Sheet();
 assert.equal(base.system,'tormenta20');assert.equal(base.t20.estilo,'legiao');assert.equal(syncT20({...base,t20:{...base.t20,estilo:'classico'}}).t20.estilo,'classico');assert.equal(base.status.pvMax,20);assert.equal(base.status.pmMax,3);
 assert.equal(T20_CLASSES.length,14);assert.equal(T20_RACES.length,17);assert.equal(base.pericias.length,30);assert.equal(base.pericias.filter(x=>x.nome.startsWith('Ofício')).length,2);
-const oldSkills=base.pericias.filter(x=>x.nome!=='Ofício 2');oldSkills.find(x=>x.nome==='Luta').bonus=4;const normalized=normalizeT20Skills(oldSkills);assert.equal(normalized.length,30);assert.equal(normalized.find(x=>x.nome==='Luta').bonus,4);assert.equal(normalizeT20Skills(normalized).length,30);
+const oldSkills=base.pericias.filter(x=>x.nome!=='Ofício 2').map(x=>({...x}));oldSkills.find(x=>x.nome==='Luta').bonus=4;const normalized=normalizeT20Skills(oldSkills);assert.equal(normalized.length,30);assert.equal(normalized.find(x=>x.nome==='Luta').bonus,4);assert.equal(normalizeT20Skills(normalized).length,30);
 assert.equal(trainingBonus(6),2);assert.equal(trainingBonus(7),4);assert.equal(trainingBonus(15),6);
 const level7=syncT20({...base,atributos:{...base.atributos,for:3,con:2,des:1},t20:{...base.t20,classes:[{nome:'Guerreiro',nivel:7}],armadura:4,escudo:2}});
 assert.equal(level7.status.pvMax,64);assert.equal(level7.status.pmMax,21);assert.equal(level7.status.defesa,17);assert.equal(t20Skill(level7,'Luta'),10);assert.equal(t20Derived(level7).cap,16);
