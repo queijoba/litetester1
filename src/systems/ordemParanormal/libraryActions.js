@@ -21,7 +21,7 @@ export function getOrdemLibraryWarnings(entry,kind,{classe='',trilha='',nex=5}={
  return warnings;
 }
 const same=(a,b)=>normalizeOrdemTerm(a)===normalizeOrdemTerm(b);
-const fromCatalog=(a)=>a?.bibliotecaOrigem===ORDEM_INDEX_ORIGIN;
+const fromCatalog=(a)=>[ORDEM_INDEX_ORIGIN,'pj-op-db-index'].includes(a?.bibliotecaOrigem);
 const tag=(entry,kind)=>({
  nome:entry.nome,tipo:kind==='habilidades'?'Poder':kind==='poderesParanormais'?'Poder paranormal':kind==='trilhas'?'Trilha':'Origem',
  custo:entry.custo||'',desc:entry.desc||'',pagina:entry.pagina||'',fonte:entry.fonte||'Modelo pessoal',
@@ -90,3 +90,4 @@ export function applyOrdemLibrarySelection(current,entry,kind){
  data.habilidades.push(feature);
  return {changed:true,data,message:'Habilidade '+entry.nome+' adicionada.'};
 }
+

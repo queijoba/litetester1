@@ -6,6 +6,8 @@ import BookThreatReference from './BookThreatReference.jsx';
 import PrivateThreatImport from './PrivateThreatImport.jsx';
 import {readPrivateThreats} from './privateThreatPack.js';
 import {BOOK_THREAT_MODELS} from './bookThreatModels.js';
+import MagazineReferences from '../systems/shared/MagazineReferences.jsx';
+import {magazineEntries} from '../systems/shared/dragaoBrasilCatalog.js';
 import {MODELOS_DRAGONBANE_AVENTURAS} from '../systems/dragonbane/adventureThreatCatalog.js';
 
 // Seleciona modelos sem copiar fichas para a Conta Lite automaticamente.
@@ -55,6 +57,8 @@ export default function ThreatCatalog({groups,onSelect,system='3det',showReferen
  const [vdOrder,setVdOrder]=React.useState('asc');
  const isOrdem=system==='ordemParanormal';
  const isDragonbane=system==='dragonbane';
+ const hasMagazine=showReferences&&(isOrdem||system==='fabula');
+ const magazineSelected=hasMagazine&&source==='Dragão Brasil';
  const isExtended=['dnd5e','fabula','skyfall'].includes(system);
  const [category,setCategory]=React.useState('Todas');
  const [rating,setRating]=React.useState('Todos');
@@ -68,7 +72,7 @@ export default function ThreatCatalog({groups,onSelect,system='3det',showReferen
  const count=all.length;
  const categories=[...new Set(all.map(categoryOf))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
  const ratings=[...new Set(all.map(ratingOf).filter(Boolean))].sort((a,b)=>{const n=x=>x.includes('/')?Number(x.split('/')[0])/Number(x.split('/')[1]):Number(x);return n(a)-n(b);});
- const sources=[...new Set(all.flatMap(x=>[String(x.fonte||'').trim(),...(isDragonbane?(x.referenciasAventura||[]).map(r=>r.book):[])]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));
+ const sources=[...new Set([...(hasMagazine?['Dragão Brasil']:[]),...all.flatMap(x=>[String(x.fonte||'').trim(),...(isDragonbane?(x.referenciasAventura||[]).map(r=>r.book):[])]).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));
  const adventures=[...new Set(all.flatMap(x=>Array.isArray(x.aventuras)?x.aventuras:[]))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
  const elements=['Sangue','Morte','Conhecimento','Energia','Medo','Nenhum'];
  const filtered=catalogGroups.map(group=>{
@@ -100,13 +104,13 @@ export default function ThreatCatalog({groups,onSelect,system='3det',showReferen
  return <div className={isOrdem?'space-y-3 ordem-threat-catalog':'space-y-3 lite-threat-catalog'}>
   <div className={dark?'rounded-md border border-[#9ca8a0] bg-[#f2f0e9] p-3':'rounded-md border border-amber-200 bg-amber-50 p-3'}>
    <label className="block text-xs font-bold text-zinc-800" htmlFor={searchId}>
-    Pesquisar modelos ({count})
+    {magazineSelected?'Pesquisar referências ('+magazineEntries(system,{threatsOnly:true}).length+')':'Pesquisar modelos ('+count+')'}
    </label>
    <input id={searchId} type="search" value={query} onChange={e=>setQuery(e.target.value)}
     placeholder={isDragonbane?'Nome, aventura, livro ou categoria...':'Nome, livro, categoria ou grupo...'} className="mt-2 w-full rounded border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900"/>
    <div className="mt-2 flex gap-2">
     {[['todos','Todos'],['ameacas','Ameaças'],['npcs','NPCs']].map(([id,label])=>
-     <button key={id} type="button" aria-pressed={type===id} onClick={()=>setType(id)}
+     <button key={id} type="button" disabled={magazineSelected} aria-pressed={type===id} onClick={()=>setType(id)}
       className={'rounded px-3 py-1 text-xs font-bold '+(type===id?'bg-zinc-900 text-white':'border border-zinc-400 bg-white text-zinc-800')}>{label}</button>)}
    </div>
    {isDragonbane&&<div className="lite-catalog-filters mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2" aria-label="Filtros de aventuras Dragonbane">
@@ -114,7 +118,7 @@ export default function ThreatCatalog({groups,onSelect,system='3det',showReferen
     <label className="text-xs font-bold text-zinc-800">Livro / suplemento<select aria-label="Filtrar por livro ou suplemento" value={source} onChange={e=>setSource(e.target.value)} className="mt-1 block w-full rounded border border-zinc-400 bg-white px-2 py-2 text-zinc-900"><option>Todas as fontes</option>{sources.map(x=><option key={x}>{x}</option>)}</select></label>
     <p className="text-xs text-zinc-800 self-center" role="status">{matchCount} de {count} modelos</p><button type="button" onClick={()=>{setAdventure('Todas as aventuras');setSource('Todas as fontes');setType('todos');setQuery('')}} className="rounded border border-zinc-400 bg-white px-2 py-1 text-xs font-bold text-zinc-900">Limpar filtros</button>
    </div>}
-   {isExtended&&<div className="lite-catalog-filters mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2"><label className="text-xs font-bold">Categoria<select value={category} onChange={e=>setCategory(e.target.value)} className="mt-1 block w-full rounded border bg-white p-2"><option>Todas</option>{categories.map(x=><option key={x}>{x}</option>)}</select></label><label className="text-xs font-bold">{system==='fabula'?'Nível':'ND'}<select value={rating} onChange={e=>setRating(e.target.value)} className="mt-1 block w-full rounded border bg-white p-2"><option>Todos</option>{ratings.map(x=><option key={x}>{x}</option>)}</select></label><label className="text-xs font-bold">Fonte<select value={source} onChange={e=>setSource(e.target.value)} className="mt-1 block w-full rounded border bg-white p-2"><option>Todas as fontes</option>{sources.map(x=><option key={x}>{x}</option>)}</select></label><button type="button" className="rounded border bg-white p-2 text-xs font-bold self-end" onClick={()=>{setQuery('');setType('todos');setSource('Todas as fontes');setCategory('Todas');setRating('Todos');}}>Limpar filtros</button><p className="col-span-full text-xs" role="status">{filtered.reduce((n,g)=>n+g.items.length,0)} de {count} modelos</p></div>}
+   {isExtended&&<div className="lite-catalog-filters mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2"><label className="text-xs font-bold">Categoria<select disabled={magazineSelected} value={category} onChange={e=>setCategory(e.target.value)} className="mt-1 block w-full rounded border bg-white p-2"><option>Todas</option>{categories.map(x=><option key={x}>{x}</option>)}</select></label><label className="text-xs font-bold">{system==='fabula'?'Nível':'ND'}<select disabled={magazineSelected} value={rating} onChange={e=>setRating(e.target.value)} className="mt-1 block w-full rounded border bg-white p-2"><option>Todos</option>{ratings.map(x=><option key={x}>{x}</option>)}</select></label><label className="text-xs font-bold">Fonte<select value={source} onChange={e=>setSource(e.target.value)} className="mt-1 block w-full rounded border bg-white p-2"><option>Todas as fontes</option>{sources.map(x=><option key={x}>{x}</option>)}</select></label><button type="button" className="rounded border bg-white p-2 text-xs font-bold self-end" onClick={()=>{setQuery('');setType('todos');setSource('Todas as fontes');setCategory('Todas');setRating('Todos');}}>Limpar filtros</button><p className="col-span-full text-xs" role="status">{magazineSelected?'Consulta editorial · fichas não revisadas':filtered.reduce((n,g)=>n+g.items.length,0)+' de '+count+' modelos'}</p></div>}
    {isOrdem&&<div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2" aria-label="Filtros do bestiário de Ordem Paranormal">
     <label className="text-xs font-bold text-zinc-800">Livro / suplemento
      <select aria-label="Filtrar livro ou suplemento" value={source} onChange={e=>setSource(e.target.value)} className="mt-1 block w-full rounded border border-zinc-400 bg-white px-2 py-2 text-zinc-900">
@@ -122,27 +126,28 @@ export default function ThreatCatalog({groups,onSelect,system='3det',showReferen
      </select>
     </label>
     <label className="text-xs font-bold text-zinc-800">Elemento
-     <select aria-label="Filtrar elemento paranormal" value={element} onChange={e=>setElement(e.target.value)} className="mt-1 block w-full rounded border border-zinc-400 bg-white px-2 py-2 text-zinc-900">
+     <select disabled={magazineSelected} aria-label="Filtrar elemento paranormal" value={element} onChange={e=>setElement(e.target.value)} className="mt-1 block w-full rounded border border-zinc-400 bg-white px-2 py-2 text-zinc-900">
       <option>Todos os elementos</option>{elements.map(x=><option key={x} value={x}>{x==='Nenhum'?'Nenhum · Realidade':x}</option>)}
      </select>
     </label>
     <label className="text-xs font-bold text-zinc-800">VD mínimo
-     <input aria-label="VD mínimo" type="number" min="0" step="1" value={vdMin} onChange={e=>setVdMin(e.target.value)} placeholder="Qualquer" className="mt-1 w-full rounded border border-zinc-400 bg-white px-2 py-2 text-zinc-900"/>
+     <input disabled={magazineSelected} aria-label="VD mínimo" type="number" min="0" step="1" value={vdMin} onChange={e=>setVdMin(e.target.value)} placeholder="Qualquer" className="mt-1 w-full rounded border border-zinc-400 bg-white px-2 py-2 text-zinc-900"/>
     </label>
     <label className="text-xs font-bold text-zinc-800">VD máximo
-     <input aria-label="VD máximo" type="number" min="0" step="1" value={vdMax} onChange={e=>setVdMax(e.target.value)} placeholder="Qualquer" className="mt-1 w-full rounded border border-zinc-400 bg-white px-2 py-2 text-zinc-900"/>
+     <input disabled={magazineSelected} aria-label="VD máximo" type="number" min="0" step="1" value={vdMax} onChange={e=>setVdMax(e.target.value)} placeholder="Qualquer" className="mt-1 w-full rounded border border-zinc-400 bg-white px-2 py-2 text-zinc-900"/>
     </label>
     <div className="col-span-full flex flex-wrap items-center justify-between gap-2">
      <label className="text-xs font-bold text-zinc-800">Ordenação
-      <select aria-label="Ordenar por VD" value={vdOrder} onChange={e=>setVdOrder(e.target.value)} className="ml-2 rounded border border-zinc-400 bg-white p-1.5 text-zinc-900">
+      <select disabled={magazineSelected} aria-label="Ordenar por VD" value={vdOrder} onChange={e=>setVdOrder(e.target.value)} className="ml-2 rounded border border-zinc-400 bg-white p-1.5 text-zinc-900">
        <option value="asc">Menor VD primeiro</option><option value="desc">Maior VD primeiro</option>
       </select>
      </label>
      <button type="button" onClick={()=>{setSource('Todas as fontes');setElement('Todos os elementos');setVdMin('');setVdMax('');setQuery('');setType('todos');setVdOrder('asc');}} className="rounded border border-zinc-500 bg-white px-3 py-1.5 text-xs font-bold text-zinc-900">Limpar filtros</button>
     </div>
-    <p role="status" className="col-span-full text-xs font-bold text-zinc-800">{filtered.reduce((n,x)=>n+x.items.length,0)} de {count} modelos encontrados</p>
+    <p role="status" className="col-span-full text-xs font-bold text-zinc-800">{magazineSelected?'Consulta editorial · fichas não revisadas':filtered.reduce((n,x)=>n+x.items.length,0)+' de '+count+' modelos encontrados'}</p>
    </div>}
   </div>
+  {magazineSelected?<div className="pj-db-threat-index"><MagazineReferences system={system} threatsOnly externalQuery={query}/></div>:<>
   {['ordemParanormal','dragonbane'].includes(system)&&<ThreatArtImport onChange={refreshArt}/>}
   {isExtended&&showReferences&&<><PrivateThreatImport system={system} items={privateItems} onChange={setPrivateItems}/><BookThreatReference system={system}/></>}
   {visibleGroups.map(group=><section key={group.title}>
@@ -172,5 +177,7 @@ export default function ThreatCatalog({groups,onSelect,system='3det',showReferen
   </section>)}
   {system==='dnd5e'&&matchCount>visibleCount&&<button type="button" className="w-full rounded border border-zinc-400 bg-white p-3 text-sm font-bold text-zinc-900" onClick={()=>setVisibleCount(n=>n+48)}>Mostrar mais modelos ({Math.min(visibleCount,matchCount)} de {matchCount})</button>}
   {!filtered.length&&<p role="status" className="rounded border border-zinc-300 bg-white p-4 text-sm text-zinc-800">Nenhum modelo corresponde à busca. Tente outro nome ou categoria.</p>}
+ </>}
  </div>;
 }
+

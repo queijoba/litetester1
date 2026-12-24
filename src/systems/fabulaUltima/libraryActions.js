@@ -11,7 +11,8 @@ export function applyFabulaLibrarySelection(current,entry,kind){
  if(kind==='classe'){
   if(data.classes.some(x=>norm(x?.nome)===norm(entry.nome)))return {data:current,changed:false,message:'Classe já presente na ficha.'};
   let empty=data.classes.findIndex(x=>!String(x?.nome||'').trim()&&!(x?.poderes||[]).length&&!String(x?.beneficios||'').trim());
-  const value={nome:entry.nome,nivel:1,beneficios:'Consulte '+entry.fonte+' • p. '+entry.pagina,poderes:[]};
+  const sourceRef=entry.fonte+(entry.pagina?' • p. '+entry.pagina:'');
+  const value={nome:entry.nome,nivel:1,beneficios:entry.source==='dragaoBrasil'?entry.desc+'\nReferência: '+sourceRef+'. Confira benefícios e poderes na revista.':'Consulte '+sourceRef,poderes:[],...(entry.source==='dragaoBrasil'?{fonte:entry.fonte,pagina:entry.pagina,referenciaId:entry.id}: {})};
   if(empty>=0)data.classes[empty]=value;else data.classes.push(value);
  }else if(kind==='poder'){
   const cl=match();
@@ -33,6 +34,7 @@ export function applyFabulaLibrarySelection(current,entry,kind){
   data.extrasAtivos=Array.isArray(data.extrasAtivos)?data.extrasAtivos:[];
   if(!data.extrasAtivos.includes('magia'))data.extrasAtivos.push('magia');
  }else throw Error('Categoria não disponível.');
- if(entry.source&&entry.source!=='basico')data.suplementos[entry.source]=true;
- return {data,changed:true,message:entry.nome+' adicionado(a). Revise requisitos e efeitos completos em '+entry.fonte+', p. '+entry.pagina+'.'};
+ if(entry.source&&entry.source!=='basico'&&entry.source!=='dragaoBrasil')data.suplementos[entry.source]=true;
+ return {data,changed:true,message:entry.nome+' adicionado(a). Revise requisitos e efeitos completos em '+entry.fonte+(entry.pagina?', p. '+entry.pagina:'')+'.'};
 }
+
