@@ -8,9 +8,9 @@ rep("if(item.system==='cyberpunkRed')return cyberpunkChat(item);","if(item.syste
 rep("let templateData = normalizeMetaItem(modelo);","let templateData = normalizeLimboSheet(normalizeMetaItem(modelo));");
 rep("return normalizedData;\n            };\n\n            const handleImport","return normalizeLimboSheet(normalizedData);\n            };\n\n            const handleImport");
 rep("<option value=\"cyberpunkRed\">Cyberpunk RED</option>","<option value=\"guardioesLimbo\">Guardiões do Limbo</option><option value=\"cyberpunkRed\">Cyberpunk RED</option>");
-rep("<button type=\"button\" className=\"cpr-picker\"","<button type=\"button\" className=\"gdl-picker\" onClick={()=>{setShowSystemModal(false);loadTemplate(newLimboSheet(createTarget==='pc'?'pc':'pnj'))}}><b>✦</b><span><strong>Guardiões do Limbo</strong><small>{createTarget==='pc'?'Personagem · ficha narrativa':'Coadjuvante · ficha narrativa'}</small></span></button><button type=\"button\" className=\"cpr-picker\"");
+rep("<button type=\"button\" className=\"cpr-picker\"","<button type=\"button\" className=\"gdl-picker\" onClick={()=>{setShowSystemModal(false);loadTemplate(newLimboSheet(createTarget==='pc'?'pc':'pnj'))}}><b aria-hidden=\"true\">🧸</b><span><strong>Guardiões do Limbo</strong><small>{createTarget==='pc'?'Personagem · ficha narrativa':'Coadjuvante · ficha narrativa'}</small></span></button><button type=\"button\" className=\"cpr-picker\"");
 rep("const isCyberpunk=data.system==='cyberpunkRed';","const isCyberpunk=data.system==='cyberpunkRed';\n            const isLimbo=data.system===LIMBO_SYSTEM;");
-rep("const topBarColor = isNewRpg?","const topBarColor = isLimbo?'bg-[#253b3b]':isNewRpg?");
+rep("const topBarColor = isNewRpg?","const topBarColor = isLimbo?'bg-[#171717]':isNewRpg?");
 rep("{isNewRpg?NEW_SYSTEMS[data.system]:isCyberpunk?'CYBERPUNK RED","{isLimbo?'GUARDIÕES DO LIMBO · '+(data.type==='pc'?'GUARDIÃO':'COADJUVANTE'):isNewRpg?NEW_SYSTEMS[data.system]:isCyberpunk?'CYBERPUNK RED");
 rep("{isNewRpg?<NewRpgEditor","{isLimbo?<LimboEditor key={data.id} data={data} setData={setData} showToast={showToast}/>:isNewRpg?<NewRpgEditor");
 rep(":newRpgName?newRpgName:isCyberpunk?'Cyberpunk RED':",":char.system===LIMBO_SYSTEM?'Guardiões do Limbo':newRpgName?newRpgName:isCyberpunk?'Cyberpunk RED':");
