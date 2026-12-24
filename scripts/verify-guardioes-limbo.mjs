@@ -25,3 +25,7 @@ const generic={system:'dnd5e'};assert.equal(normalizeLimboSheet(generic),generic
 assert.ok(fs.readFileSync('src/PJLiteApp.jsx','utf8').includes('PJLITE_LIMBO_MODULE'));
 assert.ok(fs.readFileSync('src/cloud/JornadasPanel.jsx','utf8').includes('<LimboCampaign'));
 console.log('Guardiões do Limbo: ficha, trilhas, checagens, minificha e integração verificadas.');
+
+const editor=fs.readFileSync('src/systems/guardioesLimbo/Editor.jsx','utf8');
+assert.ok(editor.includes('gdl-sheet-header'));
+assert.ok(!/printSheet|PDF \/ A4|Térmica 58 mm/.test(editor),'Opções de impressão devem continuar desativadas na prévia do Limbo.');

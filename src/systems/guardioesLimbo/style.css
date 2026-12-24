@@ -98,3 +98,52 @@
   .gdl-editor .gdl-print {padding-left:0}
  }
 }
+
+/* Use the PJLite editor's native toolbar; compact, character-aware strip and tabs. */
+@media screen {
+ .gdl-character .gdl-sheet-header {
+  display:flex;align-items:center;gap:10px;justify-content:space-between;
+  min-height:58px;padding:8px 14px;background:#171717!important;
+  border-bottom:3px solid #e7cf35;color:#fffdf3!important;min-width:0;
+ }
+ .gdl-character .gdl-sheet-identity {display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+ .gdl-character .gdl-sheet-identity>div:last-child {min-width:0;display:grid;gap:2px}
+ .gdl-character .gdl-sheet-identity h2 {font:inherit;font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fffdf3!important}
+ .gdl-character .gdl-sheet-identity small {font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e7dcb4!important}
+ .gdl-character .gdl-sheet-identity .gdl-seal {width:39px;height:39px;border-radius:8px;font-size:22px;box-shadow:inset 0 0 0 3px #e7cf35,inset 0 0 0 4px #554b13}
+ .gdl-character .gdl-sheet-header .gdl-tabs {padding:0;gap:4px;border:0;background:none!important;max-width:100%;flex-shrink:0}
+ .gdl-character .gdl-sheet-header .gdl-tabs button {padding:8px 12px!important;min-width:0;font-weight:750;font-size:12px;border:1px solid transparent!important;border-radius:5px!important;color:#eee9db!important}
+ .gdl-character .gdl-sheet-header .gdl-tabs button[aria-current=page] {color:#211d0d!important;background:#e7cf35!important;border-color:#c5ac22!important}
+ .gdl-character .gdl-sheet-header .gdl-tabs button:not([aria-current=page]):hover {background:#302e28!important;border-color:#5c5641!important}
+ .gdl-character .gdl-content {padding:12px;gap:10px}
+ .gdl-character .gdl-panel {padding:12px;gap:8px;border-radius:7px;box-shadow:none}
+ .gdl-character .gdl-panel>header {padding-bottom:7px}
+ .gdl-character .gdl-panel h3 {font-size:13px}
+ .gdl-character .gdl-profile {grid-template-columns:106px minmax(0,1fr);gap:12px}
+ .gdl-character .gdl-profile-fields {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+ .gdl-character .gdl-pc-fields>.gdl-field:nth-child(-n+2),.gdl-character .gdl-npc-fields>.gdl-field {grid-column:span 3}
+ .gdl-character .gdl-pc-fields>.gdl-field:nth-child(n+3) {grid-column:span 2}
+ .gdl-character .gdl-portrait-art {font-size:35px}
+ .gdl-character .gdl-hope {padding:6px 8px;gap:6px;border-style:solid}
+ .gdl-character .gdl-hope button {min-height:32px;min-width:32px}
+ .gdl-character .gdl-hope input {max-width:82px;font-size:18px!important;padding:4px 5px!important}
+ .gdl-character .gdl-add {flex-wrap:nowrap}
+ .gdl-character .gdl-add button {white-space:nowrap;flex-shrink:0}
+ .gdl-character .gdl-add input {min-width:0!important}
+ .gdl-campaign .gdl-hero {min-height:64px;padding:10px 14px;gap:10px}
+ .gdl-campaign .gdl-hero .gdl-seal {width:42px;height:42px;font-size:22px}
+ .gdl-campaign .gdl-hero h2 {font-size:19px}
+ @media(max-width:640px) {
+  .gdl-character .gdl-sheet-header {padding:8px 10px;flex-wrap:wrap;gap:7px}
+  .gdl-character .gdl-sheet-identity {flex-basis:100%}
+  .gdl-character .gdl-sheet-header .gdl-tabs {width:100%;overflow-x:auto;justify-content:flex-start}
+  .gdl-character .gdl-sheet-header .gdl-tabs button {flex:1 0 auto;padding:8px 10px!important}
+  .gdl-character .gdl-content {padding:8px;gap:8px}
+  .gdl-character .gdl-panel {padding:10px}
+  .gdl-character .gdl-profile {grid-template-columns:76px minmax(0,1fr);gap:8px}
+  .gdl-character .gdl-profile-fields {grid-template-columns:minmax(0,1fr);gap:7px}
+  .gdl-character .gdl-profile-fields>.gdl-field {grid-column:1!important}
+  .gdl-character .gdl-upload {font-size:10px;padding:6px 3px}
+  .gdl-character .gdl-profile-fields input,.gdl-character .gdl-profile-fields select {max-width:100%}
+ }
+}
