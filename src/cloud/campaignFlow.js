@@ -12,7 +12,7 @@ export function campaignSections(isDm,system){
   ...(isDm?[['mapamental','Mapa mental']]:[library,tables]),['resumo','Configurações']
  ];
  const table={id:'mesa',label:'Mesa',pages:[['fichas','Personagens'],['quests','Quests'],['jogadores','Jogadores']]};
- const fight={id:'luta',label:'Combate',pages:[['combate','Iniciativa'],...(isDm?[['npcs','NPCs/Ameaças']]:[])]};
+ const fight={id:'luta',label:system==='guardioesLimbo'?'Roteiro':'Combate',pages:[['combate',system==='guardioesLimbo'?'Sonhos e desafios':'Iniciativa'],...(isDm?[['npcs','NPCs/Ameaças']]:[])]};
  const personal={id:'perfil',label:'Minha ficha',pages:[sheet]};
  const master={id:'mestre',label:'Mestre',pages:[['escudo','Escudo'],library,tables]};
  return [table,...(isDm?[fight,master]:[personal,fight]),

@@ -8,7 +8,7 @@ export function SocialLinks({profile}){if(!profile?.visible)return null;return <
 import {listGroupSheets,linkGroupSheet,editGroupSheetAccess,unlinkGroupSheet,updateGroupDetails,getMyCloudSheets,listJourneys} from './jornadasCloud.js';
 import {getJourneySheetSummary} from './journeySheetSummary.js';
 import {CharacterPortrait,SheetQuickView} from './SheetQuickView.jsx';
-const systems={dnd5e:'D&D 5.5e',ordemParanormal:'Ordem Paranormal',fabula:'Fábula Última',skyfall:'Skyfall',somdas6:'O Som das Seis','3det':'3D&T Victory',rotaZero:'Rota Zero',cyberpunkRed:'Cyberpunk RED',dragonbane:'Dragonbane'};
+const systems={guardioesLimbo:'Guardiões do Limbo',dnd5e:'D&D 5.5e',ordemParanormal:'Ordem Paranormal',fabula:'Fábula Última',skyfall:'Skyfall',somdas6:'O Som das Seis','3det':'3D&T Victory',rotaZero:'Rota Zero',cyberpunkRed:'Cyberpunk RED',dragonbane:'Dragonbane'};
 export default function GroupRoom({group,account,onBack,onRefresh}){
  const [preview,VP]=React.useState(null),[playerCard,PC]=React.useState(null);
  const [rows,S]=React.useState([]),[mine,M]=React.useState([]),[campaigns,C]=React.useState([]),[chosen,H]=React.useState(''),[edit,V]=React.useState(false),[busy,B]=React.useState(false),[error,E]=React.useState(''),[notice,N]=React.useState(''),[form,F]=React.useState(()=>({description:group.description||'',system:group.system||'',discord_url:group.discord_url||'',whatsapp_url:group.whatsapp_url||''}));

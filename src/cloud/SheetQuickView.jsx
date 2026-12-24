@@ -5,7 +5,7 @@ import {safeSheetImage} from './sheetVisual.js';
 import './sheet-visual.css';
 import {ShareSheetButton} from './SheetShare.jsx';
 
-const displaySystem={dragonbane:'Dragonbane',dnd5e:'D&D 5.5e',fabula:'Fábula Última',ordemParanormal:'Ordem Paranormal',skyfall:'Skyfall',somdas6:'O Som das Seis','3det':'3D&T Victory',rotaZero:'Rota Zero'};
+const displaySystem={guardioesLimbo:'Guardiões do Limbo',dragonbane:'Dragonbane',dnd5e:'D&D 5.5e',fabula:'Fábula Última',ordemParanormal:'Ordem Paranormal',skyfall:'Skyfall',somdas6:'O Som das Seis','3det':'3D&T Victory',rotaZero:'Rota Zero'};
 const safeImage=safeSheetImage;
 export function CharacterPortrait({url,name,size='small',shape='full',frame='none',scale=1}){
  const [failed,F]=React.useState('');const src=safeImage(url);

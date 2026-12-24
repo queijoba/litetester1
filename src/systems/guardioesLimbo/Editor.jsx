@@ -1,0 +1,104 @@
+import * as React from 'react';
+import {ARCHETYPES,EXCLUSIVES,ITEM_SUGGESTIONS,COADJUVANTES,ASPECT_LEVELS,UPGRADES,MATERIALS,TRACK_SIZES,LIMBO_NAME,normalizeLimboSheet,normalizeStory,normalizeTrack,newTrack,integer,allowedSkills,rollReference,compareChecks,oracle,limboChat} from './model.js';
+import './style.css';
+const {useState}=React;
+const Field=({label,value,onChange,placeholder='',area=false,disabled=false,list})=><label className="gdl-field"><span>{label}</span>{area?<textarea rows={3} value={value||''} placeholder={placeholder} readOnly={disabled} onChange={e=>onChange?.(e.target.value)}/>:<input value={value||''} placeholder={placeholder} readOnly={disabled} list={list} onChange={e=>onChange?.(e.target.value)}/>}</label>;
+const Select=({label,value,onChange,options,disabled=false,placeholder='Selecione…'})=><label className="gdl-field"><span>{label}</span><select value={value||''} disabled={disabled} onChange={e=>onChange(e.target.value)}><option value="">{placeholder}</option>{options.map(o=><option key={o} value={o}>{o}</option>)}</select></label>;
+const Section=({title,children,extra})=><section className="gdl-panel"><header><h3>{title}</h3>{extra}</header>{children}</section>;
+const ToggleList=({options,value,onChange})=><div className="gdl-check-list">{options.map(name=><label key={name}><input type="checkbox" checked={value.includes(name)} onChange={e=>onChange(e.target.checked?[...value,name]:value.filter(x=>x!==name))}/><span>{name}</span></label>)}</div>;
+export function Track({track,onChange,readOnly=false,onRemove}){
+ const done=track.filled===track.size;
+ const update=p=>onChange?.(normalizeTrack({...track,...p},track.kind));
+ return <article className={'gdl-track '+(track.kind==='pesadelo'||track.kind==='contagem'?'is-nightmare':'is-dream')}>
+  <div className="gdl-track-top"><strong>{({sonho:'Sonho',pesadelo:'Pesadelo',desafio:'Desafio',contagem:'Contagem regressiva'})[track.kind]}</strong><span>{track.filled}/{track.size}</span>{onRemove&&!readOnly&&<button type="button" className="gdl-icon" aria-label="Remover trilha" onClick={onRemove}>×</button>}</div>
+  <Field label="Objetivo / evento" value={track.name} onChange={name=>update({name})} disabled={readOnly}/>
+  {['desafio','contagem'].includes(track.kind)&&!readOnly&&<Select label="Caixas" value={String(track.size)} options={TRACK_SIZES.map(String)} onChange={size=>update({size:Number(size)})}/>}
+  <div className="gdl-track-boxes" role="group" aria-label={track.name||track.kind}>{Array.from({length:track.size},(_,i)=><button type="button" key={i} disabled={readOnly} aria-label={'Caixa '+(i+1)+' de '+track.size} aria-pressed={i<track.filled} className={i<track.filled?'filled':''} onClick={()=>update({filled:i+1===track.filled?i:i+1})}>{i<track.filled?'✓':i+1}</button>)}</div>
+  <div className="gdl-track-foot">{done?<strong role="status">Trilha concluída</strong>:<small>{track.kind==='pesadelo'||track.kind==='contagem'?'Marque o custo pertinente.':'Marque o impacto pertinente.'}</small>}{!readOnly&&<button type="button" onClick={()=>update({filled:0})}>Zerar</button>}</div>
+ </article>;
+}
+export function StoryPanel({value,onChange,readOnly=false,shared=false}){
+ const s=normalizeStory(value||{}),patch=p=>onChange?.({...s,...p}),changeTrack=(id,next)=>patch({tracks:s.tracks.map(t=>t.id===id?next:t)});
+ const add=kind=>patch({tracks:[...s.tracks,newTrack(kind,'',5)]});
+ return <div className="gdl-story">
+  <Section title={shared?'Roteiro da mesa':'Roteiro • anotações da ficha'}>
+   <p className="gdl-help">{shared?'Sonho e pesadelo são compartilhados. O mestre marca e salva o progresso; jogadores acompanham.':'Cópia pessoal para registrar o roteiro. Em uma campanha, use o painel compartilhado para os valores oficiais da mesa.'}</p>
+   <div className="gdl-grid"><Track track={s.dream} readOnly={readOnly} onChange={dream=>patch({dream})}/><Track track={s.nightmare} readOnly={readOnly} onChange={nightmare=>patch({nightmare})}/></div>
+   <div className="gdl-grid"><Field label="Coração do grupo" value={s.heart} onChange={heart=>patch({heart})} disabled={readOnly}/><Field label="Esconderijo" value={s.hideout} onChange={hideout=>patch({hideout})} disabled={readOnly}/></div>
+   <p className="gdl-help">Ao encerrar um sonho ou pesadelo, zere apenas a trilha concluída e preserve as marcações da outra. Defina novos objetivos juntos.</p>
+  </Section>
+  <Section title="Aprimoramentos do esconderijo" extra={<small>{s.upgrades.length}/3</small>}>
+   <div className="gdl-check-list">{UPGRADES.map(n=><label key={n}><input type="checkbox" checked={s.upgrades.includes(n)} disabled={readOnly||(!s.upgrades.includes(n)&&s.upgrades.length>=3)} onChange={e=>patch({upgrades:e.target.checked?[...s.upgrades,n]:s.upgrades.filter(x=>x!==n)})}/>{n}</label>)}</div>
+   {s.upgrades.includes('Bancada de Ferramentas')&&<Select label="Especialização da bancada" value={s.workbench} options={['Reparos','Engenhocas']} disabled={readOnly} onChange={workbench=>patch({workbench})}/>}
+  </Section>
+  <Section title="Desafios e contagens regressivas" extra={!readOnly&&<div className="gdl-row"><button type="button" onClick={()=>add('desafio')}>+ Desafio</button><button type="button" onClick={()=>add('contagem')}>+ Contagem</button></div>}>
+  {s.tracks.length?<div className="gdl-grid">{s.tracks.map(t=><Track key={t.id} track={t} readOnly={readOnly} onChange={next=>changeTrack(t.id,next)} onRemove={()=>patch({tracks:s.tracks.filter(x=>x.id!==t.id)})}/>)}</div>:<p className="gdl-help">Nenhuma trilha adicional registrada.</p>}
+  </Section>
+  <Section title="Preparação e registros"><div className="gdl-grid"><Field label="Cena / situação inicial" value={s.scene} onChange={scene=>patch({scene})} disabled={readOnly} area/><Field label="Fatos e problemas" value={s.facts} onChange={facts=>patch({facts})} disabled={readOnly} area/><Field label="Notas" value={s.notes} onChange={notes=>patch({notes})} disabled={readOnly} area/><Field label="Mudanças na história" value={s.outcomes} onChange={outcomes=>patch({outcomes})} disabled={readOnly} area/></div></Section>
+ </div>;
+}
+function ItemEditor({item,onChange,label}){
+ return <div className="gdl-sub"><h4>{label}</h4><div className="gdl-grid"><Field label="Nome do objeto" value={item.name} onChange={name=>onChange({...item,name})} list="gdl-items"/><Select label="Tipo" value={item.kind} onChange={kind=>onChange({...item,kind})} options={['Comum','Artefato']}/></div><Field label="Usos e observações" value={item.notes} onChange={notes=>onChange({...item,notes})} area/><button type="button" onClick={()=>onChange({name:'',kind:'Comum',notes:''})}>Remover item</button></div>;
+}
+function CheckReference(){
+ const [bonus,B]=useState(''),[hope,H]=useState(false),[helpers,J]=useState(0),[risk,R]=useState('1'),[p,P]=useState(''),[m,M]=useState(''),[sum,S]=useState('');
+ const r=rollReference(0,risk,!!bonus,hope,helpers),result=compareChecks(Number(p),Number(m));
+ return <Section title="Consulta rápida de checagem">
+ <p className="gdl-help">Informe somente os dados que você lançou na mesa. Nenhuma rolagem, consumo de Esperança ou alteração de trilhas acontece automaticamente.</p>
+ <div className="gdl-grid"><Select label="Bônus aplicável (um só)" value={bonus} options={['Perícia','Item']} placeholder="Nenhum" onChange={B}/><Select label="Custo do mestre" value={risk} options={['1','2','3']} onChange={R}/><label className="gdl-field"><span>Aliados ajudando</span><input type="number" min="0" max="2" value={helpers} onChange={e=>J(integer(e.target.value,0,2))}/></label><label className="gdl-inline"><input type="checkbox" checked={hope} onChange={e=>H(e.target.checked)}/> Gastar Esperança na checagem</label></div>
+ <div className="gdl-result"><b>Jogador: {r.player}D6</b><b>Mestre: {r.master}D6</b><span>Impacto {r.impact} · Custo {r.cost}</span></div>
+ <div className="gdl-grid"><label className="gdl-field"><span>Maior dado do jogador</span><input type="number" min="1" max="6" value={p} onChange={e=>P(e.target.value)}/></label><label className="gdl-field"><span>Maior dado do mestre</span><input type="number" min="1" max="6" value={m} onChange={e=>M(e.target.value)}/></label></div>
+ {result&&<p className="gdl-result" role="status"><b>{result}</b>{result==='Sucesso'&&!hope?' · +1 Esperança, se aplicável.':result!=='Sucesso'?' · resolva a consequência com o mestre.':''}</p>}
+ <div className="gdl-sub"><h4>Oráculo</h4><label className="gdl-field"><span>Soma manual de 2D6</span><input type="number" min="2" max="12" value={sum} onChange={e=>S(e.target.value)}/></label>{oracle(Number(sum))&&<strong role="status">{oracle(Number(sum))}</strong>}</div>
+ </Section>;
+}
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function printSheet(data,thermal=false){
+ const text=limboChat(data);
+ const frame=document.createElement('iframe');frame.setAttribute('aria-hidden','true');frame.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0;right:0;border:0';
+ document.body.appendChild(frame);
+ const doc=frame.contentDocument;
+ doc.open();doc.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>'+esc(data.bio.nome)+' — PJLite</title><style>@page{size:'+(thermal?'58mm auto':'A4')+';margin:'+(thermal?'3mm':'14mm')+'} body{font-family:Arial,sans-serif;color:#111;font-size:'+(thermal?'10pt':'11pt')+';margin:0} h1{font-size:'+(thermal?'12pt':'20pt')+';border-bottom:2px solid #111;padding-bottom:6px}p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;margin:4px 0}hr{border:0;border-top:1px solid #222}</style></head><body><h1>Guardiões do Limbo</h1><p>'+esc(text.replace(/^\*\*.*?\*\*\n/,data.bio.nome+'\n'))+'</p><hr>Ficha de apoio · PJLite</body></html>');doc.close();
+ const cleanup=()=>frame.remove();frame.contentWindow.addEventListener('afterprint',cleanup,{once:true});setTimeout(()=>{try{frame.contentWindow.focus();frame.contentWindow.print()}catch{cleanup()}},150);setTimeout(cleanup,120000);
+}
+export default function LimboEditor({data,setData,showToast}){
+ const normalized=normalizeLimboSheet(data),s=normalized.limbo,b=normalized.bio,npc=data.type!=='pc';
+ const [tab,T]=useState('ficha'),[obstacle,O]=useState(''),[extraSkill,ES]=useState(''),[extraAbility,EA]=useState('');
+ const update=fn=>setData(prev=>{const p=normalizeLimboSheet(prev);return fn(p)});
+ const patch=p=>update(x=>({...x,limbo:{...x.limbo,...p}}));
+ const bio=p=>update(x=>{const next={...x.bio,...p};return {...x,nome:next.nome,bio:next}});
+ const profile=(archetype)=>update(x=>{const a=ARCHETYPES[archetype];return {...x,bio:{...x.bio,profissao:archetype},limbo:{...x.limbo,archetype,exclusive:'',collection:a?.collections.length===1?a.collections[0]:'',post:'',skills:x.limbo.skills,abilities:x.limbo.abilities}}});
+ const av=ARCHETYPES[s.archetype],skills=allowedSkills(s);
+ const changeCollection=collection=>update(x=>({...x,bio:{...x.bio,ancestralidade:collection},limbo:{...x.limbo,collection}}));
+ const changeNpc=p=>patch({npc:{...s.npc,...p}});
+ const addText=(key,value,reset)=>{const n=value.trim();if(!n)return;patch({[key]:[...new Set([...s[key],n])]});reset('')};
+ const tabs=npc?[['ficha','Coadjuvante'],['acervo','Acervo']]:[['ficha','Ficha'],['roteiro','Roteiro'],['regras','Consulta'],['acervo','Acervo']];
+ return <main className="gdl-editor" data-gdl-system="guardioesLimbo">
+  <div className="gdl-hero"><div className="gdl-seal" aria-hidden="true">✦</div><div><small>PJLite · ficha narrativa</small><h2>Guardiões do Limbo</h2><p>{npc?'Coadjuvantes e ameaças':'Sonhos, esperança e sobrevivência'}</p></div><div className="gdl-print no-print"><button type="button" onClick={()=>printSheet(normalized)}>PDF / A4</button><button type="button" onClick={()=>printSheet(normalized,true)}>Térmica 58 mm</button></div></div>
+  <nav className="gdl-tabs no-print" aria-label="Abas Guardiões do Limbo">{tabs.map(([id,name])=><button type="button" key={id} aria-current={tab===id?'page':undefined} onClick={()=>T(id)}>{name}</button>)}</nav>
+  {tab==='ficha'&&<div className="gdl-content">
+  <Section title={npc?'Identificação do coadjuvante':'Identificação'}>
+   <div className="gdl-profile"><div className="gdl-portrait">{b.imagem?<img src={b.imagem} alt="Retrato do personagem" onError={e=>{e.currentTarget.hidden=true}}/>:<span aria-hidden="true">✦</span>}<label className="gdl-upload">Retrato<input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>500000){showToast?.('Use uma imagem de até 500 KB.');return}const reader=new FileReader();reader.onload=()=>bio({imagem:String(reader.result)});reader.readAsDataURL(f)}}/></label>{b.imagem&&<button type="button" onClick={()=>bio({imagem:''})}>Remover</button>}</div>
+   <div className="gdl-profile-fields"><Field label="Nome" value={b.nome} onChange={nome=>bio({nome})}/>{!npc&&<><Field label="Jogador" value={b.jogador} onChange={jogador=>bio({jogador})}/><Select label="Arquétipo" value={s.archetype} options={Object.keys(ARCHETYPES)} onChange={profile}/></>}{npc&&<Select label="Categoria de referência" value={s.npc.category} options={['Original',...COADJUVANTES.map(([name])=>name)]} onChange={category=>{const p=COADJUVANTES.find(([x])=>x===category);changeNpc({category,source:p?'Livro básico, p. '+p[1]:''})}}/>}</div></div>
+   {!npc&&<div className="gdl-grid"><Field label="Coleção" value={s.collection} onChange={changeCollection} list="gdl-collections"/><Field label="Posto" value={s.post} onChange={post=>patch({post})} list="gdl-posts"/></div>}
+   <datalist id="gdl-collections">{(av?.collections||[]).map(v=><option key={v} value={v}/>)}</datalist><datalist id="gdl-posts">{(av?.posts||[]).map(v=><option key={v} value={v}/>)}</datalist>
+   {av&&<small className="gdl-help">Referência: livro básico, p. {av.page}. {av.stellar?'Comando Estelar · escolha uma perícia exclusiva.':'Perícia exclusiva do arquétipo: '+av.exclusive+'.'}</small>}
+  </Section>
+  {npc?<><Section title="Aspectos narrativos"><div className="gdl-grid">{[['intelligence','Inteligência'],['movement','Deslocamento'],['resistance','Resistência']].map(([k,l])=><Select key={k} label={l} value={s.npc[k]} options={ASPECT_LEVELS} onChange={v=>changeNpc({[k]:v})}/>)}</div><Field label="Reação / habilidade" value={s.npc.reaction} onChange={reaction=>changeNpc({reaction})} area/><Field label="Intenção" value={s.npc.intention} onChange={intention=>changeNpc({intention})} area/><Field label="Referência" value={s.npc.source} onChange={source=>changeNpc({source})}/></Section><Section title="Anotações"><Field label="Observações do mestre" value={s.notes} onChange={notes=>patch({notes})} area/></Section></>:<>
+  <div className="gdl-main-grid"><Section title="Esperança"><div className="gdl-hope"><button type="button" aria-label="Diminuir esperança" disabled={s.hope===0} onClick={()=>patch({hope:Math.max(0,s.hope-1)})}>−</button><input aria-label="Pontos de Esperança" type="number" min="0" value={s.hope} onChange={e=>patch({hope:integer(e.target.value)})}/><button type="button" aria-label="Aumentar esperança" onClick={()=>patch({hope:s.hope+1})}>+</button></div><small>Sem limite máximo pelas regras.</small></Section>
+  <Section title="Obstáculos"><div className="gdl-add"><input aria-label="Novo obstáculo" value={obstacle} onChange={e=>O(e.target.value)} placeholder="Ex.: tecido rasgado" onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();addText('obstacles',obstacle,O)}}}/><button type="button" onClick={()=>addText('obstacles',obstacle,O)}>+</button></div>{s.obstacles.map((o,i)=><div className="gdl-list-row" key={i}><input aria-label={'Obstáculo '+(i+1)} value={o} onChange={e=>patch({obstacles:s.obstacles.map((x,j)=>j===i?e.target.value:x)})}/><button type="button" aria-label={'Resolver obstáculo '+(i+1)} onClick={()=>patch({obstacles:s.obstacles.filter((_,j)=>j!==i)})}>Resolver</button></div>)}</Section></div>
+  <div className="gdl-main-grid"><Section title="Perícias" extra={<small>{s.skills.length} selecionadas</small>}>{av?.stellar&&<Select label="Perícia exclusiva escolhida" options={EXCLUSIVES} value={s.exclusive} onChange={exclusive=>patch({exclusive,skills:s.skills.filter(x=>x!==s.exclusive)})}/>}<ToggleList options={skills} value={s.skills} onChange={skills=>patch({skills:[...skills,...s.skills.filter(x=>!allowedSkills(s).includes(x))]})}/>{!av&&<p className="gdl-help">Escolha o arquétipo para consultar as perícias.</p>}{s.skills.filter(v=>!skills.includes(v)).map(v=><div className="gdl-list-row" key={v}>{v}<button type="button" aria-label={'Remover '+v} onClick={()=>patch({skills:s.skills.filter(x=>x!==v)})}>×</button></div>)}<div className="gdl-add"><input aria-label="Perícia adicional" placeholder="Perícia personalizada" value={extraSkill} onChange={e=>ES(e.target.value)}/><button type="button" onClick={()=>addText('skills',extraSkill,ES)}>+</button></div><small>Comece escolhendo uma perícia. Evolua ao realizar sonhos.</small></Section>
+  <Section title="Habilidades" extra={<small>{s.abilities.length} selecionadas</small>}><ToggleList options={av?.abilities||[]} value={s.abilities} onChange={abilities=>patch({abilities:[...abilities,...s.abilities.filter(x=>!av?.abilities.includes(x))]})}/>{s.abilities.filter(v=>!av?.abilities.includes(v)).map(v=><div className="gdl-list-row" key={v}>{v}<button type="button" aria-label={'Remover '+v} onClick={()=>patch({abilities:s.abilities.filter(x=>x!==v)})}>×</button></div>)}<div className="gdl-add"><input aria-label="Habilidade adicional" placeholder="Habilidade personalizada" value={extraAbility} onChange={e=>EA(e.target.value)}/><button type="button" onClick={()=>addText('abilities',extraAbility,EA)}>+</button></div><Field label="Anotações de habilidades" value={s.abilityNotes} onChange={abilityNotes=>patch({abilityNotes})} area/><small>Comece com uma habilidade. Confira os efeitos no livro.</small></Section></div>
+  <Section title="Item único"><datalist id="gdl-items">{ITEM_SUGGESTIONS.map(n=><option key={n} value={n}/>)}</datalist><ItemEditor item={s.item} onChange={item=>patch({item})} label="Item carregado"/><label className="gdl-inline"><input type="checkbox" checked={s.extraAllowed||s.abilities.includes('Bolso Secreto')} disabled={s.abilities.includes('Bolso Secreto')} onChange={e=>patch({extraAllowed:e.target.checked})}/> Item extra autorizado pelo mestre ou Bolso Secreto</label>{(s.extraAllowed||s.abilities.includes('Bolso Secreto')||s.extraItem.name)&&<ItemEditor item={s.extraItem} onChange={extraItem=>patch({extraItem})} label="Item adicional"/>}<small>Itens comuns e artefatos têm consequências diferentes. Registre as perdas manualmente.</small></Section>
+  <Section title="Anotações"><Field label="História e detalhes" value={s.notes} onChange={notes=>patch({notes})} area/></Section>
+  </>}
+  </div>}
+  {tab==='roteiro'&&<div className="gdl-content"><StoryPanel value={s.story} onChange={story=>patch({story})}/></div>}
+  {tab==='regras'&&<div className="gdl-content"><CheckReference/></div>}
+  {tab==='acervo'&&<div className="gdl-content"><Section title="Referências do livro"><p className="gdl-help">Consulte os detalhes na sua cópia de Guardiões do Limbo: Sonhos e Pesadelos (Samuel C. Oliveira, New Order, 2025). Nenhum PDF ou arte interna é redistribuído pelo PJLite.</p><div className="gdl-reference-list">{Object.entries(ARCHETYPES).map(([name,a])=><div key={name}><strong>{name}</strong><span>p. {a.page}</span></div>)}</div></Section><Section title="Coadjuvantes"><div className="gdl-reference-list">{COADJUVANTES.map(([name,page])=><div key={name}><strong>{name}</strong><span>p. {page}</span></div>)}</div><small>Use a ficha de coadjuvante para registrar os aspectos que o mestre decidir.</small></Section><Section title="Materiais"><p>Organize sua cópia no MB Lite ou vincule um PDF autorizado à campanha.</p><a href="https://mblite.vercel.app/rpg" target="_blank" rel="noopener noreferrer">Abrir biblioteca RPG</a><ul className="gdl-materials">{MATERIALS.map(n=><li key={n}>{n}</li>)}</ul></Section></div>}
+  <footer>Ficha de apoio não oficial · Guardiões do Limbo, Samuel C. Oliveira / New Order.</footer>
+ </main>;
+}
+export function LimboCampaign({board,isDm,busy,onPatch,onSave}){
+ return <section className="gdl-editor gdl-campaign"><div className="gdl-hero"><div className="gdl-seal">✦</div><div><h2>Roteiro do Limbo</h2><p>Sonhos e pesadelos da campanha</p></div>{isDm&&<button className="gdl-save" type="button" disabled={busy} onClick={onSave}>Salvar na campanha</button>}</div><div className="gdl-content"><StoryPanel shared value={board?.limboStory} readOnly={!isDm} onChange={limboStory=>onPatch({limboStory})}/>{isDm&&<button className="gdl-save" type="button" disabled={busy} onClick={onSave}>Salvar roteiro e trilhas</button>}</div></section>;
+}

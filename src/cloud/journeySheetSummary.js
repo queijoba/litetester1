@@ -56,6 +56,11 @@ export function getJourneySheetSummary(row){
  const bio=data.bio||{};
  const sys=nice(sheet.system||data.system,'');
  const displayName=nice(bio.nome||data.nome||sheet.name,'Ficha sem nome');
+ if(sys==='guardioesLimbo'){
+  const l=data.limbo||{},npc=l.npc||{},type=nice(sheet.sheet_type||data.type,'pc'),pc=type==='pc';
+  const visual=sheetVisual({...data,system:sys,type,nome:displayName});
+  return {name:displayName,profession:pc?nice(l.archetype):nice(npc.category,'Coadjuvante'),ancestry:nice(l.collection),level:'',system:sys,portrait:visual.portrait,token:visual.token,tokenShape:visual.shape,tokenFrame:visual.frame,tokenScale:visual.scale,hp:null,resource:pc?{label:'Esperança',current:nice(l.hope,'0'),max:'—'}:null,extraResources:[],attributes:pc?[]:[{label:'Inteligência',value:nice(npc.intelligence,'—')},{label:'Deslocamento',value:nice(npc.movement,'—')},{label:'Resistência',value:nice(npc.resistance,'—')}],skills:textList(l.skills),equipment:[l.item?.name,l.extraItem?.name].filter(Boolean),traits:textList(l.abilities),combat:[],conditions:textList(l.obstacles),sheetType:type,hasPayload:!!sheet.payload};
+ }
  const profession=nice(bio.classe||bio.profissao||bio.profissão||data.profissao||data.classe||
    (Array.isArray(data.classes)?data.classes.map(c=>c.nome).filter(Boolean).join(' · '):'')||
    bio.identidade||data.tipoNpc||data.tipoPdj||data.patente||data.tipo||data.cargo,'');

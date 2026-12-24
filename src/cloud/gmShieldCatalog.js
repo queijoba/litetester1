@@ -4,6 +4,10 @@ import {GM_SHIELD_ADDITIONAL_GROUPS} from './gmShieldExtraRules.js';
 // abertos no Drive (não são copiados para o acervo público do PJLite).
 // Só o Mestre deve visualizar este painel; a origem pode ter permissões próprias.
 export const GM_SHIELDS={
+ guardioesLimbo:{label:'Guardiões do Limbo',source:'Guardiões do Limbo: Sonhos e Pesadelos · livro básico, pp. 27–36, 52–54 e 79',url:'',book:true,groups:[
+ {title:'Checagens',items:[['Reserva','Parta de 1D6. Perícia ou item pertinente, Esperança e ajuda podem aumentar a reserva, limitada a 3D6.'],['Resolução','Compare os maiores resultados das duas reservas: superior = sucesso; empate = sucesso com consequência; inferior = falha.'],['Impacto e custo','O número de dados de cada lado indica impacto e custo, conforme a checagem. Registre as consequências na ficção.']]},
+ {title:'Roteiro',items:[['Sonho e pesadelo','Duas trilhas de oito caixas. Marque e resolva o que foi definido na ficção; preserve as marcações da trilha não concluída.'],['Desafios','Trilhas de 3, 5, 8 ou 13 caixas conforme a situação.'],['Coadjuvantes','Registre reação, inteligência, deslocamento, resistência e intenção; não use PV ou iniciativa de outros sistemas.']]},
+ {title:'Grupo',items:[['Coração e esconderijo','Registre o lugar do grupo e até três aprimoramentos.'],['Oráculo','Some dois D6 e consulte a escala de respostas da p. 79.'],['Referência','Efeitos específicos de arquétipos, itens e coadjuvantes: consulte sua cópia autorizada.']]}]},
  dragonbane:{
   label:'Dragonbane',source:'Escudo do Mestre • Dragonbane',
   url:'https://drive.google.com/file/d/1FbMUx0A5ufib7pI31lJG4t7yscoQ-W2h/view',
