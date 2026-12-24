@@ -53,7 +53,7 @@ export function t20Skill(data,nome,explicitLevel){
 }
 export function syncT20(data){
  if(data.system!=='tormenta20')return data;
- data={...data,pericias:normalizeT20Skills(data.pericias)};
+ data={...data,t20:{...data.t20,estilo:'classico'},pericias:normalizeT20Skills(data.pericias)};
  const d=t20Derived(data),s=data.status||{},b=data.bio||{},pc=data.type==='pc';
  return {...data,nome:b.nome||data.nome||'',bio:{...b,ancestralidade:b.raca||b.ancestralidade||'',nivel:d.level,classe:pc?(data.t20?.classes||[]).filter(c=>integer(c.nivel)>0).map(c=>c.nome).join(' / ')||b.classe:b.classe},
  status:{...s,pvMax:d.maxPV,pvAtual:Math.min(d.maxPV,integer(s.pvAtual,d.maxPV)),pmMax:d.maxPM,pmAtual:Math.min(d.maxPM,Math.max(0,integer(s.pmAtual,d.maxPM))),defesa:d.defense,iniciativa:d.init},nivel:d.level};
@@ -64,10 +64,9 @@ export function createT20Sheet(type='pc'){
  const base={id:'',system:'tormenta20',type,nome:'',bio:{proficiencias:'',caracteristicas:'',nome:pc?'Novo aventureiro':type==='pnj'?'Novo NPC':'Nova ameaça',jogador:'',classe:pc?'Guerreiro':'',raca:'',origem:'',divindade:'',nivel:1,imagem:'',historia:'',conceito:'',tamanho:'Médio'},atributos:attrs,
  status:{pvAtual:pc?20:12,pvMax:pc?20:12,pmAtual:3,pmMax:3,defesa:10,deslocamento:'9 m',iniciativa:0},
  pericias:T20_SKILLS.map(([nome,atributo,penalidade])=>({nome,atributo,treinada:pc&&['Luta','Fortitude'].includes(nome),bonus:0,penalidade:!!penalidade,manual:''})),
- poderes:[],magias:[],ataques:[],inventario:[],condicoes:{},notas:'',t20:{estilo:'legiao',armaduraNome:'',escudoNome:'',armaduraPenalidade:'',escudoPenalidade:'',xpProximo:'',equipado:'',classes:[{nome:'Guerreiro',nivel:1}],manualRecursos:!pc,manualDefesa:!pc,pvExtra:0,pmExtra:0,armadura:0,escudo:0,defesaExtra:0,armaduraPesada:false,penalidadeArmadura:0,cdExtra:0,magicAttr:'int',cargaExtra:0,money:0,ouro:0,platina:0,xp:0,nd:'1/2',categoria:'Solo',tipoCriatura:'Humanoide',fontes:['basico'],notasRegra:''}};
+ poderes:[],magias:[],ataques:[],inventario:[],condicoes:{},notas:'',t20:{estilo:'classico',armaduraNome:'',escudoNome:'',armaduraPenalidade:'',escudoPenalidade:'',xpProximo:'',equipado:'',classes:[{nome:'Guerreiro',nivel:1}],manualRecursos:!pc,manualDefesa:!pc,pvExtra:0,pmExtra:0,armadura:0,escudo:0,defesaExtra:0,armaduraPesada:false,penalidadeArmadura:0,cdExtra:0,magicAttr:'int',cargaExtra:0,money:0,ouro:0,platina:0,xp:0,nd:'1/2',categoria:'Solo',tipoCriatura:'Humanoide',fontes:['basico'],notasRegra:''}};
  return syncT20(base);
 }
-export function t20Roll(bonus=0,roll=()=>Math.floor(Math.random()*20)+1){const dado=roll();return {dado,total:dado+integer(bonus),bonus:integer(bonus)}}
 export function t20Chat(data){
  const d=t20Derived(data),b=data.bio||{},s=data.status||{},t=data.t20||{};
  return ['**TORMENTA20 | '+(b.nome||data.nome||'Ficha')+'**',data.type==='pc'?[b.raca,b.classe,'Nível '+d.level,b.origem,b.divindade].filter(Boolean).join(' · '):'ND '+(t.nd||'—')+' · '+(t.tipoCriatura||'—'),'📊 ATRIBUTOS E STATUS',T20_ATTRS.map(([k])=>k.toUpperCase()+' '+signed(data.atributos?.[k]||0)).join(' | '),'PV '+(s.pvAtual??d.maxPV)+'/'+d.maxPV+' | PM '+(s.pmAtual??d.maxPM)+'/'+d.maxPM+' | Defesa '+d.defense+' | Iniciativa '+signed(d.init),'PERÍCIAS',...(data.pericias||[]).filter(x=>x.treinada||x.manual!==''&&x.manual!==undefined).map(x=>'• '+x.nome+' '+signed(t20Skill(data,x.nome))), '⚔ COMBATE',...(data.ataques||[]).map(x=>'• '+x.nome+' · '+(x.dano||'—')+(x.critico?' · crítico '+x.critico:'')+(x.tipo?' · '+x.tipo:'')), '✨ PODERES E MAGIAS',...[...(data.poderes||[]),...(data.magias||[])].map(x=>'• '+x.nome+(x.desc?' — '+x.desc:'')+(x.fonte?' ['+x.fonte+(x.pagina?' p. '+x.pagina:'')+']':'')), '🎒 INVENTÁRIO',...(data.inventario||[]).map(x=>'• '+x.nome+' ×'+(x.quantidade||1)), 'T$ '+num(t.money), 'PROFICIÊNCIAS E CARACTERÍSTICAS',b.proficiencias||'',b.caracteristicas||'','📝 NOTAS', data.notas||''].join('\n');

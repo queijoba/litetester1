@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {createT20Sheet,syncT20,t20Derived,t20Skill,t20SkillDetails,normalizeT20Skills,t20Roll,trainingBonus,T20_CLASSES,T20_RACES,t20Chat} from '../src/systems/tormenta20/model.js';
+import {createT20Sheet,syncT20,t20Derived,t20Skill,t20SkillDetails,normalizeT20Skills,trainingBonus,T20_CLASSES,T20_RACES,t20Chat} from '../src/systems/tormenta20/model.js';
 import {T20_LIBRARY,T20_THREATS,T20_SOURCES,EDITIONS} from '../src/systems/tormenta20/catalog.js';
 import {getJourneySheetSummary} from '../src/cloud/journeySheetSummary.js';
 import {shareSnapshot,receivedSheet} from '../src/cloud/shareSnapshot.js';
 const base=createT20Sheet();
-assert.equal(base.system,'tormenta20');assert.equal(base.t20.estilo,'legiao');assert.equal(syncT20({...base,t20:{...base.t20,estilo:'classico'}}).t20.estilo,'classico');assert.equal(base.status.pvMax,20);assert.equal(base.status.pmMax,3);
+assert.equal(base.system,'tormenta20');assert.equal(base.t20.estilo,'classico');assert.equal(syncT20({...base,t20:{...base.t20,estilo:'legiao'}}).t20.estilo,'classico');assert.equal(base.status.pvMax,20);assert.equal(base.status.pmMax,3);
 assert.equal(T20_CLASSES.length,14);assert.equal(T20_RACES.length,17);assert.equal(base.pericias.length,30);assert.equal(base.pericias.filter(x=>x.nome.startsWith('Ofício')).length,2);
 const oldSkills=base.pericias.filter(x=>x.nome!=='Ofício 2').map(x=>({...x}));oldSkills.find(x=>x.nome==='Luta').bonus=4;const normalized=normalizeT20Skills(oldSkills);assert.equal(normalized.length,30);assert.equal(normalized.find(x=>x.nome==='Luta').bonus,4);assert.equal(normalizeT20Skills(normalized).length,30);
 assert.equal(trainingBonus(6),2);assert.equal(trainingBonus(7),4);assert.equal(trainingBonus(15),6);
@@ -17,7 +17,6 @@ assert.equal(multi.status.pvMax,31);assert.equal(multi.status.pmMax,24);assert.e
 assert.equal(t20Derived({...level7,t20:{...level7.t20,armaduraPesada:true}}).defense,16);
 const row={nome:'Furtividade',atributo:'des',treinada:true,penalidade:true,bonus:2,manual:''};const detail=t20SkillDetails({...level7,t20:{...level7.t20,penalidadeArmadura:3}},row);assert.equal(detail.half,3);assert.equal(detail.training,4);assert.equal(detail.penalty,-3);assert.equal(detail.total,7);assert.equal(t20SkillDetails(level7,{...row,manual:0}).total,0);
 const extended=syncT20({...base,bio:{...base.bio,proficiencias:'Armas simples'},t20:{...base.t20,armaduraNome:'Couro',escudoNome:'Escudo',xpProximo:1000},magias:[{nome:'Teste',alvo:'1 criatura',resistencia:'Vontade',aprimoramentos:'Ajuste'}]});const reopened=receivedSheet(shareSnapshot(extended),'t20-rework');assert.equal(reopened.bio.proficiencias,'Armas simples');assert.equal(reopened.t20.armaduraNome,'Couro');assert.equal(reopened.magias[0].resistencia,'Vontade');
-assert.equal(t20Roll(8,()=>12).total,20);
 assert(T20_THREATS.every(x=>x.status.pvMax>0&&x.ataques.length&&x.t20.nd));
 assert.equal(EDITIONS.revista.length,34);assert.equal(EDITIONS.db.length,66);
 assert(T20_LIBRARY.some(x=>x.nome==='Caminho da Mão Vazia'&&x.fonte==='npcs'&&x.pagina==='27'));
@@ -28,10 +27,9 @@ const summary=getJourneySheetSummary({sheets:{system:'tormenta20',payload:level7
 const app=readFileSync('src/PJLiteApp.jsx','utf8');
 assert(app.includes('T20_FINAL_PATCH')&&app.includes('T20Editor key={data.id}')&&app.includes('T20ThreatPicker')&&app.includes('value="tormenta20"'));
 const editor=readFileSync('src/systems/tormenta20/Editor.jsx','utf8'), css=readFileSync('src/systems/tormenta20/style.css','utf8'), carousel=readFileSync('src/systems/cyberpunk/Editor.jsx','utf8');
-assert(editor.includes('data-t20-style=')&&editor.includes('aria-label="Estilo da ficha"')&&editor.includes("rule('estilo',ev.target.value)"));
-assert(css.includes('tormenta20-legiao.webp')&&css.includes('.theme-custom[data-custom-tone="dark"]')&&css.includes('@media print'));
-assert(readFileSync('public/tormenta20-legiao.webp').subarray(0,4).toString()==='RIFF');
+assert(editor.includes('t20-lite-sheet')&&editor.includes('t20-identity-layout')&&editor.includes('t20-attributes')&&editor.includes('compressSheetImage')&&editor.includes('Status & Combate')&&editor.includes('Proficiências e características')&&editor.includes("tab==='magias'")&&editor.includes('Especialidade de ')); 
+assert(!/t20Roll|rollTest|Rolar iniciativa|🎲|Math\.random|Estilo da ficha/.test(editor));
+assert(!/tormenta20-legiao\.webp|url\(/.test(css)&&css.includes('.theme-custom[data-custom-tone="dark"]')&&css.includes('@media print'));
+assert(css.includes('.t20-skills-grid')&&css.includes('.t20-identity-layout')&&css.includes('@media(max-width:420px)'));
 assert(carousel.includes('<T20Banner onCreate={onCreateT20}/>')&&app.includes('onCreateT20={()=>loadTemplate(createT20Sheet'));
-assert(editor.includes('t20-primary-layout')&&editor.includes('compressSheetImage')&&editor.includes('Ficha principal')&&editor.includes('Status & Combate')&&editor.includes('Proficiências e características')&&editor.includes("tab==='magias'")&&editor.includes('Especialidade de '));
-assert(css.includes('.t20-skill-detail-row')&&css.includes('.t20-identity-layout')&&css.includes('@media(max-width:480px)'));
 console.log('Tormenta20: fórmulas, multiclasse, fichas, fontes, compartilhamento e minificha verificados.');
