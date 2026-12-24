@@ -4,10 +4,9 @@ import {validShareToken} from './shareSnapshot.js';
 const sheet=['minha','Minha ficha'];
 const library=['biblioteca','Materiais'];
 const tables=['tabelas','Dados e tabelas'];
-export function campaignSections(isDm,system,adventurePreview=false){
+export function campaignSections(isDm,system){
  const op=system==='ordemParanormal';
  const extras=[
-  ...(adventurePreview&&isDm&&system==='dragonbane'?[['aventura','Aventuras']]:[]),
   ...(op?[['ordem-operacoes','Central OP']]:[]),
   ['anotacoes','Anotações'],['investigacao','Investigação'],['relatorios','Relatórios'],
   ...(isDm?[['mapamental','Mapa mental']]:[library,tables]),['resumo','Configurações']

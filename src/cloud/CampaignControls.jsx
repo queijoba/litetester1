@@ -50,7 +50,6 @@ export function InviteActions({code,id,image}){
 }
 
 const moreInfo={
- aventura:'Roteiro, fichas e anotações da aventura',
  'ordem-operacoes':'Preparação privada, pistas e documentos da equipe',
  anotacoes:'Notas da mesa',investigacao:'Pistas e descobertas',relatorios:'Registros das sessões',
  mapamental:'Conexões privadas do mestre',biblioteca:'Materiais compartilhados',tabelas:'Sorteios da campanha',

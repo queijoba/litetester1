@@ -42,8 +42,8 @@ must(workspace,/isDm&&<div className="campaign-workspace__box">[\s\S]*?Planejame
 must(workspace,/setInterval\(refresh,10000\)/,'Biblioteca deve renovar links temporários');
 
 must(hub,/PJ LITE · 1\.4\.9v ALPHA/,'Cabeçalho de campanhas deve refletir a versão atual');
-assert.ok(panel.includes("tormenta20:'Tormenta20'"),'Tormenta20 deve aparecer no seletor de campanhas');
-console.log('✓ Revisão DM Lite: segurança de anexos, acesso privado, concorrência, chat, biblioteca, interface e T20 integrado ao seletor.');
+assert.ok(!panel.includes("tormenta20:'Tormenta20'"),'Tormenta20 não deve ser habilitado nesta alteração');
+console.log('✓ Revisão DM Lite: segurança de anexos, acesso privado, concorrência, chat, biblioteca, interface e T20 preservado fora do seletor.');
 
 const cc='aa000000-0000-4000-8000-000000000000',other='bb000000-0000-4000-8000-000000000000';
 const ref='storage:'+cc+'/mindmap/cc000000-0000-4000-8000-000000000000.webp';

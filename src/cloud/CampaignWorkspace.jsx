@@ -118,7 +118,7 @@ function MindmapAttachments({node,campaignId,src,disabled,change,upload,refreshI
   <small>Arquivos enviados ficam privados na campanha. Links externos dependem das permissões do site de origem.</small>
  </div>;
 }
-export function CampaignMindmap({campaignId,isDm,initialBoardId=''}){
+export function CampaignMindmap({campaignId,isDm}){
  const [boards,setBoards]=React.useState(()=>readMindmapBoards()),[activeId,setActiveId]=React.useState(MAIN_MINDMAP_ID),[selected,setSelected]=React.useState('');
  const activeBoard=boards.find(b=>b.id===activeId)||boards[0],{nodes,links}=activeBoard;
  const setNodes=change=>setBoards(prev=>updateMindmapBoard(prev,activeBoard.id,b=>({...b,nodes:change(b.nodes)})));
@@ -130,7 +130,7 @@ export function CampaignMindmap({campaignId,isDm,initialBoardId=''}){
  const [size,setSize]=React.useState({width:680,height:580});
  const boardRef=React.useRef(null),dragRef=React.useRef(null),alive=React.useRef(false),savedImages=React.useRef(new Set()),pendingImages=React.useRef(new Set()),saving=React.useRef(false),uploading=React.useRef(false);
  React.useEffect(()=>{if(!isDm)return;let active=true;alive.current=true;setLoaded(false);setError('');setDirty(false);setSelected('');setFrom('');setTo('');setSigned({});
-  getDmMindmap(campaignId).then(data=>{if(active){const incoming=readMindmapBoards(data);setBoards(incoming);setActiveId(incoming.some(b=>b.id===initialBoardId)?initialBoardId:MAIN_MINDMAP_ID);setRevision(data.updated_at||null);savedImages.current=new Set(mindmapImagePaths(campaignId,mindmapAllNodes(incoming)).map(path=>'storage:'+path));setLoaded(true)}})
+  getDmMindmap(campaignId).then(data=>{if(active){const incoming=readMindmapBoards(data);setBoards(incoming);setActiveId(MAIN_MINDMAP_ID);setRevision(data.updated_at||null);savedImages.current=new Set(mindmapImagePaths(campaignId,mindmapAllNodes(incoming)).map(path=>'storage:'+path));setLoaded(true)}})
    .catch(e=>{if(active){setError(e?.message||'Não foi possível abrir o mapa mental.');setLoaded(false)}});
   return()=>{active=false;alive.current=false;if(!saving.current){const unused=[...pendingImages.current];pendingImages.current.clear();if(unused.length)removeDmMindmapImages(campaignId,unused).catch(()=>{})}};
  },[campaignId,isDm,retry]);

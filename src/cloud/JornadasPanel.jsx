@@ -18,7 +18,6 @@ import './jornadas.css';
 import {SocialIdentity} from './GroupRoom.jsx';
 import PublicPlayerCard from './PublicPlayerCard.jsx';
 import {CampaignLibrary,CampaignMindmap,CampaignRecords,CampaignNotes,CampaignContributions,CampaignShield,CampaignSectionBoundary} from './CampaignWorkspace.jsx';
-import AdventurePanel from './adventures/AdventurePanel.jsx';
 import OrdemCampaign from './ordemCampaign/OrdemCampaign.jsx';
 import CombatArena from './CombatArena.jsx';
 import {CampaignCoverArt,CampaignRoomBanner,CampaignBannerEditor,CampaignQuests} from './CampaignExtras.jsx';
@@ -78,8 +77,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
    : (members.find(m=>m.userId===id)?.name||'Jogador');
  const isDm=!!current&&current.owner_id===account?.id&&!!group?.is_dm;
  const dmGroups=groups.filter(g=>g.isOwner&&g.is_dm);
- const [adventureMapId,setAdventureMapId]=React.useState('');
- const sections=campaignSections(isDm,current?.system,!!localPreview?.importAdventureModel);
+ const sections=campaignSections(isDm,current?.system);
  const tab=allowedPage(sections,params.get('secao')||'fichas');
  const setTab=key=>{
   setPlayerCard(null);setPreviewSheet(null);setEditSheet(null);setStatus('');
@@ -168,7 +166,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
   },12000);
   return()=>clearInterval(timer);
  },[current?.id,tab,isDm]);
- const run=async(action,success)=>{if(busy)return;setStatus('');setBusy(true);try{const result=await action();if(success)notify(success);return result;}catch(error){console.error('Jornadas',error);notify(error?.message||'Não foi possível concluir a operação.')}finally{setBusy(false)}};
+ const run=async(action,success)=>{if(busy)return;setStatus('');setBusy(true);try{await action();if(success)notify(success);}catch(error){console.error('Jornadas',error);notify(error?.message||'Não foi possível concluir a operação.')}finally{setBusy(false)}};
  const newCampaign=()=>{if(coverLoading)return;return run(async()=>{
   if(!system)throw new Error('Escolha o sistema da campanha.');
   const created=await createAtTable({name:campaignName,groupId,system,groups,retry:retryGroup,cover:newCover},
@@ -262,15 +260,8 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
   const confirmed=await listJourneyDmSheets(current.id);
   if(!confirmed.some(row=>row.sheet_id===id&&row.sheets))throw new Error('O NPC foi enviado, mas não foi possível confirmar a ficha. Atualize a sala.');
   if(activeCampaignRef.current!==current.id)return;
-  setDmLinks(confirmed);await refresh();return id;
+  setDmLinks(confirmed);await refresh();
  },'NPC ou ameaça adicionado à área privada do mestre.');
- const importAdventureModel=model=>run(async()=>{
-  if(!isDm||!localPreview?.importAdventureModel||current.system!=='dragonbane')throw Error('Disponível apenas na demonstração Dragonbane.');
-  const id=await localPreview.importAdventureModel(current.id,model);
-  const confirmed=await listJourneyDmSheets(current.id);
-  if(!confirmed.some(r=>r.sheet_id===id))throw Error('Não foi possível confirmar a ficha.');
-  await refresh();return id;
- },'Cópia criada e vinculada à campanha.');
  const removeDmLink=id=>run(async()=>{
   if(!isDm)throw new Error('Área exclusiva do mestre.');
   await unlinkDmSheet(current.id,id);setPreviewSheet(null);await refresh();
@@ -361,9 +352,8 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
      </div>}<aside><b>Regras rápidas do sistema</b><p>{levels[draft.system]||'Consulte o livro básico do sistema para regras de combate, testes e condições.'}</p><small>Este resumo é um lembrete, não substitui o livro.</small></aside></section>}
    {tab==='quests'&&<CampaignQuests key={current.id} board={draft.board} isDm={isDm} busy={busy} onPatch={setBoard} onSave={save}/>}
    {tab==='ordem-operacoes'&&current.system==='ordemParanormal'&&<CampaignSectionBoundary resetKey={current.id+':'+tab} onTab={setTab}><OrdemCampaign key={current.id} campaignId={current.id} accountId={account.id} campaignName={current.name} isDm={isDm}/></CampaignSectionBoundary>}
-   {tab==='aventura'&&isDm&&current.system==='dragonbane'&&localPreview?.importAdventureModel&&<CampaignSectionBoundary resetKey={current.id+':'+tab} onTab={setTab}><AdventurePanel key={current.id} campaignId={current.id} dmLinks={dmLinks} dmSheets={dmSheets} onLink={addDmLink} onOpenSheet={openSheet} onImport={importAdventureModel} onMap={id=>{setAdventureMapId(id);setTab('mapamental')}} onTab={setTab} busy={busy}/></CampaignSectionBoundary>}
    {tab==='biblioteca'&&<CampaignLibrary campaignId={current.id} system={current.system} isDm={isDm} notify={notify}/>}
-   {tab==='mapamental'&&isDm&&<CampaignMindmap campaignId={current.id} isDm={isDm} key={current.id} initialBoardId={adventureMapId}/>}
+   {tab==='mapamental'&&isDm&&<CampaignMindmap campaignId={current.id} isDm={isDm} key={current.id}/>}
    {tab==='investigacao'&&<CampaignRecords mode="investigacao" draft={draft} setDraft={setDraft} isDm={isDm} onSave={save} busy={busy}/>}
    {tab==='relatorios'&&<CampaignRecords mode="relatorios" draft={draft} setDraft={setDraft} isDm={isDm} onSave={save} busy={busy}/>}
    {tab==='anotacoes'&&<CampaignNotes campaignId={current.id} draft={draft} setDraft={setDraft} isDm={isDm} onSave={save} busy={busy}/>}
