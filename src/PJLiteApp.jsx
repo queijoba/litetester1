@@ -18,16 +18,12 @@ import {dndCardIdentity} from './systems/dnd5e/cardIdentity.js';
 import { normalizeDndSkill, dndSkillBreakdown } from './systems/dnd5e/skillAdjustments.js';
 import {orderedDragonbaneAttributes} from './systems/dragonbane/attributes.js';
 import DndCharacterEditor from './systems/dnd5e/components/CharacterEditor.jsx';
-import DndLibraryModal from './components/DndLibraryModal.jsx';
-import OrdemLibraryModal from './systems/ordemParanormal/OrdemLibraryModal.jsx';
-import SkyfallLibraryModal from './systems/skyfall/SkyfallLibraryModal.jsx';
-import FabulaLibraryModal from './systems/fabulaUltima/FabulaLibraryModal.jsx';
+import DndLibraryModal, {OrdemLibraryModal, SkyfallLibraryModal, FabulaLibraryModal, OtherSystemLibraryModal, ThreatCatalog} from './components/DeferredLibraries.jsx';
 import {applyFabulaLibrarySelection} from './systems/fabulaUltima/libraryActions.js';
 import ThreatCardModal from './components/ThreatCardModal.jsx';
 import ThreatCardWorkspace from './components/ThreatCardWorkspace.jsx';
 import OrdemThreatEditor from './systems/ordemParanormal/components/ThreatEditor.jsx';
 import SkyfallThreatEditor from './systems/skyfall/components/ThreatEditor.jsx';
-import OtherSystemLibraryModal from './components/OtherSystemLibraryModal.jsx';
 import {applyOtherSystemLibrarySelection} from './components/otherSystemLibraryActions.js';
 import {applySkyfallLibrarySelection} from './systems/skyfall/libraryActions.js';
 import {applyOrdemLibrarySelection} from './systems/ordemParanormal/libraryActions.js';
@@ -47,9 +43,7 @@ import RotaZeroThreatEditor from './systems/rotaZero/components/ThreatEditor.jsx
 import {initialRotaZeroThreatData,normalizeRotaZeroThreatData,MODELOS_ROTA_ZERO_AMEACAS} from './systems/rotaZero/threatData.js';
 import {MODELOS_ROTA_ZERO_BESTIARIO,MODELOS_ROTA_ZERO_NPCS} from './systems/rotaZero/bestiaryCatalog.js';
 import {MODELOS_3DET_LIVRO,GRUPOS_3DET_LIVRO} from './systems/3det/bookThreatCatalog.js';
-import ThreatCatalog from './components/ThreatCatalog.jsx';
 import {FABULA_LITE_EXAMPLES} from './systems/fabulaUltima/liteThreatExamples.js';
-import {SRD521_MONSTER_GROUPS} from './systems/dnd5e/srd521-monsters.js';
 import {MODELOS_SOM6_LIVRO_PDJ,MODELOS_SOM6_LIVRO_ANIMAIS} from './systems/somDasSeis/bestiaryCatalog.js';
 import {MODELOS_DRAGONBANE_BESTIARIO,GRUPOS_DRAGONBANE_BESTIARIO,MODELOS_DRAGONBANE_VARIANTES,MODELOS_DRAGONBANE_SOLO} from './systems/dragonbane/bestiaryCatalog.js';
 import {markSheetDeleted,unmarkSheetDeleted} from './cloud/cloudSheetDeletions.js';
@@ -2895,7 +2889,7 @@ const { useState, useEffect, useRef } = React;
                                                 <div>
                                                     <h3 className="font-title font-bold text-gray-700 border-b-2 border-gray-300 pb-1 mb-3">Bestiário aberto • SRD 5.2.1</h3>
                                                     <p className="text-xs mb-3">330 perfis editáveis. Nomes e ações podem estar em inglês. <a href="https://www.dndbeyond.com/srd" target="_blank" rel="noopener noreferrer" className="underline">Fonte oficial e licença CC BY 4.0</a>.</p>
-                                                    <ThreatCatalog system="dnd5e" groups={SRD521_MONSTER_GROUPS} onSelect={loadTemplate}/>
+                                                    <ThreatCatalog system="dnd5e" sourceCatalog="srd521" onSelect={loadTemplate}/>
                                                     <details className="mt-3"><summary className="text-xs font-bold cursor-pointer">Modelos legados (versões anteriores)</summary><ThreatCatalog showReferences={false} system="dnd5e" groups={[{title:'Modelos legados',items:MODELOS_DND_AMEACA}]} onSelect={loadTemplate}/></details>
                                                 </div>
                                             </>
