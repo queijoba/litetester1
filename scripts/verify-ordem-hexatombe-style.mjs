@@ -111,3 +111,9 @@ assert.equal(islandArt.toString('ascii',0,4),'RIFF');assert.equal(islandArt.toSt
 assert(seasonCss.includes("url('/ordem-ilha-header.webp')")&&seasonCss.includes('[data-ordem-season="ilha"]'));
 assert.equal(ordemCardIdentity({...ilhaSheet,system:'ordemParanormal'}).icon,'/ordem-card-icons/ilha.svg');
 console.log('✓ Ilha: quarto tema ativo, arte local, contraste, dados e modos de sobrevivência preservados.');
+
+// A estética costeira permanece escopada; os cinco atributos conservam os inputs editáveis.
+for(const id of ['agi','for','int','pre','vig'])assert(seasonCss.includes('[data-ordem-season="ilha"] .ordem-attrs--portrait [data-ordem-attribute="'+id+'"]'));
+assert(seasonCss.includes('--ilha-grain')&&seasonCss.includes('--ilha-pigment')&&seasonCss.includes('pointer-events:none;z-index:0'));
+assert(seasonCss.includes('@media(max-width:360px)')&&seasonCss.includes('url(\'/ordem-ilha-header.webp\')'));
+console.log('✓ Ilha: textura de pintura, cinco pigmentos de atributos e controles nativos preservados.');
