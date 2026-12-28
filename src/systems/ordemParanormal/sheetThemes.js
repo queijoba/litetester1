@@ -49,24 +49,24 @@ export const ORDEM_SEASON_THEMES=[
   {
     "id": "ilha",
     "name": "Segredo na Ilha",
-    "kicker": "REGISTRO COSTEIRO // ARQUIVO DE INVESTIGAÇÃO",
-    "subtitle": "Ilha • isolamento • mistérios",
+    "kicker": "ORDEM PARANORMAL // REGISTRO COSTEIRO",
+    "subtitle": "Sobrevivendo ao Horror • isolamento e investigação",
     "seal": "≈",
     "code": "SI",
-    "identity": "Registro de visitante",
+    "identity": "Registro de sobrevivência",
     "stamp": "ILHA",
-    "bg": "#0f2430",
-    "panel": "#183544",
-    "raised": "#224757",
-    "field": "#102a36",
-    "ink": "#f7f2e8",
-    "muted": "#c4dcdb",
-    "edge": "#699e9f",
-    "accent": "#f1cd91",
-    "button": "#365e64",
-    "buttonInk": "#fff7e8",
-    "pattern": "repeating-linear-gradient(165deg,transparent 0 32px,#6ec0bd17 33px 34px,transparent 35px 67px)",
-    "shape": "12px",
+    "bg": "#0b1716",
+    "panel": "#152824",
+    "raised": "#203934",
+    "field": "#0d201e",
+    "ink": "#f3eee1",
+    "muted": "#bdd4cc",
+    "edge": "#668d7c",
+    "accent": "#8edac5",
+    "button": "#2b574e",
+    "buttonInk": "#f7f4e8",
+    "pattern": "repeating-linear-gradient(91deg,transparent 0 35px,#9eaa8b0b 36px 37px,transparent 38px 83px)",
+    "shape": "7px",
     "font": "Georgia,serif"
   },
   {
@@ -98,7 +98,7 @@ export const ORDEM_SHEET_THEMES=[
  {id:'hexatombe',name:'Hexatombe'},
  ...ORDEM_SEASON_THEMES.map(({id,name})=>({id,name}))
 ];
-export const ACTIVE_ORDEM_SHEET_THEMES=ORDEM_SHEET_THEMES.filter(t=>['dossie','hexatombe','floresta'].includes(t.id));
+export const ACTIVE_ORDEM_SHEET_THEMES=ORDEM_SHEET_THEMES.filter(t=>['dossie','hexatombe','floresta','ilha'].includes(t.id));
 export const visibleOrdemTheme=v=>ACTIVE_ORDEM_SHEET_THEMES.some(t=>t.id===v)?v:'dossie';
 export const normalizeOrdemTheme=v=>ORDEM_SHEET_THEMES.some(t=>t.id===v)?v:'dossie';
 export const hexatombePowerSummary=data=>['habilidades','poderesParanormais','rituais'].flatMap(key=>Array.isArray(data?.[key])?data[key]:[]).filter(x=>x&&String(x.nome||'').trim()).slice(0,3).map(x=>({nome:String(x.nome),custo:String(x.custo??''),desc:String(x.desc||'')}));

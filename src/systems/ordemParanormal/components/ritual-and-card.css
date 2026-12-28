@@ -3,7 +3,7 @@
 .pj-card-compact[data-ordem-card="hexatombe"]{--op-card-color:#ff6169;--op-card-bg:#210d13}
 .pj-card-compact[data-ordem-card="floresta"]{--op-card-color:#d6e67b;--op-card-bg:#1a2c20}
 .pj-card-compact[data-ordem-card="desconjuracao"]{--op-card-color:#e1c38d;--op-card-bg:#20161c}
-.pj-card-compact[data-ordem-card="ilha"]{--op-card-color:#f1cd91;--op-card-bg:#183544}
+body .pj-card-compact[data-ordem-card="ilha"]{--op-card-color:#8edac5;--op-card-bg:#152824;border-color:var(--op-card-color)!important}
 .pj-card-compact[data-ordem-card="alheios"]{--op-card-color:#8ce9e9;--op-card-bg:#161d33}
 .pj-ordem-card-badge{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;background:var(--op-card-bg);color:#fff;padding:2px 5px;font-size:9px;border-radius:2px}
 .pj-ordem-card-badge img{width:15px;height:15px;object-fit:contain}

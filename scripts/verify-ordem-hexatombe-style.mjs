@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync as read} from 'node:fs';
 import {initialOrdemPcData,normalizeOrdemPcData} from '../src/systems/ordemParanormal/data.js';
-import {ORDEM_SHEET_THEMES,normalizeOrdemTheme,hexatombePowerSummary} from '../src/systems/ordemParanormal/sheetThemes.js';
+import {ORDEM_SHEET_THEMES,ACTIVE_ORDEM_SHEET_THEMES,ORDEM_SEASON_THEMES,visibleOrdemTheme,normalizeOrdemTheme,hexatombePowerSummary} from '../src/systems/ordemParanormal/sheetThemes.js';
 const old=structuredClone(initialOrdemPcData);old.bio.nome='Agente';old.atributos.agi=0;old.status.recursoMental='sanidade';old.habilidades=[{nome:'Poder de teste',custo:'2 PE',desc:'Descrição'}];
 const copy=structuredClone(old);
 assert.equal(normalizeOrdemPcData(old).ordemTheme,'dossie');
@@ -64,7 +64,7 @@ console.log('✓ Ordem: arquivo físico e digital, recursos por cor, progresso e
 const {ordemCardIdentity,isOrdemSystem}=await import('../src/systems/ordemParanormal/cardIdentity.js');
 const {ritualSymbolInfo}=await import('../src/systems/ordemParanormal/ritualSymbols.js');
 const {RITUAL_SYMBOL_ASSETS}=await import('../src/systems/ordemParanormal/ritualSymbolAssets.js');
-for(const theme of ORDEM_SHEET_THEMES){const item=ordemCardIdentity({system:'ordemParanormal',ordemTheme:theme.id});assert.equal(item.id,['dossie','hexatombe','floresta'].includes(theme.id)?theme.id:'dossie');assert(read('public'+item.icon,'utf8').startsWith('<svg'));}
+for(const theme of ORDEM_SHEET_THEMES){const item=ordemCardIdentity({system:'ordemParanormal',ordemTheme:theme.id});assert.equal(item.id,['dossie','hexatombe','floresta','ilha'].includes(theme.id)?theme.id:'dossie');assert(read('public'+item.icon,'utf8').startsWith('<svg'));}
 assert.equal(ordemCardIdentity({system:'dragonbane'}),null);
 assert(isOrdemSystem('ordem'));
 for(const [name,src] of Object.entries(RITUAL_SYMBOL_ASSETS)){assert(read('public'+src).subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));assert.equal(ritualSymbolInfo({nome:name}).src,src);}
@@ -76,7 +76,7 @@ assert.equal(Object.keys(RITUAL_SYMBOL_ASSETS).length,110);
 assert.equal(ritualSymbolInfo({nome:'Esfolar',elemento:'Sangue'}).element.label,'Sangue');
 assert(read('src/PJLiteApp.jsx','utf8').includes('const ordemCard=ordemCardIdentity(char)'));
 assert(editor.includes('<RitualSymbol ritual={x}/>'));
-console.log('✓ Ordem: cards com sistema correto e três estilos ativos, '+Object.keys(RITUAL_SYMBOL_ASSETS).length+' imagens do acervo e fallback honesto.');
+console.log('✓ Ordem: cards com sistema correto e quatro estilos ativos, '+Object.keys(RITUAL_SYMBOL_ASSETS).length+' imagens do acervo e fallback honesto.');
 
 for(const id of ['calamidade','panacea','vigilia']){const v=normalizeOrdemPcData({...old,ordemTheme:id});assert.equal(v.ordemTheme,'dossie');assert.equal(v.bio.nome,old.bio.nome);assert.equal(v.atributos.agi,old.atributos.agi);assert.deepEqual(v.habilidades,normalizeOrdemPcData(old).habilidades);}
 const {RITUAL_ELEMENT_ASSETS}=await import('../src/systems/ordemParanormal/ritualSymbolAssets.js');
@@ -96,3 +96,18 @@ for(const r of officialRituals){
 }
 assert.equal(ritualSymbolInfo({nome:'Amaldiçoar Arma',elemento:'Variável'}).variants.length,4);
 console.log('✓ Ordem: cobertura individual integral dos 107 rituais do catálogo (110 desenhos com variantes).');
+
+// Segredo na Ilha: ativação individual, contraste real, dados e recursos intactos.
+assert.deepEqual(ACTIVE_ORDEM_SHEET_THEMES.map(t=>t.id),['dossie','hexatombe','floresta','ilha']);
+assert.equal(visibleOrdemTheme('ilha'),'ilha');
+for(const hidden of ['desconjuracao','alheios','calamidade','panacea','vigilia'])assert.equal(visibleOrdemTheme(hidden),'dossie');
+const islandTheme=ORDEM_SEASON_THEMES.find(t=>t.id==='ilha');
+assert(islandTheme.subtitle.includes('Sobrevivendo ao Horror'));
+for(const [a,b] of [['ink','panel'],['ink','field'],['muted','panel'],['accent','panel'],['buttonInk','button'],['ink','raised'],['accent','field']]){const x=luminance(islandTheme[a]),y=luminance(islandTheme[b]);assert((Math.max(x,y)+.05)/(Math.min(x,y)+.05)>=4.5,'Ilha contraste '+a+'/'+b);}
+const ilhaSheet=normalizeOrdemPcData({...old,ordemTheme:'ilha'});
+assert.deepEqual({...ilhaSheet,ordemTheme:'dossie'},normalizeOrdemPcData(old));
+const islandArt=read('public/ordem-ilha-header.webp');
+assert.equal(islandArt.toString('ascii',0,4),'RIFF');assert.equal(islandArt.toString('ascii',8,12),'WEBP');
+assert(seasonCss.includes("url('/ordem-ilha-header.webp')")&&seasonCss.includes('[data-ordem-season="ilha"]'));
+assert.equal(ordemCardIdentity({...ilhaSheet,system:'ordemParanormal'}).icon,'/ordem-card-icons/ilha.svg');
+console.log('✓ Ilha: quarto tema ativo, arte local, contraste, dados e modos de sobrevivência preservados.');
