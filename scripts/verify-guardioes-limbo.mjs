@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {ARCHETYPES,LIMBO_SYSTEM,newLimboSheet,normalizeLimboSheet,normalizeStory,normalizeTrack,allowedSkills,rollReference,compareChecks,oracle,limboChat} from '../src/systems/guardioesLimbo/model.js';
+import {getSystem,ACTIVE_SYSTEMS} from '../src/systems/registry.js';
+import {ARCHETYPES,LIMBO_SYSTEM,LIMBO_ENABLED,newLimboSheet,normalizeLimboSheet,normalizeStory,normalizeTrack,allowedSkills,rollReference,compareChecks,oracle,limboChat} from '../src/systems/guardioesLimbo/model.js';
 import {getJourneySheetSummary} from '../src/cloud/journeySheetSummary.js';
 assert.equal(Object.keys(ARCHETYPES).length,9);
+assert.equal(getSystem(LIMBO_SYSTEM).enabled,LIMBO_ENABLED);
+assert.equal(ACTIVE_SYSTEMS.some(entry=>entry.id===LIMBO_SYSTEM),LIMBO_ENABLED);
+assert.equal(getSystem(LIMBO_SYSTEM).status,LIMBO_ENABLED?'active':'paused');
 const sheet=newLimboSheet();
 assert.equal(sheet.system,LIMBO_SYSTEM);assert.equal(sheet.type,'pc');assert.equal(sheet.limbo.hope,0);
 sheet.limbo.hope=28;sheet.limbo.archetype='Comandante';sheet.limbo.exclusive='Força';sheet.limbo.skills=['Briga'];sheet.limbo.obstacles=['Perda de item'];
@@ -22,7 +26,15 @@ assert.match(limboChat(normalized),/Esperança: 28/);
 const sum=getJourneySheetSummary({sheets:{payload:normalized,system:LIMBO_SYSTEM,sheet_type:'pc'}});
 assert.equal(sum.hp,null);assert.equal(sum.resource.label,'Esperança');assert.equal(sum.resource.current,'28');assert.equal(sum.combat.length,0);
 const generic={system:'dnd5e'};assert.equal(normalizeLimboSheet(generic),generic);
-assert.ok(fs.readFileSync('src/PJLiteApp.jsx','utf8').includes('PJLITE_LIMBO_MODULE'));
+const app=fs.readFileSync('src/PJLiteApp.jsx','utf8');
+assert.ok(app.includes('PJLITE_LIMBO_MODULE'));
+assert.ok(app.includes('{LIMBO_ENABLED&&<button type="button" className="gdl-picker"'));
+assert.ok(app.includes('{LIMBO_ENABLED&&<option value="guardioesLimbo">'));
+assert.ok(app.includes('isLimbo?<LimboEditor'),'Fichas salvas devem manter o editor.');
+for(const file of ['JornadasPanel','GroupRoom','GmShieldReference']){
+ const source=fs.readFileSync(`src/cloud/${file}.jsx`,'utf8');
+ assert.match(source,/\.filter\(\(\[(?:key|k)\]\)=>\s*(?:key|k)!==LIMBO_SYSTEM\|\|LIMBO_ENABLED/);
+}
 assert.ok(fs.readFileSync('src/cloud/JornadasPanel.jsx','utf8').includes('<LimboCampaign'));
 console.log('Guardiões do Limbo: ficha, trilhas, checagens, minificha e integração verificadas.');
 

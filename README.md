@@ -26,6 +26,8 @@ Ambiente isolado para evoluir e validar o PJ Lite antes de qualquer migração d
 
 ## Estado atual
 
+- **Guardiões do Limbo:** prévia pausada para novas fichas e campanhas; registros já existentes continuam legíveis e editáveis. A implementação fica preservada em `src/systems/guardioesLimbo/`, com a flag `LIMBO_ENABLED` para reativação futura.
+
 A prévia React/Vite está funcional e modularizada por sistema:
 
 - React/ReactDOM são empacotados pelo Vite, sem Babel no navegador.

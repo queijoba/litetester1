@@ -1,4 +1,5 @@
 import {LimboCampaign} from '../systems/guardioesLimbo/Editor.jsx';
+import {LIMBO_ENABLED,LIMBO_SYSTEM} from '../systems/guardioesLimbo/model.js';
 import * as React from 'react';
 import {SheetQuickView,CharacterPortrait,CharacterMiniSheet} from './SheetQuickView.jsx';
 import {getJourneySheetSummary} from './journeySheetSummary.js';
@@ -312,7 +313,7 @@ export default function JornadasPanel({account,groups,onRefreshGroups,onJoin,inv
     <label>Nome da campanha<input required autoFocus maxLength={120} placeholder="Ex. Sepulcro" value={campaignName} onChange={e=>setCampaignName(e.target.value)}/></label>
     <label>Sistema<select required value={system} onChange={e=>setSystem(e.target.value)}>
      <option value="">Escolha um sistema</option><option value="Livre">Sistema livre</option>
-     {Object.entries(systemLabel).map(([key,title])=><option key={key} value={key}>{title}</option>)}
+     {Object.entries(systemLabel).filter(([key])=>key!==LIMBO_SYSTEM||LIMBO_ENABLED).map(([key,title])=><option key={key} value={key}>{title}</option>)}
     </select></label>
     <CampaignBannerEditor board={newCover} isDm={true} busy={busy} onPatch={patch=>setNewCover(prev=>({...prev,...patch}))} onLoadingChange={setCoverLoading} creating/>
     {dmGroups.length>0&&<label>Grupo<select value={groupId} onChange={e=>setGroupId(e.target.value)}>

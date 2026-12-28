@@ -1,4 +1,6 @@
 export const LIMBO_SYSTEM='guardioesLimbo';
+// Pausado para novos testes; fichas/mesas existentes continuam compatíveis.
+export const LIMBO_ENABLED=false;
 export const LIMBO_NAME='Guardiões do Limbo';
 export const TRACK_SIZES=[3,5,8,13];
 export const EXCLUSIVES=['Atenção','Controle','Força','Mãos Rápidas','Rastreio','Trapaça'];

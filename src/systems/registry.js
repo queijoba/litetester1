@@ -1,5 +1,7 @@
+import { LIMBO_ENABLED } from './guardioesLimbo/model.js';
+
 export const SYSTEMS = [
-  { id: 'guardioesLimbo', name: 'Guardiões do Limbo', status: 'active', enabled: true },
+  { id: 'guardioesLimbo', name: 'Guardiões do Limbo', status: LIMBO_ENABLED ? 'active' : 'paused', enabled: LIMBO_ENABLED },
   { id: 'dragonbane', name: 'Dragonbane', status: 'active', enabled: true },
   { id: 'dnd5e', name: 'D&D 5.5e', status: 'active', enabled: true },
   { id: 'fabulaUltima', name: 'Fabula Ultima', status: 'active', enabled: true },
