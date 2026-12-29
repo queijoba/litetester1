@@ -25,14 +25,14 @@ export const classicLevelAtNex=nex=>nex>=99?20:Math.max(1,Math.min(19,Math.floor
 // Preserve valores importados, inclusive campanhas com regras próprias: não arredondar automaticamente.
 export function classicNexChoices(value,classe){
  const n=Number(value??5);
- return [...new Set([...CLASSIC_NEX,...(n===0||!classe?[0]:[]),...(Number.isFinite(n)?[n]:[])])].sort((a,b)=>a-b);
+ return [...new Set([...CLASSIC_NEX,...(Number.isFinite(n)?[n]:[])])].sort((a,b)=>a-b);
 }
 export const SURVIVOR_STAGE_GUIDE=[
  {stage:1,name:'Empenho',note:'1 PE por +2 em um teste de perícia.'},
  {stage:2,name:'Trilha I',note:'Escolha Durão, Esperto ou Esotérico e registre a primeira habilidade.'},
  {stage:3,name:'Atributo +1',note:'Escolha um atributo; esse aumento não ultrapassa 3. Revise os recursos dependentes.'},
  {stage:4,name:'Trilha II',note:'Registre a segunda habilidade da trilha escolhida.'},
- {stage:5,name:'Cicatrizado',note:'Registre o trauma e a reação de sobrevivência; consulte a habilidade.'}
+ {stage:5,name:'Cicatrizado',note:'Escolha um perigo de um elemento que causou trauma (−1d20 em resistência contra ele). Uma vez por sessão, como reação, sacrifique permanentemente 1 PV para ignorar dano mental ou gasto de PE, ou 1 PE para reduzir dano físico pela metade.'}
 ];
 export function survivorReference(attributes={},stage=1){
  const n=survivorStage(stage)-1;
