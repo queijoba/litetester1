@@ -26,7 +26,6 @@ body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="florest
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="desconjuracao"] .ordem-attrs--portrait::before{border:3px double var(--op-ui-accent)!important;transform:rotate(18deg);background:repeating-conic-gradient(from 18deg,#b79a6a25 0deg 1deg,transparent 1deg 36deg)!important}
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="calamidade"] .ordem-panel-title>span{border-left:4px solid var(--op-ui-accent);padding-left:8px;text-transform:uppercase}
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-hero{border-radius:12px!important}
-body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait::before{border-style:double!important;border-width:3px!important}
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="panacea"] .ordem-hero{border-left-color:#b73131!important}
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="panacea"] .ordem-attrs--portrait::before{border-radius:4px!important}
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="panacea"] :is(.ordem-meter span,.ordem-meter-fields b){color:#fff!important;text-shadow:0 1px 3px #000,0 0 4px #000}
@@ -132,28 +131,34 @@ body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] 
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-player-aid :is(.ordem-aid-levels,.ordem-aid-stages,.ordem-aid-scene-tabs) button[aria-pressed="true"]{background:var(--ilha-grain),#4c5440!important}
 
 
-/* Segredo na Ilha — Selo de Sal: círculo pintado, sem ornamentos cartográficos.
-   A silhueta compacta segue a ergonomia dos selos da Floresta; paleta costeira própria. */
+/* Segredo na Ilha — Carta Náutica. Papel recortado, tinta escura e algum sal.
+   O conceito ilustrado é somente referência: o acabamento é feito em CSS,
+   sem imagem gerada na interface. Valores e alvos de edição continuam nativos. */
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs.ordem-attrs--portrait{
- --ilha-pigment:#233f39;--ilha-rim:#c9c9a6;
+ --ilha-paper:#ded0ad;--ilha-paper-ink:#252b23;--ilha-paper-label:#3b4034;
  width:215px!important;height:229px!important;max-width:100%!important;
  isolation:isolate;overflow:visible!important;background:transparent!important;
 }
-body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait::before{
- content:"";position:absolute;inset:24px 20px 25px!important;
- border:1px solid #a4ac8a85!important;border-radius:49% 51% 48% 52%!important;
- background:none!important;transform:rotate(-5deg)!important;
- box-shadow:none!important;opacity:1!important;pointer-events:none;z-index:0;
-}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait::before,
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait::after{content:none!important}
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr{
- position:absolute!important;z-index:2!important;
+ position:absolute!important;z-index:2!important;isolation:isolate;
  width:53px!important;height:53px!important;min-width:53px!important;max-width:53px!important;
- aspect-ratio:1!important;padding:3px!important;filter:none!important;
- border:2px solid var(--ilha-rim)!important;border-radius:47% 53% 49% 51% / 52% 48% 52% 48%!important;
- background:var(--ilha-pigment)!important;box-shadow:0 1px 2px #0d211b70!important;
+ aspect-ratio:1!important;padding:4px 5px!important;filter:none!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:2px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
 }
-body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr::before,
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr::before{
+ content:""!important;position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 0% 92%,#8c71454a,transparent 42%),
+  radial-gradient(ellipse at 100% 0%,#9c754a40,transparent 38%),
+  repeating-linear-gradient(96deg,#7d69450a 0 1px,transparent 1px 4px),
+  linear-gradient(145deg,#ede0bd,var(--ilha-paper) 58%,#cbb892)!important;
+ clip-path:polygon(2% 5%,15% 3%,30% 5%,43% 0,62% 4%,80% 2%,96% 5%,100% 23%,96% 40%,99% 58%,96% 76%,99% 94%,82% 97%,65% 94%,50% 100%,31% 96%,16% 99%,2% 96%,5% 78%,1% 60%,4% 40%,0 22%);
+ transform:rotate(-1.5deg);
+}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait :is([data-ordem-attribute="for"],[data-ordem-attribute="vig"])::before{transform:rotate(1.5deg)}
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr::after{content:none!important}
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait [data-ordem-attribute="agi"]{left:50%!important;top:13%!important}
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait [data-ordem-attribute="for"]{left:13%!important;top:42%!important}
@@ -161,17 +166,20 @@ body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] 
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait [data-ordem-attribute="pre"]{left:22%!important;top:84%!important}
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait [data-ordem-attribute="vig"]{left:78%!important;top:84%!important}
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr input{
- order:-1;color:#fff5d9!important;background:transparent!important;border:0!important;box-shadow:none!important;
- font:900 21px/1 Georgia,serif!important;min-height:0!important;height:23px!important;width:100%!important;padding:0!important;
+ order:-1;color:var(--ilha-paper-ink)!important;background:transparent!important;border:0!important;box-shadow:none!important;text-shadow:none!important;
+ font:900 22px/1 Georgia,serif!important;min-height:0!important;height:24px!important;width:100%!important;padding:0!important;text-align:center!important;
 }
-body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr .ordem-attr-name{font:800 7px/1 Georgia,serif!important;color:#d9d7bd!important;margin:0!important;letter-spacing:0!important}
-body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr strong{font:900 9px/1.1 Georgia,serif!important;color:#eee3c4!important}
-body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr:focus-within{outline:2px solid #f5e7be!important;outline-offset:3px;box-shadow:none!important}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr .ordem-attr-name{display:none!important}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr strong{
+ font:900 11px/1.1 Georgia,serif!important;color:var(--ilha-paper-label)!important;text-shadow:none!important;
+ border-top:1px solid #75654b85;padding-top:2px;width:76%;text-align:center;letter-spacing:.025em;
+}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr:focus-within{outline:2px solid #f3e1ad!important;outline-offset:2px;box-shadow:none!important}
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-photo--portrait{z-index:1!important;width:89px!important;max-width:89px!important;top:52%!important;gap:2px!important;left:50%!important;transform:translate(-50%,-50%)!important}
-body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-photo--portrait :is(img,.ordem-photo-empty){width:89px!important;height:89px!important;min-height:0!important;border:1px solid #b6a984!important;border-radius:2px!important;box-shadow:none!important;background:#1d3730!important;color:#a9c1aa!important}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-photo--portrait :is(img,.ordem-photo-empty){width:89px!important;height:89px!important;min-height:0!important;border:1px solid #bcaa80!important;border-radius:0!important;box-shadow:inset 0 0 0 3px #83745940!important;background:#1d3730!important;color:#a9c1aa!important}
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-photo-empty{font-size:24px!important}
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-photo--portrait :is(label,button){font-size:8px!important;line-height:1.1;padding:3px 1px!important}
 @media(max-width:360px){
  body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr{width:49px!important;height:49px!important;min-width:49px!important;max-width:49px!important}
- body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr input{font-size:19px!important;height:21px!important}
+ body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr input{font-size:20px!important;height:22px!important}
 }
