@@ -76,7 +76,11 @@ export function getJourneySheetSummary(row){
  if(!hp&&data.recursos?.vitalidade)hp=statPair(data.recursos.vitalidade,'atual','max');
  if(!hp&&data.recursos?.vida)hp=statPair(data.recursos.vida,'atual','max');
  if(!hp&&data.status?.pv&&typeof data.status.pv==='number')hp={current:String(data.status.pv),max:String(data.status.pvMax??'—')};
- if(status.pd&&typeof status.pd==='object')resource={...statPair(status.pd,'atual','max'),label:'PD'};
+ if(sys==='ordemParanormal'&&(sheet.sheet_type||data.type)==='pc'){
+  if(status.recursoMental==='pd'||data.opcionais?.evolucaoPatentes){const pd=statPair(status,'pdAtual','pdMax');if(pd)resource={...pd,label:'PD'};}
+  else{const pe=statPair(status,'peAtual','peMax'),san=statPair(status,'sanAtual','sanMax');if(pe)resource={...pe,label:'PE'};if(san)extraResources.push({...san,label:'SAN'});}
+ }
+ if(!resource&&status.pd&&typeof status.pd==='object')resource={...statPair(status.pd,'atual','max'),label:'PD'};
  if(!resource){const mp=statPair(status,'pmAtual','pmMax');if(mp)resource={...mp,label:'PM'}}
  if(!resource){const mp=statPair(status,'sanidadeAtual','sanidadeMax');if(mp)resource={...mp,label:'Sanidade'}}
  if(!resource){const mp=statPair(status,'peAtual','peMax');if(mp)resource={...mp,label:'PE'}}

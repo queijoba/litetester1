@@ -1,4 +1,5 @@
 import {ORDEM_SKILLS} from './data.js';
+import {syncOrdemDerived} from './automation.js';
 const clone=v=>JSON.parse(JSON.stringify(v));
 export const ORDEM_INDEX_ORIGIN='pj-op-official-index';
 export const normalizeOrdemTerm=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim();
@@ -57,7 +58,7 @@ export function applyOrdemLibrarySelection(current,entry,kind){
   data.bio.origemBibliotecaControle={id:entry.id||'',pericias:trained};
   data.habilidades=data.habilidades.filter(x=>!(x.tipo==='Origem'&&fromCatalog(x)));
   data.habilidades.push({...feature,nome:entry.poderOrigem||entry.nome,desc:[entry.desc,(entry.pericias||[]).length?'Perícias da origem: '+entry.pericias.join(', '):''].filter(Boolean).join('\n')});
-  return {changed:true,data,message:'Origem '+entry.nome+' aplicada. Perícias reconhecidas foram treinadas sem diminuir valores anteriores; revise as escolhas.'};
+  return {changed:true,data:syncOrdemDerived(data),message:'Origem '+entry.nome+' aplicada. Perícias reconhecidas foram treinadas sem diminuir valores anteriores; revise as escolhas.'};
  }
  if(kind==='trilhas'){
   data.bio.trilha=entry.nome;

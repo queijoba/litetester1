@@ -3,6 +3,7 @@
 /* PJ LITE 0.8.3 ORDEM SAH COMPLETE */
 import {normalizeOrdemTheme} from './sheetThemes.js';
 import {normalizeOrdemProgression} from './progression.js';
+import {syncOrdemDerived} from './automation.js';
 export const ORDEM_ATTRIBUTES=[['agi','AGI','Agilidade'],['for','FOR','Força'],['int','INT','Intelecto'],['pre','PRE','Presença'],['vig','VIG','Vigor']];
 export const ORDEM_SKILLS=[
  ['acrobacia','Acrobacia','agi'],['adestramento','Adestramento','pre'],['artes','Artes','pre'],['atletismo','Atletismo','for'],
@@ -19,7 +20,7 @@ export const initialOrdemPcData={
  bio:{nome:'',jogador:'',origem:'',classe:'',trilha:'',nex:5,nivelExperiencia:1,estagio:1,patente:'Recruta',idade:'',profissao:'',imagem:'',aparencia:'',personalidade:'',historico:'',objetivo:''},
  atributos:{agi:1,for:1,int:1,pre:1,vig:1},
  status:{pvAtual:10,pvMax:10,peAtual:5,peMax:5,pdAtual:0,pdMax:0,sanAtual:10,sanMax:10,recursoMental:'sanidade',defesaEquip:0,defesaOutros:0,defesa:10,bloqueio:0,esquiva:10,peRodada:1,limitePePd:1,deslocamento:'9 m'},
- dtRituais:{1:'',2:'',3:'',4:''},opcionais:{evolucaoPatentes:false,nivelExperiencia:false},evolucao:[],protecao:'',pericias:skills(), ataques:[], habilidades:[], poderesParanormais:[], rituais:[], inventario:[], gestao:{prestigio:0,limiteItens:'',limiteCredito:'',cargaMax:''}, resistencias:'', proficiencias:'', afinidade:'', notas:''
+ dtRituais:{1:'',2:'',3:'',4:''},automacoes:{ativada:true,ajustes:{dt:{}}},opcionais:{evolucaoPatentes:false,nivelExperiencia:false},evolucao:[],protecao:'',pericias:skills(), ataques:[], habilidades:[], poderesParanormais:[], rituais:[], inventario:[], gestao:{prestigio:0,limiteItens:'',limiteCredito:'',cargaMax:''}, resistencias:'', proficiencias:'', afinidade:'', notas:''
 };
 const c=v=>JSON.parse(JSON.stringify(v)); const list=v=>Array.isArray(v)?v:[];
 export function normalizeOrdemPcData(item){
@@ -37,5 +38,5 @@ export function normalizeOrdemPcData(item){
  s.rituais=list(s.rituais).map(x=>({nome:'',circulo:1,elemento:'',execucao:'',alcance:'',area:'',duracao:'',resistencia:'',custo:'',pagina:'',desc:'',...(x||{})}));
  s.inventario=list(s.inventario).map(x=>({nome:'',categoria:'0',espacos:1,quantidade:1,desc:'',...(x||{})}));
  s.resistencias=String(s.resistencias||'');s.proficiencias=String(s.proficiencias||'');s.afinidade=String(s.afinidade||'');s.notas=String(s.notas||'');
- return {...c(initialOrdemPcData),...s};
+ return syncOrdemDerived({...c(initialOrdemPcData),...s,automacoes:s.automacoes});
 }

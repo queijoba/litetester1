@@ -46,3 +46,12 @@ body .ordem-sheet .ordem-player-aid .ordem-aid-groups{display:grid;grid-template
 body .ordem-sheet .ordem-player-aid .ordem-aid-groups>div{min-width:0}
 body .ordem-sheet .ordem-player-aid .ordem-aid-groups .ordem-aid-levels{grid-template-columns:repeat(auto-fit,minmax(45px,1fr));margin:5px 0 9px}
 @media(max-width:550px){body .ordem-sheet .ordem-player-aid .ordem-aid-groups{grid-template-columns:1fr}}
+
+/* Resumo de automações integrado ao painel de recursos em todos os estilos. */
+body .ordem-sheet .ordem-auto-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:9px 0 12px;padding:10px;background:var(--aid-field)!important;border:1px solid var(--aid-edge);color:var(--aid-ink)!important}
+body .ordem-sheet .ordem-auto-controls .ordem-auto-toggle{margin:0;padding:5px;min-width:0}
+body .ordem-sheet .ordem-auto-controls .ordem-auto-base{display:flex;flex-direction:column;justify-content:center;gap:4px;font-size:12px}
+body .ordem-sheet .ordem-auto-controls small{color:var(--aid-muted)!important;font-size:11px;line-height:1.45}
+body .ordem-sheet .ordem-auto-controls .ordem-auto-buttons{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+body .ordem-sheet .ordem-auto-controls .ordem-auto-help{margin:0;align-self:center}
+@media(max-width:550px){body .ordem-sheet .ordem-auto-controls{grid-template-columns:1fr}}
