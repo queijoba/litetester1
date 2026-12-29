@@ -102,3 +102,17 @@ export function OrdemAidDialog({data,view,onView,onClose}){
   </div>
  </dialog>;
 }
+
+/* A small direct milestone chooser avoids native selection lists taller than the sheet. */
+export function OrdemMilestoneDialog({kind,value,choices,onSelect,onClose}){
+ const ref=useRef(null),percent=kind==='nex',label=percent?'NEX':'Nível de experiência';
+ useEffect(()=>{const dialog=ref.current;if(dialog&&!dialog.open)dialog.showModal();return ()=>{if(dialog?.open)dialog.close()}},[]);
+ return <dialog ref={ref} className="ordem-aid-dialog ordem-milestone-dialog" aria-label={'Escolher '+label} onCancel={e=>{e.preventDefault();onClose()}} onClick={e=>{if(e.target===e.currentTarget)onClose()}}>
+  <div className="ordem-aid-dialog-inner">
+   <header className="ordem-aid-dialog-head"><strong>{label}</strong><button type="button" aria-label="Fechar seletor" onClick={onClose}>×</button></header>
+   <div className="ordem-milestone-grid" role="group" aria-label={'Marcos de '+label}>
+    {choices.map(n=><button type="button" key={n} aria-pressed={n===value} onClick={()=>onSelect(n)}>{n}{percent?'%':''}</button>)}
+   </div>
+  </div>
+ </dialog>;
+}

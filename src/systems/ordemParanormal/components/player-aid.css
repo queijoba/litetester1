@@ -19,7 +19,7 @@ body .ordem-sheet :is(.ordem-sheet-nav,.ordem-auto-settings,.ordem-aid-dialog) :
 
 /* Keep only a small status line visible. Rules and formula resets stay available on demand. */
 body .ordem-sheet .ordem-auto-settings{margin:0 0 8px;border:0;color:var(--aid-ink)!important}
-body .ordem-sheet .ordem-auto-settings>summary{display:flex;align-items:center;justify-content:space-between;gap:7px;list-style:none;font:650 11px/1.3 system-ui,sans-serif;color:var(--aid-muted)!important;cursor:pointer;padding:5px 0;border-bottom:1px solid color-mix(in srgb,var(--aid-edge) 40%,transparent)}
+body .ordem-sheet .ordem-auto-settings>summary{display:flex;align-items:center;justify-content:space-between;gap:7px;list-style:none;font:650 11px/1.3 system-ui,sans-serif;color:var(--aid-muted)!important;cursor:pointer;padding:5px 8px;border:1px solid var(--aid-edge);border-radius:2px;background:color-mix(in srgb,var(--aid-raised) 48%,transparent)}
 body .ordem-sheet .ordem-auto-settings>summary::-webkit-details-marker{display:none}
 body .ordem-sheet .ordem-auto-settings>summary small{color:var(--aid-accent)!important;font-size:10px}
 body .ordem-sheet .ordem-auto-settings>summary small::after{content:"  ▾";font-size:12px}
@@ -74,3 +74,21 @@ body .ordem-sheet .ordem-aid-exposure summary{cursor:pointer;font-weight:700;mar
  body .ordem-sheet .ordem-aid-table-wrap{max-height:47dvh}
 }
 @media print{.ordem-sheet-nav,.ordem-auto-settings,.ordem-aid-dialog{display:none!important}}
+
+/* Compact selectors for the classic NEX and for independent experience. */
+body .ordem-sheet .ordem-progress-flow .ordem-nex{min-width:64px!important;padding-inline:6px!important}
+body .ordem-sheet .ordem-progress-flow .ordem-milestone-trigger{
+ display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+ min-width:45px;min-height:24px;padding:1px 3px!important;border:0!important;border-radius:0!important;
+ background:transparent!important;color:var(--aid-ink)!important;box-shadow:none!important;cursor:pointer;
+}
+body .ordem-sheet .ordem-progress-flow .ordem-milestone-trigger strong{font:800 16px/1.15 system-ui,sans-serif!important;color:var(--aid-ink)!important}
+body .ordem-sheet .ordem-progress-flow .ordem-milestone-trigger small{font-size:9px;color:var(--aid-muted)!important}
+body .ordem-sheet .ordem-progress-flow .ordem-milestone-trigger:focus-visible{outline:2px solid var(--aid-accent)!important;outline-offset:2px}
+body .ordem-sheet .ordem-aid-dialog.ordem-milestone-dialog{width:min(310px,calc(100vw - 24px));max-height:min(82dvh,420px)}
+body .ordem-sheet .ordem-milestone-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding-top:9px}
+body .ordem-sheet .ordem-milestone-grid button{min-width:0;min-height:34px;padding:4px 2px;border:1px solid var(--aid-edge)!important;background:var(--aid-field)!important;color:var(--aid-ink)!important;border-radius:2px!important;box-shadow:none!important;font:700 12px/1.2 system-ui,sans-serif!important;cursor:pointer}
+body .ordem-sheet .ordem-milestone-grid button:hover{background:var(--aid-raised)!important}
+body .ordem-sheet .ordem-milestone-grid button[aria-pressed=true]{background:var(--aid-raised)!important;color:var(--aid-accent)!important;border-color:var(--aid-accent)!important;box-shadow:inset 0 -2px var(--aid-accent)!important}
+body .ordem-sheet .ordem-auto-settings>summary:hover,body .ordem-sheet .ordem-auto-settings[open]>summary{background:var(--aid-raised)!important;color:var(--aid-ink)!important}
+@media(max-width:340px){body .ordem-sheet .ordem-milestone-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
