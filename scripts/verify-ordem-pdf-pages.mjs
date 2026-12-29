@@ -37,7 +37,7 @@ for(const field of ['ataques','inventario','habilidades','poderesParanormais','r
 assert.ok(pages.includes("ORDEM_SKILLS.map"),'Lista completa de perícias editável na folha 1');
 assert.ok(pages.includes("2d20 ↓"),'Atributo zero segue regra dos dois dados, menor');
 assert.ok(pages.includes('T_ONLY')&&pages.includes('LOAD_PENALTY'),'Marcar perícias de treino obrigatório e penalidade de carga');
-assert.ok(pages.includes('Treino + outros = bônus do teste'),'Exibir cálculo do bônus');
+assert.ok(pages.includes('Treino + outros + efeitos = bônus do teste'),'Exibir cálculo do bônus');
 assert.ok(pages.includes("s.recursoMental==='pd'"),'Respeitar variante opcional de Determinação');
 assert.ok(pages.includes('FICHA DE AGENTE')&&pages.includes('HABILIDADES & INVENTÁRIO'),'Estrutura das duas folhas');
 assert.ok(pages.includes('PONTOS DO AGENTE')&&pages.includes('ATAQUES')&&pages.includes('PERÍCIAS'),'Folha 1 completa');

@@ -11,7 +11,7 @@ for(const title of ['Agatha','Hexatombe — Parte 2','A Produção','Alheios','P
  assert.ok(jsx.includes(title),'Título do Arquivos Secretos não exibido: '+title);
 assert.ok(catalog.includes('AS02_PLAYER_ENTRIES'),'Catálogo integra opções de personagem verificadas');
 
-for(const label of ['Origens','Trilhas','Poderes de Classe','Poderes Paranormais','Rituais']){
+for(const label of ['Origens','Trilhas','Poderes de Classe e Gerais','Poderes Paranormais','Rituais']){
  assert.ok(jsx.includes("'"+label+"'"),"Categoria ausente: "+label);
 }
 assert.ok(jsx.includes('aria-current={tab===id'), 'Indicação acessível da categoria ativa');
