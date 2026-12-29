@@ -66,7 +66,7 @@ export const ORDEM_SEASON_THEMES=[
     "button": "#4c5440",
     "buttonInk": "#f8eed6",
     "pattern": "repeating-linear-gradient(91deg,transparent 0 13px,#9b805e08 14px 16px,transparent 18px 34px,#1a100d17 35px 38px,transparent 40px 71px)",
-    "shape": "48% 52% 46% 54% / 51% 46% 54% 49%",
+    "shape": "0",
     "font": "Georgia,serif"
   },
   {
