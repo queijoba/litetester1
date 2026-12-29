@@ -1,5 +1,6 @@
 import {ORDEM_SKILLS} from './data.js';
-import {syncOrdemDerived} from './automation.js';
+import {applyOrdemAutomation} from './automation.js';
+import {ordemEffectProfile} from './featureEffects.js';
 const clone=v=>JSON.parse(JSON.stringify(v));
 export const ORDEM_INDEX_ORIGIN='pj-op-official-index';
 export const normalizeOrdemTerm=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim();
@@ -28,7 +29,8 @@ const tag=(entry,kind)=>({
  custo:entry.custo||'',desc:entry.desc||'',pagina:entry.pagina||'',fonte:entry.fonte||'Modelo pessoal',
  requisito:entry.requisito||'',contextoEspecial:entry.contextoEspecial||'',
  classe:entry.classe||'',trilha:entry.trilha||'',elemento:entry.elemento||'',
- bibliotecaOrigem:entry.bibliotecaOrigem||ORDEM_INDEX_ORIGIN,referenciaId:entry.id||''
+ bibliotecaOrigem:entry.bibliotecaOrigem||ORDEM_INDEX_ORIGIN,referenciaId:entry.id||'',mecanicaRevisada:!!entry.mecanicaRevisada,
+ efeitoAutomatico:ordemEffectProfile(entry,kind).kind==='passive-auto',efeitoAtivo:false
 });
 export function applyOrdemLibrarySelection(current,entry,kind){
  if(!current||!entry?.nome||!['origens','trilhas','habilidades','poderesParanormais','rituais'].includes(kind))
@@ -58,19 +60,19 @@ export function applyOrdemLibrarySelection(current,entry,kind){
   data.bio.origemBibliotecaControle={id:entry.id||'',pericias:trained};
   data.habilidades=data.habilidades.filter(x=>!(x.tipo==='Origem'&&fromCatalog(x)));
   data.habilidades.push({...feature,nome:entry.poderOrigem||entry.nome,desc:[entry.desc,(entry.pericias||[]).length?'Perícias da origem: '+entry.pericias.join(', '):''].filter(Boolean).join('\n')});
-  return {changed:true,data:syncOrdemDerived(data),message:'Origem '+entry.nome+' aplicada. Perícias reconhecidas foram treinadas sem diminuir valores anteriores; revise as escolhas.'};
+  return {changed:true,data:applyOrdemAutomation(current,data),message:'Origem '+entry.nome+' aplicada. Perícias reconhecidas foram treinadas sem diminuir valores anteriores; revise as escolhas.'};
  }
  if(kind==='trilhas'){
   data.bio.trilha=entry.nome;
   data.habilidades=data.habilidades.filter(x=>!(x.tipo==='Trilha'&&fromCatalog(x)));
   data.habilidades.push({...feature,nome:'Trilha: '+entry.nome,progressao:Array.isArray(entry.progressao)?clone(entry.progressao):[],nexMinimo:entry.nexMinimo||0});
-  return {changed:true,data,message:'Trilha '+entry.nome+' selecionada; registre os poderes adquiridos no NEX atual.'};
+  return {changed:true,data:applyOrdemAutomation(current,data),message:'Trilha '+entry.nome+' selecionada; registre os poderes adquiridos no NEX atual.'};
  }
  if(kind==='poderesParanormais'){
   if(data.poderesParanormais.some(x=>(entry.id&&x.referenciaId===entry.id)||(same(x.nome,entry.nome)&&same(x.fonte,entry.fonte))))
    return {changed:false,data:current,message:'O poder paranormal já existe na ficha.'};
   data.poderesParanormais.push({...feature,tipo:'Poder paranormal',requisito:entry.requisito||''});
-  return {changed:true,data,message:'Poder paranormal '+entry.nome+' registrado.'};
+  return {changed:true,data:applyOrdemAutomation(current,data),message:'Poder paranormal '+entry.nome+' registrado.'};
  }
  if(kind==='rituais'){
   if(data.rituais.some(x=>(entry.id&&x.referenciaId===entry.id)||(same(x.nome,entry.nome)&&same(x.fonte,entry.fonte))))
@@ -82,12 +84,12 @@ export function applyOrdemLibrarySelection(current,entry,kind){
    efeitoNormal:entry.efeitoNormal||'',formas:clone(entry.formas||[]),mecanicaRevisada:!!entry.mecanicaRevisada,requisito:entry.requisito||'',
    resistencia:entry.resistencia||'',custo:entry.custo||'',pagina:entry.pagina||'',
    fonte:entry.fonte||'',desc:entry.desc||'',simbolo:entry.simbolo||'',referenciaId:entry.id||'',
-   bibliotecaOrigem:entry.bibliotecaOrigem||ORDEM_INDEX_ORIGIN
+   bibliotecaOrigem:entry.bibliotecaOrigem||ORDEM_INDEX_ORIGIN,efeitoAtivo:false
   });
-  return {changed:true,data,message:'Ritual '+entry.nome+' adicionado. Confira os componentes e as formas Discente/Verdadeiro.'};
+  return {changed:true,data:applyOrdemAutomation(current,data),message:'Ritual '+entry.nome+' adicionado. Confira os componentes e as formas Discente/Verdadeiro.'};
  }
  if(data.habilidades.some(x=>(entry.id&&x.referenciaId===entry.id)||(same(x.nome,entry.nome)&&same(x.fonte,entry.fonte))))
   return {changed:false,data:current,message:'Essa habilidade já consta da ficha.'};
  data.habilidades.push(feature);
- return {changed:true,data,message:'Habilidade '+entry.nome+' adicionada.'};
+ return {changed:true,data:applyOrdemAutomation(current,data),message:'Habilidade '+entry.nome+' adicionada.'};
 }

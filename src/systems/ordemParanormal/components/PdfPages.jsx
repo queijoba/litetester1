@@ -1,4 +1,6 @@
 import React from 'react';
+import {ordemEffectBonuses} from '../featureEffects.js';
+import {ordemDerivedBase} from '../automation.js';
 import {ORDEM_ATTRIBUTES,ORDEM_SKILLS} from '../data.js';
 
 // Visualização de referência: os campos são os MESMOS da ficha digital;
@@ -34,7 +36,7 @@ function PageHeading({page,title}) {
 }
 function SkillTable({data,updateField}) {
  const a=data.atributos||{};
- return <SheetSection title="PERÍCIAS" subtitle="Treino + outros = bônus do teste">
+ return <SheetSection title="PERÍCIAS" subtitle="Treino + outros + efeitos = bônus do teste">
    <div className="ordem-pdf-skill-scroll" role="region" aria-label="Tabela de perícias editável" tabIndex={0}>
     <table className="ordem-pdf-skills-table"><thead><tr>
      <th scope="col">Perícia</th><th scope="col">Atr.</th><th scope="col">Dados</th>
@@ -43,7 +45,7 @@ function SkillTable({data,updateField}) {
     {ORDEM_SKILLS.map(([id,name,attr])=>{
       const x=data.pericias?.[id]||{};
       const current=ORDEM_ATTRIBUTES.some(([k])=>k===x.atributoBase)?x.atributoBase:attr;
-      const bonus=num(x.grau)+num(x.outros);
+      const bonus=num(x.grau)+num(x.outros)+num(ordemEffectBonuses(data).pericias[id]);
       return <tr key={id}>
         <th scope="row" title={T_ONLY.has(id)?'Somente treinada':LOAD_PENALTY.has(id)?'Sujeita a penalidade de carga':''}>
          {name}{T_ONLY.has(id)?'*':''}{LOAD_PENALTY.has(id)?'†':''}
@@ -119,7 +121,7 @@ function Identity({data,updateField,onPhoto,onNavigate}) {
  </SheetSection>;
 }
 function AgentPage({data,updateField,patchArray,addArray,removeArray,onPhoto,onNavigate}) {
- const a=data.atributos||{},s=data.status||{},baseDef=10+num(a.agi)+num(s.defesaEquip)+num(s.defesaOutros);
+ const a=data.atributos||{},s=data.status||{},baseDef=ordemDerivedBase(data).defesa;
  const pd=s.recursoMental==='pd';
  const resource=(name,kind,cur,max)=><ResourceBox key={kind} label={name} kind={kind}
   current={{key:cur,value:s[cur]}} max={{key:max,value:s[max]}} onChange={(key,value)=>updateField('status.'+key,value)}/>;
@@ -133,7 +135,7 @@ function AgentPage({data,updateField,patchArray,addArray,removeArray,onPhoto,onN
         {pd?resource('PD','determinacao','pdAtual','pdMax'):<>{resource('PE','esforco','peAtual','peMax')}{resource('SAN','sanidade','sanAtual','sanMax')}</>}</div>
        <p className="ordem-pdf-footnote">O recurso {pd?'PD':'PE e SAN'} segue a opção da aba Agente; mudar de visualização não apaga recursos guardados.</p>
       </SheetSection>
-      <SheetSection title="DEFESA" subtitle="10 + AGI + equipamento + outros">
+      <SheetSection title="DEFESA" subtitle="10 + AGI + equipamento + outros + efeitos">
        <div className="ordem-pdf-defense">
         <PaperField label="Defesa total" type="number" value={baseDef} readOnly/>
         <PaperField label="Equipamento" type="number" value={s.defesaEquip??0} onChange={e=>updateField('status.defesaEquip',num(e.target.value))}/>

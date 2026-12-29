@@ -120,3 +120,11 @@ Atualização independente para uso com o **Ordem Paranormal RPG v1.3**, **Sobre
 - O filtro de elemento agora interpreta rituais híbridos, como Sangue/Conhecimento.
 - **Pendências**: ampliar outros poderes e itens dos pacotes sem inventar entradas; revisar em tela a responsividade do novo catálogo. O pacote #08 não foi localizado nesta revisão e o #02 encontrado era uma HQ, portanto não se alegou cobertura completa.
 - O escopo desta etapa é apenas o LiteTester. O PJLite oficial continua inalterado.
+
+
+## Efeitos de personagem — primeira etapa (29/12/2026)
+- Índice auditado estruturalmente: 41 origens, 25 trilhas, 147 habilidades, 54 poderes paranormais e 107 rituais (374 referências). O filtro de efeitos diferencia passivos calculáveis, ativáveis, consulta e progressão, sem inferir modificadores de textos livres. 9 referências passivas e 1 ativável no catálogo principal; mais 3 marcos de trilhas. As demais opções ainda exigem revisão mecânica individual.
+- Livro Básico v1.3: Calejado, Patrulha, Cicatrizes Psicológicas, Reflexos Defensivos, Precognição, Sensitivo, Visão do Oculto, Potencial Aprimorado e Sangue de Ferro. Automação limitada à parcela numérica explicitada na interface. Afinidades, testes de resistência e condições seguem manuais. Marcos de Operações Especiais, Tropa de Choque e Infiltrador exigem classe, trilha e NEX clássico compatíveis.
+- Armadura de Sangue: forma normal explícita; duração e custo manuais. Não acumula com equipamento; o cálculo usa o maior bônus. Demais rituais são registrados sem ativação/rolagem/gasto automático.
+- Bônus de recursos dependentes de NEX só se aplicam a agentes no modo clássico; regras alternativas não presumidas. Fichas antigas não têm efeitos habilitados silenciosamente; conferência dos ajustes manuais antes de ativar. PDFs refletem os bônus no momento da exportação.
+- Ícones originais por categoria/elemento e marcas temáticas já existentes do projeto; preservados o acervo de símbolos rituais e ilustrações dos itens. Não são apresentados como marcas oficiais.

@@ -29,3 +29,5 @@ const zero=change(agent,'status.pvAtual',0);assert.equal(change(zero,'atributos.
 assert(jsx.includes('Automações básicas')&&jsx.includes('Aplicar valores-base')&&jsx.includes('applyOrdemAutomation(prior,changed)'));
 console.log('✓ Ordem: atributos, progressão, PV/PE/SAN/PD, defesas, DT, ajustes e fichas antigas.');
 
+
+await import('./verify-ordem-feature-effects.mjs');

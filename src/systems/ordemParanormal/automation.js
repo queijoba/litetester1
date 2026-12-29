@@ -1,6 +1,7 @@
 // Fórmulas-base de Ordem Paranormal v1.3 e Sobrevivendo ao Horror (30–32, 98–104, 108–112).
 // Não concede poderes, escolhas de perícia, equipamento, nem restaura recursos gastos.
 import {classicLevelAtNex,experienceLevel,progressionMode,survivorStage,survivorReference} from './progression.js';
+import {ordemEffectBonuses} from './featureEffects.js';
 const n=v=>Number.isFinite(Number(v))?Number(v):0;
 const nonneg=v=>Math.max(0,n(v));
 const finite=v=>v!==''&&v!=null&&Number.isFinite(Number(v));
@@ -17,7 +18,7 @@ const TRANSITION={Combatente:{pv:8,pe:0,san:0},Especialista:{pv:4,pe:1,san:4},Oc
 const RESOURCE_KEYS=['pv','pe','san','pd'];
 const isPc=d=>d?.system==='ordemParanormal'&&d?.type==='pc';
 export const ordemAutomationEnabled=d=>d?.automacoes?.ativada!==false;
-export function ordemResourceBase(data={}){
+function ordemBaseWithoutEffects(data={}){
  const b=data.bio||{},a=data.atributos||{},vig=n(a.vig),pre=n(a.pre),int=n(a.int),classe=b.classe,mode=progressionMode(data);
  if(classe==='Sobrevivente'){
   const stage=survivorStage(b.estagio),ref=survivorReference(a,stage);
@@ -36,12 +37,18 @@ export function ordemResourceBase(data={}){
  const inc=level-1;
  return {mode,level,limit:level,pv:c.pv+vig+inc*(c.pvInc+vig),pe:level*(c.pe+pre),san:c.san+inc*c.sanInc,pd:c.pd+pre+inc*(c.pdInc+pre),trained:Math.max(0,c.skills+int)};
 }
+export function ordemResourceBase(data={}){
+ const base=ordemBaseWithoutEffects(data),effects=ordemEffectBonuses(data);
+ for(const key of ['pv','pe','san'])if(finite(base[key]))base[key]+=effects[key];
+ return base;
+}
 export function ordemDerivedBase(data={}){
  const s=data.status||{},a=data.atributos||{},per=data.pericias||{},ref=ordemResourceBase(data);
- const defense=10+n(a.agi)+n(s.defesaEquip)+n(s.defesaOutros);
- const bonus=k=>n(per[k]?.grau)+n(per[k]?.outros);
+ const effects=ordemEffectBonuses(data);
+ const defense=10+n(a.agi)+n(s.defesaEquip)+n(s.defesaOutros)+effects.defesa;
+ const bonus=k=>n(per[k]?.grau)+n(per[k]?.outros)+n(effects.pericias[k]);
  const reflex=n(per.reflexos?.grau)>0,fort=n(per.fortitude?.grau)>0;
- return {defesa:defense,esquiva:defense+(reflex?bonus('reflexos'):0),bloqueio:fort?nonneg(bonus('fortitude')):0,limitePePd:ref.limit,dt:10+n(a.pre)+ref.limit,reflex,fort};
+ return {defesa:defense,esquiva:defense+(reflex?bonus('reflexos'):0),bloqueio:fort?nonneg(bonus('fortitude')+effects.bloqueio):0,limitePePd:ref.limit,dt:10+n(a.pre)+ref.limit,reflex,fort};
 }
 function inferAdjustments(data,all=false){
  const d=ordemDerivedBase(data),s=data.status||{},dt=data.dtRituais||{},o={};
@@ -81,7 +88,7 @@ function activeResources(data){
 function changed(a,b){return String(a??'')!==String(b??'')}
 export function applyOrdemAutomation(previous,next){
  if(!isPc(previous)||!isPc(next))return next;
- const old=syncOrdemDerived(previous),c=config(next.automacoes?next:{...next,automacoes:old.automacoes}),before=ordemResourceBase(old),after=ordemResourceBase(next),s={...(next.status||{})},p=old.status||{},o=c.ajustes;
+ const old=syncOrdemDerived(previous),c=config(next.automacoes?next:{...next,automacoes:old.automacoes}),before=ordemBaseWithoutEffects(old),after=ordemBaseWithoutEffects(next),s={...(next.status||{})},p=old.status||{},o=c.ajustes;
  // Uma edição explícita de defesa, limite ou DT é registrada como diferença manual, não perdida.
  const d=ordemDerivedBase(next);
  if(c.ativada&&ordemAutomationEnabled(old)){
@@ -118,6 +125,15 @@ export function applyOrdemAutomation(previous,next){
     if(!changed(previous.status?.[cur],s[cur]))s[cur]=currentAfterMax(p[cur],p[max],desired);
    }
   }
+ }
+ // Efeitos individuais são lançados por diferença, sem escrever nos ajustes manuais nem duplicar ao abrir a ficha.
+ const oldEffects=ordemEffectBonuses(old),newEffects=ordemEffectBonuses(next);
+ for(const k of ['pv','pe','san']){
+  const delta=newEffects[k]-oldEffects[k],max=k+'Max',cur=k+'Atual';
+  if(!delta||changed(previous.status?.[max],next.status?.[max]))continue;
+  const desired=nonneg(n(s[max])+delta);
+  if(!changed(previous.status?.[cur],next.status?.[cur]))s[cur]=currentAfterMax(s[cur],s[max],desired);
+  s[max]=desired;
  }
  return syncOrdemDerived({...next,status:s,automacoes:c});
 }
