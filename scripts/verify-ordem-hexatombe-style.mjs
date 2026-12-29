@@ -117,6 +117,7 @@ for(const id of ['agi','for','int','pre','vig'])assert(seasonCss.includes('[data
 const cartaNautica=seasonCss.slice(seasonCss.indexOf('/* Segredo na Ilha — Carta Náutica'));
 assert(cartaNautica.includes('--ilha-paper:')&&cartaNautica.includes('background:var(--ilha-paper)!important')&&cartaNautica.includes('clip-path:polygon(')&&cartaNautica.includes('z-index:-1;pointer-events:none')&&seasonCss.includes('--ilha-grain'));
 for(const ink of ['#252b23','#3b4034'])for(const paper of ['#ede0bd','#ded0ad','#cbb892'])assert((luminance(paper)+.05)/(luminance(ink)+.05)>=4.5,'Carta Náutica: contraste de tinta sobre papel');
+assert(cartaNautica.includes('Pincelada salpicada')&&cartaNautica.includes('z-index:0;pointer-events:none')&&cartaNautica.includes('50% 11%,59% 15%'),'Ilha: pincelada conecta os papéis sem interceptar cliques');
 assert(cartaNautica.includes('ordem-attr:focus-within')&&cartaNautica.includes('color:var(--ilha-paper-ink)!important'));
 assert(seasonCss.includes('@media(max-width:360px)')&&seasonCss.includes('url(\'/ordem-ilha-header.webp\')'));
 console.log('✓ Ilha: papel da Carta Náutica com contraste, cinco atributos e controles nativos preservados.');

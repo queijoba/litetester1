@@ -139,7 +139,19 @@ body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] 
  width:215px!important;height:229px!important;max-width:100%!important;
  isolation:isolate;overflow:visible!important;background:transparent!important;
 }
-body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait::before,
+/* Pincelada salpicada: um percurso de tinta ligando os cinco papéis.
+   O traço fica atrás dos atributos e da foto e não intercepta cliques. */
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait::before{
+ content:""!important;position:absolute;inset:0!important;z-index:0;pointer-events:none;
+ border:0!important;border-radius:0!important;transform:none!important;box-shadow:none!important;opacity:.84!important;
+ background:
+  repeating-linear-gradient(103deg,transparent 0 3px,#172e254b 4px 5px,transparent 6px 11px),
+  linear-gradient(150deg,#c1c4a7bc,#91b4a4b0 38%,#a2bbaba2 67%,#d0c5a0b0)!important;
+ clip-path:polygon(
+  50% 11%,59% 15%,69% 20%,75% 25%,81% 32%,88% 40%,90% 49%,88% 60%,86% 72%,80% 84%,72% 87%,62% 88%,51% 89%,40% 88%,29% 87%,20% 85%,16% 77%,13% 68%,10% 58%,10% 47%,12% 40%,19% 32%,25% 25%,32% 20%,40% 15%,48% 11%,
+  48% 15%,41% 17%,34% 22%,28% 27%,22% 34%,15% 42%,13% 48%,13% 57%,16% 67%,19% 76%,23% 82%,30% 85%,40% 86%,51% 87%,61% 86%,71% 85%,78% 82%,83% 71%,85% 60%,87% 49%,85% 42%,78% 34%,73% 27%,67% 22%,58% 17%,50% 15%
+ )!important;
+}
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait::after{content:none!important}
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr{
  position:absolute!important;z-index:2!important;isolation:isolate;
