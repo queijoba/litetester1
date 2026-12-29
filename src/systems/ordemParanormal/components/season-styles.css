@@ -165,13 +165,13 @@ body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] 
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait [data-ordem-attribute="int"]{left:87%!important;top:42%!important}
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait [data-ordem-attribute="pre"]{left:22%!important;top:84%!important}
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait [data-ordem-attribute="vig"]{left:78%!important;top:84%!important}
-body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr input{
- order:-1;color:var(--ilha-paper-ink)!important;background:transparent!important;border:0!important;box-shadow:none!important;text-shadow:none!important;
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"].ordem-season-sheet .ordem-panel.ordem-agent-panel .ordem-attrs.ordem-attrs--portrait .ordem-attr[data-ordem-attribute] input[type="number"]{
+ order:-1;color:var(--ilha-paper-ink)!important;-webkit-text-fill-color:var(--ilha-paper-ink)!important;background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;text-shadow:none!important;
  font:900 22px/1 Georgia,serif!important;min-height:0!important;height:24px!important;width:100%!important;padding:0!important;text-align:center!important;
 }
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr .ordem-attr-name{display:none!important}
-body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr strong{
- font:900 11px/1.1 Georgia,serif!important;color:var(--ilha-paper-label)!important;text-shadow:none!important;
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"].ordem-season-sheet .ordem-panel.ordem-agent-panel .ordem-attrs.ordem-attrs--portrait .ordem-attr[data-ordem-attribute] strong{
+ font:900 11px/1.1 Georgia,serif!important;color:var(--ilha-paper-label)!important;-webkit-text-fill-color:var(--ilha-paper-label)!important;text-shadow:none!important;
  border-top:1px solid #75654b85;padding-top:2px;width:76%;text-align:center;letter-spacing:.025em;
 }
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr:focus-within{outline:2px solid #f3e1ad!important;outline-offset:2px;box-shadow:none!important}
@@ -181,5 +181,5 @@ body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] 
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-photo--portrait :is(label,button){font-size:8px!important;line-height:1.1;padding:3px 1px!important}
 @media(max-width:360px){
  body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr{width:49px!important;height:49px!important;min-width:49px!important;max-width:49px!important}
- body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr input{font-size:20px!important;height:22px!important}
+ body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"].ordem-season-sheet .ordem-panel.ordem-agent-panel .ordem-attrs.ordem-attrs--portrait .ordem-attr[data-ordem-attribute] input[type="number"]{font-size:20px!important;height:22px!important}
 }
