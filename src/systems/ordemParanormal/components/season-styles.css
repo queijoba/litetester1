@@ -157,17 +157,71 @@ body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] 
 /* Sinalização costeira: pranchas cortadas, boias angulares e marcas de navegação. */
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] :is(.ordem-panel,.ordem-card,.ordem-entry,.ordem-tabs button,.ordem-dossier-stamp,.ordem-hero .ordem-seal,.ordem-hero .ordem-nex,.ordem-hero .ordem-level-badge,.ordem-sheet-style-picker select){border-radius:0!important}
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-hero .ordem-seal{border:2px solid #aa936e!important;transform:rotate(-3deg);box-shadow:inset 0 0 0 3px #2a382c,3px 3px #171710!important}
-body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait::before{inset:17px 19px 17px!important;transform:rotate(-7deg)!important;border:3px double #ac936d!important;border-radius:0!important;background:repeating-linear-gradient(90deg,#c3ae8113 0 1px,transparent 1px 29px),repeating-linear-gradient(0deg,#c3ae8111 0 1px,transparent 1px 29px),linear-gradient(145deg,#739f8321,transparent 50%,#76613c25),var(--ilha-grain)!important;box-shadow:0 0 0 3px #574a3340,inset 0 0 10px #171b12!important}
-body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait::after{inset:26px 27px 26px;transform:rotate(8deg);border:1px dashed #c3af8770;border-radius:0}
-body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr{--ilha-plaque-shape:polygon(6% 0,94% 0,100% 10%,100% 90%,94% 100%,6% 100%,0 90%,0 10%);background:transparent!important;border:0!important;border-radius:0!important;isolation:isolate;box-shadow:none!important;filter:drop-shadow(1px 2px 1px #131b12);padding:4px!important}
-body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait [data-ordem-attribute="agi"]{--ilha-plaque-shape:polygon(15% 0,85% 0,100% 15%,94% 100%,6% 100%,0 15%);border-radius:0!important}
-body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait [data-ordem-attribute="for"]{--ilha-plaque-shape:polygon(0 8%,13% 0,100% 0,100% 92%,87% 100%,0 100%);border-radius:0!important}
-body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait [data-ordem-attribute="int"]{--ilha-plaque-shape:polygon(8% 0,92% 0,100% 8%,100% 78%,50% 100%,0 78%,0 8%);border-radius:0!important}
-body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait [data-ordem-attribute="pre"]{--ilha-plaque-shape:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);border-radius:0!important}
-body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait [data-ordem-attribute="vig"]{--ilha-plaque-shape:polygon(8% 0,100% 0,100% 85%,92% 100%,0 100%,0 15%);border-radius:0!important}
-body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr::before{content:"";position:absolute;inset:0;clip-path:var(--ilha-plaque-shape);background:repeating-linear-gradient(100deg,#d9c8a725 0 1px,transparent 2px 7px),var(--ilha-rim);border:0!important;border-radius:0!important;pointer-events:none;transform:none;z-index:-2}
-body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr::after{content:"";position:absolute;inset:2px;clip-path:var(--ilha-plaque-shape);border:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 9% 17%,#eadabd45 0 1px,transparent 2px),radial-gradient(ellipse at 84% 82%,#e7cf9b35 0 2px,transparent 3px),repeating-linear-gradient(100deg,#d7c69b17 0 1px,transparent 2px 4px,#110f0b35 5px 7px,transparent 8px 13px),linear-gradient(145deg,var(--ilha-pigment),var(--ilha-pigment-deep))}
-body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr:focus-within{outline:2px solid #fae7af!important;outline-offset:3px;background:transparent!important}
-body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-photo--portrait :is(img,.ordem-photo-empty){border-radius:0!important}
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-player-aid :is(.ordem-aid-action,.ordem-aid-stats>div,.ordem-aid-counter,.ordem-aid-levels button,.ordem-aid-stages button,.ordem-aid-scene-tabs button){border-radius:0!important}
 body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-player-aid :is(.ordem-aid-levels,.ordem-aid-stages,.ordem-aid-scene-tabs) button[aria-pressed="true"]{background:var(--ilha-grain),#4c5440!important}
+
+
+/* Segredo na Ilha — rosácea de maré, pigmento sobre tinta escura.
+   Composição própria: as cinco medidas circundam o retrato, sem copiar uma ficha oficial.
+   Sem imagens geradas; a textura e os traços são gradientes CSS. */
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs.ordem-attrs--portrait{
+ --ilha-pigment:#164343;--ilha-rim:#ead9b5;
+ width:215px!important;height:238px!important;max-width:100%!important;
+ overflow:visible!important;isolation:isolate;
+ background:radial-gradient(ellipse at 45% 50%,#426f6630 0%,#102f2e18 45%,transparent 73%)!important;
+}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait::before{
+ content:"";position:absolute;inset:27px 21px 25px!important;border:2px solid #d8caa1b0!important;
+ border-radius:48% 52% 50% 49% / 51% 48% 52% 49%!important;transform:rotate(-7deg)!important;
+ background:
+ repeating-conic-gradient(from 3deg,#dfd2b46b 0deg 1deg,transparent 1.8deg 8deg),
+ radial-gradient(ellipse,#193335 0 45%,#30545070 49%,#abc6b12b 51%,#123130 55%,transparent 57%)!important;
+ box-shadow:0 0 0 5px #264945,0 0 0 6px #d0c59d6e,inset 0 0 0 4px #203f3dc0!important;
+ opacity:1!important;pointer-events:none;z-index:0;
+}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait::after{
+ content:"";position:absolute;inset:36px 31px 35px;transform:rotate(4deg);border:1px dashed #ded0aeb0;
+ border-radius:51% 48% 53% 47%;pointer-events:none;z-index:0;
+ background:radial-gradient(circle,transparent 0 63%,#d9c7a123 64% 65%,transparent 67%)!important;
+}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr{
+ position:absolute!important;isolation:isolate;z-index:3!important;
+ width:60px!important;height:60px!important;min-width:60px!important;max-width:60px!important;aspect-ratio:1!important;
+ padding:3px 4px!important;filter:drop-shadow(1px 2px 2px #101d17);
+ border:2px solid #ddd1b0!important;border-radius:48% 52% 50% 51% / 53% 49% 52% 47%!important;
+ background:radial-gradient(ellipse at 31% 19%,#39706b9e,transparent 58%),radial-gradient(ellipse at 82% 76%,#9eab8250,transparent 38%),repeating-linear-gradient(112deg,#99b6ad0d 0 1px,transparent 2px 4px,#030e101f 5px 6px,transparent 7px 10px),linear-gradient(150deg,var(--ilha-pigment),#091e20 77%)!important;
+ box-shadow:0 0 0 2px #183735,0 0 0 3px #cecca091,inset 0 0 0 3px #061c1dba!important;
+}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr::before{
+ content:"";position:absolute;inset:-5px!important;transform:rotate(13deg);border:1px dashed #dbcb9dc0!important;border-radius:49% 51% 48% 52%!important;pointer-events:none;z-index:-1;
+}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr::after{
+ content:"";position:absolute;inset:2px;pointer-events:none;z-index:-1;border-radius:50%;
+ background:radial-gradient(circle at 10% 24%,#f2e9bd8f 0 1px,transparent 2px),radial-gradient(circle at 85% 17%,#d4dfb165 0 1px,transparent 2px),radial-gradient(circle at 89% 76%,#ddd4ad88 0 1px,transparent 2px),radial-gradient(circle at 20% 87%,#ede2bf55 0 1px,transparent 3px);
+}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait [data-ordem-attribute="agi"]{left:50%!important;top:13%!important;--ilha-pigment:#28625d}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait [data-ordem-attribute="for"]{left:13%!important;top:42%!important;--ilha-pigment:#30534b}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait [data-ordem-attribute="int"]{left:87%!important;top:42%!important;--ilha-pigment:#28535a}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait [data-ordem-attribute="pre"]{left:25%!important;top:85%!important;--ilha-pigment:#455647}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait [data-ordem-attribute="vig"]{left:75%!important;top:85%!important;--ilha-pigment:#264e49}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr input{
+ order:-1;color:#fff7dc!important;background:transparent!important;border:0!important;box-shadow:none!important;
+ font:900 24px/1 Georgia,serif!important;min-height:0!important;height:26px!important;width:100%!important;padding:0!important;text-shadow:0 1px 2px #071819;
+}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr .ordem-attr-name{
+ font:800 7px/1 Georgia,serif!important;color:#e6e0be!important;margin:0!important;letter-spacing:0!important;
+}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr strong{
+ font:900 9px/1.1 Georgia,serif!important;color:#f0e4c4!important;text-shadow:0 1px 2px #071819;
+}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr:focus-within{outline:2px solid #fbf1d1!important;outline-offset:4px;box-shadow:0 0 0 2px #183735,inset 0 0 0 3px #061c1dba!important}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-photo--portrait{z-index:2!important;width:83px!important;max-width:83px!important;top:50%!important;gap:2px!important;left:50%!important;transform:translate(-50%,-50%)!important}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-ilha-orbit-label{font:800 8px/1 Georgia,serif;letter-spacing:.1em;color:#f4e5bf!important;text-shadow:0 1px 2px #17221c;text-align:center;padding:2px 0}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-photo--portrait :is(img,.ordem-photo-empty){width:83px!important;height:83px!important;min-height:0!important;border:2px solid #d6c6a0!important;border-radius:3px!important;box-shadow:0 0 0 2px #1b3633,0 0 0 3px #b6b69570!important;background-color:#163431!important}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-photo-empty{font-size:0!important;background:repeating-conic-gradient(from 45deg,#98bcb63a 0deg 1deg,transparent 1deg 45deg),radial-gradient(circle,#42685f 0 22%,#1f4946 23% 42%,#75948b44 43% 45%,#10302f 46%)!important}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-photo-empty::before{content:"✥";font:400 39px/1 Georgia,serif;color:#e3d4af;opacity:.85;text-shadow:1px 2px #132c28}
+body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-photo--portrait :is(label,button){font-size:8px!important;line-height:1.1;padding:3px 1px!important}
+@media(max-width:360px){
+ body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr{width:53px!important;height:53px!important;min-width:53px!important;max-width:53px!important}
+ body .ordem-sheet.ordem-dark-sheet.ordem-season-sheet[data-ordem-season="ilha"] .ordem-attrs--portrait .ordem-attr input{font-size:21px!important;height:23px!important}
+}

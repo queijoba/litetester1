@@ -19,6 +19,7 @@ import './systems/ordemParanormal/components/archive-styles.css';
 import './systems/ordemParanormal/components/ritual-and-card.css';
 import './contrast-finish.css';
 import './theme-audit.css';
+import './systems/ordemParanormal/components/player-aid.css';
 import {installLiveContrast} from './live-contrast.js';
 import { installDragonbanePdfExport } from './systems/dragonbane/index.js';
 import { installDndPdfExport } from './systems/dnd5e/index.js';
@@ -42,3 +43,4 @@ install3DetPdfExport();
 installSkyfallPdfExport();
 installOrdemPdfExport();
 installRotaZeroPdfExport();
+
