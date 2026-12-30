@@ -16,3 +16,12 @@
 .pjl-sheet-system-emblem[hidden]{display:none!important}
 @media print{.pjl-sheet-options{display:none!important}}
 @media(max-width:420px){.pjl-sheet-options-trigger{padding:5px 7px}.pjl-sheet-options-trigger span{font-size:11px}.pjl-sheet-system-emblem{width:24px;height:24px;flex-basis:24px}}
+
+/* Scope the actions despite the inherited global theme's button rules. */
+body .lite-editor-toolbar .pjl-sheet-options-panel>button,
+body .lite-editor-toolbar .pjl-sheet-options-panel>div>button{background-color:transparent!important;color:#edf1f4!important}
+body .lite-editor-toolbar .pjl-sheet-options-panel>button:hover,
+body .lite-editor-toolbar .pjl-sheet-options-panel>div>button:hover{background-color:#3d4b58!important}
+body .lite-editor-toolbar .pjl-sheet-options-panel>button:last-of-type{color:#a8deb5!important}
+.pjl-sheet-options-panel[hidden]>button[title="Baixar ZIP"]::before{content:none}
+.lite-editor-toolbar>div:first-child:has(.pjl-sheet-system-emblem){gap:9px}

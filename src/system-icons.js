@@ -1,12 +1,5 @@
 const SYSTEM_ICONS = {
-  Dragonbane: {
-    mode: 'text',
-    text: 'DB',
-    color: '#b91c1c',
-    background: '#f3ead8',
-    fontSize: '20px',
-    fontFamily: 'Georgia, serif',
-  },
+  Dragonbane: {mode:'image',src:'/system-icons/dragonbane.webp',fallback:'DB',position:'center',fit:'contain',background:'#f3ead8'},
   'D&D 5.5e (2024)': {
     mode: 'image',
     src: '/system-icons/dnd5e.webp?v=20260930h',
@@ -37,14 +30,7 @@ const SYSTEM_ICONS = {
   'Ordem Paranormal RPG': {mode:'image',src:'/system-icons/ordo-realitas.webp',fit:'contain',position:'center',fallback:'OP',background:'#000000'},
   'Ordem Paranormal': {mode:'image',src:'/system-icons/ordo-realitas.webp',fit:'contain',position:'center',fallback:'OP',background:'#000000'},
   'Rota Zero': {mode:'text',text:'RZ',color:'#dce9da',background:'#18201c',fontSize:'18px'},
-  'O Som das Seis': {
-    mode: 'text',
-    text: '🌵',
-    color: '#5b3a16',
-    background: '#f4e6c7',
-    fontSize: '25px',
-    fontFamily: 'system-ui, sans-serif',
-  },
+  'O Som das Seis': {mode:'image',src:'/system-icons/som6.webp',fallback:'S6',position:'center',fit:'contain',background:'#1d100f'},
 };
 
 function normalize(value = '') {
