@@ -1,5 +1,5 @@
 const list=(items,tipo,fonte)=>items.map((x,i)=>typeof x==='string'?{id:tipo+i,nome:x,tipo,fonte}:{...x,tipo:x.tipo||tipo,fonte:x.fonte||fonte});
-export const LIBRARY_SYSTEMS=[['ordemParanormal','Ordem Paranormal'],['dnd5e','D&D 2024'],['fabula','Fábula Última'],['skyfall','Skyfall'],['dragonbane','Dragonbane'],['3det','3DeT Victory'],['somdas6','O Som das Seis'],['rotaZero','Rota Zero'],['cyberpunkRed','Cyberpunk RED'],['guardioesLimbo','Guardiões do Limbo (legado)']];
+export const LIBRARY_SYSTEMS=[['ordemParanormal','Ordem Paranormal'],['dnd5e','D&D 2024'],['fabula','Fábula Última'],['skyfall','Skyfall'],['dragonbane','Dragonbane'],['3det','3DeT Victory'],['somdas6','O Som das Seis'],['rotaZero','Rota Zero'],['cyberpunkRed','Cyberpunk RED']];
 export async function loadSystemLibrary(system){
  switch(system){
  case 'ordemParanormal':{const {ORDEM_LIBRARY_CATALOG}=await import('../systems/ordemParanormal/libraryCatalog.js');return [...list(['Combatente','Especialista','Ocultista','Mundano','Sobrevivente'],'classe','Ordem Paranormal · consulte a criação de personagem'),...ORDEM_LIBRARY_CATALOG];}
@@ -10,7 +10,6 @@ export async function loadSystemLibrary(system){
  case 'somdas6':case '3det':return (await import('./otherSystemLibraryCatalog.js')).SYSTEM_LIBRARIES[system].entries;
  case 'rotaZero':{const d=await import('../systems/rotaZero/data.js'),f='Rota Zero v0.5';return [...list(d.RZ_KITS.map(x=>({...x,desc:'Equipamento: '+x.item})),'kit',f),...d.RZ_ADVANTAGES.map(x=>({...x,tipo:'vantagem',desc:x.efeito,fonte:f})),...list(d.RZ_DEFECTS.map(x=>({...x,desc:x.efeito})),'defeito',f),...d.RZ_SKILLS.map(([id,nome,desc])=>({id,nome,desc,tipo:'perícia',fonte:f}))];}
  case 'cyberpunkRed':{const [{CPR_ROLES,CPR_SKILLS},{catalog}]=await Promise.all([import('../systems/cyberpunk/model.js'),import('../systems/cyberpunk/catalog.js')]);return [...CPR_ROLES.flatMap(([nome,desc])=>[{nome,tipo:'papel',desc,fonte:'Cyberpunk RED'},{nome:desc,classe:nome,tipo:'habilidade de papel',fonte:'Cyberpunk RED'}]),...CPR_SKILLS.map(x=>({nome:x[0],desc:'Atributo: '+x[1],tipo:'perícia',fonte:'Cyberpunk RED'})),...catalog.map(x=>({...x,nome:x.name,tipo:x.category,desc:x.notes,pagina:x.page,fonte:'Cyberpunk RED'}))];}
- case 'guardioesLimbo':{const {ARCHETYPES}=await import('../systems/guardioesLimbo/model.js');return Object.entries(ARCHETYPES).flatMap(([nome,x])=>[{nome,tipo:'arquétipo',desc:x.skills.join(' · '),pagina:x.page,fonte:'Guardiões do Limbo'},...x.abilities.map(n=>({nome:n,classe:nome,tipo:'habilidade',pagina:x.page,fonte:'Guardiões do Limbo'}))]);}
  default:return [];
  }
 }

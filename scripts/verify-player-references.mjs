@@ -11,3 +11,13 @@ roll=evaluateSpec({formula:'2d8',mode:'sum'},seq(6,6));assert.equal(roll.hr,unde
 assert.equal(DND_XP.length,20);assert.equal(SKY_XP.length,12);Object.values(SKY_FEATURES).forEach(r=>assert.equal(r.length,12));assert.equal(SOM_LEVELS.length,6);assert.equal(FABULA_LEVELS.length,46);assert.equal(FABULA_LEVELS.at(-1)[0],50);
 assert(dndMilestones('guerreiro',6).includes('Talento / melhoria de atributo'));assert(dndMilestones('guerreiro',3).includes('Escolha de subclasse'));assert.equal(dndSlots('mago',5),'4 / 3 / 2');assert.equal(dndSlots('paladino',5),'4 / 2');
 console.log('✓ Fábula: dados mistos, HR, críticos, ND; tabelas de avanço verificadas.');
+
+import {LIBRARY_SYSTEMS,loadSystemLibrary} from '../src/components/virtualLibraryData.js';
+import {DICE_STYLES,resolveDiceStyle} from '../src/systems/fabulaUltima/components/fabulaDiceStyles.js';
+assert.equal(new Set(LIBRARY_SYSTEMS.map(([s])=>s)).size,9);
+assert(!LIBRARY_SYSTEMS.some(([s])=>s==='guardioesLimbo'));
+assert.deepEqual(await loadSystemLibrary('guardioesLimbo'),[]);
+assert.equal(resolveDiceStyle('auto','delta3'),'tv');
+for(const [id] of DICE_STYLES)if(id!=='auto')assert.equal(resolveDiceStyle(id,'delta5'),id);
+assert.deepEqual(evaluateSpec(spec,seq(4,9)).tokens.map(t=>[t.sides,t.face]),[[6,4],[10,9]]);
+console.log('✓ Catálogos ativos e faces dos dados de Fábula verificados.');
