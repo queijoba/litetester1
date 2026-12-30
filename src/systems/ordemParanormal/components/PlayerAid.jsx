@@ -12,8 +12,8 @@ const normalized=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u03
 const Ref=({children})=><small className="ordem-aid-ref">{children}</small>;
 const Note=({children})=><p className="ordem-aid-note">{children}</p>;
 // Read-only reference tables. Never spend resources or alter advancement when consulted.
-function QuickTable({headers,rows,caption}){
- return <div className="ordem-aid-table-wrap"><table className="ordem-aid-table" aria-label={caption}><thead><tr>{headers.map((header,i)=><th scope="col" key={i}>{header}</th>)}</tr></thead><tbody>{rows.map((row,i)=><tr key={i} aria-current={row.current?'true':undefined}>{row.cells.map((cell,j)=>j===0?<th scope="row" key={j}>{cell}</th>:<td key={j}>{cell}</td>)}</tr>)}</tbody></table></div>;
+function QuickTable({headers,rows,caption,resources}){
+ return <div className="ordem-aid-table-wrap"><table className="ordem-aid-table" aria-label={caption} data-resources={resources}><thead><tr>{headers.map((header,i)=><th scope="col" key={i}>{header}</th>)}</tr></thead><tbody>{rows.map((row,i)=><tr key={i} aria-current={row.current?'true':undefined}>{row.cells.map((cell,j)=>j===0?<th scope="row" key={j}>{cell}</th>:<td key={j}>{cell}</td>)}</tr>)}</tbody></table></div>;
 }
 export function OrdemProgressionGuide({data}){
  const b=data.bio||{},survivor=b.classe==='Sobrevivente',pre=isPreNex(b.classe),mode=progressionMode(data),stage=survivorStage(b.estagio),nex=pre?0:Number(b.nex??5)||0,level=experienceLevel(b.nivelExperiencia),pd=(mode==='patentes'&&!pre)||data.status?.recursoMental==='pd';
@@ -59,7 +59,7 @@ export function OrdemProgressionGuide({data}){
  return <div className="ordem-player-aid ordem-aid-compact">
   <h4 className="ordem-aid-table-title">{title}{b.classe&&!pre?' · '+b.classe:''}{b.trilha&&b.classe&&b.classe!=='Mundano'?' / '+b.trilha:''}</h4>
   {b.classe&&b.classe!=='Mundano'&&<p className="op-progress-hint">Total-base e ganho (+) em cada avanço. Toque no benefício para ver o efeito e as escolhas. Limite em {pd?'PD':'PE'} por turno.</p>}
-  <QuickTable key={title+b.classe+b.trilha} headers={headers} rows={rows} caption={title}/>
+  <QuickTable resources={b.classe==='Mundano'?undefined:resourceHeaders.length} key={title+b.classe+b.trilha} headers={headers} rows={rows} caption={title}/>
   <Note>{note} {!b.classe?'Escolha a classe para consultar os recursos-base. ':'Os recursos usam os atributos atuais, sem bônus, reduções ou gastos. '}Poderes e escolhas de perícia continuam manuais.</Note>
   <Ref>{source}</Ref>
   {!pre&&mode!=='classic'&&<details className="ordem-aid-exposure"><summary>Exposição paranormal · NEX separado</summary>

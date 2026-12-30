@@ -70,7 +70,6 @@ body .ordem-sheet .ordem-aid-exposure summary{cursor:pointer;font-weight:700;mar
  body .ordem-sheet .ordem-dossier-resources .ordem-mental-switch select{width:auto!important;max-width:58%!important}
  body .ordem-sheet .ordem-aid-dialog-inner{padding:10px}
  body .ordem-sheet .ordem-aid-table :is(th,td){padding:6px 5px;font-size:11px}
- body .ordem-sheet .ordem-aid-table thead th{white-space:normal}
  body .ordem-sheet .ordem-aid-table-wrap{max-height:47dvh}
 }
 @media print{.ordem-sheet-nav,.ordem-auto-settings,.ordem-aid-dialog{display:none!important}}
@@ -100,12 +99,48 @@ body .ordem-sheet .ordem-aid-table .op-progress-info>summary{display:list-item;l
 body .ordem-sheet .op-progress-info summary::marker{color:var(--aid-accent)}
 body .ordem-sheet .op-progress-info[open]>summary{margin-bottom:1px}
 body .ordem-sheet .op-progress-info p{margin:5px 0;color:var(--aid-ink)!important;font:400 11px/1.45 system-ui,sans-serif}
-@media(max-width:460px){
- body .ordem-sheet .ordem-aid-table:has(.op-progress-info) :is(th,td){padding:7px 3px}
- body .ordem-sheet .ordem-aid-table:has(.op-progress-info) th{overflow-wrap:anywhere}
- body .ordem-sheet .ordem-aid-table .op-progress-info{min-width:84px}
+/* Keep percentages and resource headings intact, including the separate NEX table. */
+body .ordem-sheet .ordem-aid-table :is(th,td){word-break:normal;overflow-wrap:normal}
+body .ordem-sheet .ordem-aid-table :is(th,td):not(:last-child){font-variant-numeric:tabular-nums}
+body .ordem-sheet .ordem-aid-table :is(th,td):last-child{overflow-wrap:break-word}
+body .ordem-sheet .ordem-aid-dialog-inner{overflow-wrap:anywhere}
+body .ordem-sheet .ordem-aid-table-wrap{box-sizing:border-box;overscroll-behavior-x:contain}
+body .ordem-sheet .ordem-aid-table .op-progress-info{overflow-wrap:anywhere}
+@media(max-width:560px){
+ body .ordem-sheet .ordem-aid-dialog{box-sizing:border-box;max-width:calc(100vw - 16px)}
+ body .ordem-sheet .ordem-aid-dialog-head{position:sticky;top:0;z-index:4;background:var(--aid-field)}
+ body .ordem-sheet .ordem-aid-dialog-head button{min-height:36px;min-width:36px}
+ body .ordem-sheet .ordem-aid-dialog-tabs button{min-height:36px}
+ body .ordem-sheet .ordem-aid-scene-picker{flex-wrap:wrap}
+ body .ordem-sheet .ordem-aid-scene-picker select{max-width:100%;font-size:16px}
+ /* Each milestone has one row of metrics and one full-width benefit. */
+ body .ordem-sheet .ordem-aid-table[data-resources]{display:block;--pools:3;font-size:12px}
+ body .ordem-sheet .ordem-aid-table[data-resources="2"]{--pools:2}
+ body .ordem-sheet .ordem-aid-table[data-resources] :is(thead,tbody){display:block}
+ body .ordem-sheet .ordem-aid-table[data-resources] thead{position:sticky;top:0;z-index:2;background:var(--aid-raised)}
+ body .ordem-sheet .ordem-aid-table[data-resources] tr{
+   display:grid;grid-template-columns:minmax(4.5em,1.3fr) repeat(var(--pools),minmax(2.8em,1fr)) minmax(4em,1.15fr);
+   border-bottom:1px solid color-mix(in srgb,var(--aid-edge) 50%,transparent);
+ }
+ body .ordem-sheet .ordem-aid-table[data-resources] :is(td,th){
+   position:static;min-width:0;text-align:center;padding:6px 2px;font-size:12px;border:0;
+ }
+ body .ordem-sheet .ordem-aid-table[data-resources] thead th:last-child{
+   position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;
+ }
+ body .ordem-sheet .ordem-aid-table[data-resources] tbody th{line-height:1.35}
+ body .ordem-sheet .ordem-aid-table[data-resources="2"] tr{grid-template-columns:minmax(6.6em,1.8fr) repeat(2,minmax(3em,1fr)) minmax(4em,1.1fr)}
+ body .ordem-sheet .ordem-aid-table[data-resources] .op-progress-resource{align-items:center;gap:1px;flex-wrap:nowrap}
+ body .ordem-sheet .ordem-aid-table[data-resources] .op-progress-gain{font-size:11px}
+ body .ordem-sheet .ordem-aid-table[data-resources] tbody td:last-child{grid-column:1/-1;text-align:left;padding:0 9px 8px}
+ body .ordem-sheet .ordem-aid-table[data-resources] tbody tr[aria-current=true]{box-shadow:inset 3px 0 var(--aid-accent)}
+ body .ordem-sheet .ordem-aid-table[data-resources] tbody tr[aria-current=true] th{border:0;padding:6px 2px}
+ body .ordem-sheet .ordem-aid-table .op-progress-info{min-width:0}
+ body .ordem-sheet .ordem-aid-table .op-progress-info>summary{margin:0;padding:7px 0;font-size:12px;line-height:1.5}
+ body .ordem-sheet .ordem-aid-table .op-progress-info p{font-size:12px;line-height:1.5}
+ body .ordem-sheet .ordem-aid-table[data-resources] tbody td:last-child:has(.op-progress-info){padding-bottom:2px}
 }
 
 body .ordem-sheet .op-progress-resource{display:flex;align-items:baseline;gap:3px;flex-wrap:wrap;justify-content:space-between;font-variant-numeric:tabular-nums;white-space:nowrap}
 body .ordem-sheet .op-progress-gain{display:block;color:var(--aid-accent)!important;font-size:10px;line-height:1.2;font-weight:650}
-@media(max-width:520px){body .ordem-sheet .op-progress-resource{flex-direction:column;gap:2px;align-items:flex-start}}
+@media(max-width:560px){body .ordem-sheet .op-progress-resource{flex-direction:column;gap:2px;align-items:flex-start}}

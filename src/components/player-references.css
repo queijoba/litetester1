@@ -10,3 +10,16 @@
 .pjl-sheet-quick-aid{display:flex;justify-content:flex-end;gap:6px;padding:5px 16px;}.pjl-sheet-quick-aid>button{font-size:.72rem;padding:4px 8px;}.pjl-player-aid-dialog{position:fixed;inset:0;margin:auto;width:min(620px,94vw);max-height:85dvh;border:1px solid var(--lite-line,#c3ccd6);border-radius:5px;padding:0;box-shadow:0 12px 40px #0007;z-index:2500;overflow:auto;}.pjl-player-aid-dialog::backdrop{background:#0008}.pjl-player-aid-inner{padding:13px;display:grid;gap:8px}.pjl-player-aid-inner header{display:flex;justify-content:space-between;align-items:center}.pjl-player-aid-inner nav{display:flex;gap:5px}.pjl-player-aid-body{display:grid;gap:10px;font-size:.8rem;line-height:1.4}.pjl-player-aid-body h3{margin:6px 0;font-weight:700;font-size:.85rem}.pjl-ref-table-scroll{max-height:min(44dvh,340px);overflow:auto;border:1px solid var(--lite-line,#c3ccd6)}.pjl-ref-table-scroll table{width:100%;border-collapse:collapse;font-size:.75rem;}.pjl-ref-table-scroll th,.pjl-ref-table-scroll td{padding:6px;border-bottom:1px solid var(--lite-line,#c3ccd6);text-align:left;vertical-align:top;}.pjl-ref-table-scroll th{position:sticky;top:0;background:var(--lite-bar,#202a35);color:var(--lite-bar-ink,#fff);z-index:1}.pjl-ref-table-scroll tbody tr:nth-child(even){background:var(--lite-soft,#edf1f4)}.pjl-ref-table-scroll tr[aria-current=true]{outline:2px solid var(--lite-accent,#7f1d1d);outline-offset:-2px;font-weight:700}.pjl-fabula-check select,.pjl-fabula-check input,.pjl-fabula-check button{color:inherit;background:transparent;border:1px solid currentColor;padding:3px 5px;border-radius:2px;font-size:.76rem;}.pjl-fabula-check select option{background:var(--lite-panel,#fff);color:var(--lite-ink,#27313a);}
 @media(max-width:680px){.pjl-virtual-library{margin:8px;padding:10px}.pjl-library-columns{display:flex;flex-direction:column-reverse}.pjl-library-detail{position:static}.pjl-library-list{grid-template-columns:repeat(2,minmax(0,1fr))}.pjl-library-filters label{flex-basis:120px}.pjl-sheet-quick-aid{padding:5px 8px}.pjl-player-aid-dialog{width:96vw}}
 @media print{.pjl-sheet-quick-aid,.pjl-player-aid-dialog{display:none!important}}
+
+/* Limit scrolling to the reference table even when a system has many columns. */
+.pjl-player-aid-inner,.pjl-player-aid-body{grid-template-columns:minmax(0,1fr)}
+.pjl-player-aid-body,.pjl-player-aid-body>section,.pjl-ref-table-scroll{min-width:0;overflow-wrap:break-word}
+.pjl-player-aid-dialog,.pjl-ref-table-scroll,.pjl-player-aid-dialog select{box-sizing:border-box;max-width:100%}
+.pjl-player-aid-dialog .pjl-ref-table-scroll :is(th,td){word-break:normal;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+@media(max-width:680px){
+ .pjl-player-aid-inner{padding:10px}
+ .pjl-player-aid-inner nav{flex-wrap:wrap}
+ .pjl-player-aid-dialog select{font-size:16px}
+ .pjl-player-aid-dialog .pjl-ref-table-scroll :is(th,td){padding:6px 4px}
+ .pjl-player-aid-dialog .pjl-ref-table-scroll td:last-child{overflow-wrap:break-word}
+}
