@@ -1,6 +1,8 @@
 # LiteTester1 — PJ Lite React Preview
 
-**Versão atual:** 1.4.9v Alpha
+**Versão atual:** 1.5.5v Alpha
+
+[Canal de anúncios do PJLite no Telegram](https://t.me/pjlite)
 
 ### Compartilhamento, comunidade e mesa
 

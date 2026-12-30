@@ -176,8 +176,8 @@ export function renderDiceMark(ctx,spriteCtx,sides,theme){
  }
 }
 export const MAX_VISUAL_TOKENS=10;
-export function renderDiceTray(ctx,spriteCtx,theme,roll,frame=17,tray=0,onlyStage=false){
- g=ctx;physicalStage(tray);ctx.imageSmoothingEnabled=false;if(onlyStage)return;
+export function renderDiceTray(ctx,spriteCtx,theme,roll,frame=17,tray=0){
+ g=ctx;physicalStage(tray);ctx.imageSmoothingEnabled=false;
  const T=themes[theme];
  if(!roll){
   // A ghost outline with a narrow highlight; no fabricated rolled result.

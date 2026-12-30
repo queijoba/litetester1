@@ -7,7 +7,7 @@ if(!app.includes('<VirtualLibrary/>')){
  replace("['/grupos','Grupos']","['/grupos','Grupos'],['/biblioteca','Biblioteca']");
  replace('hidden={!!campaignTab||onAccount||onAbout||!!sharedToken}','hidden={!!campaignTab||onAccount||onAbout||onLibrary||!!sharedToken}');
  replace('{campaignTab&&!onAccount&&<JornadasHub','{onLibrary&&!onAccount&&<VirtualLibrary/>}\n{campaignTab&&!onAccount&&<JornadasHub');
- replace('system={data.system} ordemTheme={data.ordemTheme}/>','system={data.system} ordemTheme={data.ordemTheme} attributes={data.system===\'fabula\'&&data.type===\'pc\'?data.atributos:undefined} fabulaTheme={data.fabulaTheme} fabulaDiceStyle={data.fabulaDiceStyle} onFabulaDiceStyleChange={value=>updateField(\'fabulaDiceStyle\',value)}/>');
+ replace('system={data.system} ordemTheme={data.ordemTheme}/>','system={data.system} ordemTheme={data.ordemTheme} attributes={data.system===\'fabula\'&&data.type===\'pc\'?data.atributos:undefined}/>');
  replace("{data?.type === 'pc' && (()=>{","<SheetQuickAid key={'aid-'+(data.id||data.system)} data={data}/>\n{data?.type === 'pc' && (()=>{");
  await writeFile(file,app);
 }
