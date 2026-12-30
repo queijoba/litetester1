@@ -13,8 +13,8 @@ assert.equal(basic.length,82);
 assert.equal(sah.length,16);
 assert.equal(ORDEM_LIBRARY_COUNTS.ritual,107);
 assert.equal(ORDEM_LIBRARY_COUNTS.origem,41);
-assert.equal(ORDEM_LIBRARY_COUNTS.trilha,25);
-assert.equal(entries.length,374);
+assert.equal(ORDEM_LIBRARY_COUNTS.trilha,33);
+assert.equal(entries.length,382);
 for(const rit of [...basic,...sah]){
  assert.ok(rit.nome&&rit.desc.length>=45);
  assert.ok(rit.circulo>=1&&rit.circulo<=4,rit.nome+' círculo não reconhecido');
@@ -32,7 +32,7 @@ for(const [fonte,nome] of [
  ['Arquivos Secretos #01','Maledictólogo'],
  ['Arquivos Secretos #03','Combatente Performático'],
  ['Arquivos Secretos #05','Criptologista do Oculto'],
- ['Arquivos Secretos #06','Monstruoso'],
+ ['Sobrevivendo ao Horror','Monstruoso'],
  ['Arquivos Secretos #09','Incursor'],
  ['Arquivos Secretos #09','Piloto de Drone']
 ]) assert.ok(entries.some(x=>x.fonte===fonte&&x.nome===nome&&x.tipo==='trilha'),fonte+': '+nome);

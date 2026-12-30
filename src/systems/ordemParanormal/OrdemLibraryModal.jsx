@@ -1,3 +1,4 @@
+import {matchesTrailClass,stepState} from './trailRules.js';
 import React,{useEffect,useMemo,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {findAbilityPresets} from '../../components/abilityPresetLibrary.js';
@@ -42,7 +43,7 @@ const sourceLabel=value=>archiveTitles[value]?value+' — '+archiveTitles[value]
 const elements=['Todos os elementos','Sangue','Morte','Conhecimento','Energia','Medo','Intenção','Variável'];
 const circles=['Todos os círculos',1,2,3,4];
 
-export default function OrdemLibraryModal({open=false,initialTab='habilidades',classe='',trilha='',nex=5,onChoose,onClose}){
+export default function OrdemLibraryModal({open=false,initialTab='habilidades',classe='',trilha='',nex=5,sheet,onChoose,onClose}){
  const [tab,setTab]=useState('habilidades');
  const [source,setSource]=useState('Todas as fontes');
  const [query,setQuery]=useState('');
@@ -66,18 +67,18 @@ export default function OrdemLibraryModal({open=false,initialTab='habilidades',c
    const values=[...String(e.elemento||'').split(/\s*[\/,+]\s*/), ...(e.elementosPossiveis||[])].map(normalize);
    if(!values.includes(normalize(element))&&!values.includes('variavel'))return false;
   }
-  if(!referenceTab&&onlyEligible&&getOrdemLibraryWarnings(e,tab,{classe,trilha,nex}).length>0)return false;
-  if(!allClasses&&classe&&tab==='trilhas'&&e.classe&&normalize(e.classe)!==normalize(classe)&&normalize(e.classe)!=='geral')return false;
+  if(!referenceTab&&onlyEligible&&getOrdemLibraryWarnings(e,tab,{classe,trilha,nex,sheet}).length>0)return false;
+  if(!allClasses&&classe&&tab==='trilhas'&&!matchesTrailClass(e,classe))return false;
   if(!allClasses&&classe&&tab==='habilidades'&&e.classe&&!['Geral',classe].some(name=>normalize(e.classe)===normalize(name)))return false;
   const needle=normalize(query);if(!needle)return true;
   return normalize([x.name,e.nome,e.tipo,e.fonte,e.desc,e.pagina,e.classe,e.trilha,e.poderOrigem,e.elemento,(e.pericias||[]).join(' ')].join(' ')).includes(needle);
- }),[tab,source,query,classe,trilha,nex,allClasses,element,circle,onlyEligible,effectFilter,revision]);
+ }),[tab,source,query,classe,trilha,nex,allClasses,element,circle,onlyEligible,effectFilter,revision,sheet]);
  if(!open||typeof document==='undefined')return null;
  const chosen=entries.find(x=>x.id===selected)||entries[0]||null;
  const choose=x=>{
   if(referenceTab)return;
   const e=x.entry||{};
-  const warnings=getOrdemLibraryWarnings(e,tab,{classe,trilha,nex});
+  const warnings=getOrdemLibraryWarnings(e,tab,{classe,trilha,nex,sheet});
   if(warnings.length&&!window.confirm('Atenção aos requisitos:\\n• '+warnings.join('\\n• ')+'\\n\\nAdicionar mesmo assim com aprovação do Mestre?'))return;
   const needsChoice=tab==='rituais'&&e.elementosPossiveis?.length>1;
   if(needsChoice&&!e.elementosPossiveis.includes(selectedRitualElement))return;
@@ -88,16 +89,26 @@ export default function OrdemLibraryModal({open=false,initialTab='habilidades',c
   <header className="ordem-library-header"><div><small>ORDO REALITAS // ACERVO DE AGENTES</small><h2>📚 Biblioteca Paranormal</h2><p>Livro Básico • Sobrevivendo ao Horror • Arquivos Secretos</p></div><button onClick={onClose} type="button" aria-label="Fechar biblioteca">×</button></header>
   <nav className="ordem-library-tabs" aria-label="Categorias da biblioteca">{tabs.map(([id,label])=><button type="button" key={id} className={tab===id?'active':''} aria-current={tab===id?'page':undefined} aria-pressed={tab===id} onClick={()=>{setTab(id);setEffectFilter('all');setSelected('');setSelectedRitualElement('');}}>{label}</button>)}</nav>
   <div className="ordem-library-controls"><input type="search" placeholder="Pesquisar nome, classe, origem ou efeito..." value={query} onChange={e=>{setQuery(e.target.value);setSelected('');}}/><select aria-label="Filtrar fonte" value={source} onChange={e=>{setSource(e.target.value);setSelected('');}}>{allSources.map(x=><option key={x} value={x}>{sourceLabel(x)}</option>)}</select>{(tab==='rituais'||tab==='poderesParanormais')&&<select aria-label="Filtrar elemento" value={element} onChange={e=>{setElement(e.target.value);setSelected('');}}>{elements.map(x=><option key={x} value={x}>{x}</option>)}</select>}{tab==='rituais'&&<select aria-label="Filtrar círculo" value={circle} onChange={e=>{setCircle(e.target.value);setSelected('');}}>{circles.map(x=><option key={x} value={x}>{typeof x==='number'?x+'º círculo':x}</option>)}</select>}</div>
-  <div className="ordem-library-context">{!referenceTab&&<select aria-label="Filtrar por efeito" value={effectFilter} onChange={e=>{setEffectFilter(e.target.value);setSelected('');}}><option value="all">Todos os efeitos</option><option value="passive-auto">Passivos calculáveis</option><option value="active-auto">Ativáveis calculáveis</option><option value="active">Ativáveis manuais</option><option value="manual">Consulta / situacionais</option><option value="progression">Progressão</option></select>}<span>Classe: <strong>{classe||'Não definida'}</strong>{trilha?' • Trilha: '+trilha:''} • NEX {nex}%</span>{!referenceTab&&<button type="button" className={onlyEligible?'active':''} onClick={()=>{setOnlyEligible(x=>!x);setSelected('');}}>{onlyEligible?'✓ Compatíveis':'Mostrar só compatíveis'}</button>}{['habilidades','trilhas'].includes(tab)&&<button className={allClasses?'active':''} type="button" onClick={()=>{setAllClasses(x=>!x);setSelected('');}}>{allClasses?'✓ Mostrar tudo':'Ver todas as classes'}</button>}</div>
+  <div className="ordem-library-context">{!referenceTab&&<select aria-label="Filtrar por efeito" value={effectFilter} onChange={e=>{setEffectFilter(e.target.value);setSelected('');}}><option value="all">Todos os efeitos</option><option value="passive-auto">Passivos calculáveis</option><option value="active-auto">Ativáveis calculáveis</option><option value="active">Ativáveis manuais</option><option value="manual">Consulta / situacionais</option><option value="progression">Progressão</option></select>}<span>Classe: <strong>{classe||'Não definida'}</strong>{trilha?' • Trilha: '+trilha:''}{classe==='Sobrevivente'?' • Estágio '+(sheet?.bio?.estagio||1):' • NEX '+nex+'%'}</span>{!referenceTab&&<button type="button" className={onlyEligible?'active':''} onClick={()=>{setOnlyEligible(x=>!x);setSelected('');}}>{onlyEligible?'✓ Compatíveis':'Mostrar só compatíveis'}</button>}{['habilidades','trilhas'].includes(tab)&&<button className={allClasses?'active':''} type="button" onClick={()=>{setAllClasses(x=>!x);setSelected('');}}>{allClasses?'✓ Mostrar tudo':'Ver todas as classes'}</button>}</div>
   <div className={'ordem-library-body'+(selected?' ordem-library-body--has-selection':'')}><div className="ordem-library-results" aria-label="Resultados da biblioteca"><div className="ordem-library-count">{entries.length} resultado{entries.length===1?'':'s'} de {Object.values(ORDEM_LIBRARY_COUNTS).reduce((a,b)=>a+b,0)+REFERENCE_ENTRIES.length} referências</div>{entries.map(x=><button type="button" key={x.id} className={selected===x.id||(!selected&&entries[0]?.id===x.id)?'selected':''} aria-pressed={selected===x.id} onClick={()=>{setSelected(x.id);setSelectedRitualElement('');}}><strong className={tab==='rituais'?'pj-ordem-library-ritual-title':tab==='equipamentos'?'op-equipment-title':'op-feature-heading'}>{tab==='rituais'&&<RitualSymbol ritual={x.entry}/>} {tab==='equipamentos'&&<EquipmentArtwork item={x.entry}/>} {!referenceTab&&tab!=='rituais'&&<FeatureIcon item={x.entry} kind={tab}/>}<span>{x.name}</span></strong><small>{x.entry.fonte||'Modelo pessoal'}{x.entry.classe?' • '+x.entry.classe:''}{x.entry.elemento?' • '+x.entry.elemento:''}{x.entry.circulo?' • '+x.entry.circulo+'º círculo':''}</small></button>)}{!entries.length&&<p className="ordem-library-empty">Nenhuma referência nesta categoria. Experimente remover os filtros ou escolher outra aba.</p>}</div>
   <div className="ordem-library-detail" aria-label="Detalhes da referência">{chosen?<><button className="ordem-library-back" type="button" onClick={()=>{setSelected('');setSelectedRitualElement('');}}>← Voltar aos resultados</button><span className="ordem-library-source">{chosen.source==='personal'?'Modelo personalizado':'Acervo • fonte verificada'}</span><h3 className={tab==='rituais'?'pj-ordem-library-ritual-title':'op-feature-heading'}>{tab==='rituais'&&<RitualSymbol ritual={{...chosen.entry,elemento:selectedRitualElement||chosen.entry.elemento}} large/>}{!referenceTab&&tab!=='rituais'&&<FeatureIcon item={chosen.entry} kind={tab} large/>}<span>{chosen.name}</span></h3>{tab==='equipamentos'&&<EquipmentArtwork item={chosen.entry} large/>}<div className="ordem-library-tags">{[chosen.entry.fonte,chosen.entry.pagina?'p. '+chosen.entry.pagina:'',chosen.entry.classe,chosen.entry.elemento,chosen.entry.nexMinimo?'NEX '+chosen.entry.nexMinimo+'%':'',chosen.entry.circulo?'Círculo '+chosen.entry.circulo:'',chosen.entry.custo?'Custo '+chosen.entry.custo:''].filter(Boolean).map((tag,i)=><span key={i}>{tag}</span>)}</div>
     {!referenceTab&&<FeatureEffect item={chosen.entry} kind={tab} preview/>}
     {chosen.entry.pericias?.length>0&&<p><b>Perícias:</b> {chosen.entry.pericias.join(', ')}</p>}
     {chosen.entry.poderOrigem&&<p><b>Habilidade de origem:</b> {chosen.entry.poderOrigem}</p>}
     {chosen.entry.elementosPossiveis?.length>1&&<label className="ordem-library-element-choice"><b>Escolha o elemento do ritual</b><select aria-label="Elemento do ritual escolhido" value={selectedRitualElement} onChange={e=>setSelectedRitualElement(e.target.value)}><option value="">Selecione o elemento...</option>{chosen.entry.elementosPossiveis.map(e=><option key={e} value={e}>{e}</option>)}</select></label>}
-    {getOrdemLibraryWarnings(chosen.entry,tab,{classe,trilha,nex}).length>0&&<div className="ordem-library-warning">⚠ {getOrdemLibraryWarnings(chosen.entry,tab,{classe,trilha,nex}).join(' • ')}</div>}
+    {getOrdemLibraryWarnings(chosen.entry,tab,{classe,trilha,nex,sheet}).length>0&&<div className="ordem-library-warning">⚠ {getOrdemLibraryWarnings(chosen.entry,tab,{classe,trilha,nex,sheet}).join(' • ')}</div>}
     {tab==='rituais'&&chosen.entry.mecanicaRevisada?<RitualMechanics ritual={chosen.entry}/>:<p className="ordem-library-description">{chosen.entry.desc||'Preencha a descrição deste modelo na ficha.'}</p>}
-    {tab==='trilhas'&&Array.isArray(chosen.entry.progressao)&&chosen.entry.progressao.length>0&&<section className="ordem-library-progression" aria-label="Progressão da trilha"><strong>Habilidades por NEX</strong><small>Adicione apenas os poderes já adquiridos. Confira custos e efeitos antes de adicionar; consulte a página para exceções.</small><div>{chosen.entry.progressao.map(step=><div className="ordem-library-progression-item" key={step.nex}><span><b>{step.nex}%</b> — {step.nome}{step.desc&&<small style={{display:'block',whiteSpace:'pre-line'}}>{step.desc}</small>}</span><button type="button" disabled={Number(nex)<Number(step.nex)} onClick={()=>onChoose({id:chosen.entry.id+'-nex-'+step.nex,nome:step.nome,tipo:'habilidade',classe:chosen.entry.classe,trilha:chosen.entry.nome,nexMinimo:step.nex,fonte:chosen.entry.fonte,pagina:step.pagina||chosen.entry.pagina,custo:step.custo||'',requisito:step.requisito||'',desc:step.desc||('Habilidade de trilha ('+step.nex+'% NEX). Consulte o efeito na página indicada.'),bibliotecaOrigem:chosen.entry.bibliotecaOrigem},'habilidades')}>{Number(nex)<Number(step.nex)?'Bloqueado':'＋ Adicionar'}</button></div>)}</div></section>}
+    {tab==='trilhas'&&Array.isArray(chosen.entry.progressao)&&chosen.entry.progressao.length>0&&
+     <section className="ordem-library-progression" aria-label="Progressão da trilha">
+      <strong>Marcos da trilha</strong><small>Confira requisitos e escolhas antes de registrar cada habilidade.</small>
+      <div>{chosen.entry.progressao.map(step=>{
+       const row=stepState(chosen.entry,step,sheet||{bio:{classe,trilha,nex}});
+       return <div className="ordem-library-progression-item" key={row.entry.id}>
+        <span><b>{row.label}</b> — {step.nome}{step.desc&&<small style={{display:'block',whiteSpace:'pre-line'}}>{step.desc}</small>}</span>
+        <button type="button" disabled={!row.ready} onClick={()=>onChoose(row.entry,'habilidades')}>{row.ready?'＋ Adicionar':row.status}</button>
+       </div>;
+      })}</div>
+     </section>}
     {chosen.entry.fonte==='Arquivos Secretos #02'&&<p className="ordem-library-source-link"><small>Conferido no PDF v1.1 de Hexatombe Parte 1, incluindo errata pp. 109–111. Consulte a sua cópia na página indicada.</small></p>}
     {chosen.entry.fonte==='Arquivos Secretos #03'&&<p className="ordem-library-source-link">
       <a href={archive03Reference} target="_blank" rel="noopener noreferrer">Consultar Hexatombe Parte 2 v1.1 no Google Drive ↗</a>

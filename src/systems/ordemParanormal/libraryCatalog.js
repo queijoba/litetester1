@@ -1,3 +1,4 @@
+import {SAH_AGENT_TRAILS,reviewTrail} from './trailIndex.js';
 import {CORE_FEATURES,enrichCoreFeature} from './coreFeatureMechanics.js';
 import {enrichArchiveRitual} from './archiveRitualMechanics.js';
 import {AS02_PLAYER_ENTRIES} from './as02PlayerIndex.js';
@@ -17,8 +18,9 @@ export const ORDEM_LIBRARY_CATALOG=[
  ...AS_COMPLEMENTO.map(reviewAS03Entry),
  ...AS03_NEW_LIBRARY_ENTRIES,
  ...AS02_PLAYER_ENTRIES,
- ...CORE_FEATURES
-].map(enrichArchiveRitual).map(enrichCoreFeature);
+ ...CORE_FEATURES,
+ ...SAH_AGENT_TRAILS
+].map(enrichArchiveRitual).map(enrichCoreFeature).map(reviewTrail);
 export const ORDEM_LIBRARY_COUNTS=ORDEM_LIBRARY_CATALOG.reduce((counts,entry)=>{
  counts[entry.tipo]=(counts[entry.tipo]||0)+1;
  return counts;

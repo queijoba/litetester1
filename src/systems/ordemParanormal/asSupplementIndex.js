@@ -475,19 +475,6 @@ export const AS_COMPLEMENTO = [
     "circulo": 1
   },
   {
-    "id": "op-as-complemento-06-033",
-    "nome": "Monstruoso",
-    "tipo": "trilha",
-    "fonte": "Arquivos Secretos #06",
-    "pagina": "80–82",
-    "desc": "Experimentos no próprio organismo relacionados a elementos e consequências crescentes por NEX.",
-    "bibliotecaOrigem": "pj-op-official-index",
-    "custo": "",
-    "requisito": "",
-    "classe": "Especialista",
-    "nexMinimo": 10
-  },
-  {
     "id": "op-as-complemento-09-034",
     "nome": "Municiador Ambulante",
     "tipo": "habilidade",

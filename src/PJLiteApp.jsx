@@ -3718,8 +3718,11 @@ const { useState, useEffect, useRef } = React;
                                 className="pjlite-toolbar-library" title="Biblioteca Skyfall: legados, classes, trilhas e magias"
                                 aria-label="Biblioteca Skyfall RPG">📚</button>}
                             {data.system === 'ordemParanormal' && data.type === 'pc' && <button type="button" onClick={()=>setOrdemLibraryOpen(true)}
-                                className="pjlite-toolbar-library" title="Acervo de poderes e rituais de Ordem Paranormal"
-                                aria-label="Biblioteca de Ordem Paranormal">📚</button>}
+                                className="pjlite-toolbar-library op-open-library" title="Abrir biblioteca de origens, trilhas, poderes, rituais e equipamentos"
+                                aria-label="Biblioteca de Ordem Paranormal" aria-haspopup="dialog" aria-expanded={ordemLibraryOpen}>
+                                <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" fill="none" aria-hidden="true"><path d="M12 6C9 4 6 4 2 4.5v14C6 18 9 18 12 20c3-2 6-2 10-1.5v-14C18 4 15 4 12 6Zm0 0v14M5 9l4 .5M5 12.5l4 .5M15 9.5l4-.5M15 13l4-.5"/></svg>
+                                Biblioteca
+                            </button>}
                             {isDnd && data.type === 'pc' && <button type="button" onClick={()=>{
                                 setDndLibraryTab(mobileTab === 'magias' ? 'magias' : 'classe');
                                 setDndLibraryOpen(true);
@@ -3764,7 +3767,7 @@ const { useState, useEffect, useRef } = React;
                         onClose={()=>setSkyfallLibraryOpen(false)}/>}
                     {data.system === 'ordemParanormal' && data.type === 'pc' && <OrdemLibraryModal open={ordemLibraryOpen}
                         classe={data.bio?.classe || ''} trilha={data.bio?.trilha || ''}
-                        nex={Number(data.bio?.nex||5)} onChoose={addFromOrdemLibrary}
+                        nex={Number(data.bio?.nex??5)} sheet={data} onChoose={addFromOrdemLibrary}
                         onClose={()=>setOrdemLibraryOpen(false)}/>}
                     {isDnd && data.type === 'pc' && <DndLibraryModal
                         open={dndLibraryOpen}

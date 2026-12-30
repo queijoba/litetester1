@@ -31,3 +31,5 @@ console.log('✓ Ordem: atributos, progressão, PV/PE/SAN/PD, defesas, DT, ajust
 
 
 await import('./verify-ordem-feature-effects.mjs');
+
+await import('./verify-ordem-trails.mjs');

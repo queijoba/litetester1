@@ -1,3 +1,4 @@
+import {stepState} from '../trailRules.js';
 import React from 'react';
 import {ordemEffectProfile,ordemEffectLabel,ordemEffectEligible} from '../featureEffects.js';
 import './featureEffect.css';
@@ -17,6 +18,13 @@ export function FeatureEffect({item,kind,data,onChange,preview=false}){
 }
 export function TrailProgress({item,data,onAcquire}){
  if(!Array.isArray(item.progressao)||!item.progressao.length)return null;
- const alternate=data.opcionais?.evolucaoPatentes||data.opcionais?.nivelExperiencia;const selected=item.nome==='Trilha: '+data.bio?.trilha&&(!item.classe||item.classe==='Geral'||item.classe===data.bio?.classe);
- return <details className="op-trail-progress"><summary>Marcos da trilha</summary><div>{item.progressao.map(step=>{const obtained=(data.habilidades||[]).some(x=>x.nome===step.nome&&x.trilha===data.bio?.trilha);const available=selected&&!alternate&&!obtained&&Number(data.bio?.nex)>=Number(step.nex);return <div key={step.nex}><b>{step.nex}% · {step.nome}</b><small>{obtained?'Registrado':alternate?'Conferir progressão':Number(data.bio?.nex)>=Number(step.nex)?'Disponível para registrar':'Futuro'}</small>{available&&<button type="button" onClick={()=>onAcquire(step)}>Registrar</button>}</div>})}</div></details>;
+ const selected=data.bio?.trilhaModo!=='homebrew'&&item.nome==='Trilha: '+data.bio?.trilha;
+ return <details className="op-trail-progress"><summary>Marcos da trilha</summary><div>
+  {item.progressao.map(step=>{
+   const row=stepState(item,step,data);
+   return <div key={row.entry.id}><b>{row.label} · {step.nome}</b>
+    {selected&&row.ready?<button type="button" onClick={()=>onAcquire(row.entry)}>Registrar</button>:
+     <small>{selected||row.registered?row.status:'Outra trilha'}</small>}</div>;
+  })}
+ </div></details>;
 }

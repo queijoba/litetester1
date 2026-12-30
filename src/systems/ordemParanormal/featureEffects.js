@@ -36,7 +36,7 @@ export function ordemEffectEligible(item,data){
  const b=data?.bio||{},classic=progressionMode(data)==='classic',agent=['Combatente','Especialista','Ocultista'].includes(b.classe);
  if(r.origin&&norm(b.origem)!==norm(r.origin))return false;
  if(r.classe&&norm(b.classe)!==norm(r.classe))return false;
- if(r.trail&&(norm(b.trilha)!==norm(r.trail)||!classic||n(b.nex)<r.nex))return false;
+ if(r.trail&&(b.trilhaModo==='homebrew'||norm(b.trilha)!==norm(r.trail)||!classic||n(b.nex)<r.nex))return false;
  if((r.pv||r.pe||r.san)&&(!classic||!agent||n(b.nex)<5||data.status?.recursoMental==='pd'&&(r.pe||r.san)))return false;
  return true;
 }
