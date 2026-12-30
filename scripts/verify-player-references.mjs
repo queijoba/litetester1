@@ -21,3 +21,27 @@ assert.equal(resolveDiceStyle('auto','delta3'),'tv');
 for(const [id] of DICE_STYLES)if(id!=='auto')assert.equal(resolveDiceStyle(id,'delta5'),id);
 assert.deepEqual(evaluateSpec(spec,seq(4,9)).tokens.map(t=>[t.sides,t.face]),[[6,4],[10,9]]);
 console.log('✓ Catálogos ativos e faces dos dados de Fábula verificados.');
+
+import {desc,groups,referenceFields,searchText,title} from '../src/components/virtualLibraryDetails.js';
+import {DRAGONBANE_LIBRARY} from '../src/systems/dragonbane/abilities.js';
+const data={};
+for(const [id] of LIBRARY_SYSTEMS){
+ const entries=data[id]=await loadSystemLibrary(id);
+ assert(entries.length>0,id);
+ for(const x of entries){
+  const context=id+' / '+title(x);
+  assert(title(x)!=='Sem nome'&&desc(x)&&x.fonte,context);
+  assert.doesNotMatch(searchText(x),/undefined|\[object object\]|\bnan\b/i,context);
+ }
+}
+const field=(x,key)=>Object.fromEntries(referenceFields(x))[key];
+for(const x of DRAGONBANE_LIBRARY)assert(data.dragonbane.some(row=>row.id===x.id&&row.nome===x.nome));
+assert(data.dragonbane.some(x=>x.nome==='Ladrão'&&x.pagina==='21'&&searchText(x).includes('ladino')));
+for(const spell of data.fabula.filter(x=>x.tipo==='feitico'))assert(field(spell,'Custo em PM')&&field(spell,'Área / alvo'),spell.nome);
+for(const x of data.dnd5e.filter(x=>x.tipo==='subclasse'))assert(x.resumoPt&&x.paginaLivro,x.nome);
+const fire=data.dnd5e.find(x=>x.tipo==='magias'&&x.nome==='Bola de Fogo');
+assert(groups(fire).includes('Mago')&&groups(fire).includes('Feiticeiro')&&groups(fire).includes('Evocação'));
+assert(searchText(fire).includes('fireball'));
+assert(data.skyfall.filter(x=>x.tipo==='classe').every(c=>c.marcos.length===12));
+assert(data.ordemParanormal.find(x=>x.nome==='Sobrevivente'&&x.tipo==='classe').marcos.length===5);
+console.log('✓ Biblioteca: '+Object.values(data).flat().length+' entradas com nome, descrição e fonte nos nove sistemas.');
