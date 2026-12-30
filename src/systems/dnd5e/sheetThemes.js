@@ -13,7 +13,7 @@ export const DND_SHEET_THEMES = [
   },
   {
     "id": "underdark",
-    "name": "Umbreterra",
+    "name": "Umbraterra",
     "subtitle": "Obsidiana e cristais",
     "symbol": "◇",
     "swatches": [

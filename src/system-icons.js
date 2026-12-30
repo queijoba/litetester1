@@ -34,8 +34,8 @@ const SYSTEM_ICONS = {
     letterSpacing: '-0.8px',
   },
   'Skyfall RPG': {mode:'text',text:'SKY',color:'#f4edff',background:'#331362',fontSize:'16px'},
-  'Ordem Paranormal RPG': {mode:'text',text:'OP',color:'#ff7777',background:'#090909',fontSize:'20px'},
-  'Ordem Paranormal': {mode:'text',text:'OP',color:'#ff7777',background:'#090909',fontSize:'20px'},
+  'Ordem Paranormal RPG': {mode:'image',src:'/system-icons/ordo-realitas.webp',fit:'contain',position:'center',fallback:'OP',background:'#000000'},
+  'Ordem Paranormal': {mode:'image',src:'/system-icons/ordo-realitas.webp',fit:'contain',position:'center',fallback:'OP',background:'#000000'},
   'Rota Zero': {mode:'text',text:'RZ',color:'#dce9da',background:'#18201c',fontSize:'18px'},
   'O Som das Seis': {
     mode: 'text',

@@ -185,3 +185,26 @@ body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-v3-main-tabs.dnd-inv-tabs 
  body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-skill-settings{min-width:34px;min-height:34px}
  body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-constellation-portrait .dnd-v3-portrait{width:min(100%,90px)}
 }
+
+/* Five models: compact, readable, and differentiated without changing rules. */
+body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-picker summary{min-height:32px;padding-block:3px}
+body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-crest{height:30px;width:30px;flex:0 0 30px;background:transparent!important;border:0!important}
+.dnd-theme-emblem{width:100%;height:100%;object-fit:contain;display:block}
+.dnd-theme-mini i .dnd-theme-emblem{width:24px;height:24px;max-width:100%}
+body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-model-hero{border-top:2px solid var(--dnd-t-accent)!important}
+body .dnd-v6-wrapper[data-dnd-theme="classic"] .dnd-model-status .dnd-ability-core{height:85px}
+body .dnd-v6-wrapper[data-dnd-theme="strahd"] .dnd-model-status .dnd-ability-core{height:73px}
+body .dnd-v6-wrapper[data-dnd-theme="baldurs-gate"] .dnd-model-status .dnd-ability-core{height:82px}
+body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status :is(.dnd-v3-ability-label,.dnd-attr-full){color:var(--dnd-t-ink)!important;line-height:1.15}
+body .dnd-v6-wrapper[data-dnd-theme] .dnd-model-status .dnd-v3-save-line{color:var(--dnd-t-ink)!important}
+body .dnd-v6-wrapper[data-dnd-theme] :is(input,select,textarea,button):focus-visible{outline:2px solid var(--dnd-t-accent);outline-offset:1px}
+body .dnd-v6-wrapper[data-dnd-theme] select option{color:var(--dnd-t-ink);background:var(--dnd-t-paper)}
+body .dnd-v6-wrapper[data-dnd-theme="classic"] .dnd-model-hero{background-image:linear-gradient(90deg,#a47b4220,transparent 8%,transparent 92%,#a47b4220)!important}
+body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-hero{background-image:radial-gradient(ellipse at 20% 45%,#7e65ab22,transparent 55%)!important}
+body .dnd-v6-wrapper[data-dnd-theme="strahd"] .dnd-model-hero{background-image:linear-gradient(125deg,#9a263425,transparent 45%,#5f172f1c)!important}
+body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-hero{background-image:repeating-linear-gradient(90deg,#386d7511 0 1px,transparent 1px 36px)!important}
+body .dnd-v6-wrapper[data-dnd-theme="baldurs-gate"] .dnd-model-hero{background-image:linear-gradient(180deg,#c4a35d16,transparent 38%)!important}
+@container dnd-model (max-width:580px){
+ body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-picker summary strong{font-size:13px}
+ body .dnd-v6-wrapper[data-dnd-theme]:not([data-dnd-theme="underdark"]):not([data-dnd-theme="eberron"]) .dnd-model-status .dnd-ability-core{height:70px}
+}

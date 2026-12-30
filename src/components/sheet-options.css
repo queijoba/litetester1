@@ -1,0 +1,18 @@
+/* Actions remain independent from the sheet's thematic skins. */
+.lite-editor-toolbar,.lite-editor-actions{overflow:visible!important}
+.lite-editor-toolbar{position:relative;z-index:35}
+.pjl-sheet-options{position:relative;flex:0 0 auto;display:flex;align-items:center}
+.pjl-sheet-options-trigger{display:inline-flex;gap:6px;align-items:center;justify-content:center;min-height:31px;padding:5px 9px;color:#f3f2ef!important;background:#26313b!important;border:1px solid #637483!important;border-radius:4px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
+.pjl-sheet-options-trigger:hover,.pjl-sheet-options-trigger[aria-expanded=true]{background:#3b4b58!important;border-color:#b4c0c8!important}
+.pjl-sheet-options-trigger:focus-visible,.pjl-sheet-options-panel button:focus-visible{outline:2px solid #b9d7ee;outline-offset:2px}
+.pjl-sheet-options-panel{position:absolute;z-index:190;right:0;top:calc(100% + 6px);width:min(238px,calc(100vw - 24px));max-height:min(72vh,430px);overflow:auto;box-sizing:border-box;padding:6px;display:flex;flex-direction:column;gap:2px;color:#eef2f5!important;background:#202932!important;border:1px solid #61707b!important;border-radius:5px;box-shadow:0 9px 24px #0008}
+.pjl-sheet-options-panel[hidden]{display:none!important}
+.pjl-sheet-options-panel>button,.pjl-sheet-options-panel>div>button{width:100%!important;min-width:0!important;min-height:30px;display:flex!important;justify-content:flex-start!important;align-items:center!important;gap:7px!important;padding:7px 9px!important;border:0!important;border-radius:3px!important;color:#edf1f4!important;background:transparent!important;box-shadow:none!important;font:600 12px/1.2 system-ui,sans-serif!important;text-align:left!important;white-space:normal!important;cursor:pointer}
+.pjl-sheet-options-panel>button:hover,.pjl-sheet-options-panel>div>button:hover{background:#3d4b58!important}
+.pjl-sheet-options-panel>button:disabled,.pjl-sheet-options-panel>div>button:disabled{opacity:.5;cursor:not-allowed}
+.pjl-sheet-options-panel>button[title="Baixar ZIP"]::before{content:"Baixar";margin-right:-4px}
+.pjl-sheet-options-panel>button:last-of-type{border-top:1px solid #46535f!important;border-radius:0 0 3px 3px!important;color:#a8deb5!important}
+.pjl-sheet-system-emblem{height:29px;width:29px;flex:0 0 29px;object-fit:contain;border-radius:3px;vertical-align:middle}
+.pjl-sheet-system-emblem[hidden]{display:none!important}
+@media print{.pjl-sheet-options{display:none!important}}
+@media(max-width:420px){.pjl-sheet-options-trigger{padding:5px 7px}.pjl-sheet-options-trigger span{font-size:11px}.pjl-sheet-system-emblem{width:24px;height:24px;flex-basis:24px}}
