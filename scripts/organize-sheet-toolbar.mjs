@@ -16,10 +16,10 @@ if(!app.includes('<SheetOptions data={data}>')){
     '<button type="button" onClick={()=>downloadSheetJson(data)} title="Baixar arquivo da ficha em JSON">Baixar JSON</button>\n'+
     actions+'\n'+saveButton+'\n</SheetOptions>\n';
   app=app.slice(0,first)+menu+app.slice(save);
-  const toolbar=app.lastIndexOf('className="lite-editor-toolbar',dice);
-  const titlePos=app.indexOf('<span className="font-title font-bold',toolbar);
-  if(toolbar<0||titlePos<toolbar||titlePos>dice)throw Error('Menu da ficha: título do editor não encontrado');
-  app=app.slice(0,titlePos)+'<SheetSystemIcon data={data}/>'+app.slice(titlePos);
+  const returnLabel=app.lastIndexOf('Voltar</span>',dice);
+  const backEnd=returnLabel>=0?app.indexOf('</button>',returnLabel)+9:-1;
+  const iconPos=backEnd>0&&backEnd<dice?backEnd:app.indexOf('<SheetOptions data={data}>',dice);
+  if(iconPos>=0)app=app.slice(0,iconPos)+'<SheetSystemIcon data={data}/>'+app.slice(iconPos);
   app="import {SheetOptions,downloadSheetJson,SheetSystemIcon} from './components/SheetOptions.jsx';\n"+app;
   await writeFile(file,app,'utf8');
 }
