@@ -1,3 +1,5 @@
+import {AutoRoll,ItemRolls} from '../../../components/diceTray/FullAuto.jsx';
+import {dragonbaneTest} from '../../../components/diceTray/rollFormula.js';
 import {DRAGONBANE_ATTRIBUTE_ORDER,dragonbaneAttributeValue,dragonbaneAttributeCondition} from '../attributes.js';
 import {dragonbaneAbilityList,dragonbaneMagicTabEnabled,insertDragonbaneLibraryEntry,DRAGONBANE_ANCESTRIES,dragonbaneLoad,dragonbanePreparedLimit,syncDragonbaneInnates} from '../abilities.js';
 import DragonbaneLibrary from './DragonbaneLibrary.jsx';
@@ -468,7 +470,7 @@ export default function DragonbaneEditor({ scope }) {
                                                                       <div key={index} className="db-skill-row flex items-center hover:bg-gray-100 p-1 rounded gap-2">
                                                                           <input type="checkbox" checked={pericia.avanco} onChange={e => updateArrayField('periciasBase', index, 'avanco', e.target.checked)} className="cursor-pointer" />
                                                                           <button onClick={() => toggleTreinada('periciasBase', index)} className={`w-5 h-5 rounded text-[10px] font-bold flex items-center justify-center border ${pericia.treinada ? 'bg-red-800 text-white border-red-800' : 'bg-gray-200 text-gray-500 border-gray-400'}`}>T</button>
-                                                                          <span className="flex-1 font-bold text-sm text-gray-800 min-w-0 leading-tight">{pericia.nome} <span className="text-[10px] text-gray-500 font-normal whitespace-nowrap">({pericia.attr})</span></span>
+                                                                          <span className="flex-1 font-bold text-sm text-gray-800 min-w-0 leading-tight"><AutoRoll spec={dragonbaneTest(pericia.nome,pericia.valor)}>{pericia.nome}</AutoRoll> <span className="text-[10px] text-gray-500 font-normal whitespace-nowrap">({pericia.attr})</span></span>
                                                                           <div className="flex flex-col items-center"><input type="number" value={pericia.valor} onChange={e => updateArrayField('periciasBase', index, 'valor', e.target.value)} className="w-10 text-center border-b border-gray-400 outline-none bg-transparent font-bold" /><span className="text-[9px] text-gray-500 mt-0.5">Base {baseChance}</span></div>
                                                                       </div>
                                                                   );
@@ -487,7 +489,7 @@ export default function DragonbaneEditor({ scope }) {
                                                                           <div key={index} className="db-skill-row flex items-center hover:bg-gray-100 p-1 rounded gap-2">
                                                                               <input type="checkbox" checked={pericia.avanco} onChange={e => updateArrayField('periciasArmas', index, 'avanco', e.target.checked)} className="cursor-pointer" />
                                                                               <button onClick={() => toggleTreinada('periciasArmas', index)} className={`w-5 h-5 rounded text-[10px] font-bold flex items-center justify-center border ${pericia.treinada ? 'bg-red-800 text-white border-red-800' : 'bg-gray-200 text-gray-500 border-gray-400'}`}>T</button>
-                                                                              <span className="flex-1 font-bold text-sm text-gray-800 min-w-0 leading-tight">{pericia.nome} <span className="text-[10px] text-gray-500 font-normal whitespace-nowrap">({pericia.attr})</span></span>
+                                                                              <span className="flex-1 font-bold text-sm text-gray-800 min-w-0 leading-tight"><AutoRoll spec={dragonbaneTest(pericia.nome,pericia.valor)}>{pericia.nome}</AutoRoll> <span className="text-[10px] text-gray-500 font-normal whitespace-nowrap">({pericia.attr})</span></span>
                                                                               <div className="flex flex-col items-center"><input type="number" value={pericia.valor} onChange={e => updateArrayField('periciasArmas', index, 'valor', e.target.value)} className="w-10 text-center border-b border-gray-400 outline-none bg-transparent font-bold" /><span className="text-[9px] text-gray-500 mt-0.5">Base {baseChance}</span></div>
                                                                           </div>
                                                                       );
@@ -507,7 +509,7 @@ export default function DragonbaneEditor({ scope }) {
                                                                           <input type="text" value={pericia.nome} placeholder="Nome" onChange={e => updateArrayField('periciasSecundarias', index, 'nome', e.target.value)} className="flex-1 border-b border-gray-400 outline-none bg-transparent text-sm font-bold min-w-0" />
                                                                           <input type="text" value={pericia.attr} placeholder="At" onChange={e => updateArrayField('periciasSecundarias', index, 'attr', e.target.value)} className="w-8 text-center border-b border-gray-400 outline-none bg-transparent text-[10px]" />
                                                                           <input type="number" value={pericia.valor} onChange={e => updateArrayField('periciasSecundarias', index, 'valor', e.target.value)} className="w-10 text-center border-b border-gray-400 outline-none bg-transparent font-bold" />
-                                                                          <button onClick={() => removeFromArray('periciasSecundarias', index)} className="text-red-500 hover:text-red-700 ml-1"><SVGIcons.Trash/></button>
+                                                                          <AutoRoll spec={dragonbaneTest(pericia.nome,pericia.valor)} compact/><button onClick={() => removeFromArray('periciasSecundarias', index)} className="text-red-500 hover:text-red-700 ml-1"><SVGIcons.Trash/></button>
                                                                       </div>
                                                                   ))}
                                                               </div>
@@ -545,7 +547,7 @@ export default function DragonbaneEditor({ scope }) {
                                                           </div>
                                                           <div className="space-y-3">
                                                               {(data.armas || []).map((arma, index) => (
-                                                                  <div key={index} className="db-weapon-card border p-2 shadow-sm flex flex-col gap-2">
+                                                                  <div key={index} className="db-weapon-card border p-2 shadow-sm flex flex-col gap-2"><ItemRolls item={arma} kind="armas"/>
                                                                       <div className="flex gap-2 items-end">
                                                                           <div className="flex-1"><label className="block text-[9px] font-bold text-gray-500 uppercase">Arma / Escudo</label><input type="text" value={arma.nome} onChange={e => updateArrayField('armas', index, 'nome', e.target.value)} className="w-full border-b border-gray-400 outline-none text-sm font-bold bg-transparent"/></div>
                                                                           <button onClick={() => removeFromArray('armas', index)} className="text-red-500 hover:text-red-700 mb-1"><SVGIcons.Trash/></button>

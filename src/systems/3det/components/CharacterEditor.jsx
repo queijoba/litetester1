@@ -1,3 +1,4 @@
+import {AutoRoll,ItemRolls} from '../../../components/diceTray/FullAuto.jsx';
 import * as React from 'react';
 import { TRESDET_RARITIES, TRESDET_SKILLS } from '../data.js';
 import { getTresDetMechanicalInfo } from '../../../components/tresdetVictoryMechanics.js';
@@ -396,7 +397,7 @@ export default function TresDeTCharacterEditor({ scope }) {
                   {TRESDET_SKILLS.map(([id, name]) => (
                     <label key={id} className={`flex cursor-pointer items-center gap-2 rounded-lg border-2 px-3 py-2 text-xs font-bold transition ${skills[id] ? 'border-amber-500 bg-amber-100 text-zinc-950' : 'border-zinc-200 bg-zinc-50 text-zinc-600 hover:border-amber-300'}`}>
                       <input type="checkbox" checked={!!skills[id]} onChange={(e) => updateField(`pericias.${id}`, e.target.checked)} className="accent-amber-500" />
-                      {name}
+                      <AutoRoll name={name} targetKey={"pericia:"+id}>{name}</AutoRoll>
                     </label>
                   ))}
                 </div>

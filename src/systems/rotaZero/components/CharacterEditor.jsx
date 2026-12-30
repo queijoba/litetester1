@@ -1,3 +1,4 @@
+import {AutoRoll} from '../../../components/diceTray/FullAuto.jsx';
 import * as React from 'react';
 import '../rota-zero.css';
 import { RZ_SKILLS, RZ_ADVANTAGES, RZ_DEFECTS, RZ_KITS, calcRotaZeroCosts, syncRotaZeroResources } from '../data.js';
@@ -180,7 +181,7 @@ export default function RotaZeroCharacterEditor({scope}){
       <Panel title="KITS DE FUNÇÃO // ATALHOS"><div className="rz-grid rz-kits">{RZ_KITS.map(k=><button key={k.id} className="rz-btn secondary" onClick={()=>applyKit(k)}><b>{k.nome}</b><span className="rz-note">{k.item}</span></button>)}</div></Panel>
 
       <Panel title="PERÍCIAS // 1 CRÉDITO CADA">
-        <div className="rz-table-wrap"><table className="rz-table rz-table-compact"><thead><tr><th>Sel.</th><th>Perícia</th><th>Serve para</th><th>CR</th></tr></thead><tbody>{RZ_SKILLS.map(([id,nome,desc])=><tr key={id}><td><input type="checkbox" checked={!!data.pericias?.[id]} onChange={e=>updateField('pericias.'+id,e.target.checked)}/></td><td><b>{nome}</b></td><td>{desc}</td><td>1</td></tr>)}</tbody></table></div>
+        <div className="rz-table-wrap"><table className="rz-table rz-table-compact"><thead><tr><th>Sel.</th><th>Perícia</th><th>Serve para</th><th>CR</th></tr></thead><tbody>{RZ_SKILLS.map(([id,nome,desc])=><tr key={id}><td><input type="checkbox" checked={!!data.pericias?.[id]} onChange={e=>updateField('pericias.'+id,e.target.checked)}/></td><td><b><AutoRoll name={nome} targetKey={"pericia:"+id}>{nome}</AutoRoll></b></td><td>{desc}</td><td>1</td></tr>)}</tbody></table></div>
       </Panel>
 
       <Panel title="VANTAGENS // 1 OU 2 CRÉDITOS">

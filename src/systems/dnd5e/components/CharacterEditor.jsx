@@ -1,3 +1,5 @@
+import {AutoRoll,ItemRolls} from '../../../components/diceTray/FullAuto.jsx';
+import {entrySpec} from '../../../components/diceTray/rollFormula.js';
 import RPGIcon from '../../shared/RPGIcon.jsx';
 import CharacterEditorBase from './CharacterEditorBase.jsx';
 import { storeAbilityPreset } from '../../../components/abilityPresetLibrary.js';
@@ -365,7 +367,7 @@ function SpellWorkspace({ scope }) {
           <div className="dnd-v6-spell-fields">
             <label><span>Alvo / Área</span><input value={spell?.alvo || ''} onChange={e => updateSpell(index, { alvo: e.target.value })} placeholder="1 criatura / cone de 4,5 m" /></label>
             <label><span>Salvaguarda</span><input value={spell?.salvaguarda || ''} onChange={e => updateSpell(index, { salvaguarda: e.target.value })} placeholder="DES / SAB / nenhuma" /></label>
-            <label><span>Dano / Efeito</span><input value={spell?.dano || ''} onChange={e => updateSpell(index, { dano: e.target.value })} placeholder="3d6 fogo / cura 2d8" /></label>
+            <ItemRolls item={spell} kind="magias"/><label><span>Dano / Efeito</span><input value={spell?.dano || ''} onChange={e => updateSpell(index, { dano: e.target.value })} placeholder="3d6 fogo / cura 2d8" /></label>
           </div>
           <div className="dnd-v6-spell-flags">
             <label><input type="checkbox" checked={!!spell?.verbal} onChange={e => updateSpell(index, { verbal: e.target.checked })} /><span>V</span></label>

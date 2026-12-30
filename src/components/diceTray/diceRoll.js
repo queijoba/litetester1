@@ -30,6 +30,7 @@ export function rollDice(sides,count,modifier,mode='sum',rollOne=fairDie){
 }
 export function rollLabel(roll){
  if(!roll)return '';
+ if(roll.formula)return (roll.name?roll.name+' · ':'')+roll.formula+(roll.mode==='sum'?'':roll.mode==='high'?' · maior':' · menor');
  const suffix=roll.mod>0?' + '+roll.mod:roll.mod<0?' − '+Math.abs(roll.mod):'';
  return roll.qty+'d'+roll.sides+suffix+(roll.mode==='sum'?'':roll.mode==='high'?' · maior':' · menor');
 }

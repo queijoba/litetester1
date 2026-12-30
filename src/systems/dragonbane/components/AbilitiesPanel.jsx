@@ -1,3 +1,4 @@
+import {ItemRolls} from '../../../components/diceTray/FullAuto.jsx';
 import * as React from 'react';
 import {
  DRAGONBANE_ABILITY_KINDS,DRAGONBANE_MAGIC_SCHOOLS,
@@ -22,7 +23,7 @@ const LINE='w-full rounded-sm border border-[#c9bda0] bg-[#fffdf5] px-2 py-2 tex
 function AbilityCard({item,index,kind,onChange,onRemove,onRename}){
  const spell=kind==='magia'||kind==='truque';
  const set=(key,value)=>onChange(index,key,value);
- return <article className="db-rework-ability-card">
+ return <article className="db-rework-ability-card"><ItemRolls item={item} kind={"db-"+kind}/>
   <div className="db-rework-card-heading">
    <span className="db-rework-kind">{KIND_LABELS[kind]}</span>
    <label className="db-rework-small-label" htmlFor={'db-kind-'+index}>Classificar</label>
@@ -128,3 +129,4 @@ export default function DragonbaneAbilitiesPanel({mode,data,addToArray,updateArr
   <p className="db-rework-footnote">Os dados usam a lista original da ficha de Dragonbane. Ao alterar o tipo, o cartão pode mudar de aba. O PDF editável comporta até 24 cartões; o conteúdo completo das regras deve ser consultado no livro.</p>
  </div>;
 }
+

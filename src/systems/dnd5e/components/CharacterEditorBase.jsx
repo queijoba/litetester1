@@ -1,3 +1,5 @@
+import {AutoRoll,ItemRolls,useDiceAuto} from '../../../components/diceTray/FullAuto.jsx';
+import {entrySpec,d20Test} from '../../../components/diceTray/rollFormula.js';
 import InventoryPreview from './InventoryPreview.jsx';
 import { normalizeDndSkill,dndSkillBreakdown } from '../skillAdjustments.js';
 import '../dnd-sheet-v5.css';
@@ -35,6 +37,7 @@ export default function DndCharacterEditor({ scope }) {
   } = scope;
 
   const [openSkill,setOpenSkill] = React.useState('');
+  const diceAuto=useDiceAuto();
   if (!isDnd || data.type !== 'pc') return null;
 
   const selectedClass = getDndClassByLabel(data.bio?.classe || '');
@@ -185,7 +188,7 @@ export default function DndCharacterEditor({ scope }) {
         )}
         <button type="button" onClick={() => removeFromArray('caracteristicas', index)} className="dnd-v3-icon-danger" title="Remover"><SVGIcons.Trash /></button>
       </div>
-      <textarea
+      <ItemRolls item={entry} kind="caracteristicas"/><textarea
         rows="3"
         value={entry?.desc || ''}
         onChange={e => updateArrayField('caracteristicas', index, 'desc', e.target.value)}
@@ -376,13 +379,13 @@ export default function DndCharacterEditor({ scope }) {
                     return (
                       <div key={skill.id} className={'dnd-skill-item'+(expanded?' is-open':'')+(calc.custom?' is-adjusted':'')}>
                         <div className="dnd-skill-line">
-                          <button type="button" className="dnd-v3-skill-row" onClick={()=>patchSkill(skill.id,{prof:(entry.prof+1)%3})} aria-label={skill.nome+': '+fmt(calc.total)+', '+['sem proficiência','proficiente','expertise'][entry.prof]+'. Alternar proficiência'} title="Alternar proficiência / expertise">
+                          <button type="button" className="dnd-v3-skill-row" onClick={()=>diceAuto?.enabled?diceAuto.send(d20Test(skill.nome,calc.total)):patchSkill(skill.id,{prof:(entry.prof+1)%3})} aria-label={diceAuto?.enabled?'Rolar '+skill.nome:skill.nome+': '+fmt(calc.total)+', '+['sem proficiência','proficiente','expertise'][entry.prof]+'. Alternar proficiência'} title={diceAuto?.enabled?'Rolar '+skill.nome:'Alternar proficiência / expertise'}>
                             <i className={entry.prof===2?'expert':entry.prof===1?'prof':''}></i>
                             <b>{fmt(calc.total)}</b>
                             <span>{skill.nome}</span>
                             <small>{calc.attr.toUpperCase()}</small>
                           </button>
-                          <button type="button" className="dnd-skill-settings" title="Editar atributo e bônus" aria-label={'Ajustar '+skill.nome} aria-expanded={expanded} onClick={()=>setOpenSkill(expanded?'':skill.id)}>⚙</button>
+                          {diceAuto?.enabled&&<button type="button" className="dnd-skill-settings" aria-label={"Alternar proficiência de "+skill.nome} title="Alternar proficiência / expertise" onClick={()=>patchSkill(skill.id,{prof:(entry.prof+1)%3})}>P</button>}<button type="button" className="dnd-skill-settings" title="Editar atributo e bônus" aria-label={'Ajustar '+skill.nome} aria-expanded={expanded} onClick={()=>setOpenSkill(expanded?'':skill.id)}>⚙</button>
                         </div>
                         {expanded&&<div className="dnd-skill-adjustments">
                           <div className="dnd-skill-formula"><span>Base <b>{fmt(calc.base)}</b></span><span>Prof. <b>{fmt(calc.proficiency)}</b></span><span>Extra <b>{fmt(calc.extra)}</b></span><strong>Total {fmt(calc.total)}</strong></div>
@@ -409,7 +412,7 @@ export default function DndCharacterEditor({ scope }) {
                       <label><span>Bônus</span><input value={attack?.bonus || ''} onChange={e => updateArrayField('ataques', index, 'bonus', e.target.value)} placeholder="+0" /></label>
                       <label><span>Dano</span><input value={attack?.dano || ''} onChange={e => updateArrayField('ataques', index, 'dano', e.target.value)} placeholder="1d8" /></label>
                       <label><span>Tipo</span><input value={attack?.tipo || ''} onChange={e => updateArrayField('ataques', index, 'tipo', e.target.value)} placeholder="Cortante" /></label>
-                      <button type="button" onClick={() => removeFromArray('ataques', index)} title="Remover"><SVGIcons.Trash /></button>
+                      <button type="button" onClick={() => removeFromArray('ataques', index)} title="Remover"><SVGIcons.Trash /></button><ItemRolls item={attack} kind="ataques" attack={/^[+-]?\d+$/.test(String(attack?.bonus??"").trim())?d20Test(attack.nome,Number(attack.bonus)):entrySpec(attack?.nome,attack?.bonus)}/>
                     </div>
                   ))}
                 </div>
@@ -565,3 +568,4 @@ export default function DndCharacterEditor({ scope }) {
     </div>
   );
 }
+

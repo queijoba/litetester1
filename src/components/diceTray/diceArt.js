@@ -1,11 +1,17 @@
 // Animation artwork from the approved PJLite dice preview. No external images or media.
 const dice=[4,6,8,10,12,20],tau=Math.PI*2;
 export const themes=[
- ['Clássico','Classico','#181329','#392746','#e4bd94','#ffedc9',[224,37,100,271,21,346]],
+ ['Multicolorido','Classico','#181329','#392746','#e4bd94','#ffedc9',[224,37,100,271,21,346]],
  ['Arquivo de Agente','Ordem','#101721','#283342','#ceb589','#fae9be',[206,34,210,38,207,36]],
  ['Segredo na Floresta','Floresta','#0a1918','#1c3d32','#c4d57a','#fff1ab',[157,75,119,172,88,48]],
  ['Hexatombe','Hexatombe','#1d0815','#491829','#ff8465','#ffcd95',[343,5,350,328,12,356]],
- ['Segredo na Ilha','Ilha','#071620','#12393e','#6fe3c7','#ffe29f',[190,167,183,203,157,176]]
+ ['Segredo na Ilha','Ilha','#071620','#12393e','#6fe3c7','#ffe29f',[190,167,183,203,157,176]],
+ ['Rubi','Rubi','#221018','#47202c','#e7ab73','#fff0bd',[354,354,354,354,354,354]],
+ ['Bronze antigo','Bronze','#171614','#3b2e21','#dabb80','#fff0b3',[38,38,38,38,38,38]],
+ ['Ametista','Ametista','#191128','#3f2452','#cca6f8','#f7dfff',[279,279,279,279,279,279]],
+ ['Esmeralda','Esmeralda','#102019','#234638','#8be2b1','#e8ffda',[151,151,151,151,151,151]],
+ ['Marfim','Marfim','#26201a','#4e4437','#e8d4ae','#fff2cf',[45,45,45,45,45,45]],
+ ['Ônix','Onix','#111619','#293037','#a3b3bf','#f5f0ea',[210,210,210,210,210,210]]
 ];
 const {sin,cos,round,abs,min,max,floor,sqrt}=Math;
 const dot=(a,b)=>a.reduce((t,n,i)=>t+n*b[i],0),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,t)=>a.map(v=>v*t),cross=([x,y,z],[X,Y,Z])=>[y*Z-z*Y,z*X-x*Z,x*Y-y*X],unit=a=>mul(a,1/Math.hypot(...a)),mean=ps=>ps[0].map((_,i)=>ps.reduce((t,p)=>t+p[i],0)/ps.length);
@@ -79,7 +85,7 @@ function drawDie(i,x,y,frame,theme,value,plain=false,variant=0){
  let [a,b,c]=[[.23,-.60,.15],[.51,.06,.75],[.35,-.20,-.38],[.12,.06,.08],[.12,.06,-.07],[-.10,-.08,-.09]][i];
  a+=spin*(tau*(1.3+i*.12))+kick;b+=spin*(i%2?-1:1)*tau*1.17;c+=spin*(i%2?.76:-.89)*tau+kick;
  let r=[34,33,37,35,34,36][i],centerY=y-round(air)+(i===0?4:0);
- const T=themes[theme],h=(T[6][i]+variant+360)%360,s=[.69,.26,.52,.75,.65][theme];
+ const T=themes[theme],h=(T[6][i]+variant+360)%360,s=[.69,.26,.52,.75,.65,.76,.48,.68,.64,.19,.12][theme];
  const geom=solids[i],tr=p=>rotate(p,a,b,c);
  const points=geom.v.map(p=>{let [u,v,w]=tr(p),d=1/(1-w*.13);return [x+r*u*d,centerY-r*v*d,w]});
  const visible=geom.f.map((f,k)=>({k,n:tr(f.normal),p:f.ids.map(id=>points[id])})).filter(f=>f.n[2]>.0).sort((a,b)=>a.n[2]-b.n[2]);
@@ -117,7 +123,7 @@ function drawDie(i,x,y,frame,theme,value,plain=false,variant=0){
   }
  }
 }
-export const W=390,H=260;
+export const W=390,H=196;
 function ring(x,y,r,c,a=0,b=tau){
  for(let t=a;t<b;t+=.65/r)box(x+r*cos(t),y+r*sin(t),1,1,c)
 }
@@ -129,107 +135,31 @@ function tree(x,y,h,c){
   poly([[x,top],[x-w,top+1.5*k],[x,top+1.11*k],[x+w,top+1.5*k]],c)
  }
 }
-function stage(theme,f){
- const T=themes[theme],col=T[4],warm=T[5],dark=T[2],shade=T[3],v=sin(f/17*Math.PI);
- let seed=70023;
- function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
- box(0,0,W,H,dark);
- for(let y=0;y<H;y+=5){
-  g.globalAlpha=.06+floor(11*sin(Math.PI*y/H))*.075;
-  box(0,y,W,5,shade);
- }
+export const trays=[
+ ['Feltro verde','#244738','#315b47','#142f26','#986c45','#d4a574'],
+ ['Feltro azul','#21394c','#32546a','#142735','#95633e','#d4aa79'],
+ ['Veludo roxo','#41304d','#5b406b','#2a2036','#92653c','#d8b17f'],
+ ['Couro preto','#272b30','#35383c','#181a1d','#2b2624','#706254'],
+ ['Couro castanho','#653e29','#825538','#432a1f','#4a2820','#b27a4e'],
+ ['Feltro vinho','#552831','#693541','#381923','#956740','#d9ac79']
+];
+function physicalStage(index){
+ const [_,felt,light,dark,wood,rim]=trays[index]||trays[0];
+ box(0,0,W,H,'#10161e');
+ const outer=[[40,5],[350,5],[386,39],[386,155],[350,190],[40,190],[4,155],[4,39]];
+ const inner=[[51,22],[339,22],[368,49],[368,145],[339,173],[51,173],[22,145],[22,49]];
+ const bottom=[[57,30],[333,30],[354,51],[354,140],[332,160],[58,160],[36,140],[36,51]];
+ poly(outer.map(([x,y])=>[x,y+4]),'#080b11');poly(outer,wood);poly(outer.map(([x,y])=>[195+(x-195)*.965,98+(y-98)*.965]),rim);
+ poly(inner,dark);
+ inner.forEach((p,i)=>{let j=(i+1)%inner.length;poly([p,inner[j],bottom[j],bottom[i]],i<3?dark:wood);line(p[0],p[1],inner[j][0],inner[j][1],dark,2)});
+ poly(bottom,felt);
+ let seed=12313;const random=()=>{seed=seed*16807%2147483647;return seed/2147483647};
+ // Repeated seeded flecks suggest fabric, without flicker as the dice move.
+ for(let i=0;i<1600;i++){const x=36+random()*318,y=30+random()*130;if((x<58||x>332)&&(y<51||y>140))continue;g.globalAlpha=.12+random()*.15;box(x,y,1,i%3===0?2:1,i%2?light:dark)}
  g.globalAlpha=1;
- if(theme===1){
-  for(let i=15;i<390;i+=12)line(i,9,i,250,'#2d3b49');
-  for(let i=10;i<251;i+=12)line(10,i,380,i,'#2d3b49');
-  for(let r of [51,60,64,83])ring(195,130,r,'#495057');
-  for(let i=0;i<12;i++){
-   let a=i*tau/12;
-   line(195+60*cos(a),130+60*sin(a),195+83*cos(a+2.09),130+83*sin(a+2.09),'#474b50');
-  }
-  for(let y of [19,241])for(let x=25;x<=365;x+=5)box(x,y,1,x%25?2:4,'#73808a');
-  if(f>0&&f<17){let y=23+f*12;box(15,y,360,1,'#986e39');box(16,y+2,358,1,'#625026')}
- }
- if(theme===2||theme===0){
-  const moonX=theme===0?330:124;
-  oval(moonX,36,18,18,shade);oval(moonX,36,13,13,warm);
-  if(!theme)oval(moonX-5,33,13,13,shade);
-  for(let j=0;j<3;j++)for(let x=0;x<390;x++){
-   let y=91+49*j+sin(x*.017+8*j)*24+cos(x*.062+j*5)*12+rand()*2;
-   box(x,y,1,260-y,theme?['#193430','#102723','#0c201c'][j]:['#352440','#251d36','#1e172d'][j]);
-  }
-  for(let x=0;x<400;x+=6+rand()*6)tree(x,225,round(12+rand()*39),theme?'#0a1b17':'#181127');
-  if(theme===2){
-   for(let x of [17,372,31,345,132,261])tree(x,225,round(90+rand()*68),'#0a1d18');
-   for(let x of [5,385,13,378])tree(x,252,206,'#071010');
-   for(let x=0;x<W;x+=4)tree(x,264,11+round(rand()*23),'#071412');
-  }else{
-   for(let x of [16,26,355,361,370]){
-    let q=rand()*46+127;box(x-4,q,9,116,dark);poly([[x-7,q],[x+7,q],[x,q-17]],dark);
-    for(let j=0;j<3;j++)box(x-1,q+5+j*9,2,4,'#b47a64');
-   }
-  }
- }
- if(theme===3){
-  const cx=195,cy=126;
-  for(let j=0;j<3;j++)oval(cx,cy,87-j*10,87-j*10,['#631e29','#992e30','#e75539'][j]);
-  oval(cx+1,cy-3,65,65,'#270e19');
-  for(let r of [92,101,106])ring(cx,cy,r,'#852f34');
-  for(let i=0;i<6;i++){
-   let a=tau*i/6;
-   line(cx+106*cos(a),cy+106*sin(a),cx+106*cos(a+tau/3),cy+106*sin(a+tau/3),'#8d3530');
-  }
-  for(let i=0;i<50;i++){
-   let x=rand()*390,y=rand()*70;
-   poly([[x,260],[x+18,260],[x+rand()*27,255-y]],'#240d19')
-  }
-  for(let i=0;i<40;i++){let x=rand()*390;line(x,0,x-1,rand()*42,'#160914',2)}
-  for(let j=0;j<6;j++)for(let i=0;i<18;i++){
-   let x=j%2?388-i*3:i*3,y=50+floor(j/2)*77-i*2.5;
-   ring(x,y,3,'#732437');
-  }
- }
- if(theme===4){
-  for(let i=0;i<38;i++)box(rand()*390,rand()*121,rand()*61,1+rand()*3,'#154145');
-  for(let j=0;j<2;j++)for(let x=0;x<W;x++){
-   let h=114-18*cos(x*.027+j*4)+sin(.065*x+2*j)*6+rand()*3+j*8;
-   box(x,h,1,142-h,j?'#0a2027':'#0d3035');
-  }
-  box(0,138,W,122,'#0b262e');
-  for(let i=0;i<510;i++){
-   let y=rand()*117+138,x=rand()*397-13,d=rand()*16;
-   box(x,y,d,1,i%5?'#164147':'#226062')
-  }
-  let x=133;
-  poly([[x-14,127],[x-6,58],[x+6,58],[x+14,127]],'#091a21');
-  poly([[x+1,121],[x+1,59],[x+5,59],[x+10,121]],'#53726a');
-  line(x-5,73,x+7,68,'#0a1d26',4);line(x-7,94,x+8,87,'#0a1d26',6);
-  box(x-10,56,21,4,dark);box(x-7,43,15,13,dark);box(x-4,46,9,9,warm);
-  poly([[x-10,44],[x+10,44],[x,35]],dark);box(x,32,1,8,dark);
-  let y=22+v*75;
-  g.globalAlpha=.16;poly([[x,48],[386,y-20],[386,y+21],[x,52]],warm);g.globalAlpha=1;
-  star(x,50,6,'#ffffdd');
-  poly([[83,142],[110,128],[113,119],[137,111],[157,126],[183,141]],'#071719');
-  for(let j=0;j<20;j++)box(x-8+rand()*12,145+j*2,rand()*14,1,'#a99f6c');
-  for(let i=0;i<3;i++)for(let x=0;x<390;x++){
-   let h=228+i*14+cos(x*.047+i*4)*7+sin(x*.12+i*2)*3+rand()*2;
-   box(x,h,1,265-h,['#0b2c30','#0f4044','#081b24'][i]);box(x,h,1,1,i===1?'#4f9693':'#316366')
-  }
-  for(let i=0;i<3;i++){let u=228+i*14,w=22+cos(i*4)*5;line(u-4,w-2,u,w,dark);line(u,w,u+4,w-3,dark)}
- }
- for(let i=0;i<154;i++){
-  const x=rand()*380+5,y=rand()*247+6;
-  if(theme===0&&i%10===0)star(x,y,i%3+1,warm);
-  else if(theme===3&&i%3===0)line(x,y-v*10,x+1,y-2-v*10,col);
-  else if(theme===2&&i%6===0){oval(x+v*4,y-v*9,2,2,'#607448');box(x+v*4,y-v*9,1,1,warm)}
-  else box(x,y,1,1,i%4?shade:col);
- }
- for(let x of [7,382])for(let y of [7,252]){
-  const u=x<150?1:-1,w=y<150?1:-1;
-  line(x,y,x+u*39,y,col);line(x,y,x,y+w*30,col);
-  line(x,y+8*w,x+8*u,y,col);star(x+8*u,y+8*w,2,warm)
- }
-
+ for(let x=59;x<337;x+=9){box(x,11,4,2,wood);box(x,180,4,2,wood)}
+ for(let y=52;y<145;y+=9){box(11,y,2,3,dark);box(377,y,2,3,dark)}
+ if(index>=3&&index<=4)for(const [x,y] of [[43,18],[347,18],[17,49],[373,49],[43,177],[347,177],[17,145],[373,145]]){oval(x,y,3,3,'#312925');oval(x,y-1,2,2,'#c49d73')}
 }
 
 function sprite(ctx,sides,value,frame,theme,plain=false,variant=0){
@@ -246,20 +176,20 @@ export function renderDiceMark(ctx,spriteCtx,sides,theme){
  }
 }
 export const MAX_VISUAL_TOKENS=10;
-export function renderDiceTray(ctx,spriteCtx,theme,roll,frame=17){
- g=ctx;stage(theme,Math.min(frame,17));ctx.imageSmoothingEnabled=false;
+export function renderDiceTray(ctx,spriteCtx,theme,roll,frame=17,tray=0){
+ g=ctx;physicalStage(tray);ctx.imageSmoothingEnabled=false;
  const T=themes[theme];
  if(!roll){
   // A ghost outline with a narrow highlight; no fabricated rolled result.
   sprite(spriteCtx,20,0,17,theme,true);
-  ctx.globalAlpha=.40;ctx.drawImage(spriteCtx.canvas,135,67,120,120);ctx.globalAlpha=1;
+  ctx.globalAlpha=.40;ctx.drawImage(spriteCtx.canvas,145,48,100,100);ctx.globalAlpha=1;
   return;
  }
  const v=roll.tokens.slice(0,MAX_VISUAL_TOKENS),count=v.length;
  const columns=count<=5?count:Math.ceil(count/2),rows=Math.ceil(count/columns);
- const width=Math.min(148,Math.floor(345/columns),rows===1?148:103);
- const gap=Math.min(108,Math.floor(345/columns)),pitch=rows===1?0:111;
- const offset=rows===1?132:74;
+ const width=Math.min(124,Math.floor(310/columns),rows===1?124:78);
+ const gap=Math.min(100,Math.floor(306/columns)),pitch=rows===1?0:72;
+ const offset=rows===1?99:62;
  for(let i=0;i<count;i++){
   const row=Math.floor(i/columns),inRow=Math.min(columns,count-row*columns);
   const x=195+(i%columns-(inRow-1)/2)*gap,y=offset+row*pitch;

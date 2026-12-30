@@ -1,3 +1,4 @@
+import {DiceAutoProvider} from './components/diceTray/FullAuto.jsx';
 import DiceTrayButton from './components/diceTray/DiceTrayButton.jsx';
 import {threatArtwork} from './cloud/threatArtPack.js';
 import ThreatArtImport from './components/ThreatArtImport.jsx';
@@ -3687,6 +3688,7 @@ const { useState, useEffect, useRef } = React;
             };
 
             return (
+                <DiceAutoProvider key={data.id||data.system||'sheet'} sheetId={data.id} system={data.system}>
                 <div style={getWindowStyle()} className={`${isRotaZero ? 'max-w-6xl rz-shell' : (!isDnd && !isFabula && !isSom6 && !is3Det && data.type === 'pc') ? 'max-w-[90rem]' : 'max-w-6xl'} lite-editor-shell mx-auto bg-white rounded-sm shadow-xl border-2 ${isDnd ? 'border-[#922610]' : isFabula ? 'border-teal-700' : isSom6 ? 'border-red-900' : is3Det ? 'border-amber-500' : isRotaZero ? 'border-[#53685c]' : 'border-gray-500'} transition-all duration-300`}>
                     <div style={(isDnd || isFabula || isSom6 || is3Det || isRotaZero) ? {} : getBarStyle()} className={`lite-editor-toolbar no-print p-3 flex flex-wrap justify-between items-center rounded-t-sm gap-2 text-white ${topBarColor}`}>
                         <div className="flex items-center gap-4">
@@ -3837,6 +3839,7 @@ const { useState, useEffect, useRef } = React;
                         <DragonbaneEditor scope={systemEditorScope} />
                     </ThreatCardWorkspace>
                 </div>
+                </DiceAutoProvider>
             );
         }
 

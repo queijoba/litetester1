@@ -1,3 +1,4 @@
+import {AutoRoll,ItemRolls,FabulaQuickRoll} from '../../../components/diceTray/FullAuto.jsx';
 import React from 'react';
 import FabulaDie from './FabulaDie.jsx';
 import RPGIcon from '../../shared/RPGIcon.jsx';
@@ -34,13 +35,13 @@ export default function CompactFabulaSheet({scope}){
  </Panel>
  <Panel section="equipment" title="Equipamento" action={<Action onClick={()=>go('combate')}>Biblioteca / Mochila →</Action>}>
  <div className="fu-compact-profs">{profs.map(([k,n])=><label key={k}><input type="checkbox" checked={!!data.equipavel?.[k]} onChange={e=>updateField('equipavel.'+k,e.target.checked)}/>{n}</label>)}</div>
- <div className="fu-compact-equip-list">{(data.equipamentos||[]).map((e,i)=><div className="fu-compact-equip" key={i}><RPGIcon system="fabulaUltima" entry={e}/><Field label="Slot" value={e.slot} onChange={v=>updateArrayField('equipamentos',i,'slot',v)}/><Field label="Item equipado" value={e.nome} onChange={v=>updateArrayField('equipamentos',i,'nome',v)}/><Field label="Descrição / efeito" value={e.descricao} onChange={v=>updateArrayField('equipamentos',i,'descricao',v)}/><Action label={'Remover equipamento '+(i+1)} onClick={()=>removeFromArray('equipamentos',i)}>×</Action></div>)}</div>
+ <div className="fu-compact-equip-list">{(data.equipamentos||[]).map((e,i)=><div className="fu-compact-equip" key={i}><ItemRolls item={e} kind="equipamentos"/><RPGIcon system="fabulaUltima" entry={e}/><Field label="Slot" value={e.slot} onChange={v=>updateArrayField('equipamentos',i,'slot',v)}/><Field label="Item equipado" value={e.nome} onChange={v=>updateArrayField('equipamentos',i,'nome',v)}/><Field label="Descrição / efeito" value={e.descricao} onChange={v=>updateArrayField('equipamentos',i,'descricao',v)}/><Action label={'Remover equipamento '+(i+1)} onClick={()=>removeFromArray('equipamentos',i)}>×</Action></div>)}</div>
  <div className="fu-compact-actions"><Action onClick={()=>addToArray('equipamentos',{slot:'Outro',nome:'',descricao:''})}>+ Equipamento</Action><Action onClick={restoreFabulaEquipmentSlots}>Restaurar slots</Action></div>
  </Panel>
  <Panel section="notes" title="Características"><textarea aria-label="Características" rows="3" value={data.caracteristicas||''} onChange={e=>updateField('caracteristicas',e.target.value)}/></Panel>
  </div>
  <div className="fu-compact-col">
- <Panel section="attributes" title="Atributos e condições">
+ <Panel section="attributes" title="Atributos e condições"><FabulaQuickRoll attributes={data.atributos}/>
  <div className="fu-compact-attr-head"><span>Atributo</span><span>Base</span><span>Atual</span></div>
  {attrs.map(([k,n])=><div key={k} className="fu-compact-attr"><strong>{n}</strong><FabulaDie theme={data.fabulaTheme} diceStyle={data.fabulaDiceStyle} label={n+' Base'} value={data.atributos?.[k]?.base||'d8'} onChange={e=>updateField('atributos.'+k+'.base',e.target.value)}/><FabulaDie theme={data.fabulaTheme} diceStyle={data.fabulaDiceStyle} label={n+' Atual'} size="current" value={data.atributos?.[k]?.atual||'d8'} onChange={e=>updateField('atributos.'+k+'.atual',e.target.value)}/></div>)}
  <div className="fu-compact-conditions">{Object.keys(initialFabulaPcData.condicoes).map(k=><label key={k} data-active={!!data.condicoes?.[k]}><input type="checkbox" checked={!!data.condicoes?.[k]} onChange={e=>updateField('condicoes.'+k,e.target.checked)}/>{k.charAt(0).toUpperCase()+k.slice(1)}</label>)}</div>
@@ -60,3 +61,4 @@ export default function CompactFabulaSheet({scope}){
  </Panel>
  </div></div></div>
 }
+

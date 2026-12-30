@@ -33,3 +33,23 @@ assert(ui.includes('onClick={()=>onRoll(n)}'));assert(ui.includes('prefers-reduc
 assert(!ui.includes('setData(')&&!ui.includes('updateField('));
 assert(ui.includes('cancelAnimationFrame(raf)')&&ui.includes('showModal()'));
 console.log('✓ Bandeja: sete dados, cinco estilos, d100, sorteio, soma/maior/menor, redução de movimento e rolagem manual independente da ficha.');
+
+const {parseFormula,evaluateSpec,ordemTest,dragonbaneTest}=await import('../src/components/diceTray/rollFormula.js');
+assert.equal(evaluateSpec(ordemTest('Luta',3,7),make(4,15,8)).total,22);
+assert.equal(evaluateSpec(ordemTest('Luta',0,5),make(16,3)).total,8);
+assert.equal(evaluateSpec({formula:'2d6+1d8+3'},make(1,6,8)).total,18);
+assert.equal(evaluateSpec(dragonbaneTest('Furtividade',12),make(10)).note,'Alvo 12 · Sucesso');
+assert.equal(evaluateSpec({formula:'1d10+5',rule:'cyberpunk'},make(1,10)).total,-4);
+assert.equal(parseFormula('1d6 + atributo'),null);
+assert.equal(parseFormula('1d6d8'),null);
+assert.equal(parseFormula('1d8 fogo').formula,'1d8');
+assert.equal(parseFormula('3d20+1d6','high'),null);
+assert.equal(parseFormula('21d20'),null);
+assert.equal(parseFormula('1d20+1000'),null);
+const {trays}=await import('../src/components/diceTray/diceArt.js');
+for(let t=0;t<trays.length;t++)renderDiceTray(fake(),fake(),t%themes.length,b,19,t);
+assert(app.includes('<DiceAutoProvider')&&app.includes('</DiceAutoProvider>'));
+const full=readFileSync('src/components/diceTray/FullAuto.jsx','utf8');
+assert(full.includes('useState(false)')&&full.includes('Full Auto'));
+assert(!full.includes('setData(')&&!full.includes('updateField('));
+console.log('✓ Full Auto: Ordem (incluindo atributo zero), fórmulas compostas e presets validados; skins e bandejas independentes.');
