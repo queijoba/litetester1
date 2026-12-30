@@ -105,3 +105,7 @@ body .ordem-sheet .op-progress-info p{margin:5px 0;color:var(--aid-ink)!importan
  body .ordem-sheet .ordem-aid-table:has(.op-progress-info) th{overflow-wrap:anywhere}
  body .ordem-sheet .ordem-aid-table .op-progress-info{min-width:84px}
 }
+
+body .ordem-sheet .op-progress-resource{display:flex;align-items:baseline;gap:3px;flex-wrap:wrap;justify-content:space-between;font-variant-numeric:tabular-nums;white-space:nowrap}
+body .ordem-sheet .op-progress-gain{display:block;color:var(--aid-accent)!important;font-size:10px;line-height:1.2;font-weight:650}
+@media(max-width:520px){body .ordem-sheet .op-progress-resource{flex-direction:column;gap:2px;align-items:flex-start}}

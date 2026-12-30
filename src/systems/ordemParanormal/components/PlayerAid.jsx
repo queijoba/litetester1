@@ -1,8 +1,8 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {EXPERIENCE_LEVELS,SURVIVOR_STAGE_GUIDE,EXPOSURE_EVENTS,isPreNex,survivorStage,classicNexAtLevel,classicNexChoices,experienceLevel,progressionMode} from '../progression.js';
-import {ordemResourceBase} from '../automation.js';
+import {CLASSIC_NEX,EXPERIENCE_LEVELS,SURVIVOR_STAGE_GUIDE,EXPOSURE_EVENTS,isPreNex,survivorStage,classicNexAtLevel,classicNexChoices,experienceLevel,progressionMode} from '../progression.js';
 
-import {progressBenefit} from '../advancementGuide.js';
+
+import {progressBenefit,progressResourceGains,INDEPENDENT_EXPOSURE_MILESTONES} from '../advancementGuide.js';
 function Benefit({info}){
  return info.notes.length?<details className="op-progress-info"><summary>{info.title}</summary>{info.notes.map((n,i)=><p key={i}>{n}</p>)}</details>:info.title;
 }
@@ -19,12 +19,22 @@ export function OrdemProgressionGuide({data}){
  const b=data.bio||{},survivor=b.classe==='Sobrevivente',pre=isPreNex(b.classe),mode=progressionMode(data),stage=survivorStage(b.estagio),nex=pre?0:Number(b.nex??5)||0,level=experienceLevel(b.nivelExperiencia),pd=(mode==='patentes'&&!pre)||data.status?.recursoMental==='pd';
  const guide=opts=><Benefit info={progressBenefit(data,opts)}/>;
  const resourceHeaders=pd?['PV','PD']:['PV','PE','SAN'];
- const resourceCells=(bio)=>{const ref=ordemResourceBase({...data,bio:{...b,...bio}});return [ref.pv??'—',...(pd?[ref.pd??'—']:[ref.pe??'—',ref.san??'—']),ref.limit??'—']};
+ const resourceKeys=pd?['pv','pd','limit']:['pv','pe','san','limit'];
+ const resourceCells=(bio,previous=null)=>{
+  const ref=progressResourceGains(data,bio,previous);
+  return resourceKeys.map(key=>{
+   const {total,gain}=ref[key];
+   return <span className="op-progress-resource">
+    <span>{total??'—'}</span>
+    {gain!==null&&<small className="op-progress-gain" title="Ganho desde o marco anterior">{gain>=0?'+':''}{gain}</small>}
+   </span>;
+  });
+ };
  let title,rows,headers,note,source;
  if(survivor){
   title='Estágios de sobrevivente · NEX 0%';
   headers=['Estágio',...resourceHeaders,'Limite','Benefício'];
-  rows=SURVIVOR_STAGE_GUIDE.map(x=>({current:stage===x.stage,cells:[x.stage,...resourceCells({estagio:x.stage}),[2,4].includes(x.stage)?guide({stage:x.stage}):<><strong>{x.name}</strong> — {x.note}</>]}));
+  rows=SURVIVOR_STAGE_GUIDE.map(x=>({current:stage===x.stage,cells:[x.stage,...resourceCells({estagio:x.stage},x.stage>1?{estagio:x.stage-1}:null),[2,4].includes(x.stage)?guide({stage:x.stage}):<><strong>{x.name}</strong> — {x.note}</>]}));
   note='Avance pelo campo Estágio na ficha, com autorização do mestre. O estágio 3 exige uma escolha manual de atributo. Os valores usam os atributos atuais.';
   source='Sobrevivendo ao Horror, pp. 30–32.';
  }else if(pre){
@@ -33,24 +43,29 @@ export function OrdemProgressionGuide({data}){
   source='Livro Básico: personagens de NEX 0%; Sobrevivendo ao Horror, p. 32.';
  }else if(mode==='patentes'){
   title='Evolução por patentes';headers=['Patente',...resourceHeaders,'Limite','Benefícios'];
-  rows=RANKS.map((rank,i)=>({current:normalized(rank)===normalized(b.patente),cells:[rank,...resourceCells({patente:rank}),guide({rank:i})]}));
+  rows=RANKS.map((rank,i)=>({current:normalized(rank)===normalized(b.patente),cells:[rank,...resourceCells({patente:rank},i>0?{patente:RANKS[i-1]}:null),guide({rank:i})]}));
   note='A patente determina os benefícios desta regra. O NEX é independente; a promoção e o histórico são editados na ficha.';
   source='Sobrevivendo ao Horror, pp. 108–113.';
  }else{
   const xp=mode==='experiencia',choices=xp?EXPERIENCE_LEVELS:classicNexChoices(nex,b.classe);
   title=xp?'Nível de experiência':'NEX clássico';
   headers=[xp?'Nível':'NEX',...resourceHeaders,'Limite','Benefícios'];
-  rows=choices.map(n=>{const equivalent=xp?classicNexAtLevel(n):n;return {current:xp?level===n:nex===n,cells:[xp?n+'º':n+'%',...resourceCells(xp?{nivelExperiencia:n}:{nex:n}),guide({nex:equivalent})]}});
+  rows=choices.map(n=>{const equivalent=xp?classicNexAtLevel(n):n;
+   const index=CLASSIC_NEX.indexOf(equivalent),previous=index>0?(xp?{nivelExperiencia:n-1}:{nex:CLASSIC_NEX[index-1]}):null;
+   return {current:xp?level===n:nex===n,cells:[xp?n+'º':n+'%',...resourceCells(xp?{nivelExperiencia:n}:{nex:n},previous),guide({nex:equivalent})]}});
   note=xp?'Nível e exposição são independentes. Altere-os na ficha.':'Selecione o NEX no cabeçalho da ficha, conforme o mestre.';
   source=xp?'Livro Básico v1.3, pp. 23–34 e Sobrevivendo ao Horror, pp. 98–103.':'Livro Básico v1.3, pp. 23–34.';
  }
  return <div className="ordem-player-aid ordem-aid-compact">
   <h4 className="ordem-aid-table-title">{title}{b.classe&&!pre?' · '+b.classe:''}{b.trilha&&b.classe&&b.classe!=='Mundano'?' / '+b.trilha:''}</h4>
-  {b.classe&&b.classe!=='Mundano'&&<p className="op-progress-hint">Toque no benefício para ver detalhes. Limite em {pd?'PD':'PE'} por turno.</p>}
+  {b.classe&&b.classe!=='Mundano'&&<p className="op-progress-hint">Total-base e ganho (+) em cada avanço. Toque no benefício para ver o efeito e as escolhas. Limite em {pd?'PD':'PE'} por turno.</p>}
   <QuickTable key={title+b.classe+b.trilha} headers={headers} rows={rows} caption={title}/>
-  <Note>{note} {!b.classe?'Escolha a classe para consultar os recursos-base. ':'Os recursos são valores-base, sem bônus, reduções ou gastos. '}Poderes e escolhas de perícia continuam manuais.</Note>
+  <Note>{note} {!b.classe?'Escolha a classe para consultar os recursos-base. ':'Os recursos usam os atributos atuais, sem bônus, reduções ou gastos. '}Poderes e escolhas de perícia continuam manuais.</Note>
   <Ref>{source}</Ref>
-  {!pre&&mode!=='classic'&&<details className="ordem-aid-exposure"><summary>Exposição paranormal</summary><QuickTable caption="Exposição paranormal" headers={['Exposição','NEX','Situação']} rows={EXPOSURE_EVENTS.map(event=>({cells:[event.name,event.change===null?'Círculo':event.change?'+'+event.change+'%':'0%',event.description]}))}/><Ref>Sobrevivendo ao Horror, pp. 98–99. Intensidade definida pelo mestre.</Ref></details>}
+  {!pre&&mode!=='classic'&&<details className="ordem-aid-exposure"><summary>Exposição paranormal · NEX separado</summary>
+   <QuickTable caption="Alterações por NEX" headers={['NEX','Alteração / benefício']} rows={INDEPENDENT_EXPOSURE_MILESTONES.map(([threshold,title,desc])=>({current:nex===threshold,cells:[threshold+'%',<Benefit info={{title,notes:[desc,'Você pode Transcender neste marco. Registre a escolha e seus efeitos manualmente.']}}/>]}))}/>
+   <Note>Os marcos acima são cumulativos e independentes da tabela de classe. Os aumentos ou penalidades de exposição exigem revisão manual conforme a regra opcional.</Note>
+   <h4 className="ordem-aid-table-title">Como ganhar exposição</h4><QuickTable caption="Exposição paranormal" headers={['Exposição','NEX','Situação']} rows={EXPOSURE_EVENTS.map(event=>({cells:[event.name,event.change===null?'Círculo':event.change?'+'+event.change+'%':'0%',event.description]}))}/><Ref>Sobrevivendo ao Horror, pp. 98–103. Intensidade definida pelo mestre.</Ref></details>}
  </div>;
 }
 

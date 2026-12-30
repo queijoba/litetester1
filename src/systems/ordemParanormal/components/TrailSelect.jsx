@@ -20,8 +20,7 @@ export default function TrailSelect({data,rawSetData,updateField,showToast}){
    showToast(state?.status==='Bloqueado'?choice.nome+' · primeira habilidade em '+state.label+'.':result.message);
   }else rawSetData(setFreeTrail(data,id===CUSTOM_TRAIL));
  }
- return <>
-  <div className="op-trail-field">
+ return <div className="op-trail-field">
    <label><span>Trilha</span><select aria-label="Trilha do personagem" value={value} onChange={e=>select(e.target.value)}>
     <option value="">Sem trilha</option>
     {mismatch&&<option value={value} disabled>{official.nome} · {official.classe}</option>}
@@ -36,9 +35,8 @@ export default function TrailSelect({data,rawSetData,updateField,showToast}){
    {!mismatch&&outdated&&<button type="button" onClick={()=>select(value)}>Atualizar marcos da trilha</button>}
    {!mismatch&&official?.requisito&&<small>{official.requisito}</small>}
    {b.classe==='Mundano'&&value===''&&<small>Mundano não possui trilha de classe.</small>}
-  </div>
-  {value===CUSTOM_TRAIL&&<label className="op-trail-custom"><span>Nome da trilha</span>
-   <input aria-label="Nome da trilha Homebrew / MOD" placeholder="Digite sua trilha" value={b.trilha||''} onChange={e=>updateField('bio.trilha',e.target.value)}/>
-  </label>}
- </>;
+   {value===CUSTOM_TRAIL&&<label className="op-trail-custom"><span>Nome da trilha</span>
+   <input aria-label="Nome da trilha Homebrew / MOD" placeholder="Nome personalizado" value={b.trilha||''} onChange={e=>updateField('bio.trilha',e.target.value)}/>
+   </label>}
+ </div>;
 }

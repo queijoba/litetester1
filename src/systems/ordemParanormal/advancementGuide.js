@@ -2,6 +2,7 @@
 // As referências abaixo nunca concedem habilidades ou substituem as escolhas do jogador.
 import {ORDEM_LIBRARY_CATALOG} from './libraryCatalog.js';
 import {CLASSIC_NEX,progressionMode} from './progression.js';
+import {ordemResourceBase} from './automation.js';
 import {currentTrail,CUSTOM_TRAIL,matchesTrailClass,stepState} from './trailRules.js';
 
 const trails=ORDEM_LIBRARY_CATALOG.filter(x=>x.tipo==='trilha');
@@ -66,3 +67,22 @@ export function progressBenefit(data,{nex,rank,stage}){
  }
  return result();
 }
+
+// Totais calculados com a mesma fórmula usada na ficha; não simula escolhas de atributo.
+export function progressResourceGains(data,bio,previousBio=null){
+ const ref=patch=>ordemResourceBase({...data,bio:{...data.bio,...patch}});
+ const now=ref(bio),previous=previousBio===null?null:ref(previousBio);
+ return Object.fromEntries(['pv','pe','san','pd','limit'].map(key=>{
+  const total=now[key]??null,prior=previous?.[key];
+  return [key,{total,gain:typeof total==='number'&&typeof prior==='number'?total-prior:null}];
+ }));
+}
+// Sobrevivendo ao Horror, pp. 98–103. Progressão de exposição independente da classe.
+export const INDEPENDENT_EXPOSURE_MILESTONES=[
+ [25,'Ocultismo e alteração','Permite testes de Ocultismo sem treino ou +2 se treinado. Escolha uma perícia social para sofrer −5: Diplomacia, Enganação ou Intimidação.'],
+ [35,'Aumento de PE e alteração','Some um atributo diferente de Presença aos PE máximos. Escolha Atletismo, Fortitude ou Reflexos para receber −5.'],
+ [50,'Afinidade elemental','Ao Transcender novamente, escolha o elemento da afinidade.'],
+ [60,'Alteração elemental I','O elemento da afinidade determina benefícios e penalidades. Consulte Sangue ou Morte (p. 100), Conhecimento (p. 101) ou Energia (p. 102).'],
+ [75,'Alteração elemental II','Novos efeitos de afinidade, geralmente cumulativos. Consulte pp. 100–103.'],
+ [90,'Alteração elemental III','Última alteração de afinidade. Consulte pp. 100–103.']
+];
