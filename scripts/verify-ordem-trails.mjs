@@ -59,3 +59,30 @@ const app=readFileSync('src/PJLiteApp.jsx','utf8');
 assert.match(app,/op-open-library[\s\S]{1,850}<\/svg>\s*Biblioteca\s*<\/button>/);
 assert(app.includes('nex={Number(data.bio?.nex??5)} sheet={data}'));
 console.log('✓ Ordem: 33 trilhas, 126 marcos, classe, estágio, nível, patente, Homebrew e botão de biblioteca.');
+
+const {progressBenefit}=await import('../src/systems/ordemParanormal/advancementGuide.js');
+const {CLASSIC_NEX}=await import('../src/systems/ordemParanormal/progression.js');
+for(const classe of ['Combatente','Especialista','Ocultista']){
+ const a=changeOrdemClass(agent,classe);
+ const snapshot=JSON.stringify(a);
+ for(const nex of CLASSIC_NEX)assert(progressBenefit(a,{nex}).title);
+ for(let rank=0;rank<5;rank++)assert(progressBenefit(a,{rank}).title);
+ assert.equal(snapshot,JSON.stringify(a));
+}
+for(const t of list){
+ const d=choose(changeOrdemClass(agent,t.classe==='Geral'?'Especialista':t.classe),t);
+ for(const step of t.progressao)assert.ok(progressBenefit(d,{stage:step.estagio,nex:step.nex}).title.includes(step.nome),step.nome);
+}
+const occult=choose(changeOrdemClass(agent,'Ocultista'),get('Conduíte'));
+assert.match(progressBenefit(occult,{nex:5}).title,/1º círculo.*3 rituais/);
+assert.match(progressBenefit(occult,{nex:10}).title,/Ampliar Ritual.*\+1 ritual/);
+assert.match(progressBenefit(occult,{nex:50}).title,/Versatilidade.*Conexão/);
+assert.match(progressBenefit(occult,{nex:85}).title,/4º círculo/);
+assert.match(progressBenefit(occult,{nex:99}).notes.join(' '),/22 rituais/);
+assert.match(progressBenefit(occult,{rank:4}).title,/ ou .*\+2 rituais/);
+assert.match(progressBenefit(free,{nex:10}).title,/MOD/);
+assert.equal(progressBenefit(xp,{nex:40}).title,trail.progressao[1].nome);
+assert.match(progressBenefit(changeOrdemClass(agent,'Especialista'),{nex:75}).title,/expert.*Poder de especialista/);
+assert.match(progressBenefit(agent,{nex:85}).title,/\+20/);
+assert.match(progressBenefit(agent,{nex:73}).title,/personalizado/);
+console.log('✓ Benefícios por classe, níveis, trilhas, MOD, patentes, estágios e círculos de ritual.');
