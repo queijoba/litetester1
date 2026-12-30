@@ -1,6 +1,7 @@
 import {spawnSync} from 'node:child_process';
 // Executa todos os testes independentemente, sem perder o diagnóstico dos seguintes.
 const tests=[
+  "scripts/verify-dice-tray.mjs",
   "scripts/verify-project.mjs",
   "scripts/verify-3det.mjs",
   "scripts/verify-3det-pdf.mjs",

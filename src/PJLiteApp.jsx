@@ -1,3 +1,4 @@
+import DiceTrayButton from './components/diceTray/DiceTrayButton.jsx';
 import {threatArtwork} from './cloud/threatArtPack.js';
 import ThreatArtImport from './components/ThreatArtImport.jsx';
 import {readableColor} from './contrast.js';
@@ -3727,6 +3728,7 @@ const { useState, useEffect, useRef } = React;
                                 setDndLibraryTab(mobileTab === 'magias' ? 'magias' : 'classe');
                                 setDndLibraryOpen(true);
                             }} className="pjlite-toolbar-library" title="Biblioteca de habilidades e magias" aria-label="Biblioteca de habilidades e magias">📚</button>}
+                            <DiceTrayButton key={'dice-'+(data.id||data.system||'sheet')} system={data.system} ordemTheme={data.ordemTheme}/>
                             <button onClick={()=>setShowHistoryModal(true)} className="px-3 py-1 rounded text-xs md:text-sm font-bold bg-black/30 hover:bg-black/50 text-white" title="Histórico local">🕘</button>
                             <button onClick={() => openChatOptions(data)} className="flex items-center gap-1 px-3 py-1 rounded text-xs md:text-sm font-bold transition-colors shadow bg-black/30 hover:bg-black/50 text-white" title="Copiar como texto">
                                 <SVGIcons.MessageCircle /> Copiar Ficha
