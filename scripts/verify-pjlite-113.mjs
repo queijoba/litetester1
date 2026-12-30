@@ -8,7 +8,7 @@ const shield=text('src/cloud/CampaignWorkspace.jsx'),component=text('src/cloud/G
 const modal=text('src/components/ThreatCardModal.jsx'),css=text('src/components/threat-card.css');
 const night=text('src/cloud/jornadas-night.css');
 assert.ok(home.includes("versao: '1.5.5v Alpha'"),'Registro de versão atual');
-assert.ok(home.includes('{UPDATE_LOG[0].versao} — Compartilhamento, comunidade e mesa'),'Novidades do release');
+assert.ok(home.includes('{UPDATE_LOG[0].versao} — Biblioteca, fichas e dados'),'Novidades do release');
 assert.ok(text('index.html').includes('1.5.5v Alpha'),'Metadados versão');
 assert.ok(text('.github/workflows/ci.yml').includes('PJ Lite 1.5.5v Alpha'),'Snapshot etiquetado com a versão atual');
 for(const system of ['dragonbane','dnd5e','tormenta20','ordemParanormal','fabula','3det','rotaZero','skyfall','somdas6']){
