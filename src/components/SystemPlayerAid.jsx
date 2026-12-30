@@ -1,6 +1,6 @@
 import React,{useEffect,useState} from 'react';
 import {GM_SHIELD_TABLES} from '../cloud/gmShieldTables.js';
-import {DND_XP,SKY_XP,SKY_FEATURES,SOM_LEVELS,FABULA_LEVELS,proficiency} from './playerProgression.js';
+import {DND_XP,SKY_XP,SKY_FEATURES,SOM_LEVELS,FABULA_LEVELS,proficiency,dndMilestones,dndSlots} from './playerProgression.js';
 const t=(title,columns,rows)=>({title,columns,rows});
 const p=(title,rows)=>t(title,['Ação / marco','Referência'],rows);
 const from=(system,names)=> (GM_SHIELD_TABLES[system]||[]).filter(x=>names.includes(x.title));
@@ -24,8 +24,8 @@ function DndProgress({data,current}){
  const activeClass=catalog?.classes.find(x=>x.id===choice);
  const subclass=activeClass?.label===data.bio?.classe?data.bio?.subclasse:'';
  const sub=catalog&&choice&&subclass?catalog.filter({tab:'subclasse',classId:choice,subclass}):[];
- const rows=DND_XP.map((xp,i)=>[i+1,xp,'+'+proficiency(i+1),[...new Set([...features,...sub].filter(({entry})=>Number(entry.nivelMinimo||1)===i+1).map(({name,entry})=>entry.nome||name))].join(' · ')||'—']);
- return <><label>Classe <select value={choice} onChange={e=>setChoice(e.target.value)}><option value="">Selecione a classe</option>{catalog?.classes.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}</select></label><Table current={current} table={t('Experiência e referências por nível',['Nível','XP acumulado','Prof.','Características / opções do catálogo'],rows)}/><p>Opções alternativas não são ganhos simultâneos. Consulte os requisitos, a tabela da classe, espaços de magia e multiclasses. Subclasse da ficha: {subclass||'não selecionada'}.</p></>
+ const rows=DND_XP.map((xp,i)=>[i+1,xp,'+'+proficiency(i+1),[...new Set([...features,...sub].filter(({entry})=>Number(entry.nivelMinimo||1)===i+1).map(({name,entry})=>entry.nome||name).concat(choice?dndMilestones(choice,i+1):[]))].join(' · ')||'—']);
+ return <><label>Classe <select value={choice} onChange={e=>setChoice(e.target.value)}><option value="">Selecione a classe</option>{catalog?.classes.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}</select></label><Table current={current} table={t('Experiência e referências por nível',['Nível','XP acumulado','Prof.','Características / opções do catálogo'],rows)}/>{['bardo','clerigo','druida','feiticeiro','mago','paladino','patrulheiro','bruxo'].includes(choice)&&<Table current={current} table={t('Espaços de magia por nível',['Nível','Espaços (1º círculo em diante)'],DND_XP.map((_,i)=>[i+1,dndSlots(choice,i+1)]))}/>}<p>Opções alternativas não são ganhos simultâneos. Consulte os requisitos, a tabela da classe, magias conhecidas, preparadas, e multiclasses. Subclasse da ficha: {subclass||'não selecionada'}.</p></>
 }
 function SkyProgress({data,current}){const [choice,setChoice]=useState(Object.keys(SKY_FEATURES).find(c=>c.toLowerCase()===String(data.bio?.classe||'').toLowerCase())||'Combatente');return <><label>Classe <select value={choice} onChange={e=>setChoice(e.target.value)}>{Object.keys(SKY_FEATURES).map(c=><option key={c}>{c}</option>)}</select></label><Table current={current} table={t('Níveis de '+choice,['Nível','XP acumulado','Prof.','PE máx.','Ganhos da classe'],SKY_XP.map((xp,i)=>[i+1,xp,'+'+proficiency(i+1),3*(i+1),SKY_FEATURES[choice][i]]))}/><p>Consulte PV, ganhos da trilha e talentos da classe no Livro Básico 1.25, pp. 131–149.</p></>}
 const OTHER_PROGRESS={

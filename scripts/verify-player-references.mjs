@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {evaluateSpec,fabulaCheckSpec} from '../src/components/diceTray/rollFormula.js';
-import {DND_XP,SKY_XP,SKY_FEATURES,SOM_LEVELS,FABULA_LEVELS} from '../src/components/playerProgression.js';
+import {DND_XP,SKY_XP,SKY_FEATURES,SOM_LEVELS,FABULA_LEVELS,dndMilestones,dndSlots} from '../src/components/playerProgression.js';
 const seq=(...values)=>()=>values.shift();
 const spec=fabulaCheckSpec({des:{atual:'d6'},ast:{atual:'d10'}},'des','ast',2,10);
 assert.equal(spec.formula,'1d6+1d10+2');
@@ -9,4 +9,5 @@ roll=evaluateSpec(spec,seq(1,1));assert.match(roll.note,/Falha crítica/);
 roll=evaluateSpec(spec,seq(2,6));assert.equal(roll.hr,6);assert.match(roll.note,/ND 10 · Sucesso/);
 roll=evaluateSpec({formula:'2d8',mode:'sum'},seq(6,6));assert.equal(roll.hr,undefined);
 assert.equal(DND_XP.length,20);assert.equal(SKY_XP.length,12);Object.values(SKY_FEATURES).forEach(r=>assert.equal(r.length,12));assert.equal(SOM_LEVELS.length,6);assert.equal(FABULA_LEVELS.length,46);assert.equal(FABULA_LEVELS.at(-1)[0],50);
+assert(dndMilestones('guerreiro',6).includes('Talento / melhoria de atributo'));assert(dndMilestones('guerreiro',3).includes('Escolha de subclasse'));assert.equal(dndSlots('mago',5),'4 / 3 / 2');assert.equal(dndSlots('paladino',5),'4 / 2');
 console.log('✓ Fábula: dados mistos, HR, críticos, ND; tabelas de avanço verificadas.');
