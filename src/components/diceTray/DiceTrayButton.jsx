@@ -3,6 +3,7 @@ import {createPortal} from 'react-dom';
 import {DICE_SIDES,ROLL_MODES,MAX_DICE,MAX_MODIFIER,clampInt,rollDice,rollLabel,defaultDiceTheme} from './diceRoll.js';
 import {themes,W,H,MAX_VISUAL_TOKENS,renderDiceTray,renderDiceMark,trays} from './diceArt.js';
 import {useDiceAuto,FullAutoToggle} from './FullAuto.jsx';
+import FabulaCheckControls from './FabulaCheck.jsx';
 import {parseFormula,evaluateSpec,readLocal,writeLocal,PRESET_DEFAULTS} from './rollFormula.js';
 import './dice-tray.css';
 
@@ -49,7 +50,7 @@ function Stepper({label,value,setValue,min,max,fallback,disabled}){
 function RollValues({roll}){
  return <span className="pjl-dice-values">{roll.values.map((n,i)=><span key={i} className={i===roll.kept?'pjl-dice-kept':undefined} title={i===roll.kept?'Resultado escolhido':undefined}>{n}</span>)}</span>;
 }
-function DicePanel({theme,tray,setTray,tab,setTab,system,presets,draft,setDraft,savePreset,deletePreset,runPreset,repeat,automaticTheme,preference,setPreference,quantity,setQuantity,modifier,setModifier,mode,setMode,reduce,setReduce,record,history,rolling,finish,onRoll,onDismiss,clearHistory}){
+function DicePanel({attributes,theme,tray,setTray,tab,setTab,system,presets,draft,setDraft,savePreset,deletePreset,runPreset,repeat,automaticTheme,preference,setPreference,quantity,setQuantity,modifier,setModifier,mode,setMode,reduce,setReduce,record,history,rolling,finish,onRoll,onDismiss,clearHistory}){
  const ref=useRef(null),heading=useId();
  useEffect(()=>{
   const el=ref.current;if(!el)return;
@@ -73,6 +74,8 @@ function DicePanel({theme,tray,setTray,tab,setTab,system,presets,draft,setDraft,
    </div>
    {record&&!rolling&&record.tokens.length>MAX_VISUAL_TOKENS&&<p className="pjl-dice-note">A animação mostra {record.sides===100?MAX_VISUAL_TOKENS/2:MAX_VISUAL_TOKENS} de {record.qty} dados. Todos os resultados estão acima.</p>}
    {record?.sides===100&&!rolling&&!record.formula&&<p className="pjl-dice-note">d100: dezenas e unidades. 00 + 0 representa 100.</p>}
+   {system==='fabula'&&attributes&&<FabulaCheckControls attributes={attributes} onRoll={runPreset} disabled={rolling}/>}
+   {system==='fabula'&&<small>Rolagens livres</small>}
    <div className="pjl-dice-controls">
     <Stepper label="Quantidade" value={quantity} setValue={setQuantity} min={1} max={MAX_DICE} fallback={1} disabled={rolling}/>
     <Stepper label="Modificador" value={modifier} setValue={setModifier} min={-MAX_MODIFIER} max={MAX_MODIFIER} fallback={0} disabled={rolling}/>
@@ -106,7 +109,7 @@ function PresetEditor({system,presets,draft,setDraft,savePreset,deletePreset,run
  </>
 }
 const empty=()=>({name:'',formula:'',mode:'sum'});
-export default function DiceTrayButton({system,ordemTheme}){
+export default function DiceTrayButton({system,ordemTheme,attributes}){
  const auto=useDiceAuto(),storeKey='pjlite:roll-presets:'+system,settingsKey='pjlite:dice-appearance';
  const [open,setOpen]=useState(false),[tab,setTab]=useState('tray'),[quantity,setQuantity]=useState(1),[modifier,setModifier]=useState(0),[mode,setMode]=useState('sum');
  const [preference,setPreference]=useState(()=>{let x=readLocal(settingsKey,{}).skin;return x==='auto'||(x!==undefined&&themes[Number(x)])?String(x):'auto'});
@@ -128,7 +131,7 @@ export default function DiceTrayButton({system,ordemTheme}){
  function manualRoll(sides){
   if(lock.current)return;const roll=rollDice(sides,quantity,modifier,mode);setQuantity(roll.qty);setModifier(roll.mod);present(roll);
  }
- function runPreset(spec){if(lock.current||!parseFormula(spec.formula,spec.mode))return;present(evaluateSpec(spec),spec)}
+ function runPreset(spec){if(lock.current||!parseFormula(spec.formula,spec.mode))return;if(system==='fabula'&&['default-0','default-1'].includes(spec.id)&&/^Teste\b/.test(spec.name))spec={...spec,rule:'fabula'};present(evaluateSpec(spec),spec)}
  function repeat(){if(lastSpec.current)runPreset(lastSpec.current);else if(record)manualRoll(record.sides)}
  const persist=next=>{setPresets(next);writeLocal(storeKey,next)};
  function savePreset(p){if(!p.name.trim()||!parseFormula(p.formula,p.mode))return;const item={...p,name:p.name.trim(),id:p.id||crypto.randomUUID()};
@@ -144,8 +147,8 @@ export default function DiceTrayButton({system,ordemTheme}){
  },[auto?.request,presets,reduce]);
  return <>
   <button type="button" className="pjl-dice-trigger" title="Abrir bandeja de dados" aria-label="Abrir bandeja de dados" aria-haspopup="dialog" aria-expanded={open} onClick={()=>{setTab('tray');setOpen(true)}}>
-   <DieMark sides={20} theme={theme}/><span>Dados</span>
+   <DieMark sides={system==='fabula'?8:20} theme={theme}/><span>Dados</span>
   </button><FullAutoToggle/>
-  {open&&createPortal(<DicePanel theme={theme} tray={tray} setTray={setTray} tab={tab} setTab={setTab} system={system} presets={presets} draft={draft} setDraft={setDraft} savePreset={savePreset} deletePreset={deletePreset} runPreset={runPreset} repeat={repeat} automaticTheme={automaticTheme} preference={preference} setPreference={setPreference} quantity={quantity} setQuantity={setQuantity} modifier={modifier} setModifier={setModifier} mode={mode} setMode={setMode} reduce={reduce} setReduce={toggleMotion} record={record} history={history} rolling={rolling} finish={finish} onRoll={manualRoll} onDismiss={close} clearHistory={()=>setHistory([])}/>,document.body)}
+  {open&&createPortal(<DicePanel attributes={attributes} theme={theme} tray={tray} setTray={setTray} tab={tab} setTab={setTab} system={system} presets={presets} draft={draft} setDraft={setDraft} savePreset={savePreset} deletePreset={deletePreset} runPreset={runPreset} repeat={repeat} automaticTheme={automaticTheme} preference={preference} setPreference={setPreference} quantity={quantity} setQuantity={setQuantity} modifier={modifier} setModifier={setModifier} mode={mode} setMode={setMode} reduce={reduce} setReduce={toggleMotion} record={record} history={history} rolling={rolling} finish={finish} onRoll={manualRoll} onDismiss={close} clearHistory={()=>setHistory([])}/>,document.body)}
  </>;
 }

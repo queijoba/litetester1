@@ -5,7 +5,7 @@ export function journeyTab(path,search=''){const p=clean(path);const legacy=new 
 export function accountTab(path,search=''){const p=clean(path),legacy=new URLSearchParams(search);if(p==='/conta'||p==='/yconta'||p==='/online'||(legacy.get('jornadas')==='1'&&legacy.get('tab')==='account'))return 'sync';const tab=Object.keys(ACCOUNT_TABS).find(k=>['/conta/','/yconta/'].some(prefix=>p===prefix+ACCOUNT_TABS[k]));return tab||(legacy.get('openAccount')==='1'?(Object.hasOwn(ACCOUNT_TABS,legacy.get('accountTab'))?legacy.get('accountTab'):'sync'):null)}
 
 export function liteLocation(){return window.location.pathname+window.location.search}
-export function isLitePath(path){return ['/','/fichas','/ameacas','/campanhas','/grupos','/chat','/online','/conta','/yconta','/sobre','/apoio','/suporte','/materiais','/forum'].includes(clean(path))||!!accountTab(path)}
+export function isLitePath(path){return ['/','/fichas','/ameacas','/biblioteca','/campanhas','/grupos','/chat','/online','/conta','/yconta','/sobre','/apoio','/suporte','/materiais','/forum'].includes(clean(path))||!!accountTab(path)}
 export function navigateLite(path,{replace=false}={}){
  // O editor de uma ficha compartilhada volta para a mesma sala e seção.
  if(path==='/campanhas'){

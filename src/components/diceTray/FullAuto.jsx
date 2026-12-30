@@ -1,4 +1,5 @@
 import React,{createContext,useContext,useState,useCallback} from 'react';
+import FabulaCheckControls from './FabulaCheck.jsx';
 import {parseFormula,entrySpec} from './rollFormula.js';
 const Context=createContext(null);
 export const useDiceAuto=()=>useContext(Context);
@@ -30,9 +31,4 @@ export function ItemRolls({item,kind='item',attack,damage,extra,allowConfigure=t
  </div>
 }
 
-export function FabulaQuickRoll({attributes}){
- const c=useDiceAuto(),[first,setFirst]=useState('des'),[second,setSecond]=useState('ast');
- if(!c?.enabled)return null;
- const opts=[['des','DES'],['ast','AST'],['vig','VIG'],['von','VON']],die=k=>String(attributes?.[k]?.atual||'d8').toLowerCase(),formula=die(first)+'+'+die(second);
- return <div className="pjl-item-rolls no-print"><label>Teste <select aria-label="Primeiro atributo" value={first} onChange={e=>setFirst(e.target.value)}>{opts.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select></label><select aria-label="Segundo atributo" value={second} onChange={e=>setSecond(e.target.value)}>{opts.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select><AutoRoll spec={{name:"Teste de atributos",formula}}>{formula}</AutoRoll></div>
-}
+export function FabulaQuickRoll({attributes}){const c=useDiceAuto();if(!c?.enabled)return null;return <FabulaCheckControls attributes={attributes} onRoll={spec=>c.send(spec)}/>}

@@ -36,12 +36,12 @@ export const DND_SHEET_THEMES = [
   {
     "id": "eberron",
     "name": "Eberron",
-    "subtitle": "Arcano-industrial",
+    "subtitle": "Oficina arcana · latão e vapor",
     "symbol": "ϟ",
     "swatches": [
-      "#dfe8e5",
-      "#f4f8f3",
-      "#17616c"
+      "#182323",
+      "#28332f",
+      "#e2ba7d"
     ]
   },
   {
@@ -76,7 +76,7 @@ export const DND_SHEET_LAYOUTS = {
     "inner": "M60 12Q101 35 101 68A41 34 0 0 1 19 68Q19 35 60 12Z"
   },
   "eberron": {
-    "layout": "Painel arcano modular",
+    "layout": "Painel modular de artífice",
     "shape": "M12 6H101L114 19V88L103 103H6V20Z",
     "inner": "M17 12H97L108 24V86L100 97H12V24Z"
   },

@@ -67,6 +67,10 @@
     {
       "source": "/forum",
       "destination": "/index.html"
+    },
+    {
+      "source": "/biblioteca",
+      "destination": "/index.html"
     }
   ],
   "buildCommand": "npm run build && node apply-production-overlay.mjs",

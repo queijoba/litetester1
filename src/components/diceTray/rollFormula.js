@@ -23,14 +23,17 @@ export function evaluateSpec(spec,rollOne=fairDie){
  const records=p.groups.map(g=>rollDice(g.sides,g.qty,0,p.mode,rollOne));
  let values=records.flatMap(r=>r.values),tokens=records.flatMap(r=>r.tokens),base=records.reduce((s,r)=>s+r.base,0);
  let kept=records.length===1?records[0].kept:-1;
- let note='';
+ let note='',hr;
  if(spec?.rule==='cyberpunk'&&p.groups.length===1&&p.groups[0].sides===10&&p.groups[0].qty===1&&(values[0]===1||values[0]===10)){
   const extra=rollDice(10,1,0,'sum',rollOne);base+=(values[0]===10?1:-1)*extra.base;note=values[0]===10?'Crítico: +'+extra.base:'Falha crítica: −'+extra.base;values=[...values,...extra.values];tokens=[...tokens,...extra.tokens];
  }
- if(spec?.target!==null&&spec?.target!==undefined&&Number.isFinite(Number(spec.target))){
+ if(spec?.rule==='fabula'&&p.mode==='sum'&&values.length===2&&p.groups.every(g=>[6,8,10,12].includes(g.sides))){
+  hr=Math.max(...values);const critical=values[0]===values[1]&&hr>=6,fumble=values.every(n=>n===1),hasTarget=spec.target!==null&&spec.target!==undefined&&spec.target!==''&&Number.isFinite(Number(spec.target));
+  note='HR '+hr+' · '+(fumble?'Falha crítica · oportunidade adversária':critical?'Sucesso crítico · oportunidade':hasTarget?'ND '+spec.target+' · '+(base+p.mod>=Number(spec.target)?'Sucesso':'Falha'):'Teste de atributos');
+ }else if(spec?.target!==null&&spec?.target!==undefined&&Number.isFinite(Number(spec.target))){
   note='Alvo '+spec.target+' · '+(base+p.mod<=Number(spec.target)?'Sucesso':'Falha');
  }
- return {sides:p.groups.length===1?p.groups[0].sides:0,qty:values.length,mod:p.mod,mode:p.mode,values,base,total:base+p.mod,kept,tokens,formula:p.formula,name:String(spec?.name||'').slice(0,80),note};
+ return {hr,sides:p.groups.length===1?p.groups[0].sides:0,qty:values.length,mod:p.mod,mode:p.mode,values,base,total:base+p.mod,kept,tokens,formula:p.formula,name:String(spec?.name||'').slice(0,80),note};
 }
 export const formula=(qty,sides,mod=0)=>qty+'d'+sides+(Number(mod)>0?'+'+Number(mod):Number(mod)<0?String(Number(mod)):'');
 export function ordemTest(name,attr,bonus=0){const n=Number(attr)||0;return {name,formula:formula(n<=0?2:n,20,bonus),mode:n<=0?'low':'high'};}
@@ -52,3 +55,6 @@ export const PRESET_DEFAULTS={
 };
 export function readLocal(key,fallback){try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw)}catch{return fallback}}
 export function writeLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}}
+
+export function fabulaDie(attributes,key){const value=String(attributes?.[key]?.atual??'d8').toLowerCase().replace(/^d/,'');return [6,8,10,12].includes(Number(value))?Number(value):8;}
+export function fabulaCheckSpec(attributes,first='des',second='ast',modifier=0,target=''){const mod=Math.max(-MAX_MODIFIER,Math.min(MAX_MODIFIER,Math.trunc(Number(modifier)||0)));return {name:'Teste '+first.toUpperCase()+' + '+second.toUpperCase(),formula:formula(1,fabulaDie(attributes,first))+'+'+formula(1,fabulaDie(attributes,second),mod),mode:'sum',rule:'fabula',target:target===''?null:Number(target)};}
