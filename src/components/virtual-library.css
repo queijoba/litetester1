@@ -16,15 +16,22 @@
 .vl-choose{padding:clamp(14px,3vw,32px);background:var(--lite-panel,#fff);color:var(--lite-ink,#27313a);border:1px solid var(--lite-line,#c3ccd6)}
 .vl-choose h1,.vl-catalog h1{font-weight:850;font-size:clamp(21px,3vw,28px);line-height:1.18;margin:0;color:inherit}
 .vl-choose p{font-size:14px;margin:6px 0 22px}
-.vl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.vl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .vl-grid button,.vl-catalog .vl-head{background:var(--vl-head);color:#fff;display:flex;align-items:center;gap:14px;text-align:left;border:0;border-bottom:4px solid var(--vl-edge);padding:17px}
 .vl-grid button{min-height:112px;transition:filter .15s}
 .vl-grid button:hover{filter:brightness(1.25)}
 .vl-grid button strong,.vl-head h1,.vl-detail h2{font:800 19px/1.15 var(--vl-font);display:block}
 .vl-grid button small{display:block;font-size:12px;line-height:1.35;margin-top:6px;color:#efefef}
-.vl-grid button b{margin-left:auto;font-size:24px}
-.vl-mark{display:grid;place-items:center;width:50px;height:50px;flex:none;background:#1116;font:bold 15px var(--vl-font);color:#fff;border:1px solid #fff4}
-.vl-mark img{width:100%;height:100%;object-fit:contain}
+.vl-mark{display:grid;grid-template:100% / 100%;place-items:center;width:50px;height:50px;flex:none;background:#1116;font:bold 15px var(--vl-font);color:#fff;border:1px solid #fff4}
+.vl-mark img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
+.vl-grid button{flex-direction:column;gap:10px;text-align:center;padding:16px 10px}
+
+.vl-grid .vl-mark{width:62px;height:62px}
+.vl-extra{display:block;color:#ffcf68;font-weight:700;margin-top:3px}
+.vl-editions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:10px;background:var(--vl-paper)}
+.vl-editions button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:44px;padding:6px 4px}
+.vl-editions .vl-mark{width:28px;height:28px}
+.vl-editions button[aria-pressed=true]{box-shadow:inset 0 -3px var(--vl-edge)}
 .vl-catalog{color:var(--vl-ink);background:var(--vl-paper);border:1px solid var(--vl-edge);font-size:14px;overflow:hidden}
 .vl-catalog[data-vl-system="dragonbane"],.vl-grid [data-vl-system="dragonbane"]{border-radius:18px 0}
 .vl-catalog[data-vl-system="fabula"],.vl-grid [data-vl-system="fabula"]{border-radius:10px}
@@ -63,16 +70,20 @@
 .vl-empty{display:grid;justify-items:center;align-content:center;height:100%;text-align:center}
 .vl-empty .vl-mark{background:var(--vl-head);height:70px;width:70px}
 .vl-return{display:none}
-@media(max-width:970px){.vl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1040px){.vl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){
- .vl-grid{gap:8px}.vl-grid button{flex-direction:column;padding:12px 6px;text-align:center;gap:7px}.vl-grid button b{display:none}.vl-grid button strong{font-size:16px}
+ .vl-grid{gap:8px}.vl-grid button{flex-direction:column;padding:12px 6px;text-align:center;gap:7px}.vl-grid button strong{font-size:16px}
  .vl-catalog .vl-head,.vl-tabs,.vl-filters{padding:10px;gap:6px}.vl-head .vl-mark{width:36px;height:36px}.vl-head small{font-size:9px}
  .vl-columns{display:block;height:auto;margin:0 10px 10px}.vl-list{max-height:60vh;border:none}.vl-detail,.vl-columns[data-reading=true] .vl-list,.vl-close{display:none}
  .vl-columns[data-reading=true] .vl-detail,.vl-return{display:block}.vl-filters label:first-child{flex-basis:100%}.vl-filters label{flex-basis:110px}
  .vl-catalog :is(input,select){font-size:16px}.vl-catalog button{min-height:36px}.vl-title h2{font-size:19px}
 }
 
-.vl-grid [data-vl-system="3det"] .vl-mark,.vl-catalog[data-vl-system="3det"] .vl-mark{background:#f6f3ea}
+.vl-mark:is([data-vl-icon="3det"],[data-vl-icon="skyfall"]){background:#fff;color:#242831}
+.vl-mark[data-vl-icon="3det"]{width:81px}
+.vl-grid .vl-mark[data-vl-icon="3det"]{width:94px}
+.vl-editions .vl-mark[data-vl-icon="3det"]{width:38px}
+@media(max-width:680px){.vl-grid .vl-mark{height:50px;width:50px}.vl-grid .vl-mark[data-vl-icon="3det"]{width:80px}.vl-head .vl-mark[data-vl-icon="3det"]{width:52px}}
 body .vl-catalog .vl-filters :is(input,select,option){background-color:var(--vl-paper)!important;color:var(--vl-ink)!important;border-color:var(--vl-line)!important;color-scheme:light}
 body .vl-catalog[data-vl-system="cyberpunkRed"] .vl-filters :is(input,select,option){color-scheme:dark}
 body .vl-catalog .vl-filters input::placeholder{color:var(--vl-ink)!important;opacity:.68}

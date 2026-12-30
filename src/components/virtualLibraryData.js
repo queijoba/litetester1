@@ -13,6 +13,13 @@ const professions=[
  ['Marinheiro','AGL','Habilidade inicial de Pernas do Mar.']
 ].map(([nome,key,desc,alias],i)=>({nome,alias,desc,atributoChave:key,pagina:String(i+14)}));
 export const LIBRARY_SYSTEMS=[['ordemParanormal','Ordem Paranormal'],['dnd5e','D&D 2024'],['fabula','Fábula Última'],['skyfall','Skyfall'],['dragonbane','Dragonbane'],['3det','3DeT Victory'],['somdas6','O Som das Seis'],['rotaZero','Rota Zero'],['cyberpunkRed','Cyberpunk RED']];
+export const LIBRARY_MENU=LIBRARY_SYSTEMS.filter(([id])=>id!=='rotaZero');
+export const VICTORY_LIBRARIES=LIBRARY_SYSTEMS.filter(([id])=>id==='3det'||id==='rotaZero');
+export const LIBRARY_ICONS={
+ ordemParanormal:'ordo-realitas.webp',dnd5e:'dnd5e.webp',fabula:'fabula.webp',
+ skyfall:'skyfall.png',dragonbane:'dragonbane.webp','3det':'victory.png',
+ somdas6:'som6.webp',rotaZero:'rota-zero.svg',cyberpunkRed:'cyberpunk-red.svg'
+};
 export async function loadSystemLibrary(system){
  switch(system){
  case 'ordemParanormal':{

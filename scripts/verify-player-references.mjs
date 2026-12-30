@@ -12,7 +12,8 @@ assert.equal(DND_XP.length,20);assert.equal(SKY_XP.length,12);Object.values(SKY_
 assert(dndMilestones('guerreiro',6).includes('Talento / melhoria de atributo'));assert(dndMilestones('guerreiro',3).includes('Escolha de subclasse'));assert.equal(dndSlots('mago',5),'4 / 3 / 2');assert.equal(dndSlots('paladino',5),'4 / 2');
 console.log('✓ Fábula: dados mistos, HR, críticos, ND; tabelas de avanço verificadas.');
 
-import {LIBRARY_SYSTEMS,loadSystemLibrary} from '../src/components/virtualLibraryData.js';
+import {statSync} from 'node:fs';
+import {LIBRARY_SYSTEMS,LIBRARY_MENU,VICTORY_LIBRARIES,LIBRARY_ICONS,loadSystemLibrary} from '../src/components/virtualLibraryData.js';
 import {DICE_STYLES,resolveDiceStyle} from '../src/systems/fabulaUltima/components/fabulaDiceStyles.js';
 assert.equal(new Set(LIBRARY_SYSTEMS.map(([s])=>s)).size,9);
 assert(!LIBRARY_SYSTEMS.some(([s])=>s==='guardioesLimbo'));
@@ -24,6 +25,13 @@ console.log('✓ Catálogos ativos e faces dos dados de Fábula verificados.');
 
 import {desc,groups,referenceFields,searchText,title} from '../src/components/virtualLibraryDetails.js';
 import {DRAGONBANE_LIBRARY} from '../src/systems/dragonbane/abilities.js';
+assert.equal(LIBRARY_MENU.length,8);
+assert(!LIBRARY_MENU.some(([id])=>id==='rotaZero'));
+assert.deepEqual(VICTORY_LIBRARIES.map(([id])=>id),['3det','rotaZero']);
+for(const [id] of LIBRARY_SYSTEMS){
+ const file=LIBRARY_ICONS[id];
+ assert(file&&statSync(new URL('../public/system-icons/'+file,import.meta.url)).size>0,id);
+}
 const data={};
 for(const [id] of LIBRARY_SYSTEMS){
  const entries=data[id]=await loadSystemLibrary(id);

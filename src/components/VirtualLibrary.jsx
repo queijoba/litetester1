@@ -1,19 +1,21 @@
 import React,{useEffect,useMemo,useState} from 'react';
-import {LIBRARY_SYSTEMS,loadSystemLibrary} from './virtualLibraryData.js';
+import {LIBRARY_SYSTEMS,LIBRARY_MENU,VICTORY_LIBRARIES,LIBRARY_ICONS,loadSystemLibrary} from './virtualLibraryData.js';
 import RPGIcon from '../systems/shared/RPGIcon.jsx';
 import RitualSymbol from '../systems/ordemParanormal/components/RitualSymbol.jsx';
 import {FeatureIcon} from '../systems/ordemParanormal/components/FeatureEffect.jsx';
 import '../systems/ordemParanormal/components/ritual-and-card.css';
 import './virtual-library.css';
 import {norm,str,title,kind,cls,groups,pageLabel,desc,referenceFields,searchText} from './virtualLibraryDetails.js';
-const icons={ordemParanormal:'ordo-realitas',dnd5e:'dnd5e',fabula:'fabula',dragonbane:'dragonbane','3det':'3det',somdas6:'som6'};
-const marks={skyfall:'SKY',rotaZero:'RZ',cyberpunkRed:'RED'};
 const hints={ordemParanormal:'Trilhas, poderes e rituais',dnd5e:'Classes, talentos e magias',fabula:'Classes, poderes e feitiços',skyfall:'Legados, maldições e trilhas',dragonbane:'Profissões, truques e magias','3det':'Vantagens e desvantagens',somdas6:'Antecedentes, habilidades e tormentos',rotaZero:'Kits, vantagens e defeitos',cyberpunkRed:'Papéis, perícias e equipamentos'};
 const labels={inata:'Habilidades inatas',antecedente:'Antecedentes',tormento:'Tormentos',heroica:'Habilidades heroicas',classe:'Classes',subclasse:'Subclasses',caracteristica:'Características','habilidade de subclasse':'Habilidades de subclasse',especies:'Espécies',origem:'Origens',trilha:'Trilhas',habilidade:'Habilidades',poderparanormal:'Poderes paranormais',ritual:'Rituais',poder:'Poderes',heroico:'Poderes heroicos',feitico:'Feitiços',vantagem:'Vantagens',desvantagem:'Desvantagens',tecnica:'Técnicas',maldicao:'Maldições',legado:'Legados',arquetipo:'Arquétipos',talento:'Talentos',pericia:'Perícias',papel:'Papéis','habilidade de papel':'Habilidades de papel',kit:'Kits',defeito:'Defeitos',profissao:'Profissões',magia:'Magias',truque:'Truques'};
 const category=t=>labels[norm(t)]||t[0]?.toUpperCase()+t.slice(1);
 const entryLabel=x=>({poderparanormal:'Poder paranormal',heroica:'Habilidade heroica',heroico:'Poder heroico',feitico:'Feitiço',arquetipo:'Arquétipo',especies:'Espécie',magias:'Magia',talentos:'Talento',antecedentes:'Antecedente',pericia:'Perícia',tecnica:'Técnica',maldicao:'Maldição'})[norm(kind(x))]||kind(x);
 function Mark({id}){
- return <span className="vl-mark" aria-hidden="true">{icons[id]?<img src={'/system-icons/'+icons[id]+'.webp'} alt=""/>:marks[id]}</span>
+ const [failed,setFailed]=useState(false);
+ return <span className="vl-mark" aria-hidden="true" data-vl-icon={id}>
+  {failed||!LIBRARY_ICONS[id]?<svg viewBox="0 0 24 24" width="80%" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+   :<img src={'/system-icons/'+LIBRARY_ICONS[id]} alt="" onError={()=>setFailed(true)}/>}
+ </span>
 }
 function EntryIcon({system,entry,large=false}){
  const k=kind(entry);
@@ -23,16 +25,16 @@ function EntryIcon({system,entry,large=false}){
 }
 export default function VirtualLibrary(){
  const [system,setSystem]=useState('');
- if(system)return <Catalog key={system} system={system} onBack={()=>setSystem('')}/>;
+ if(system)return <Catalog key={system} system={system} onSelect={setSystem} onBack={()=>setSystem('')}/>;
  return <section className="vl-choose" aria-label="Biblioteca Virtual">
   <h1>Biblioteca virtual</h1><p>Escolha um sistema para consultar a biblioteca da ficha.</p>
-  <div className="vl-grid">{LIBRARY_SYSTEMS.map(([id,label])=>
+  <div className="vl-grid">{LIBRARY_MENU.map(([id,label])=>
    <button type="button" key={id} data-vl-system={id} aria-label={label} onClick={()=>setSystem(id)}>
-    <Mark id={id}/><span><strong>{label}</strong><small>{hints[id]}</small></span><b aria-hidden="true">›</b>
+    <Mark id={id}/><span><strong>{label}</strong><small>{hints[id]}{id==='3det'&&<span className="vl-extra">Inclui Rota Zero</span>}</small></span>
    </button>)}</div>
  </section>;
 }
-function Catalog({system,onBack}){
+function Catalog({system,onBack,onSelect}){
  const name=LIBRARY_SYSTEMS.find(([id])=>id===system)[1];
  const list=React.useRef(null),detail=React.useRef(null);
  const [entries,setEntries]=useState([]),[busy,setBusy]=useState(true),[error,setError]=useState(false),[query,setQuery]=useState(''),[type,setType]=useState(''),[characterClass,setCharacterClass]=useState(''),[source,setSource]=useState(''),[limit,setLimit]=useState(40),[selected,setSelected]=useState(null);
@@ -53,6 +55,13 @@ function Catalog({system,onBack}){
  return <section className="vl-catalog" data-vl-system={system} aria-label="Biblioteca Virtual" data-no-contrast="true">
   <header className="vl-head"><Mark id={system}/><div><small>Biblioteca virtual</small><h1>{name}</h1></div>
    <button type="button" onClick={onBack}>‹ Sistemas</button></header>
+  {VICTORY_LIBRARIES.some(([id])=>id===system)&&
+   <div className="vl-editions" role="group" aria-label="Bibliotecas de 3DeT">
+    {VICTORY_LIBRARIES.map(([id,label])=>
+     <button type="button" key={id} aria-pressed={id===system} onClick={()=>onSelect(id)}>
+      <Mark id={id}/>{label}
+     </button>)}
+   </div>}
   <div className="vl-tabs" role="group" aria-label="Categoria">
    <button type="button" aria-pressed={!type} onClick={()=>change(setType,'')}>Todas</button>
    {types.map(t=><button type="button" key={t} aria-pressed={type===t} onClick={()=>change(setType,t)}>{category(t)}</button>)}
