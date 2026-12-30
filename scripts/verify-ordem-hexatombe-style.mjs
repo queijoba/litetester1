@@ -64,7 +64,7 @@ console.log('✓ Ordem: arquivo físico e digital, recursos por cor, progresso e
 const {ordemCardIdentity,isOrdemSystem}=await import('../src/systems/ordemParanormal/cardIdentity.js');
 const {ritualSymbolInfo}=await import('../src/systems/ordemParanormal/ritualSymbols.js');
 const {RITUAL_SYMBOL_ASSETS}=await import('../src/systems/ordemParanormal/ritualSymbolAssets.js');
-for(const theme of ORDEM_SHEET_THEMES){const item=ordemCardIdentity({system:'ordemParanormal',ordemTheme:theme.id});assert.equal(item.id,['dossie','hexatombe','floresta','ilha'].includes(theme.id)?theme.id:'dossie');assert(read('public'+item.icon,'utf8').startsWith('<svg'));}
+for(const theme of ORDEM_SHEET_THEMES){const item=ordemCardIdentity({system:'ordemParanormal',ordemTheme:theme.id});assert.equal(item.id,['dossie','hexatombe','floresta','ilha'].includes(theme.id)?theme.id:'dossie');if(item.id==='dossie'){assert.equal(item.icon,'/system-icons/ordo-realitas.webp');const icon=read('public'+item.icon);assert.equal(icon.toString('ascii',0,4),'RIFF');assert.equal(icon.toString('ascii',8,12),'WEBP');}else{assert(read('public'+item.icon,'utf8').startsWith('<svg'));}}
 assert.equal(ordemCardIdentity({system:'dragonbane'}),null);
 assert(isOrdemSystem('ordem'));
 for(const [name,src] of Object.entries(RITUAL_SYMBOL_ASSETS)){assert(read('public'+src).subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));assert.equal(ritualSymbolInfo({nome:name}).src,src);}
