@@ -71,3 +71,8 @@
  .vl-columns[data-reading=true] .vl-detail,.vl-return{display:block}.vl-filters label:first-child{flex-basis:100%}.vl-filters label{flex-basis:110px}
  .vl-catalog :is(input,select){font-size:16px}.vl-catalog button{min-height:36px}.vl-title h2{font-size:19px}
 }
+
+.vl-grid [data-vl-system="3det"] .vl-mark,.vl-catalog[data-vl-system="3det"] .vl-mark{background:#f6f3ea}
+body .vl-catalog .vl-filters :is(input,select,option){background-color:var(--vl-paper)!important;color:var(--vl-ink)!important;border-color:var(--vl-line)!important;color-scheme:light}
+body .vl-catalog[data-vl-system="cyberpunkRed"] .vl-filters :is(input,select,option){color-scheme:dark}
+body .vl-catalog .vl-filters input::placeholder{color:var(--vl-ink)!important;opacity:.68}
