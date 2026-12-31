@@ -120,7 +120,12 @@ for(const [id,file,keys] of [
 console.log('✓ Nove paletas da Biblioteca alinhadas às fichas-base e com contraste verificado.');
 
 
-import {materialType,MATERIAL_LABELS} from '../src/components/materialSource.js';
+import {materialType,MATERIAL_LABELS,MATERIAL_CODES} from '../src/components/materialSource.js';
+assert.deepEqual(Object.keys(MATERIAL_CODES).sort(),Object.keys(MATERIAL_LABELS).sort());
+assert.equal(new Set(Object.values(MATERIAL_CODES)).size,Object.keys(MATERIAL_LABELS).length);
+assert(Object.values(MATERIAL_CODES).every(code=>code.length<=4));
+assert.equal(MATERIAL_CODES.supplement,'SUP');
+assert.equal(MATERIAL_CODES.homebrew,'HB');
 const materialCounts={};
 for(const [system,entries] of Object.entries(data)){
  const counts={};

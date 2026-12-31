@@ -4,6 +4,10 @@ export const MATERIAL_LABELS=Object.freeze({
  base:'Livro base',srd:'SRD',supplement:'Suplemento',homebrew:'Homebrew / MOD',
  personal:'Modelo pessoal',unknown:'Fonte a confirmar'
 });
+// Compact visual codes; filters, search and accessible labels retain full names.
+export const MATERIAL_CODES=Object.freeze({
+ base:'BASE',srd:'SRD',supplement:'SUP',homebrew:'HB',personal:'PERS',unknown:'?'
+});
 const normalized=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
 export function materialType(entry={},system='',personal=false){
  const source=normalized(entry.fonte);
