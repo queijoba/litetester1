@@ -201,7 +201,7 @@ html body .dnd-v6-wrapper[data-dnd-theme="classic"] .dnd-model-status .dnd-v3-sk
 /* Keep the classic blank portrait legible and the photo actions discoverable. */
 html body .dnd-v6-wrapper[data-dnd-theme="classic"] .dnd-model-status .dnd-v3-portrait>span{
  background:transparent!important;color:var(--dnd-t-muted)!important;-webkit-text-fill-color:var(--dnd-t-muted)!important;
- font:600 12px/1.2 system-ui!important;text-transform:none;letter-spacing:0;padding:4px
+ font:600 12px/1.2 system-ui!important;text-transform:none;letter-spacing:0;padding:4px;border:0!important;box-shadow:none!important
 }
 html body .dnd-v6-wrapper[data-dnd-theme="classic"] .dnd-model-status .dnd-v3-portrait-tools:not(.show){
  opacity:1!important;transform:none!important;flex-direction:row;flex-wrap:wrap;justify-content:center;
@@ -212,8 +212,8 @@ html body .dnd-v6-wrapper[data-dnd-theme="classic"] .dnd-model-status .dnd-v3-po
  border:1px solid #ffffff42!important;text-transform:none;letter-spacing:0;cursor:pointer;width:auto
 }
 html body .lite-editor-shell[data-dnd-theme="classic"]>.lite-editor-toolbar .lite-editor-actions input[placeholder="Campanha"]{
- background:#fffcf4!important;color:#272b25!important;-webkit-text-fill-color:#272b25!important
+ background:#344c3e!important;color:#fff5e3!important;-webkit-text-fill-color:#fff5e3!important
 }
 html body .lite-editor-shell[data-dnd-theme="classic"]>.lite-editor-toolbar .lite-editor-actions input[placeholder="Campanha"]::placeholder{
- color:#625e52!important;-webkit-text-fill-color:#625e52!important;opacity:1
+ color:#fff5e3!important;-webkit-text-fill-color:#fff5e3!important;opacity:1
 }
