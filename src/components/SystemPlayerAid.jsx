@@ -1,4 +1,5 @@
 import React,{useEffect,useState} from 'react';
+import {DND_PLAYER_RULES,DND_HOMEBREW_RULES,GUIDE_URL,ARTIFICE_URL} from './dndPlayerRules.js';
 import {GM_SHIELD_TABLES} from '../cloud/gmShieldTables.js';
 import {DND_XP,SKY_XP,SKY_FEATURES,SOM_LEVELS,FABULA_LEVELS,proficiency,dndMilestones,dndSlots} from './playerProgression.js';
 const t=(title,columns,rows)=>({title,columns,rows});
@@ -16,7 +17,7 @@ export const ACTIONS={
  cyberpunkRed:[p('Turno de combate',[['Movimento','Até MOVE conforme escala e terreno.'],['Ação','Atacar, correr, estabilizar, recarregar, sacar, segurar ação, usar habilidade ou objeto.'],['Teste','1d10 + atributo + perícia; 10 soma outro d10, 1 subtrai outro d10.'],['NET','Netrunners escolhem ações NET ou ação no mundo real conforme Interface.']])],
  guardioesLimbo:[p('Testes e desafios',[['Teste','Compare o maior d6 de cada reserva; vitória, empate com consequência ou falha.'],['Esperança','Pode acrescentar d6; não ganha Esperança no mesmo teste em que a gastar.'],['Ajuda','Acrescenta d6 e pode compartilhar consequências; limite de três dados.'],['Desafios','Relógios de 3, 5, 8 ou 13 segmentos.']])]
 };
-function Table({table,current}){return <section><h3>{table.title}</h3><div className="pjl-ref-table-scroll"><table><thead><tr>{table.columns.map((h,i)=><th key={i}>{h}</th>)}</tr></thead><tbody>{table.rows.map((row,i)=><tr key={i} aria-current={typeof row[0]==='number'&&row[0]===current?'true':undefined}>{row.map((v,j)=><td key={j}>{String(v??'—')}</td>)}</tr>)}</tbody></table></div></section>}
+function Table({table,current}){return <section><h3>{table.title}</h3>{table.source&&<p className="pjl-ref-source">{table.source}</p>}<div className="pjl-ref-table-scroll"><table><thead><tr>{table.columns.map((h,i)=><th key={i}>{h}</th>)}</tr></thead><tbody>{table.rows.map((row,i)=><tr key={i} aria-current={typeof row[0]==='number'&&row[0]===current?'true':undefined}>{row.map((v,j)=><td key={j}>{String(v??'—')}</td>)}</tr>)}</tbody></table></div></section>}
 function DndProgress({data,current}){
  const [catalog,setCatalog]=useState(null),[choice,setChoice]=useState('');
  useEffect(()=>{let active=true;Promise.all([import('../systems/dnd5e/classPanels.js'),import('./dndLibraryFilters.js')]).then(([a,b])=>{if(active){setCatalog({classes:a.DND_AVAILABLE_CLASSES,filter:b.getDndLibraryEntries});const c=a.DND_AVAILABLE_CLASSES.find(x=>x.label===data.bio?.classe||x.id===data.bio?.classe);setChoice(c?.id||'')}}).catch(()=>{if(active)setCatalog({classes:[],filter:()=>[]})});return()=>{active=false}},[data.bio?.classe]);
@@ -41,9 +42,12 @@ export const OTHER_PROGRESS={
 export default function SystemPlayerAid({data,tab}){
  const system=data.system,current=Number(data.nivel??data.bio?.nivel??data.level);
  if(tab==='actions'){const tables=ACTIONS[system]||[];return tables.length?<>{tables.map((table,i)=><Table key={i} table={table}/>)}</>:<p>Consulte as ações nas regras do sistema.</p>}
+ if(system==='dnd5e'&&tab==='rules')return <><p>Consulta de D&D 2024. Confira os casos e exceções na fonte.</p>{[...DND_PLAYER_RULES,...from('dnd5e',['CD e cobertura','Cobertura e obscurecimento','Condições (2024)','Fontes de luz'])].map((table,i)=><Table key={i} table={table}/>)}<p><a href="https://www.dndbeyond.com/srd" target="_blank" rel="noreferrer">SRD 5.2.1 — regras completas</a></p></>;
+ if(system==='dnd5e'&&tab==='homebrew')return <><p className="pjl-rule-notice"><strong>Regras opcionais da mesa.</strong> Use apenas com autorização do mestre. Estas referências não alteram cálculos, itens ou recursos da ficha.</p>{DND_HOMEBREW_RULES.map((table,i)=><Table key={i} table={table}/>)}<p><a href={GUIDE_URL} target="_blank" rel="noreferrer">Abrir Guia de Sobrevivência Rò (PDF)</a></p><section><h3>Artífice · 5e legado</h3><p>Infusões, especialidades e espaços de magia seguem o PDF de Eberron, não o guia de sobrevivência. Confira os limites de classe na aba Progressão e as opções na Biblioteca.</p><a href={ARTIFICE_URL} target="_blank" rel="noreferrer">Consultar PDF do Artífice</a></section></>;
  if(data.type!=='pc')return <p>Ameaças usam a classificação e recursos de seu bloco; não recebem automaticamente os benefícios de níveis do personagem jogador.</p>;
  if(system==='dnd5e')return <DndProgress data={data} current={current}/>;
  if(system==='skyfall')return <SkyProgress data={data} current={current}/>;
  return <>{(OTHER_PROGRESS[system]||[]).map((table,i)=><Table key={i} table={table} current={current}/>)}<p>Consulta de regras: nenhuma escolha, gasto ou evolução é aplicada automaticamente.</p></>;
 }
+
 

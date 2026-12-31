@@ -56,3 +56,7 @@ html body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-picker summary :is(small,st
  body .lite-editor-toolbar .pjl-sheet-options{position:static}
  body .lite-editor-toolbar .pjl-sheet-options-panel{right:6px;top:calc(100% + 4px);max-width:calc(100% - 12px)}
 }
+.pjl-sheet-quick-aid{flex-wrap:wrap}
+.pjl-player-aid-body .pjl-ref-source{font-size:.72rem;line-height:1.4;color:var(--lite-muted);margin:-3px 0 5px}
+.pjl-player-aid-body .pjl-rule-notice{border-left:3px solid var(--lite-accent);padding:9px 12px;background:var(--lite-soft);color:var(--lite-ink)}
+.pjl-player-aid-body a{color:var(--lite-accent);text-decoration:underline;overflow-wrap:anywhere;font-weight:650}

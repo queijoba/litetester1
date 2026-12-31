@@ -1,0 +1,35 @@
+/* Share palette tokens with Home (never overwrite campaign artwork or custom backgrounds). */
+html body:has(.jornadas-site) .jornadas-site:is(.jornadas-home-theme-dnd,.jornadas-home-theme-classic,.jornadas-home-theme-fabula,.jornadas-home-theme-skyfall,.jornadas-home-theme-ordem,.jornadas-home-theme-3det,.jornadas-home-theme-som6,.jornadas-home-theme-rotazero,.jornadas-home-theme-cyberpunk),
+.demo-body.demo-dnd {
+ --campaign-accent:var(--vl-action,#285747);--campaign-paper:var(--vl-paper,#fcf8ea);--campaign-ink:var(--vl-ink,#28372c);
+ --j-bg:var(--vl-bg,#e4e4cf);--j-panel:var(--vl-paper,#fcf8ea);--j-panel-alt:var(--vl-soft,#e7ead7);
+ --j-text:var(--vl-ink,#28372c);--j-muted:var(--vl-muted,#52604b);--j-line:var(--vl-line,#9a9b78);--j-accent:var(--vl-accent,#285747);
+ --lite-panel:var(--j-panel);--lite-soft:var(--j-panel-alt);--lite-line:var(--j-line);--lite-ink:var(--j-text);--lite-muted:var(--j-muted);
+ --lite-accent:var(--campaign-accent);--lite-accent-ink:var(--vl-on,#fff);
+ color:var(--j-text)!important;background-color:var(--j-bg)!important;color-scheme:var(--vl-scheme,light);
+}
+/* D&D's light theme is shared with the demo; apply to cards, room, menus, and fields. */
+html body .jornadas-site:is(.jornadas-home-theme-dnd,.demo-dnd):not(.jornadas-night) :is(.jornadas-site__content,.jornadas-clean__pagehead,.jornadas-clean__auth,.jornadas-clean__box,.jornadas-clean__onboarding,.jornadas-site__side,.pjlite-jornadas,.pjlite-jornadas-header,.pjlite-jornadas-room,.pjlite-jornadas-room-head,.pjlite-jornadas-box,.campaign-workspace,.campaign-workspace__box,.jornadas-campaign-card,.campaign-library-card,.journeys-player-card,.journeys-character-card,.journeys-dm-card,.gm-rules-panel,.gm-multi-section,.gm-table-dialog,.jl-extra,.jl-form){
+ background:var(--j-panel)!important;color:var(--j-text)!important;border-color:var(--j-line)!important;
+}
+html body .jornadas-site:is(.jornadas-home-theme-dnd,.demo-dnd):not(.jornadas-night) :is(h1,h2,h3,h4,h5,.jornadas-site__eyebrow,.jornadas-campaign-details strong,.jl-title strong,.gm-rules-panel__head h4,.gm-multi-section summary){color:var(--j-text)!important}
+html body .jornadas-site:is(.jornadas-home-theme-dnd,.demo-dnd):not(.jornadas-night) :is(p,small,label,.jornadas-campaign-details small,.jl-title small,.jl-tool-grid span){color:var(--j-muted)!important}
+html body .jornadas-site:is(.jornadas-home-theme-dnd,.demo-dnd):not(.jornadas-night) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+ background:var(--j-panel)!important;color:var(--j-text)!important;border-color:var(--j-line)!important;
+}
+html body .jornadas-site:is(.jornadas-home-theme-dnd,.demo-dnd):not(.jornadas-night) :is(.jl-dock,.pjlite-jornadas-tabs,.jornadas-theme-picker,.gm-multi-section summary,.jornadas-clean__auth form button,.jornadas-local-demo){
+ background:var(--j-panel-alt)!important;color:var(--j-text)!important;border-color:var(--j-line)!important;
+}
+html body .jornadas-site:is(.jornadas-home-theme-dnd,.demo-dnd):not(.jornadas-night) :is(.jornadas-clean__primary,.pjlite-jornadas-primary,.campaign-workspace__primary,.jl-action.jl-main){
+ background:var(--campaign-accent)!important;color:var(--lite-accent-ink)!important;border-color:var(--campaign-accent)!important;
+}
+html body .jornadas-site:is(.jornadas-home-theme-dnd,.demo-dnd):not(.jornadas-night) :is(.jornadas-campaign-details span,.jornadas-clean__auth a:not(.jornadas-clean__primary),.gm-reference-link){color:var(--campaign-accent)!important}
+html body .jornadas-site:is(.jornadas-home-theme-dnd,.demo-dnd):not(.jornadas-night) .pjlite-jornadas{
+ --jl-bg:var(--j-panel);--jl-ink:var(--j-text);--jl-muted:var(--j-muted);--jl-line:var(--j-line);--jl-accent:var(--campaign-accent);
+}
+html body:has(.jornadas-home-theme-dnd) .jl-dock:not(.jl-dark){--jl-bg:#fcf8ea;--jl-ink:#28372c;--jl-muted:#52604b;--jl-line:#9a9b78;--jl-accent:#285747}
+.jornadas-local-demo{display:grid;gap:8px;padding:12px;border:1px solid var(--lite-line,#b8c8bc);border-radius:7px;background:var(--lite-soft,#eaf2eb);text-align:left}
+.jornadas-local-demo strong{font-size:14px}
+.jornadas-local-demo :is(a,button){min-height:38px;display:flex;align-items:center;justify-content:center;text-align:center}
+.jornadas-local-demo small{color:inherit;opacity:.85}
+@media(max-width:680px){.jornadas-clean__auth{padding:14px!important}.jornadas-local-demo a{white-space:normal;overflow-wrap:anywhere}}

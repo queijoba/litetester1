@@ -50,3 +50,7 @@ main.jornadas-site.jornadas-clean.demo-body{min-height:0;background:transparent!
  .demo-body .jl-room-head>.jl-title{flex-basis:calc(100% - 102px)}
  .demo-body .jl-invites>.jl-action{width:100%;order:2}
 }
+.demo-dnd-page:not(.is-night){--demo-ink:#28372c;--demo-muted:#52604b;--demo-base:#e4e4cf}
+.demo-dnd-page:not(.is-night) .demo-header{background:#233d30;color:#f8efd7}
+.demo-dnd-page:not(.is-night) .demo-roles button[aria-pressed=true]{background:#fcf8ea;color:#285747}
+.demo-caption a{color:var(--demo-ink);font-weight:650;text-decoration:underline}

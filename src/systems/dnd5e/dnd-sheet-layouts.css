@@ -208,3 +208,67 @@ body .dnd-v6-wrapper[data-dnd-theme="baldurs-gate"] .dnd-model-hero{background-i
  body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-picker summary strong{font-size:13px}
  body .dnd-v6-wrapper[data-dnd-theme]:not([data-dnd-theme="underdark"]):not([data-dnd-theme="eberron"]) .dnd-model-status .dnd-ability-core{height:70px}
 }
+
+
+/* Original generated scenario artwork, kept outside form fields for legibility. */
+[data-dnd-theme="classic"],[data-preview-theme="classic"]{--dnd-scenery:url('/dnd-model-art/classic.webp')}
+[data-dnd-theme="underdark"],[data-preview-theme="underdark"]{--dnd-scenery:url('/dnd-model-art/underdark.webp')}
+[data-dnd-theme="strahd"],[data-preview-theme="strahd"]{--dnd-scenery:url('/dnd-model-art/strahd.webp')}
+[data-dnd-theme="eberron"],[data-preview-theme="eberron"]{--dnd-scenery:url('/dnd-model-art/eberron.webp')}
+[data-dnd-theme="baldurs-gate"],[data-preview-theme="baldurs-gate"]{--dnd-scenery:url('/dnd-model-art/baldurs-gate.webp')}
+@media screen{
+ html body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-picker{padding:0!important;background:var(--dnd-t-header)!important}
+ html body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-picker>summary{
+  min-height:94px;padding:16px 19px;gap:14px;position:relative;
+  background-image:linear-gradient(90deg,var(--dnd-t-header) 0%,color-mix(in srgb,var(--dnd-t-header) 85%,transparent) 25%,transparent 88%),var(--dnd-scenery);
+  background-size:cover,cover;background-position:center,right center;border-bottom:1px solid var(--dnd-t-gold);
+ }
+ html body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-picker>summary .dnd-theme-crest{
+  width:50px;height:50px;flex:0 0 50px;padding:5px;background:#0005!important;border:1px solid var(--dnd-t-gold)!important;
+ }
+ html body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-picker>summary strong{font:700 clamp(17px,2.8vw,25px)/1.16 Georgia,serif!important;letter-spacing:.025em;text-shadow:0 2px 6px #000a}
+ html body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-picker>summary .dnd-theme-picker-hint{background:#0009;color:white!important;border:1px solid #ffffff59;border-radius:4px;padding:7px;text-shadow:0 1px 2px black}
+ html body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-options{padding:10px;gap:8px}
+ html body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-options .dnd-theme-mini{background:linear-gradient(90deg,#0007,#0002),var(--dnd-scenery) right center/cover!important;min-height:72px}
+ html body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-options .dnd-theme-mini svg{filter:drop-shadow(0 1px 2px #0008)}
+}
+ /* Faerûn: traditional cream document with green and bronze ink. */
+ html body .dnd-v6-wrapper[data-dnd-theme="classic"] .dnd-model-status .dnd-model-hero{background-image:linear-gradient(120deg,#d8e2c72a,transparent 60%)!important}
+ html body .dnd-v6-wrapper[data-dnd-theme="classic"] .dnd-model-status .dnd-attribute-board{border-top:3px double var(--dnd-t-gold)!important}
+ /* Underdark: crystal geometry, portrait central in the constellation. */
+ html body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-attribute-board{
+  background:radial-gradient(ellipse at center,#27536372,transparent 75%),var(--dnd-t-paper)!important;border:1px solid var(--dnd-t-line)!important;
+ }
+ html body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-model-hero{border-top:3px solid var(--dnd-t-accent)!important}
+ html body .dnd-v6-wrapper[data-dnd-theme="underdark"] .dnd-model-status .dnd-v3-section-title{border-bottom:1px solid color-mix(in srgb,var(--dnd-t-accent) 55%,var(--dnd-t-line))!important}
+ /* Strahd: gothic folio, arched medallions and double frame. */
+ html body .dnd-v6-wrapper[data-dnd-theme="strahd"] .dnd-model-status :is(.dnd-model-hero,.dnd-v3-section){
+  border:3px double var(--dnd-t-gold)!important;box-shadow:inset 0 0 0 3px #171317;
+ }
+ html body .dnd-v6-wrapper[data-dnd-theme="strahd"] .dnd-model-status .dnd-ability-core{filter:drop-shadow(0 2px 3px #0008)}
+ html body .dnd-v6-wrapper[data-dnd-theme="strahd"] .dnd-model-status .dnd-attribute-board{background:radial-gradient(ellipse at 50% 0%,#74414c2e,transparent 72%),var(--dnd-t-paper)!important}
+ /* Eberron: separate mechanical instruments, riveted brass/teal panels. */
+ html body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status .dnd-v3-section,html body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status .dnd-model-hero{
+  border:3px double var(--dnd-t-gold)!important;border-radius:5px!important;
+  background-image:radial-gradient(circle at 8px 8px,#d8ad6d 0 1.4px,#4a3524 2px 3.5px,transparent 4px),radial-gradient(circle at calc(100% - 8px) 8px,#d8ad6d 0 1.4px,#4a3524 2px 3.5px,transparent 4px),repeating-linear-gradient(90deg,transparent 0 27px,#8fb7a00a 28px 29px)!important;
+ }
+ html body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status .dnd-model-ability{background:linear-gradient(135deg,#ad855729,transparent 55%),var(--dnd-t-bg)!important;border:1px solid var(--dnd-t-gold)!important;box-shadow:inset 0 0 0 2px #151b1b!important;border-radius:3px!important}
+ html body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status :is(.dnd-v3-ability-label,.dnd-v3-section-title>span,.dnd-v3-combat-stats span){font-family:ui-monospace,Consolas,monospace!important;text-transform:uppercase;letter-spacing:.035em}
+ html body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status .dnd-ability-outline{fill:#203e3b;stroke:#d5a767;stroke-width:2.8}
+ html body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status .dnd-ability-inlay{stroke:#77b5a3}
+ /* Baldur's Gate: combat HUD and engraved gold shield shapes. */
+ html body .dnd-v6-wrapper[data-dnd-theme="baldurs-gate"] .dnd-model-status .dnd-v3-section-title{border-bottom:2px solid var(--dnd-t-gold)!important}
+ html body .dnd-v6-wrapper[data-dnd-theme="baldurs-gate"] .dnd-model-status .dnd-ability-outline{fill:#172b40;stroke:#e7c487;stroke-width:2}
+ @container dnd-model (min-width:850px){
+  html body .dnd-v6-wrapper[data-dnd-theme="classic"] .dnd-model-status{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"hero hero" "skills combat" "skills attacks" "equipment equipment"}
+  html body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"hero hero" "combat skills" "equipment skills" "attacks attacks"}
+  html body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status .dnd-model-hero{grid-template-columns:116px minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:"portrait identity attributes";align-items:stretch}
+  html body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status .dnd-model-ability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body .dnd-v6-wrapper[data-dnd-theme="eberron"] .dnd-model-status .dnd-v3-bio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ }
+ @media(max-width:680px){
+  html body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-picker>summary{min-height:75px;padding:8px 10px;gap:8px;background-image:linear-gradient(90deg,var(--dnd-t-header),color-mix(in srgb,var(--dnd-t-header) 72%,transparent) 70%,#0002),var(--dnd-scenery)}
+  html body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-picker>summary .dnd-theme-crest{width:36px;height:36px;flex:0 0 36px}
+  html body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-picker>summary strong{font-size:17px!important}
+  html body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-picker>summary .dnd-theme-picker-hint{font-size:10px;max-width:78px}
+ }

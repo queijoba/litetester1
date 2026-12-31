@@ -3688,7 +3688,7 @@ const { useState, useEffect, useRef } = React;
             };
 
             return (
-                <div style={getWindowStyle()} className={`${isRotaZero ? 'max-w-6xl rz-shell' : (!isDnd && !isFabula && !isSom6 && !is3Det && data.type === 'pc') ? 'max-w-[90rem]' : 'max-w-6xl'} lite-editor-shell mx-auto bg-white rounded-sm shadow-xl border-2 ${isDnd ? 'border-[#922610]' : isFabula ? 'border-teal-700' : isSom6 ? 'border-red-900' : is3Det ? 'border-amber-500' : isRotaZero ? 'border-[#53685c]' : 'border-gray-500'} transition-all duration-300`}>
+                <div data-dnd-theme={isDnd&&data.type==='pc'?normalizeDndTheme(data.dndTheme):undefined} style={getWindowStyle()} className={`${isRotaZero ? 'max-w-6xl rz-shell' : (!isDnd && !isFabula && !isSom6 && !is3Det && data.type === 'pc') ? 'max-w-[90rem]' : 'max-w-6xl'} lite-editor-shell mx-auto bg-white rounded-sm shadow-xl border-2 ${isDnd ? 'border-[#922610]' : isFabula ? 'border-teal-700' : isSom6 ? 'border-red-900' : is3Det ? 'border-amber-500' : isRotaZero ? 'border-[#53685c]' : 'border-gray-500'} transition-all duration-300`}>
                     <div style={(isDnd || isFabula || isSom6 || is3Det || isRotaZero) ? {} : getBarStyle()} className={`lite-editor-toolbar no-print p-3 flex flex-wrap justify-between items-center rounded-t-sm gap-2 text-white ${topBarColor}`}>
                         <div className="flex items-center gap-4">
                             <button type="button" aria-label="Voltar para fichas" onClick={returnToDashboard} className="flex items-center gap-1 transition-colors text-sm font-bold text-gray-300 hover:text-white">

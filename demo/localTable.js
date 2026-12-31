@@ -1,7 +1,7 @@
 import {initialCampaignCover} from '../src/cloud/campaignExtras.js';
 // Only synthetic records. The account client is excluded by the demo build.
-import {player} from './navigation.js';
-const key='pjlite:demo:table:v1';
+import {player,demoSystem} from './navigation.js';
+const key='pjlite:demo:table:v1'+(demoSystem==='dnd5e'?':dnd5e':'');
 const host='demo-mestre',hero='demo-jogador',friend='demo-aliada';
 export const account=player?{id:hero,name:'Nina'}:{id:host,name:'Mestre'};
 const members=[{userId:host,name:'Mestre'},{userId:hero,name:'Nina'},{userId:friend,name:'Caio'}];
@@ -18,6 +18,13 @@ function card(id,owner_id,name,classe,values,life,defesa,equipamentos,pericias,s
  }};
 }
 function initial(){
+ if(demoSystem==='dnd5e'){
+  const id='demo-dnd-taverna';
+  const group={id:'demo-dnd-grupo',name:'Companhia do Farol',is_dm:true,owner_id:host,invite_code:'DEMO-FAROL',members};
+  const room={id,owner_id:host,group_id:group.id,name:'A Estalagem do Carvalho',description:'Mesa fictícia para experimentar ferramentas de D&D e documentos de lojas.',system:'dnd5e',notes:'Mestre: prepare uma venda, serviço ou carta para os aventureiros.',board:{round:1,initiative:[],shieldModules:{}},created_at:now(),updated_at:now()};
+  return {groups:[group],rooms:[room],sheets:[],links:[],messages:[],files:[],secrets:[],maps:[]};
+ }
+
  const sheets=[
   card('lina',hero,'Lina Torres','Especialista',[3,1,3,1,1],[15,18],16,['Gravador de fita','Lanterna','Caderno de campo'],['Investigação','Tecnologia','Percepção']),
   card('davi',friend,'Davi Vale','Ocultista',[1,1,3,3,1],[12,14],12,['Bússola','Fotografias antigas'],['Ocultismo','Vontade','Intuição']),

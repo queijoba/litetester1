@@ -15,6 +15,7 @@ import {AchievementCorner,AchievementList} from './AchievementProfile.jsx';
 import './jornadas-night.css';
 import {pendingInvite,readInvite,rememberInvite} from './campaignFlow.js';
 import './campaign-room.css';
+import './campaign-theme-unified.css';
 
 
 const BG_KEY='pjlite_jornadas_bg_v1';
@@ -222,10 +223,11 @@ export default function JornadasHub({embedded=false,activeTab}={}){
     {checking?<div className="jornadas-clean__box">Verificando sua Conta Lite…</div>:!account?
      <section className="jornadas-clean__auth">
       {inviteUrl&&<p role="status">Você recebeu um convite de campanha. Entre na Conta Lite e confirme sua entrada no grupo.</p>}
-      <div className="jornadas-clean__auth-description"><span>☁</span><h2>Entre na sua Conta Lite</h2><p>Para que as campanhas realmente funcionem com outros jogadores, o mestre e cada participante precisam entrar com uma Conta Lite. Seus dados ficam na nuvem e o acesso é protegido por grupos.</p></div>
+      <div className="jornadas-clean__auth-description"><span>☁</span><h2>Entre na sua Conta Lite</h2><p>Entre com a Conta Lite para acessar suas mesas reais. Se estiver no Tester, faça login neste endereço: a sessão de outro site não é compartilhada.</p></div>
+      <div className="jornadas-local-demo"><strong>Prefere experimentar primeiro?</strong><a className="jornadas-clean__primary" href="/campanhas-demo.html?sistema=dnd5e&mesa=demo-dnd-taverna&secao=escudo">Testar Escudo D&amp;D e oficina sem login →</a><a href="/campanhas-demo.html">Testar demais ferramentas de campanha</a><small>Dados fictícios. Não acessa nem altera suas campanhas reais.</small></div>
       <button type="button" className="jornadas-clean__primary" disabled={loading} onClick={loginGoogle}>Continuar com Google</button>
       <form onSubmit={loginMail}><label>Ou receba um link por e-mail<input type="email" placeholder="Seu e-mail" value={email} onChange={e=>setEmail(e.target.value)} required/></label><button disabled={loading}>{loading?'Enviando…':'Enviar link de acesso'}</button></form>
-      <a className="jornadas-clean__primary" href="/campanhas-demo.html">Testar campanhas sem login</a>
+      
       <a href="/campanhas?demo=ordem">Experimentar Central OP sem conta</a><small>O modo teste é local e não acessa suas campanhas reais. Para criar fichas sem conta, volte à <a href="/">Home do PJLite</a>.</small>
      </section>:
      <>

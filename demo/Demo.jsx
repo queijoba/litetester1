@@ -2,7 +2,7 @@ import * as React from 'react';
 import {createRoot} from 'react-dom/client';
 import JornadasPanel from '../src/cloud/JornadasPanel.jsx';
 import {account,getGroups,firstRoom,joinGroupByCode,resetDemo,saveJourneySheet} from './localTable.js';
-import {screen,player,navigateLite} from './navigation.js';
+import {screen,player,demoSystem,navigateLite} from './navigation.js';
 import {readInvite} from './flow.js';
 import '../src/cloud/jornadas-hub.css';
 import '../src/cloud/jornadas-clean.css';
@@ -10,6 +10,7 @@ import '../src/cloud/jornadas-cris.css';
 import '../src/cloud/jornadas-night.css';
 import '../src/cloud/campaign-room.css';
 import './demo.css';
+import '../src/cloud/campaign-theme-unified.css';
 import '../src/theme-audit.css';
 import {installLiveContrast} from '../src/live-contrast.js';
 installLiveContrast();
@@ -17,11 +18,12 @@ installLiveContrast();
 const initial=new URLSearchParams(location.search);
 const invitation=readInvite(location.href,location.origin)?location.href:'';
 if(!invitation&&!initial.has('lista')&&!initial.has('mesa')&&firstRoom()){
- navigateLite('/campanhas?mesa='+encodeURIComponent(firstRoom())+(player?'&secao=minha':''),{replace:true});
+ navigateLite('/campanhas?mesa='+encodeURIComponent(firstRoom())+(player?'&secao=minha':demoSystem==='dnd5e'?'&secao=escudo':''),{replace:true});
 }
 function switchRole(next){
  const room=new URLSearchParams(location.search).get('mesa');
  const query=new URLSearchParams({perfil:next});
+ if(demoSystem==='dnd5e')query.set('sistema','dnd5e');
  if(room){
   query.set('mesa',room);
   if(next==='jogador')query.set('secao','minha');
@@ -66,9 +68,9 @@ function Demo(){
  };
  const reset=()=>{
   if(!window.confirm('Restaurar os exemplos e descartar as alterações feitas nesta demonstração?'))return;
-  resetDemo();location.replace(screen+'?perfil='+(player?'jogador':'mestre'));
+  resetDemo();location.replace(screen+'?perfil='+(player?'jogador':'mestre')+(demoSystem==='dnd5e'?'&sistema=dnd5e':''));
  };
- return <div className={'demo-page'+(dark?' is-night':'')}>
+ return <div className={'demo-page'+(dark?' is-night':'')+(demoSystem==='dnd5e'?' demo-dnd-page':'')}>
   <header className="demo-header">
    <div className="demo-inner">
     <div className="demo-brand">
@@ -85,10 +87,10 @@ function Demo(){
    </div>
   </header>
   <div className="demo-caption">
-   <span>Dados fictícios · Só nesta aba</span>
+   <span>Dados fictícios · {demoSystem==='dnd5e'?'D&D':'Ordem Paranormal'} · Sem acesso à nuvem</span><a href={screen+(demoSystem==='dnd5e'?'':'?sistema=dnd5e')}>{demoSystem==='dnd5e'?'Testar Ordem Paranormal':'Testar D&D'}</a>
    <button type="button" onClick={reset}>Restaurar exemplos</button>
   </div>
-  <main className={'jornadas-site jornadas-clean demo-body '+(dark?'jornadas-night':'jornadas-classic')}>
+  <main className={'jornadas-site jornadas-clean demo-body '+(dark?'jornadas-night':'jornadas-classic')+(demoSystem==='dnd5e'&&!dark?' demo-dnd':'')}>
    <JornadasPanel key={revision} account={account} groups={groups} onRefreshGroups={reloadGroups} onJoin={joinGroupByCode}
     inviteUrl={invite} clearInvite={clear} night={dark} localPreview={{edit,player}}/>
   </main>

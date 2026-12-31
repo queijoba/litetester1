@@ -95,10 +95,10 @@ body.theme-cyberpunk:where(:has(.lite-site-header):not(:has(.vl-catalog[data-vl-
 }
 
 /* Dashboard system themes and the active catalog use the same paper and navigation.
-   Custom backgrounds and campaign styles stay independent. */
+   Custom backgrounds stay independent; embedded campaign chrome inherits the dashboard palette. */
 @media screen {
  body:has(.vl-catalog[data-vl-system]),
- body:is(.theme-ordem,.theme-dnd,.theme-fabula,.theme-skyfall,.theme-classic,.theme-3det,.theme-som6,.theme-rotazero,.theme-cyberpunk):has(.lite-site-header):not(:has(.jornadas-site)){
+ body:is(.theme-ordem,.theme-dnd,.theme-fabula,.theme-skyfall,.theme-classic,.theme-3det,.theme-som6,.theme-rotazero,.theme-cyberpunk):has(.lite-site-header){
   background-color:var(--vl-bg)!important;
   background-image:var(--vl-texture,none)!important;
   background-size:var(--vl-size,auto)!important;
@@ -114,18 +114,18 @@ body.theme-cyberpunk:where(:has(.lite-site-header):not(:has(.vl-catalog[data-vl-
   --vl-nav-focus:var(--vl-edge);
  }
  body:has(.vl-catalog[data-vl-system]) .lite-site-header,
- body:is(.theme-ordem,.theme-dnd,.theme-fabula,.theme-skyfall,.theme-classic,.theme-3det,.theme-som6,.theme-rotazero,.theme-cyberpunk):not(:has(.jornadas-site)) .lite-site-header{
+ body:is(.theme-ordem,.theme-dnd,.theme-fabula,.theme-skyfall,.theme-classic,.theme-3det,.theme-som6,.theme-rotazero,.theme-cyberpunk) .lite-site-header{
   --lite-bar:var(--vl-head);--lite-bar-ink:var(--vl-head-ink);--lite-art:var(--vl-edge);
   background:var(--vl-head)!important;color:var(--vl-head-ink)!important;
  }
- body:is(:has(.vl-catalog[data-vl-system]),.theme-ordem,.theme-dnd,.theme-fabula,.theme-skyfall,.theme-classic,.theme-3det,.theme-som6,.theme-rotazero,.theme-cyberpunk):not(:has(.jornadas-site)) .lite-site-header .lite-primary-nav{
+ body:is(:has(.vl-catalog[data-vl-system]),.theme-ordem,.theme-dnd,.theme-fabula,.theme-skyfall,.theme-classic,.theme-3det,.theme-som6,.theme-rotazero,.theme-cyberpunk) .lite-site-header .lite-primary-nav{
   background:color-mix(in srgb,var(--vl-head) 80%,black)!important;
   border-top:1px solid #ffffff21;
  }
- body:is(:has(.vl-catalog[data-vl-system]),.theme-ordem,.theme-dnd,.theme-fabula,.theme-skyfall,.theme-classic,.theme-3det,.theme-som6,.theme-rotazero,.theme-cyberpunk):not(:has(.jornadas-site)) .lite-site-header .lite-primary-nav a{
+ body:is(:has(.vl-catalog[data-vl-system]),.theme-ordem,.theme-dnd,.theme-fabula,.theme-skyfall,.theme-classic,.theme-3det,.theme-som6,.theme-rotazero,.theme-cyberpunk) .lite-site-header .lite-primary-nav a{
   color:var(--vl-head-ink)!important;background:transparent!important;
  }
- body:is(:has(.vl-catalog[data-vl-system]),.theme-ordem,.theme-dnd,.theme-fabula,.theme-skyfall,.theme-classic,.theme-3det,.theme-som6,.theme-rotazero,.theme-cyberpunk):not(:has(.jornadas-site)) .lite-site-header .lite-primary-nav a:is(:hover,[aria-current=page],:focus-visible){
+ body:is(:has(.vl-catalog[data-vl-system]),.theme-ordem,.theme-dnd,.theme-fabula,.theme-skyfall,.theme-classic,.theme-3det,.theme-som6,.theme-rotazero,.theme-cyberpunk) .lite-site-header .lite-primary-nav a:is(:hover,[aria-current=page],:focus-visible){
   color:var(--vl-nav-focus)!important;background:#ffffff0c!important;border-bottom-color:currentColor!important;
  }
 }

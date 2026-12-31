@@ -126,3 +126,49 @@ body:has(.dnd-v6-wrapper[data-dnd-theme="baldurs-gate"]){background:#111c2a!impo
 @media(max-width:540px){body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-picker{padding:6px 9px}body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .dnd-artifice-level{display:grid;gap:5px;margin-top:10px;padding:10px;background:var(--dnd-t-soft);border:1px solid var(--dnd-t-line);border-radius:var(--dnd-t-radius);color:var(--dnd-t-ink);font-size:12px}.dnd-artifice-level>a{color:var(--dnd-t-accent);text-decoration:underline}.dnd-artifice-level small{font-size:11px}
+
+
+/* The shell includes the toolbar, save menu, quick aids, validation and sheet. */
+html body .lite-editor-shell[data-dnd-theme]{
+ --lite-panel:var(--dnd-t-paper);--lite-soft:var(--dnd-t-soft);--lite-bg:var(--dnd-t-bg);
+ --lite-line:var(--dnd-t-line);--lite-ink:var(--dnd-t-ink);--lite-muted:var(--dnd-t-muted);
+ --lite-bar:var(--dnd-t-header);--lite-bar-ink:var(--dnd-t-header-ink);
+ --lite-accent:var(--dnd-t-accent);--lite-accent-ink:var(--dnd-t-on-accent);
+ background:var(--dnd-t-bg)!important;color:var(--dnd-t-ink)!important;border-color:var(--dnd-t-line)!important;
+ border-radius:var(--dnd-t-radius);box-shadow:0 10px 44px #0002;
+}
+html body .lite-editor-shell[data-dnd-theme]>.lite-editor-toolbar{
+ background:var(--dnd-t-header)!important;color:var(--dnd-t-header-ink)!important;border-bottom:2px solid var(--dnd-t-gold)!important;
+}
+html body .lite-editor-shell[data-dnd-theme]>.lite-editor-toolbar :is(.font-title,.text-gray-300){color:var(--dnd-t-header-ink)!important;-webkit-text-fill-color:currentColor!important}
+html body .lite-editor-shell[data-dnd-theme]>.lite-editor-toolbar .lite-editor-actions :is(input:not([type=checkbox]),select){
+ background:var(--dnd-t-paper)!important;color:var(--dnd-t-ink)!important;border-color:var(--dnd-t-line)!important;
+}
+html body .lite-editor-shell[data-dnd-theme]>.lite-editor-toolbar .lite-editor-actions>button,
+html body .lite-editor-shell[data-dnd-theme]>.lite-editor-toolbar .lite-editor-actions .pjl-sheet-options>button{
+ background:color-mix(in srgb,var(--dnd-t-header) 80%,var(--dnd-t-header-ink))!important;color:var(--dnd-t-header-ink)!important;border:1px solid var(--dnd-t-line)!important;
+}
+html body .lite-editor-shell[data-dnd-theme]>.lite-editor-toolbar .lite-editor-actions>button:is(.pjlite-toolbar-library,[class*="bg-green"]),
+html body .lite-editor-shell[data-dnd-theme]>.lite-editor-toolbar .lite-editor-actions>button:is(.pjlite-toolbar-library,[class*="bg-green"]) :is(span,svg){
+ background:var(--dnd-t-accent)!important;color:var(--dnd-t-on-accent)!important;-webkit-text-fill-color:currentColor!important;
+}
+html body .lite-editor-shell[data-dnd-theme]>.lite-editor-toolbar .lite-editor-actions>button:hover{outline:1px solid var(--dnd-t-gold)}
+html body .lite-editor-shell[data-dnd-theme] .pjl-sheet-quick-aid{background:var(--dnd-t-bg)!important}
+html body .lite-editor-shell[data-dnd-theme] :is(.pjl-sheet-quick-aid>button,.pjl-player-aid-dialog){
+ background:var(--dnd-t-paper)!important;color:var(--dnd-t-ink)!important;border-color:var(--dnd-t-line)!important;
+}
+html body .lite-editor-shell[data-dnd-theme] .pjl-player-aid-dialog :is(button,select):not([aria-pressed=true]){
+ background:var(--dnd-t-soft)!important;color:var(--dnd-t-ink)!important;border-color:var(--dnd-t-line)!important;
+}
+html body .lite-editor-shell[data-dnd-theme] .pjl-player-aid-dialog button[aria-pressed=true]{
+ background:var(--dnd-t-accent)!important;color:var(--dnd-t-on-accent)!important;border-color:var(--dnd-t-accent)!important;
+}
+html body .lite-editor-shell[data-dnd-theme] .pjl-player-aid-dialog .pjl-ref-table-scroll th{background:var(--dnd-t-header)!important;color:var(--dnd-t-header-ink)!important}
+html body .lite-editor-shell[data-dnd-theme] .pjl-player-aid-dialog .pjl-ref-table-scroll td{color:var(--dnd-t-ink)!important}
+html body .lite-editor-shell[data-dnd-theme] > div.no-print > details.bg-amber-50{
+ background:color-mix(in srgb,var(--dnd-t-paper) 88%,var(--dnd-t-gold))!important;border-color:var(--dnd-t-gold)!important;
+}
+html body .lite-editor-shell[data-dnd-theme] > div.no-print > details.bg-amber-50 :is(summary,div){color:var(--dnd-t-ink)!important}
+html body .lite-editor-shell[data-dnd-theme] .pjl-sheet-options-panel{background:var(--dnd-t-paper)!important;color:var(--dnd-t-ink)!important;border-color:var(--dnd-t-line)!important}
+html body .lite-editor-shell[data-dnd-theme] .pjl-sheet-options-panel :is(button,a){color:var(--dnd-t-ink)!important;background:var(--dnd-t-soft)!important;border-color:var(--dnd-t-line)!important}
+@media(max-width:680px){html body .lite-editor-shell[data-dnd-theme] .pjl-sheet-quick-aid>button{flex:1 1 auto;text-align:center;min-height:40px}}

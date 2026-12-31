@@ -170,3 +170,18 @@ console.log('✓ Presets críticos: Cyberpunk usa a regra no teste, não no dano
 
 
 await import("./verify-dnd-workshop.mjs");
+
+
+// D&D visual and player consultation regression checks.
+import {DND_PLAYER_RULES,DND_HOMEBREW_RULES,GUIDE_URL} from '../src/components/dndPlayerRules.js';
+assert(DND_PLAYER_RULES.length>=3&&DND_HOMEBREW_RULES.length>=3);
+assert(DND_HOMEBREW_RULES.every(table=>table.source.includes('PDF p')&&table.rows.length>=3));
+assert(GUIDE_URL.includes('1InsBYV4JKhYsQLBQSdT7WcNexfUIP6co'));
+const sheetShell=readStyle('PJLiteApp.jsx');
+assert(sheetShell.includes("data-dnd-theme={isDnd&&data.type==='pc'?normalizeDndTheme(data.dndTheme):undefined}"));
+const dndLayout=readStyle('systems/dnd5e/dnd-sheet-layouts.css');
+for(const id of ['classic','underdark','strahd','eberron','baldurs-gate'])assert(dndLayout.includes('/dnd-model-art/'+id+'.webp'));
+const quickReference=readStyle('components/SheetQuickAid.jsx');
+assert(quickReference.includes("['homebrew','Homebrew']")&&quickReference.includes("['rules','Regras']"));
+assert(readStyle('cloud/JornadasHub.jsx').includes('sistema=dnd5e&mesa=demo-dnd-taverna&secao=escudo'));
+console.log('✓ D&D: cabeçalho e consultas seguem o modelo; arte por cenário; regras opcionais separadas; acesso direto à demonstração.');
