@@ -25,3 +25,15 @@ const toolbar=ready.slice(toolbarStart,toolbarEnd);
 const labeled=toolbar.replace(/>📚<\/button>/g,'>'+book+'</button>');
 if(labeled!==toolbar){ready=ready.slice(0,toolbarStart)+labeled+ready.slice(toolbarEnd);await writeFile(file,ready);}
 console.log('✓ Biblioteca identificada por texto e ícone em todas as barras disponíveis.');
+
+// Attach theme to the complete shell only after the legacy cloud and toolbar
+// transforms have consumed their existing anchors.
+let finalApp=await readFile(file,'utf8');
+const shellAnchor='<div style={getWindowStyle()} className={`${isRotaZero ?';
+const themedShell='<div data-dnd-theme={isDnd&&data.type===\'pc\'?normalizeDndTheme(data.dndTheme):undefined} style={getWindowStyle()} className={`${isRotaZero ?';
+if(!finalApp.includes(themedShell)){
+ if(!finalApp.includes(shellAnchor))throw Error('D&D: shell do editor não localizado');
+ finalApp=finalApp.replace(shellAnchor,themedShell);
+ await writeFile(file,finalApp);
+}
+console.log('✓ D&D: modelo aplicado à barra, consulta e ficha completa.');
