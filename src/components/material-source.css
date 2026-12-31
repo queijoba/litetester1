@@ -12,3 +12,5 @@ body .pj-material-badge[data-material="supplement"]{background:#f1e6cf!important
 body .pj-material-badge[data-material="homebrew"]{background:#e8e1f1!important;color:#4d365f!important;border-color:#a193b4!important}
 body .pj-material-badge[data-material="personal"]{background:#e7e8eb!important;color:#404650!important;border-color:#969ca5!important}
 body .pj-material-badge[data-material="unknown"]{background:#eeeae4!important;color:#584a3b!important;border-color:#aa9d8b!important}
+
+.vl-list .pj-material-badge{margin-inline-start:5px}

@@ -13,3 +13,15 @@ if(!app.includes('<VirtualLibrary/>')){
 }
 const route='src/appRoutes.js';let routes=await readFile(route,'utf8');if(!routes.includes("'/biblioteca'")){routes=routes.replace("'/fichas','/ameacas'","'/fichas','/ameacas','/biblioteca'");if(!routes.includes("'/biblioteca'"))throw Error('Rota biblioteca não encontrada');await writeFile(route,routes);}
 console.log('✓ Biblioteca virtual, consulta rápida por sistema e atributos atuais na bandeja.');
+
+// Keep the same labelled book button in every sheet after all legacy editors
+// have been assembled; do not change the card/PNG or any modal's mechanism.
+let ready=await readFile(file,'utf8');
+const book='<svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" fill="none" aria-hidden="true"><path d="M12 6C9 4 6 4 2 4.5v14C6 18 9 18 12 20c3-2 6-2 10-1.5v-14C18 4 15 4 12 6Zm0 0v14M5 9l4 .5M5 12.5l4 .5M15 9.5l4-.5M15 13l4-.5"/></svg><span>Biblioteca</span>';
+const toolbarStart=ready.indexOf('className="lite-editor-actions');
+const toolbarEnd=ready.indexOf('<DiceTrayButton',toolbarStart);
+if(toolbarStart<0||toolbarEnd<toolbarStart)throw Error('Barra da ficha não localizada');
+const toolbar=ready.slice(toolbarStart,toolbarEnd);
+const labeled=toolbar.replace(/>📚<\/button>/g,'>'+book+'</button>');
+if(labeled!==toolbar){ready=ready.slice(0,toolbarStart)+labeled+ready.slice(toolbarEnd);await writeFile(file,ready);}
+console.log('✓ Biblioteca identificada por texto e ícone em todas as barras disponíveis.');

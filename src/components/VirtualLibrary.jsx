@@ -70,6 +70,7 @@ function Catalog({system,onBack,onSelect}){
  function filter(key,value){
   const next={...criteria,[key]:value};
   if(key==='classe')delete next.subclasse;
+  if(key==='material')delete next.fonte;
   navigate(type,{criteria:next,query});
  }
  useEffect(()=>{

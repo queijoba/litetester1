@@ -38,7 +38,7 @@ export function facetsFor(system,section,rows,criteria){
   ['classe','elemento','circulo','escola','grau','categoria','camada','grupo','disciplina'];
  const result=[];
  for(const key of [...keys,'material','fonte']){
-  const scoped=key==='subclasse'&&criteria.classe?rows.filter(x=>matches(x,{classe:criteria.classe})):rows;
+  const scoped=key==='subclasse'&&criteria.classe?rows.filter(x=>matches(x,{classe:criteria.classe})):key==='fonte'&&criteria.material?rows.filter(x=>matches(x,{material:criteria.material})):rows;
   const options=[...new Set(scoped.flatMap(x=>facetValues(x,key)))].sort(collate.compare);
   if(options.length>1 || (options.length===1 && scoped.some(x=>!facetValues(x,key).length) && key!=='fonte')){
    result.push({key,label:key==='classe'&&system==='cyberpunkRed'?'Papel':label[key],options});

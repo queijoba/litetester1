@@ -37,3 +37,22 @@
  .pjl-player-aid-dialog .pjl-ref-table-scroll table{font-size:.8rem}
  .pjl-player-aid-inner header button{min-width:40px;min-height:40px;text-align:center}
 }
+
+/* High-priority, consistently labelled entry to the in-sheet bibliography. */
+body .lite-editor-toolbar .pjlite-toolbar-library:has(>span){
+ display:inline-flex!important;align-items:center;justify-content:center;gap:6px;
+ width:auto!important;min-width:0!important;min-height:34px;padding:5px 10px!important;
+ background:#f1e7d3!important;color:#302a20!important;border:1px solid #bba789!important;
+ border-radius:4px;font:700 12px/1.2 system-ui,sans-serif!important;white-space:nowrap
+}
+body .lite-editor-toolbar .pjlite-toolbar-library:has(>span)>:is(span,svg){color:inherit!important;-webkit-text-fill-color:currentColor!important}
+body .lite-editor-toolbar .pjlite-toolbar-library:has(>span):hover{background:#fff4dc!important}
+@media(max-width:680px){body .lite-editor-toolbar .pjlite-toolbar-library:has(>span){min-height:40px}}
+/* Header labels are on dark bars, even in a light sheet. */
+html body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-picker summary :is(small,strong,.dnd-theme-picker-hint){
+ color:var(--dnd-t-header-ink)!important;-webkit-text-fill-color:var(--dnd-t-header-ink)!important;opacity:1!important
+}
+@media(max-width:680px){
+ body .lite-editor-toolbar .pjl-sheet-options{position:static}
+ body .lite-editor-toolbar .pjl-sheet-options-panel{right:6px;top:calc(100% + 4px);max-width:calc(100% - 12px)}
+}
