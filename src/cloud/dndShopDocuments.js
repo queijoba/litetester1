@@ -2,9 +2,12 @@
 export const COINS={PC:1,PP:10,PE:50,PO:100,PL:1000};
 export const CATEGORIES=['Comuns','Mágicos','Serviços','Personalizados'];
 export const FORMATS={receipt57:{label:'Nota térmica 57/58 mm',width:384,thermal:true},receipt80:{label:'Nota térmica 80 mm',width:576,thermal:true},service:{label:'Documento de serviço',width:1240,thermal:false},letter:{label:'Carta / correspondência',width:1240,thermal:false}};
+export const DOCUMENT_FONTS={auto:'Padrão do formato',classic:'Clássica / livro',handwritten:'Manuscrita',typewriter:'Máquina de escrever',modern:'Limpa / comercial'};
+export const LOGO_PRESETS={none:'Sem logo',tavern:'Taverna · caneca',smith:'Ferreiro · martelo',alchemy:'Alquimia · frasco',guild:'Guilda · escudo',merchant:'Comerciante · balança',archive:'Arquivo · pena',mechanic:'Oficina · engrenagem'};
+export const SEAL_PRESETS={none:'Sem selo',waxRed:'Lacre de cera vinho',waxBlue:'Lacre de cera azul',inkRound:'Carimbo circular',inkRect:'Carimbo retangular'};
 const id=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
 export const makeLine=(item={})=>({id:id(),name:String(item.name||''),category:CATEGORIES.includes(item.category)?item.category:'Personalizados',qty:1,price:item.price??'',coin:COINS[item.coin]?item.coin:'PO',note:String(item.note||'')});
-export const makeDocument=()=>({id:id(),format:'receipt57',establishment:'',location:'',logo:'',title:'',number:'',date:'',recipient:'',issuer:'',body:'',footer:'',lines:[]});
+export const makeDocument=()=>({id:id(),format:'receipt57',establishment:'',location:'',logo:'',logoPreset:'none',fontStyle:'auto',sealStyle:'none',sealText:'',sealSymbol:'guild',title:'',number:'',date:'',recipient:'',issuer:'',body:'',footer:'',lines:[]});
 export function parsePrice(value){
  const m=String(value??'').trim().match(/^(\d+(?:[,.]\d+)?)\s*(PC|PP|PE|PO|PL)$/i);
  return m?{price:Number(m[1].replace(',','.')),coin:m[2].toUpperCase()}:{price:'',coin:'PO'};

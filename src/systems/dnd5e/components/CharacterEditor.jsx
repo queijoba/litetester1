@@ -1,3 +1,7 @@
+import React from 'react';
+import {ClassSelect,SubclassSelect} from './ClassIdentity.jsx';
+import {getDndLibraryEntries} from '../../../components/dndLibraryFilters.js';
+import {classReferenceRows,isClassProfile,hasClassReference,makeClassReference} from '../classReferenceModel.js';
 import {artificerLimits,ARTIFICER_URL,ARTIFICER_GUIDE_URL} from '../artificerReference.js';
 import {AutoRoll,ItemRolls} from '../../../components/diceTray/FullAuto.jsx';
 import {entrySpec} from '../../../components/diceTray/rollFormula.js';
@@ -7,6 +11,7 @@ import { storeAbilityPreset } from '../../../components/abilityPresetLibrary.js'
 import '../dnd-sheet-v7.css';
 import '../dnd-sheet-themes.css';
 import '../dnd-sheet-layouts.css';
+import '../dnd-practical.css';
 import { DND_SHEET_THEMES, DND_SHEET_LAYOUTS, normalizeDndTheme } from '../sheetThemes.js';
 import { getDndClassByLabel } from '../classPanels.js';
 
@@ -36,7 +41,7 @@ export default function DndCharacterEditor({ scope }) {
         const previousClass = getDndClassByLabel(data.bio?.classe || '');
         if (previousClass && Array.isArray(data.caracteristicas)) {
           const migrated = data.caracteristicas.map((entry) => {
-            if ((entry?.tipo || 'classe') !== 'classe' || entry?.classId) return entry;
+            if ((entry?.tipo || 'classe') !== 'classe' || (entry?.classId && entry.classId !== previousClass.id)) return entry;
             return {
               ...entry,
               classId: previousClass.id,
@@ -48,6 +53,13 @@ export default function DndCharacterEditor({ scope }) {
           updateField('caracteristicas', migrated);
         }
         updateField('bio.subclasse', '');
+      }
+      if (path === 'bio.subclasse' && value !== data.bio?.subclasse && selectedClass && data.bio?.subclasse) {
+        const migrated=(data.caracteristicas||[]).map(entry =>
+          (entry?.tipo||'classe')==='classe' && entry?.origem==='subclasse' &&
+          (!entry.classId||entry.classId===selectedClass.id) && !entry.subclasse
+          ? {...entry,classId:selectedClass.id,subclasse:data.bio.subclasse} : entry);
+        updateField('caracteristicas',migrated);
       }
       updateField(path, value);
     }
@@ -61,8 +73,8 @@ export default function DndCharacterEditor({ scope }) {
           {DND_SHEET_THEMES.map(t=><button key={t.id} type="button" data-preview-theme={t.id} aria-pressed={theme===t.id} onClick={()=>updateField('dndTheme',t.id)}><span className="dnd-theme-mini" aria-hidden="true" style={{'--preview-bg':t.swatches[0],'--preview-paper':t.swatches[1],'--preview-accent':t.swatches[2]}}><i><img className="dnd-theme-emblem" src={'/dnd-card-icons/'+t.id+'.svg'} alt=""/></i><b/>{[0,1,2].map(n=><svg key={n} viewBox="0 0 120 112" aria-hidden="true"><path d={DND_SHEET_LAYOUTS[t.id].shape}/></svg>)}</span><span className="dnd-theme-option-copy"><strong>{t.name}</strong><small>{DND_SHEET_LAYOUTS[t.id].layout}</small></span>{theme===t.id&&<span className="dnd-theme-active" aria-label="Tema atual">✓</span>}</button>)}
         </div>
       </details>
-      <CharacterEditorBase scope={enhancedScope} />
-      {mobileTab === 'classe' && selectedClass && <ClassWorkspace scope={scope} selectedClass={selectedClass} />}
+      <CharacterEditorBase scope={{...enhancedScope,customDndTab:customTab}} />
+      {mobileTab === 'classe' && (selectedClass ? <ClassWorkspace scope={enhancedScope} selectedClass={selectedClass} /> : <section className="dnd-practical-empty"><h2>Classe e subclasse</h2><ClassSelect data={data} updateField={enhancedScope.updateField}/><p>Selecione uma classe para acessar seus recursos e a progressão de habilidades.</p></section>)}
       {mobileTab === 'magias' && <SpellWorkspace scope={scope} />}
     </div>
   );
@@ -73,8 +85,6 @@ function ClassWorkspace({ scope, selectedClass }) {
 
   const features = Array.isArray(data.caracteristicas) ? data.caracteristicas : [];
   const currentSubclass = String(data.bio?.subclasse || '');
-  const subclassOptions = Array.isArray(selectedClass.subclasses) ? selectedClass.subclasses : [];
-  const legacySubclass = currentSubclass && !subclassOptions.includes(currentSubclass) ? currentSubclass : '';
   const characterLevel = data.bio?.nivel || '—';
   const classResourceData = data.recursosClasse?.[selectedClass.id] || {};
 
@@ -83,29 +93,13 @@ function ClassWorkspace({ scope, selectedClass }) {
     .filter(item => (item.entry?.tipo || 'classe') === 'classe')
     .filter(item => !item.entry?.classId || item.entry.classId === selectedClass.id);
 
-  const baseClassFeatures = indexedClassFeatures.filter(item => item.entry?.origem !== 'subclasse');
+  const byLevel=(a,b)=>Number(a.entry.nivelMinimo||1)-Number(b.entry.nivelMinimo||1)||a.index-b.index;
+  const baseClassFeatures = indexedClassFeatures.filter(item => item.entry?.origem !== 'subclasse').sort(byLevel);
   const subclassFeatures = indexedClassFeatures.filter(item =>
     item.entry?.origem === 'subclasse' && (!item.entry?.subclasse || item.entry.subclasse === currentSubclass)
-  );
+  ).sort(byLevel);
 
   const updateClassResource = (key, value) => updateField(`recursosClasse.${selectedClass.id}.${key}`, value);
-
-  const changeSubclass = (nextSubclass) => {
-    if (nextSubclass === currentSubclass) return;
-
-    if (currentSubclass && Array.isArray(data.caracteristicas)) {
-      const migrated = data.caracteristicas.map((entry) => {
-        if ((entry?.tipo || 'classe') !== 'classe') return entry;
-        if (entry?.origem !== 'subclasse') return entry;
-        if (entry?.classId && entry.classId !== selectedClass.id) return entry;
-        if (entry?.subclasse) return entry;
-        return { ...entry, classId: selectedClass.id, subclasse: currentSubclass };
-      });
-      updateField('caracteristicas', migrated);
-    }
-
-    updateField('bio.subclasse', nextSubclass);
-  };
 
   const renderClassField = (field) => {
     const value = classResourceData?.[field.key];
@@ -165,7 +159,7 @@ function ClassWorkspace({ scope, selectedClass }) {
   const renderFeature = ({ entry, index }, origin) => (
     <article key={index} className={`dnd-v6-feature-card ${origin === 'subclasse' ? 'subclass-feature' : ''}`}>
       <div className="dnd-v6-feature-head">
-        <span className={`dnd-v6-origin ${origin}`}>{origin === 'subclasse' ? (currentSubclass || 'Subclasse') : selectedClass.label}</span>
+        <span className={`dnd-v6-origin ${origin}`}>{origin === 'subclasse' ? (currentSubclass || 'Subclasse') : selectedClass.label} · Nv. {entry?.nivelMinimo||1}</span>
         <div className="dnd-v6-preset-card-actions"><button type="button" className="pjlite-preset-save" onClick={()=>saveFeatureModel(entry)} title="Salvar esta habilidade como modelo" aria-label="Salvar habilidade como modelo">☆</button><button type="button" onClick={() => removeFromArray('caracteristicas', index)} title="Remover habilidade"><SVGIcons.Trash /></button></div>
       </div>
       <input
@@ -174,6 +168,9 @@ function ClassWorkspace({ scope, selectedClass }) {
         onChange={e => updateArrayField('caracteristicas', index, 'nome', e.target.value)}
         placeholder={origin === 'subclasse' ? 'Habilidade da subclasse' : 'Habilidade da classe'}
       />
+      <label className="dnd-practical-level">Nível adquirido <input aria-label="Nível adquirido da habilidade" type="number" min="1" max="20" value={entry?.nivelMinimo||1} onChange={e=>updateArrayField('caracteristicas',index,'nivelMinimo',Math.max(1,Math.min(20,Number(e.target.value)||1)))}/></label>
+      {entry?.fonte&&<small className="dnd-practical-source">{entry.fonte} {entry.paginaLivro||''}</small>}
+      <ItemRolls item={entry} kind="caracteristicas"/>
       <textarea
         rows="4"
         value={entry?.desc || ''}
@@ -192,25 +189,18 @@ function ClassWorkspace({ scope, selectedClass }) {
             <div className="dnd-v6-class-heading">
               <small>Classe & Subclasse</small>
               <h2>{selectedClass.label}</h2>
-              <p>{selectedClass.summary} A classe é definida em “Ficha & Combate”; aqui você gerencia apenas seus recursos e a subclasse.</p>{selectedClass.id==='artifice'&&(()=>{const l=artificerLimits(characterLevel);return <div className="dnd-artifice-level"><strong>Referência do nível {characterLevel}</strong><span>Infusões: {l.known} conhecidas / {l.active} ativas · Truques: {l.cantrips} · Sintonia: {l.attuned}</span><span>Espaços: {l.slots} (1º círculo em diante)</span><small>Use os contadores manualmente; não altera automaticamente itens nem magias. Lista de magias: interseção com o SRD 2024.</small><a href={ARTIFICER_URL} target="_blank" rel="noreferrer">Classe e infusões (PDF)</a> · <a href={ARTIFICER_GUIDE_URL} target="_blank" rel="noreferrer">Guia de fabricação da mesa</a></div>})()}
+              <p>{selectedClass.summary}</p>{selectedClass.id==='artifice'&&(()=>{const l=artificerLimits(characterLevel);return <div className="dnd-artifice-level"><strong>Referência do nível {characterLevel}</strong><span>Infusões: {l.known} conhecidas / {l.active} ativas · Truques: {l.cantrips} · Sintonia: {l.attuned}</span><span>Espaços: {l.slots} (1º círculo em diante)</span><small>Use os contadores manualmente; não altera automaticamente itens nem magias. Lista de magias: interseção com o SRD 2024.</small><a href={ARTIFICER_URL} target="_blank" rel="noreferrer">Classe e infusões (PDF)</a> · <a href={ARTIFICER_GUIDE_URL} target="_blank" rel="noreferrer">Guia de fabricação da mesa</a></div>})()}
             </div>
             <div className="dnd-v6-class-identity compact">
               <div className="dnd-v6-level-badge" title="O nível é alterado na aba Ficha & Combate">
                 <span>Nível</span>
                 <strong>{characterLevel}</strong>
               </div>
-              <label className="dnd-v6-subclass-select">
-                <span>{selectedClass.subclassLabel || 'Subclasse'}</span>
-                <select value={currentSubclass} onChange={e => changeSubclass(e.target.value)}>
-                  <option value="">Selecione a subclasse...</option>
-                  {legacySubclass && <option value={legacySubclass}>{legacySubclass} (legado)</option>}
-                  {subclassOptions.map(option => <option key={option} value={option}>{option}</option>)}
-                </select>
-                <small>{currentSubclass ? 'Recursos desta subclasse aparecem separados abaixo.' : 'Escolha quando o personagem adquirir sua subclasse.'}</small>
-              </label>
+              <div className="dnd-practical-class-fields"><ClassSelect data={data} updateField={updateField}/><SubclassSelect data={data} updateField={updateField}/></div>
             </div>
           </section>
 
+          <ClassProgressCatalog key={selectedClass.id+'-'+currentSubclass} scope={scope} selectedClass={selectedClass} />
           <div className="dnd-v6-class-layout">
             <section className="dnd-v3-section dnd-v6-fast-resources">
               <div className="dnd-v3-section-title">
@@ -269,6 +259,33 @@ function ClassWorkspace({ scope, selectedClass }) {
       </div>
     </div>
   );
+}
+
+function ClassProgressCatalog({scope,selectedClass}){
+ const {data,updateField,showToast}=scope;
+ const subclass=String(data.bio?.subclasse||''), level=Math.max(1,Number(data.bio?.nivel)||1);
+ const [future,setFuture]=React.useState(false),[search,setSearch]=React.useState('');
+ const features=Array.isArray(data.caracteristicas)?data.caracteristicas:[];
+ const refs=React.useMemo(()=>{
+  const entries=[...getDndLibraryEntries({tab:'classe',classId:selectedClass.id,subclass,query:search}),...(subclass?getDndLibraryEntries({tab:'subclasse',classId:selectedClass.id,subclass,query:search}):[])];
+  return classReferenceRows(entries,selectedClass.id,subclass,level,future);
+ },[selectedClass.id,subclass,level,future,search]);
+ const grouped=Object.groupBy?Object.groupBy(refs,r=>Number(r.entry.nivelMinimo||1)):refs.reduce((m,r)=>{(m[Number(r.entry.nivelMinimo||1)]||=[]).push(r);return m;},{});
+ const acquire=entry=>{
+  if(isClassProfile(entry)||Number(entry.nivelMinimo||1)>level||hasClassReference(features,entry))return;
+  updateField('caracteristicas',[...features,makeClassReference(entry,selectedClass.id,subclass)]);
+  showToast('Habilidade registrada. Confira escolhas e efeitos na ficha.');
+ };
+ return <section className="dnd-practical-progression" aria-label="Habilidades por nível">
+  <header><div><h3>Progressão de classe</h3><small>{selectedClass.label}{subclass?' · '+subclass:''} · Nível {level}</small></div><label><input type="checkbox" checked={future} onChange={e=>setFuture(e.target.checked)}/> Ver níveis futuros</label></header>
+  <input type="search" aria-label="Buscar habilidades da classe" placeholder="Buscar habilidade, efeito ou fonte" value={search} onChange={e=>setSearch(e.target.value)}/>
+  {!refs.length&&<p>Nenhuma referência disponível para esta seleção. Adicione uma habilidade manualmente abaixo.</p>}
+  <div className="dnd-practical-levels">{Object.entries(grouped).map(([n,items])=><section key={n} className={Number(n)>level?'future':''}><h4>Nível {n}</h4>{items.map(({entry,name,id})=>{
+    const profile=isClassProfile(entry),registered=hasClassReference(features,entry),locked=Number(n)>level;
+    return <details key={id}><summary><span><small>{entry.origem==='subclasse'?'Subclasse':'Classe'}</small><strong>{name}</strong></span>{registered&&<small>✓ Registrada</small>}{locked&&<small>Futuro</small>}</summary><p>{entry.desc||entry.resumoPt||'Consulte a fonte.'}</p><footer><small>{entry.fonte||'Modelo PJ Lite'} {entry.paginaLivro||''}</small>{!profile&&<button type="button" disabled={registered||locked} onClick={()=>acquire(entry)}>{registered?'Na ficha':locked?'Nível futuro':'+ Adicionar à ficha'}</button>}</footer></details>
+   })}</section>)}</div>
+  <small>Consulte o livro para escolhas e pré-requisitos. Adicionar uma referência não altera os recursos automaticamente. Separe níveis de multiclasse manualmente.</small>
+ </section>;
 }
 
 function SpellWorkspace({ scope }) {

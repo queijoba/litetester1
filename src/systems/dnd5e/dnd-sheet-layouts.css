@@ -210,7 +210,7 @@ body .dnd-v6-wrapper[data-dnd-theme="baldurs-gate"] .dnd-model-hero{background-i
 }
 
 
-/* Original generated scenario artwork, kept outside form fields for legibility. */
+/* User-supplied scenario references, kept outside form fields for legibility. */
 [data-dnd-theme="classic"],[data-preview-theme="classic"]{--dnd-scenery:url('/dnd-model-art/classic.webp')}
 [data-dnd-theme="underdark"],[data-preview-theme="underdark"]{--dnd-scenery:url('/dnd-model-art/underdark.webp')}
 [data-dnd-theme="strahd"],[data-preview-theme="strahd"]{--dnd-scenery:url('/dnd-model-art/strahd.webp')}
@@ -272,3 +272,12 @@ body .dnd-v6-wrapper[data-dnd-theme="baldurs-gate"] .dnd-model-hero{background-i
   html body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-picker>summary strong{font-size:17px!important}
   html body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-picker>summary .dnd-theme-picker-hint{font-size:10px;max-width:78px}
  }
+/* Supplied reference images are landscape or portrait; align the important right-hand scene. */
+@media screen{
+ html body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-picker>summary{
+  background-image:linear-gradient(90deg,var(--dnd-t-header) 0%,var(--dnd-t-header) 24%,color-mix(in srgb,var(--dnd-t-header) 82%,transparent) 48%,#0002 100%),var(--dnd-scenery);
+  background-size:cover,auto 185%;background-repeat:no-repeat;background-position:center,right 35%;
+ }
+ html body .dnd-v6-wrapper[data-dnd-theme="strahd"] .dnd-theme-picker>summary{background-size:cover,auto 315%;background-position:center,right 27%}
+ @media(max-width:680px){html body .dnd-v6-wrapper[data-dnd-theme] .dnd-theme-picker>summary{background-size:cover,auto 155%;background-position:center,right 40%}}
+}

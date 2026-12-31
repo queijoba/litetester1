@@ -8,6 +8,7 @@ export function campaignSections(isDm,system){
  const op=system==='ordemParanormal';
  const extras=[
   ...(op?[['ordem-operacoes','Central OP']]:[]),
+  ...(isDm&&system==='dnd5e'?[['oficina','Oficina de lojas e documentos']]:[]),
   ['anotacoes','Anotações'],['investigacao','Investigação'],['relatorios','Relatórios'],
   ...(isDm?[['mapamental','Mapa mental']]:[library,tables]),['resumo','Configurações']
  ];

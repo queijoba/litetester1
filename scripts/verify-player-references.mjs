@@ -185,3 +185,5 @@ const quickReference=readStyle('components/SheetQuickAid.jsx');
 assert(quickReference.includes("['homebrew','Homebrew']")&&quickReference.includes("['rules','Regras']"));
 assert(readStyle('cloud/JornadasHub.jsx').includes('sistema=dnd5e&mesa=demo-dnd-taverna&secao=escudo'));
 console.log('✓ D&D: cabeçalho e consultas seguem o modelo; arte por cenário; regras opcionais separadas; acesso direto à demonstração.');
+
+await import("./verify-dnd-practical.mjs");

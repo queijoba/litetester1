@@ -51,6 +51,7 @@ export function InviteActions({code,id,image}){
 
 const moreInfo={
  'ordem-operacoes':'Preparação privada, pistas e documentos da equipe',
+ oficina:'Recibos, lojas, itens e correspondência da campanha',
  anotacoes:'Notas da mesa',investigacao:'Pistas e descobertas',relatorios:'Registros das sessões',
  mapamental:'Conexões privadas do mestre',biblioteca:'Materiais compartilhados',tabelas:'Sorteios da campanha',
  resumo:'Dados da campanha e regras rápidas'

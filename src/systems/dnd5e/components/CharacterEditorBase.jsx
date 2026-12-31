@@ -1,3 +1,4 @@
+import {ClassSelect,SubclassSelect} from './ClassIdentity.jsx';
 import {AutoRoll,ItemRolls,useDiceAuto} from '../../../components/diceTray/FullAuto.jsx';
 import {entrySpec,d20Test} from '../../../components/diceTray/rollFormula.js';
 import InventoryPreview from './InventoryPreview.jsx';
@@ -42,7 +43,7 @@ export default function DndCharacterEditor({ scope }) {
 
   const selectedClass = getDndClassByLabel(data.bio?.classe || '');
   const requestedMainTab = ['status', 'recursos', 'magias', 'classe', 'inventario'].includes(mobileTab) ? mobileTab : 'status';
-  const activeMainTab = requestedMainTab === 'classe' && !selectedClass ? 'status' : requestedMainTab;
+  const activeMainTab = requestedMainTab;
   const legacyClass = data.bio?.classe && !selectedClass ? String(data.bio.classe) : '';
   const classResourceData = selectedClass ? (data.recursosClasse?.[selectedClass.id] || {}) : {};
 
@@ -276,12 +277,12 @@ export default function DndCharacterEditor({ scope }) {
           const mod=getDndAbilityMod(score);
           const saveTotal=mod+(proficient?skillPB:0);
           return <div key={attr} className="dnd-v3-ability dnd-model-ability" data-ability={attr}>
-            <div className="dnd-v3-ability-label" title={label}><span className="dnd-attr-short">{attr.toUpperCase()}</span><span className="dnd-attr-full">{label}</span></div>
+            <div className="dnd-v3-ability-label" title={label}><span className="dnd-attr-symbol" aria-hidden="true">{{for:'⚔',des:'➶',con:'✚',int:'✧',sab:'◉',car:'♢'}[attr]}</span><span className="dnd-attr-short">{attr.toUpperCase()}</span><span className="dnd-attr-full">{label}</span></div>
             <div className="dnd-ability-core">
               <svg className="dnd-ability-emblem" viewBox="0 0 120 112" preserveAspectRatio="none" aria-hidden="true"><path d={layout.shape} className="dnd-ability-outline" vectorEffect="non-scaling-stroke"/><path d={layout.inner} className="dnd-ability-inlay" vectorEffect="non-scaling-stroke"/></svg>
               <div className="dnd-ability-values">
                 <output className="dnd-v3-ability-mod" aria-label={'Modificador de '+label}>{formatDndMod(mod)}</output>
-                <label className="dnd-ability-score"><span>BASE</span><input type="number" aria-label={'Valor base de '+label} value={score} onChange={e=>updateField(`atributos.${attr}`,Number(e.target.value)||10)}/></label>
+                <label className="dnd-ability-score"><span>BASE</span><input type="number" aria-label={'Valor base de '+label} value={score} onChange={e=>updateField(`atributos.${attr}`,e.target.value===''?10:Number(e.target.value))}/></label>
               </div>
             </div>
             <label className="dnd-v3-save-line" title={`Salvaguarda de ${label}`}>
@@ -296,12 +297,12 @@ export default function DndCharacterEditor({ scope }) {
 
   return (
     <div className="dnd-paper dnd-v3 font-dnd">
-      <div className={`dnd-v3-main-tabs dnd-v4-main-tabs dnd-v5-main-tabs dnd-inv-tabs sticky top-0 z-20 ${selectedClass ? 'has-class-tab' : ''}`}>
+      <div className={`dnd-v3-main-tabs dnd-v4-main-tabs dnd-v5-main-tabs dnd-inv-tabs sticky top-0 z-20 has-class-tab`}>
         <button type="button" onClick={() => setMobileTab('status')} className={activeMainTab === 'status' ? 'active' : ''}>Ficha & Combate</button>
         <button type="button" onClick={() => setMobileTab('inventario')} className={activeMainTab === 'inventario' ? 'active' : ''}>Inventário</button>
         <button type="button" onClick={() => setMobileTab('recursos')} className={activeMainTab === 'recursos' ? 'active' : ''}>Recursos</button>
         <button type="button" onClick={() => setMobileTab('magias')} className={activeMainTab === 'magias' ? 'active' : ''}>Magias</button>
-        {selectedClass && <button type="button" onClick={() => setMobileTab('classe')} className={activeMainTab === 'classe' ? 'active class-tab' : 'class-tab'}>{selectedClass.icon} {selectedClass.label}</button>}
+        <button type="button" onClick={() => setMobileTab('classe')} className={activeMainTab === 'classe' ? 'active class-tab' : 'class-tab'}>Classe &amp; Subclasse</button>
       </div>
 
       {activeMainTab !== 'status' && (
@@ -314,7 +315,7 @@ export default function DndCharacterEditor({ scope }) {
         </div>
       )}
 
-      <div className="dnd-v3-sheet">
+      <div className="dnd-v3-sheet" hidden={scope.customDndTab}>
         {activeMainTab === 'status' && (
           <div className="dnd-v3-pane dnd-v10-status dnd-model-status" data-dnd-layout={sheetModel}>
             <header className="dnd-v3-header dnd-model-hero">
@@ -325,8 +326,9 @@ export default function DndCharacterEditor({ scope }) {
                 <div className="dnd-v3-brand"><span>D&D 5.5E</span><small>Regras 2024</small></div>
                 <input className="dnd-v3-name" value={data.bio?.nome || ''} onChange={e => updateField('bio.nome', e.target.value)} placeholder="Nome do Personagem" />
                 <div className="dnd-v3-bio-grid">
-                  <label><span>Classe</span><select value={data.bio?.classe || ''} onChange={e => updateField('bio.classe', e.target.value)}><option value="">Selecione a classe...</option>{legacyClass && <option value={legacyClass}>{legacyClass} (legado)</option>}{DND_AVAILABLE_CLASSES.map(item => <option key={item.id} value={item.label}>{item.label}{item.edition?' ('+item.edition+')':''}</option>)}</select></label>
-                  <label><span>Subclasse</span><input value={data.bio?.subclasse || ''} onChange={e => updateField('bio.subclasse', e.target.value)} /></label>
+                  <ClassSelect data={data} updateField={updateField}/>
+                  <SubclassSelect data={data} updateField={updateField}/>
+                  <button className="dnd-practical-class-link" type="button" onClick={()=>setMobileTab('classe')}>Habilidades e progressão da classe →</button>
                   <label><span>Nível</span><input type="number" min="1" value={data.bio?.nivel ?? 1} onChange={e => updateField('bio.nivel', Math.max(1, Number(e.target.value) || 1))} /></label>
                   <label><span>Espécie</span><input value={data.bio?.linhagem || ''} onChange={e => updateField('bio.linhagem', e.target.value)} /></label>
                   <label><span>Origem / Antecedente</span><input value={data.bio?.antecedente || ''} onChange={e => updateField('bio.antecedente', e.target.value)} /></label>
@@ -496,7 +498,7 @@ export default function DndCharacterEditor({ scope }) {
           </div>
         )}
 
-        {activeMainTab === 'classe' && selectedClass && (
+        {activeMainTab === 'classe' && selectedClass && !scope.customDndTab && (
           <div className="dnd-v3-pane dnd-v5-class-page">
             <section className="dnd-v5-class-hero">
               <div className="dnd-v5-class-icon" aria-hidden="true">{selectedClass.icon}</div>
@@ -530,7 +532,7 @@ export default function DndCharacterEditor({ scope }) {
           </div>
         )}
 
-        {activeMainTab === 'magias' && (
+        {activeMainTab === 'magias' && !scope.customDndTab && (
           <div className="dnd-v3-pane dnd-v4-spell-page">
             <section className="dnd-v4-spell-toolbar">
               <div className="dnd-v4-spell-title">
