@@ -6,12 +6,13 @@
 .vl-choose p{font-size:14px;margin:6px 0 22px}
 .vl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .vl-grid button,.vl-catalog .vl-head{background:var(--vl-hero,var(--vl-head));color:var(--vl-hero-ink,var(--vl-head-ink));display:flex;align-items:center;gap:14px;text-align:left;border:0;border-bottom:3px solid var(--vl-rule,var(--vl-edge));padding:17px}
+.vl-grid button>span:last-child{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .vl-grid button{min-height:112px;border-radius:var(--vl-radius);transition:filter .15s}
 .vl-grid button:hover{filter:brightness(1.06);box-shadow:inset 0 0 0 2px var(--vl-rule,var(--vl-edge))}
 .vl-grid button:focus-visible{outline:3px solid var(--lite-ink);outline-offset:2px}
 .vl-grid button strong,.vl-head h1,.vl-detail h2{font:800 19px/1.15 var(--vl-font,Georgia,serif);display:block}
 .vl-grid button small{display:block;font-size:12px;line-height:1.35;margin-top:6px;color:inherit}
-.vl-mark{display:grid;grid-template:100% / 100%;place-items:center;width:50px;height:50px;flex:none;background:#1116;font:bold 15px var(--vl-font);color:#fff;border:1px solid #fff4}
+.vl-mark{display:grid;grid-template:100% / 100%;place-items:center;width:50px;height:50px;flex:none;background:#1116;font:bold 15px var(--vl-font,Georgia,serif);color:#fff;border:1px solid #fff4}
 .vl-mark img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
 .vl-grid button{flex-direction:column;gap:10px;text-align:center;padding:16px 10px}
 
@@ -21,7 +22,7 @@
 .vl-editions button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:44px;padding:6px 4px}
 .vl-editions .vl-mark{width:28px;height:28px}
 .vl-editions button[aria-pressed=true]{box-shadow:inset 0 -3px var(--vl-edge)}
-.vl-catalog{color:var(--vl-ink);background:var(--vl-paper);border:1px solid var(--vl-line);border-radius:var(--vl-radius);font-size:14px;overflow:hidden;color-scheme:var(--vl-scheme,light);box-shadow:0 9px 28px #0002}
+.vl-catalog{color:var(--vl-ink);background:var(--vl-paper);border:1px solid var(--vl-line);border-radius:var(--vl-radius);font-size:14px;overflow:hidden;scrollbar-color:var(--vl-muted) var(--vl-soft);color-scheme:var(--vl-scheme,light);box-shadow:0 9px 28px #0002}
 .vl-catalog[data-vl-system="rotaZero"]{font-family:var(--vl-font)}
 :is([data-vl-system="cyberpunkRed"],[data-vl-system="3det"],[data-vl-system="somdas6"]) :is(h1,h2,.vl-tabs button){text-transform:uppercase;letter-spacing:.035em}
 .vl-catalog .vl-head h1{font-size:clamp(19px,3vw,26px)}
@@ -72,7 +73,7 @@
 .vl-editions .vl-mark[data-vl-icon="3det"]{width:38px}
 @media(max-width:680px){.vl-grid .vl-mark{height:50px;width:50px}.vl-grid .vl-mark[data-vl-icon="3det"]{width:80px}.vl-head .vl-mark[data-vl-icon="3det"]{width:52px}}
 body .vl-catalog .vl-filters :is(input,select,option){background-color:var(--vl-field)!important;color:var(--vl-ink)!important;border-color:var(--vl-line)!important;color-scheme:var(--vl-scheme,light)}
-body .vl-catalog .vl-filters input::placeholder{color:var(--vl-ink)!important;opacity:.68}
+body .vl-catalog .vl-filters input::placeholder{color:var(--vl-ink)!important;opacity:.8}
 
 /* A marca permanece estável. As cores do catálogo existem só enquanto ele está aberto. */
 body:is(.theme-default,.theme-dark):not(:has(.vl-catalog)) .lite-site-header{
@@ -105,7 +106,7 @@ body:is(.theme-default,.theme-dark):not(:has(.vl-catalog)) .lite-site-header .li
 .vl-detail dd{margin:0}
 .vl-rules{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));padding:16px;align-items:start}
 .vl-rules section{min-width:0}
-.vl-rules h2{font:700 18px/1.3 var(--vl-font);color:var(--vl-accent);margin:0 0 8px}
+.vl-rules h2{font:700 18px/1.3 var(--vl-font,Georgia,serif);color:var(--vl-accent);margin:0 0 8px}
 .vl-rules section>div{overflow:auto;max-height:45dvh;border:1px solid var(--vl-line)}
 .vl-rules table{width:100%;font-size:13px;line-height:1.5;border-spacing:0;border-collapse:separate}
 .vl-rules :is(th,td){text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--vl-line);color:var(--vl-ink);background:var(--vl-paper);word-break:normal;overflow-wrap:normal}
