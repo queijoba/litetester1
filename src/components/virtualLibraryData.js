@@ -23,7 +23,7 @@ export const LIBRARY_ICONS={
 export async function loadSystemLibrary(system){
  switch(system){
  case 'ordemParanormal':{
-  const [{ORDEM_LIBRARY_CATALOG},{ORDEM_CLASSES,SURVIVOR_STAGE_GUIDE},{progressBenefit}]=await Promise.all([
+  const [{ORDEM_LIBRARY_CATALOG},{ORDEM_CLASSES,SURVIVOR_STAGE_GUIDE,CLASSIC_NEX},{progressBenefit}]=await Promise.all([
    import('../systems/ordemParanormal/libraryCatalog.js'),import('../systems/ordemParanormal/progression.js'),import('../systems/ordemParanormal/advancementGuide.js')
   ]);
   const classes=ORDEM_CLASSES.map(nome=>{
@@ -31,9 +31,9 @@ export async function loadSystemLibrary(system){
    if(nome==='Mundano')return {...base,desc:'Personagem de NEX 0%. Consulte a criação de mundanos. Na passagem para agente, a escolha da classe é manual.'};
    if(nome==='Sobrevivente')return {...base,fonte:'Sobrevivendo ao Horror',pagina:'30–32',desc:'NEX 0%. A evolução é dividida em cinco estágios.',marcos:SURVIVOR_STAGE_GUIDE.map(x=>[x.stage+'º estágio',x.name+' — '+x.note])};
    const start=progressBenefit({bio:{classe:nome}},{nex:5});
-   return {...base,desc:'NEX 5% · '+start.title+'\n'+start.notes.join('\n')};
+   return {...base,desc:'NEX 5% · '+start.title+'\n'+start.notes.join('\n'),marcos:CLASSIC_NEX.slice(1).map(nex=>['NEX '+nex+'%',progressBenefit({bio:{classe:nome}},{nex}).title])};
   });
-  return [...classes,...ORDEM_LIBRARY_CATALOG];
+  return [...classes,...ORDEM_LIBRARY_CATALOG.map(x=>x.tipo!=='trilha'||!x.progressao?x:{...x,marcos:x.progressao.map(m=>[m.estagio?m.estagio+'º estágio':'NEX '+m.nex+'%',[m.nome,m.desc].filter(Boolean).join(' — ')])})];
  }
  case 'dnd5e':{const [{DND_2024_CLASSES},{getDndLibraryEntries},{default:profiles}]=await Promise.all([import('../systems/dnd5e/classPanels.js'),import('./dndLibraryFilters.js'),import('../systems/dnd5e/phb2024-subclass-profiles.js')]);
  const classLabel=id=>DND_2024_CLASSES.find(c=>c.id===id)?.label||id;
