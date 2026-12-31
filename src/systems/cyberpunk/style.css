@@ -253,10 +253,10 @@ body .lite-feature-carousel .lite-feature-campaign p{color:#f1f5ff;font-size:12p
 body .lite-feature-carousel .lite-feature-campaign .lite-hero-actions a{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:760px){body .lite-feature-carousel .lite-feature-campaign .lite-hero-copy{max-width:94%}body .lite-feature-carousel .lite-feature-campaign h2{font-size:clamp(23px,6.3vw,35px)}body .lite-feature-carousel .lite-feature-campaign:before{background:linear-gradient(90deg,#10131ff0,#10131fc0 60%,#10131f55)}body .lite-feature-carousel .lite-feature-campaign p{font-size:11px}body .lite-feature-carousel .lite-feature-campaign .lite-hero-actions{flex-wrap:wrap;gap:6px}}
 
-/* 1.5.7: D&D carousel uses the original linked animation, with a readable fallback. */
+/* 1.5.7: D&D carousel uses the supplied local animation, with a readable fallback. */
 body .lite-feature-carousel .lite-feature-dnd{width:100%;height:var(--feature-height);box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;padding:22px 28px;display:flex;align-items:center;background:#203a32;color:#fff8e5}
 .lite-feature-dnd-art{position:absolute;inset:0 0 0 auto;width:69%;height:100%;z-index:-2;overflow:hidden;background:radial-gradient(ellipse at center,#7b8270,#263d33 70%)}
-.lite-feature-dnd-art img,.lite-feature-dnd-art iframe{width:100%;height:100%;object-fit:cover;object-position:center;border:0;position:absolute;inset:0;pointer-events:none}
+.lite-feature-dnd-art img{width:100%;height:100%;object-fit:cover;object-position:center;border:0;position:absolute;inset:0;pointer-events:none}
 .lite-feature-dnd:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#152c26 0%,#152c26f2 28%,#152c2677 59%,#152c2611);z-index:-1;pointer-events:none}
 .lite-feature-dnd-copy{max-width:min(55%,480px);min-width:0}
 .lite-feature-dnd-copy>span{color:#eacb9c;font:800 10px/1.3 system-ui;letter-spacing:.13em}

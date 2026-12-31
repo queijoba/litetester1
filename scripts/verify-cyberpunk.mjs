@@ -7,4 +7,4 @@ const css=readFileSync('src/systems/cyberpunk/style.css','utf8');const tabs=edit
 
 assert(editor.includes('/deltarune-banner.gif')&&editor.includes('https://tenor.com/qS1aPVbJVY1.gif')&&editor.includes('onClick={onCreateFabula}')&&app.includes('onCreateFabula={()=>')&&css.includes('.lite-feature-fabula-art img'));console.log('✓ Fábula Ultima: sexto destaque, GIF e criação nativa.');
 
-assert(editor.includes('/frieren-mimic-banner.gif')&&editor.includes('https://tenor.com/lOdllP0Idzp.gif')&&editor.includes('onClick={onCreateDnd}')&&app.includes('onCreateDnd={()=>loadTemplate(initialDndPcData)}')&&css.includes('.lite-feature-dnd-art img'));console.log('✓ D&D: destaque Frieren, criação de ficha e alternativa de carregamento.');
+assert(editor.includes('/dnd-jester-banner.gif')&&editor.includes('Jester, Critical Role')&&!editor.includes('DND_CDN')&&!editor.includes('DND_EMBED')&&editor.includes('onClick={onCreateDnd}')&&app.includes('onCreateDnd={()=>loadTemplate(initialDndPcData)}')&&css.includes('.lite-feature-dnd-art img'));console.log('✓ D&D: destaque Jester local, criação de ficha e carregamento prioritário.');
