@@ -109,6 +109,9 @@ body:is(.theme-default,.theme-dark):not(:has(.vl-catalog)) .lite-site-header .li
 .vl-rules h2{font:700 18px/1.3 var(--vl-font,Georgia,serif);color:var(--vl-accent);margin:0 0 8px}
 .vl-rules section>div{overflow:auto;max-height:45dvh;border:1px solid var(--vl-line)}
 .vl-rules table{width:100%;font-size:13px;line-height:1.5;border-spacing:0;border-collapse:separate}
+/* Keep header and row contrast independent of global theme-dark table colors. */
+body .vl-catalog .vl-rules :is(table,th,td){color:var(--vl-ink)!important}
+body .vl-catalog .vl-rules thead th{color:var(--vl-head-ink)!important}
 .vl-rules :is(th,td){text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--vl-line);color:var(--vl-ink);background:var(--vl-paper);word-break:normal;overflow-wrap:normal}
 .vl-rules thead th{position:sticky;top:0;background:var(--vl-head);color:var(--vl-head-ink)}
 .vl-rules tbody tr:nth-child(even) :is(th,td){background:var(--vl-soft)}
