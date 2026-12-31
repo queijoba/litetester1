@@ -130,3 +130,9 @@ if(!app.includes('pj-system-picker-dialog')){
  app=app.slice(0,a)+block+app.slice(z);
  writeFileSync(path,app);
 }
+
+// Add the seventh carousel action only after all historical anchors were applied.
+if(!app.includes('onCreateDnd={()=>')){
+ rep("onCreateFabula={()=>{setCreateTarget('pc');setFabulaCreateSupplements({...FABULA_DEFAULT_SUPPLEMENTS});setShowFabulaModelModal(true)}}>","onCreateFabula={()=>{setCreateTarget('pc');setFabulaCreateSupplements({...FABULA_DEFAULT_SUPPLEMENTS});setShowFabulaModelModal(true)}} onCreateDnd={()=>loadTemplate(initialDndPcData)}>");
+ writeFileSync(path,app);
+}
