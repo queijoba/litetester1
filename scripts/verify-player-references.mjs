@@ -74,3 +74,47 @@ const fields=facetsFor('dnd5e','magias',spells,{});
 assert(!fields.find(x=>x.key==='classe').options.includes('Evocação'));
 assert(fields.find(x=>x.key==='escola').options.includes('Evocação'));
 console.log('✓ Biblioteca: categorias, filtros, progressão e subclasses.');
+
+/* Keep the catalog synchronized with the canonical styles, irrespective of the saved theme. */
+import {readFileSync as readThemeFile} from 'node:fs';
+const readStyle=path=>readThemeFile(new URL('../src/'+path,import.meta.url),'utf8');
+const baseStyles=readStyle('components/system-base-themes.css');
+const luminance=hex=>hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255)
+ .map(x=>x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4)
+ .reduce((total,x,i)=>total+x*[.2126,.7152,.0722][i],0);
+const styles={};
+for(const [id] of LIBRARY_SYSTEMS){
+ const block=baseStyles.split('[data-vl-system="'+id+'"],')[1]?.split('}')[0];
+ assert(block?.includes('body:has(.vl-catalog[data-vl-system="'+id+'"])'),id);
+ const colors=styles[id]=Object.fromEntries([...block.matchAll(/--vl-([a-z-]+):(#[a-f0-9]{6});/gi)].map(m=>[m[1],m[2]]));
+ for(const [a,b] of [['ink','paper'],['ink','field'],['ink','soft'],['accent','soft'],['accent','paper'],['muted','paper'],['head-ink','head'],['edge','head'],['action','on']]){
+  const [light,dark]=[luminance(colors[a]),luminance(colors[b])].sort((x,y)=>y-x);
+  assert((light+.05)/(dark+.05)>=4.5,id+' '+a+' / '+b);
+ }
+}
+function compareSheet(id,file,selector,mapping){
+ const rule=readStyle('systems/'+file).split(selector)[1]?.split('}')[0];
+ assert(rule,file);
+ for(const [name,property] of Object.entries(mapping)){
+  assert(rule.includes('--'+property+':'+styles[id][name]+';'),id+' '+name+' must match '+property);
+ }
+}
+compareSheet('ordemParanormal','ordemParanormal/components/archive-styles.css','[data-ordem-archive="physical"]{',
+ {bg:'ar-bg',paper:'ar-panel',soft:'ar-raised',field:'ar-field',ink:'ar-ink',muted:'ar-muted',line:'ar-edge',accent:'ar-accent',action:'ar-tab',on:'ar-tab-ink'});
+compareSheet('dnd5e','dnd5e/dnd-sheet-themes.css','[data-dnd-theme="classic"]{',
+ {bg:'dnd-t-bg',paper:'dnd-t-paper',soft:'dnd-t-soft',ink:'dnd-t-ink',muted:'dnd-t-muted',line:'dnd-t-line',accent:'dnd-t-accent',head:'dnd-t-header'});
+compareSheet('fabula','fabulaUltima/components/character-sheet.css','body .fu-paper-editor{',
+ {bg:'fu-paper',ink:'fu-ink',muted:'fu-muted',soft:'fu-soft',line:'fu-line',accent:'fu-heading'});
+compareSheet('3det','3det/components/victory-sheet-themes.css','.tresdet-custom{',
+ {bg:'td-paper',ink:'td-ink',head:'td-head',action:'td-accent',on:'td-accent-ink'});
+for(const [id,file,keys] of [
+ ['skyfall','systems/skyfall/skyfall-theme.css',['head','bg','ink']],
+ ['dragonbane','pjlite.css',['head','bg','ink']],
+ ['somdas6','pjlite.css',['head','paper','ink']],
+ ['rotaZero','systems/rotaZero/rota-zero.css',['paper','head','soft']],
+ ['cyberpunkRed','systems/cyberpunk/style.css',['paper','bg','accent','edge']]
+]){
+ const css=readStyle(file);
+ for(const key of keys)assert(css.includes(styles[id][key]),id+' '+key);
+}
+console.log('✓ Nove paletas da Biblioteca alinhadas às fichas-base e com contraste verificado.');

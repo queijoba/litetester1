@@ -1,0 +1,132 @@
+/* One palette per base sheet. A catalog takes priority over the home selection.
+   No theme attribute or preference is written to a character, account or browser. */
+/* The system picker may be nested in a differently themed dashboard. */
+:where([data-vl-system]){
+ --vl-font:initial;--vl-hero:initial;--vl-hero-ink:initial;--vl-rule:initial;--vl-kicker:initial;--vl-scheme:initial;
+}
+
+[data-vl-system="ordemParanormal"],
+body:has(.vl-catalog[data-vl-system="ordemParanormal"]),
+body.theme-ordem:where(:has(.lite-site-header):not(:has(.vl-catalog[data-vl-system]))){
+ --vl-bg:#e5decb;--vl-paper:#eee7d6;--vl-soft:#e5dcc5;--vl-field:#f6f1e5;
+ --vl-ink:#292720;--vl-muted:#5d5444;--vl-line:#95866d;--vl-accent:#893831;
+ --vl-head:#292720;--vl-head-ink:#f5efdf;--vl-action:#292720;--vl-on:#f5efdf;--vl-edge:#e5dcc5;
+ --vl-texture:repeating-linear-gradient(0deg,transparent 0 28px,#88816a0c 29px 30px);
+ --vl-hero:linear-gradient(112deg,var(--vl-soft),var(--vl-paper));
+ --vl-hero-ink:var(--vl-ink);--vl-kicker:var(--vl-accent);--vl-rule:var(--vl-line);--vl-radius:2px;
+}
+
+[data-vl-system="dnd5e"],
+body:has(.vl-catalog[data-vl-system="dnd5e"]),
+body.theme-dnd:where(:has(.lite-site-header):not(:has(.vl-catalog[data-vl-system]))){
+ --vl-bg:#f6ebd5;--vl-paper:#fff9ed;--vl-soft:#e8d7bb;--vl-field:#fff9ed;
+ --vl-ink:#3d2a22;--vl-muted:#715443;--vl-line:#ad8965;--vl-accent:#8e2f24;
+ --vl-head:#482421;--vl-head-ink:#fff1d6;--vl-action:#8e2f24;--vl-on:#fff8e8;--vl-edge:#e8d7bb;
+ --vl-texture:linear-gradient(135deg,#ad89651a 25%,transparent 25%,transparent 75%,#ad89651a 75%);
+ --vl-size:24px 24px;--vl-rule:#ad8965;--vl-radius:5px;
+}
+
+[data-vl-system="fabula"],
+body:has(.vl-catalog[data-vl-system="fabula"]),
+body.theme-fabula:where(:has(.lite-site-header):not(:has(.vl-catalog[data-vl-system]))){
+ --vl-bg:#f5f9f6;--vl-paper:#ffffff;--vl-soft:#e8f0e9;--vl-field:#ffffff;
+ --vl-ink:#263a36;--vl-muted:#50675d;--vl-line:#a9c1b6;--vl-accent:#29483e;
+ --vl-head:#29483e;--vl-head-ink:#ffffff;--vl-action:#29483e;--vl-on:#ffffff;--vl-edge:#e8f0e9;
+ --vl-hero:var(--vl-bg);--vl-hero-ink:var(--vl-accent);--vl-kicker:var(--vl-muted);--vl-rule:var(--vl-line);--vl-radius:6px;
+}
+
+[data-vl-system="skyfall"],
+body:has(.vl-catalog[data-vl-system="skyfall"]),
+body.theme-skyfall:where(:has(.lite-site-header):not(:has(.vl-catalog[data-vl-system]))){
+ --vl-bg:#f6f2e8;--vl-paper:#f5f0e5;--vl-soft:#ece8df;--vl-field:#ffffff;
+ --vl-ink:#30283a;--vl-muted:#594766;--vl-line:#b9914d;--vl-accent:#49335d;
+ --vl-head:#2d173e;--vl-head-ink:#ffffff;--vl-action:#49335d;--vl-on:#ffffff;--vl-edge:#e5dac7;
+ --vl-texture:linear-gradient(180deg,#f6f2e8,#ece8df);--vl-hero:linear-gradient(135deg,#2d173e,#49335d);
+ --vl-rule:#b9914d;--vl-radius:10px 10px 4px 4px;
+}
+
+[data-vl-system="dragonbane"],
+body:has(.vl-catalog[data-vl-system="dragonbane"]),
+body.theme-classic:where(:has(.lite-site-header):not(:has(.vl-catalog[data-vl-system]))){
+ --vl-bg:#e7ddc3;--vl-paper:#eee7d3;--vl-soft:#e1d4b6;--vl-field:#fff8e7;
+ --vl-ink:#2a241d;--vl-muted:#53442f;--vl-line:#8e7d60;--vl-accent:#153e37;
+ --vl-head:#1f5d52;--vl-head-ink:#fff9e8;--vl-action:#1f5d52;--vl-on:#fff9e8;--vl-edge:#fff9e8;
+ --vl-texture:repeating-linear-gradient(0deg,#5a412306 0 1px,transparent 1px 4px),radial-gradient(circle at 8% 4%,#5b452a1a,transparent 23%),radial-gradient(circle at 92% 10%,#315c4e14,transparent 22%),linear-gradient(180deg,#eee7d3,#e7ddc3 52%,#e1d4b6);
+ --vl-hero:linear-gradient(180deg,#2d7769,#1f5d52);--vl-rule:#153e37;--vl-radius:12px 3px 12px 3px;
+}
+
+[data-vl-system="3det"],
+body:has(.vl-catalog[data-vl-system="3det"]),
+body.theme-3det:where(:has(.lite-site-header):not(:has(.vl-catalog[data-vl-system]))){
+ --vl-bg:#f5f5f2;--vl-paper:#ffffff;--vl-soft:#f4f4f5;--vl-field:#ffffff;
+ --vl-ink:#222226;--vl-muted:#52525b;--vl-line:#c9c9c9;--vl-accent:#171717;
+ --vl-head:#171717;--vl-head-ink:#ffffff;--vl-action:#facc15;--vl-on:#171717;--vl-edge:#facc15;
+ --vl-font:Impact,"Arial Black",sans-serif;--vl-radius:8px;
+}
+
+[data-vl-system="somdas6"],
+body:has(.vl-catalog[data-vl-system="somdas6"]),
+body.theme-som6:where(:has(.lite-site-header):not(:has(.vl-catalog[data-vl-system]))){
+ --vl-bg:#e7d4b0;--vl-paper:#f3ebcf;--vl-soft:#ebdfb9;--vl-field:#f8f0d3;
+ --vl-ink:#17130f;--vl-muted:#5b4934;--vl-line:#ccbf97;--vl-accent:#7f1d1d;
+ --vl-head:#0c0b0a;--vl-head-ink:#f3ebcf;--vl-action:#7f1d1d;--vl-on:#f3ebcf;--vl-edge:#f3ebcf;
+ --vl-texture:radial-gradient(circle at top,#7e23141f,transparent 40%),linear-gradient(180deg,#e7d4b0,#d4b589);
+ --vl-radius:18px 4px 18px 4px;--vl-rule:#0c0b0a;
+}
+
+[data-vl-system="rotaZero"],
+body:has(.vl-catalog[data-vl-system="rotaZero"]),
+body.theme-rotazero:where(:has(.lite-site-header):not(:has(.vl-catalog[data-vl-system]))){
+ --vl-bg:#e2d8bb;--vl-paper:#ece4c8;--vl-soft:#e3dac0;--vl-field:#efe8d1;
+ --vl-ink:#18221d;--vl-muted:#374039;--vl-line:#637268;--vl-accent:#294b3b;
+ --vl-head:#0d1713;--vl-head-ink:#e5dec6;--vl-action:#132019;--vl-on:#efe8d1;--vl-edge:#a0b2a5;
+ --vl-font:"Courier New",monospace;--vl-radius:2px;
+ --vl-hero:linear-gradient(135deg,#0d1713,#18261f 62%,#0c1210);--vl-texture:repeating-linear-gradient(0deg,transparent 0 3px,#10201807 4px,transparent 5px),linear-gradient(180deg,#e9e2ca,#e2d8bb);
+ --vl-rule:#788a7e;
+}
+
+[data-vl-system="cyberpunkRed"],
+body:has(.vl-catalog[data-vl-system="cyberpunkRed"]),
+body.theme-cyberpunk:where(:has(.lite-site-header):not(:has(.vl-catalog[data-vl-system]))){
+ --vl-bg:#080f18;--vl-paper:#111d29;--vl-soft:#192b3c;--vl-field:#080f18;
+ --vl-ink:#dcecf0;--vl-muted:#acc4cd;--vl-line:#35505e;--vl-accent:#ebfa52;
+ --vl-head:#111d29;--vl-head-ink:#dcecf0;--vl-action:#ebfa52;--vl-on:#080f18;--vl-edge:#ff526d;
+ --vl-font:Impact,"Arial Black",sans-serif;--vl-scheme:dark;--vl-radius:0;
+ --vl-texture:linear-gradient(130deg,#13273388,transparent 45%),repeating-linear-gradient(0deg,transparent 0 23px,#26485226 24px);
+}
+
+/* Dashboard system themes and the active catalog use the same paper and navigation.
+   Custom backgrounds and campaign styles stay independent. */
+@media screen {
+ body:has(.vl-catalog[data-vl-system]),
+ body:is(.theme-ordem,.theme-dnd,.theme-fabula,.theme-skyfall,.theme-classic,.theme-3det,.theme-som6,.theme-rotazero,.theme-cyberpunk):has(.lite-site-header):not(:has(.jornadas-site)){
+  background-color:var(--vl-bg)!important;
+  background-image:var(--vl-texture,none)!important;
+  background-size:var(--vl-size,auto)!important;
+  background-attachment:fixed!important;
+  min-height:100vh;
+  color-scheme:var(--vl-scheme,light);
+  --lite-bar:var(--vl-head);--lite-bar-ink:var(--vl-head-ink);--lite-art:var(--vl-accent);
+  --lite-ink:var(--vl-ink);--lite-muted:var(--vl-muted);--lite-line:var(--vl-line);
+  --lite-panel:var(--vl-paper);--lite-soft:var(--vl-soft);--lite-bg:var(--vl-bg);
+  --lite-accent:var(--vl-action);--lite-accent-ink:var(--vl-on);
+  --inspired-title:var(--vl-accent);--inspired-field:var(--vl-field);
+  --inspired-button:var(--vl-action);--inspired-button-ink:var(--vl-on);
+  --vl-nav-focus:var(--vl-edge);
+ }
+ body:has(.vl-catalog[data-vl-system]) .lite-site-header,
+ body:is(.theme-ordem,.theme-dnd,.theme-fabula,.theme-skyfall,.theme-classic,.theme-3det,.theme-som6,.theme-rotazero,.theme-cyberpunk):not(:has(.jornadas-site)) .lite-site-header{
+  --lite-bar:var(--vl-head);--lite-bar-ink:var(--vl-head-ink);--lite-art:var(--vl-edge);
+  background:var(--vl-head)!important;color:var(--vl-head-ink)!important;
+ }
+ body:is(:has(.vl-catalog[data-vl-system]),.theme-ordem,.theme-dnd,.theme-fabula,.theme-skyfall,.theme-classic,.theme-3det,.theme-som6,.theme-rotazero,.theme-cyberpunk):not(:has(.jornadas-site)) .lite-site-header .lite-primary-nav{
+  background:color-mix(in srgb,var(--vl-head) 80%,black)!important;
+  border-top:1px solid #ffffff21;
+ }
+ body:is(:has(.vl-catalog[data-vl-system]),.theme-ordem,.theme-dnd,.theme-fabula,.theme-skyfall,.theme-classic,.theme-3det,.theme-som6,.theme-rotazero,.theme-cyberpunk):not(:has(.jornadas-site)) .lite-site-header .lite-primary-nav a{
+  color:var(--vl-head-ink)!important;background:transparent!important;
+ }
+ body:is(:has(.vl-catalog[data-vl-system]),.theme-ordem,.theme-dnd,.theme-fabula,.theme-skyfall,.theme-classic,.theme-3det,.theme-som6,.theme-rotazero,.theme-cyberpunk):not(:has(.jornadas-site)) .lite-site-header .lite-primary-nav a:is(:hover,[aria-current=page],:focus-visible){
+  color:var(--vl-nav-focus)!important;background:#ffffff0c!important;border-bottom-color:currentColor!important;
+ }
+}
