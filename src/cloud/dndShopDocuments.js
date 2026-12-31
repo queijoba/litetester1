@@ -1,4 +1,4 @@
-// All money is normalized to copper pieces (integer). Prices are chosen by the DM.
+// D&D uses copper pieces; other systems keep separate, user-defined currency units.
 export const COINS={PC:1,PP:10,PE:50,PO:100,PL:1000};
 export const CATEGORIES=['Comuns','Mágicos','Serviços','Personalizados'];
 export const FORMATS={receipt57:{label:'Nota térmica 57/58 mm',width:384,thermal:true},receipt80:{label:'Nota térmica 80 mm',width:576,thermal:true},service:{label:'Documento de serviço',width:1240,thermal:false},letter:{label:'Carta / correspondência',width:1240,thermal:false}};
@@ -6,7 +6,9 @@ export const DOCUMENT_FONTS={auto:'Padrão do formato',classic:'Clássica / livr
 export const LOGO_PRESETS={none:'Sem logo',tavern:'Taverna · caneca',smith:'Ferreiro · martelo',alchemy:'Alquimia · frasco',guild:'Guilda · escudo',merchant:'Comerciante · balança',archive:'Arquivo · pena',mechanic:'Oficina · engrenagem'};
 export const SEAL_PRESETS={none:'Sem selo',waxRed:'Lacre de cera vinho',waxBlue:'Lacre de cera azul',inkRound:'Carimbo circular',inkRect:'Carimbo retangular'};
 const id=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
-export const makeLine=(item={})=>({id:id(),name:String(item.name||''),category:CATEGORIES.includes(item.category)?item.category:'Personalizados',qty:1,price:item.price??'',coin:COINS[item.coin]?item.coin:'PO',note:String(item.note||'')});
+const unitName=value=>String(value??'').trim().slice(0,24);
+export const workshopKey=(campaignId,system='dnd5e')=>'pjlite:dm-workshop:'+(system==='dnd5e'?'dnd':encodeURIComponent(system))+':v1:'+String(campaignId||'local');
+export const makeLine=(item={},system='dnd5e')=>({id:id(),name:String(item.name||''),category:CATEGORIES.includes(item.category)?item.category:'Personalizados',qty:1,price:item.price??'',coin:system==='dnd5e'?(Object.hasOwn(COINS,item.coin)?item.coin:'PO'):unitName(item.coin),note:String(item.note||'')});
 export const makeDocument=()=>({id:id(),format:'receipt57',establishment:'',location:'',logo:'',logoPreset:'none',fontStyle:'auto',sealStyle:'none',sealText:'',sealSymbol:'guild',title:'',number:'',date:'',recipient:'',issuer:'',body:'',footer:'',lines:[]});
 export function parsePrice(value){
  const m=String(value??'').trim().match(/^(\d+(?:[,.]\d+)?)\s*(PC|PP|PE|PO|PL)$/i);
@@ -17,11 +19,17 @@ export function priceCopper(price,coin){
  const n=Number(price);const c=Math.round(n*COINS[coin]);
  return Number.isFinite(n)&&n>=0&&Math.abs(c-n*COINS[coin])<1e-6&&c<=1e9?c:null;
 }
-export function summarizeLines(lines=[]){
+function manualPrice(price){
+ if(price===''||price===null||price===undefined||!String(price).trim())return null;
+ const n=Number(price), cents=Math.round(n*100);
+ return Number.isFinite(n)&&n>=0&&Math.abs(cents-n*100)<1e-6&&cents<=1e9?cents:null;
+}
+export function summarizeLines(lines=[],system='dnd5e'){
+ const dnd=system==='dnd5e',groups=new Map();
  let total=0,missing=0;
- const rows=lines.map(l=>{const qty=Math.max(1,Math.min(9999,Math.floor(Number(l.qty)||1))),unit=priceCopper(l.price,l.coin);
- const subtotal=unit===null?null:qty*unit;if(subtotal===null)missing++;else total+=subtotal;return {...l,qty,unit,subtotal};});
- return {total,missing,rows};
+ const rows=lines.map(l=>{const qty=Math.max(1,Math.min(9999,Math.floor(Number(l.qty)||1))),unit=dnd?priceCopper(l.price,l.coin):manualPrice(l.price);
+ const subtotal=unit===null?null:qty*unit;if(subtotal===null)missing++;else if(dnd)total+=subtotal;else{const k=unitName(l.coin);groups.set(k,(groups.get(k)||0)+subtotal)}return {...l,qty,unit,subtotal};});
+ return {total:dnd?total:null,missing,rows,groups:[...groups]};
 }
 export function formatCopper(n){
  if(n===null)return 'A combinar';
@@ -29,6 +37,19 @@ export function formatCopper(n){
  for(const [coin,mul] of [['PO',100],['PP',10],['PC',1]]){if(v>=mul){parts.push(Math.floor(v/mul)+' '+coin);v%=mul;}}
  return parts.join(' · ')||'0 PC';
 }
+const amountFormat=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2});
+export function formatWorkshopAmount(n,coin,system='dnd5e'){
+ if(n==null)return 'A combinar';
+ if(system==='dnd5e')return formatCopper(n);
+ return amountFormat.format(n/100)+(unitName(coin)?' '+unitName(coin):'');
+}
+export function formatWorkshopTotal(sum,system='dnd5e'){
+ return system==='dnd5e'?formatCopper(sum.total):sum.groups.map(([coin,n])=>formatWorkshopAmount(n,coin,system)).join(' · ')||(sum.missing?'A combinar':'0');
+}
+export const GENERIC_CATALOG=[
+ ['Suprimentos','Comuns'],['Ferramentas','Comuns'],['Equipamento','Comuns'],['Item especial','Mágicos'],
+ ['Hospedagem','Serviços'],['Alimentação','Serviços'],['Transporte','Serviços'],['Reparo','Serviços'],['Trabalho especializado','Serviços']
+].map(([name,category],i)=>({id:'generic-'+i,name,category,price:'',coin:'',note:'Modelo editável · preço definido pelo mestre'}));
 export const SERVICES=[
  ['Hospedagem simples','', 'PO','Preço da campanha por diária'],
  ['Refeição e bebida','', 'PP','Preço da campanha por refeição'],

@@ -1,8 +1,8 @@
 import {drawDocumentEmblem,drawDocumentSeal} from './dndDocumentMarks.js';
-import {FORMATS,summarizeLines,formatCopper} from './dndShopDocuments.js';
+import {FORMATS,summarizeLines,formatWorkshopAmount,formatWorkshopTotal} from './dndShopDocuments.js';
 const loadImage=url=>new Promise(resolve=>{if(!url){resolve(null);return;}const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src=url;});
 // Draw to a physical-width canvas; layout is measured before rendering so long letters/receipts never crop.
-export async function renderShopDocument(doc){
+export async function renderShopDocument(doc,system='dnd5e'){
  const format=FORMATS[doc.format]||FORMATS.receipt57,thermal=format.thermal,W=format.width,scale=thermal?W/384:2.5;
  const pad=Math.round((thermal?18:30)*scale),cw=W-2*pad,canvas=document.createElement('canvas'),measure=document.createElement('canvas').getContext('2d');
  const style=doc.fontStyle||'auto',handwritten=style==='handwritten';
@@ -31,9 +31,9 @@ export async function renderShopDocument(doc){
  text(doc.recipient?'Destinatário: '+doc.recipient:'',{bold:true});text(doc.issuer?'Emitente: '+doc.issuer:'',{size:13});
  if(doc.body){space(10);text(doc.body,{size:thermal?13:16});}
  if(doc.lines?.length){rule();text(doc.format==='service'?'Serviços e materiais':'Itens e serviços',{bold:true,size:16,font:face});space(4);
- const {rows,total,missing}=summarizeLines(doc.lines);
- rows.forEach(r=>{text(r.qty+' × '+(r.name||'Item sem nome'),{bold:true,size:thermal?13:15});text((r.unit===null?'Preço a combinar':formatCopper(r.unit)+' / un.')+'  |  '+(r.subtotal===null?'—':formatCopper(r.subtotal)),{size:thermal?12:13,align:'right',color:muted});if(r.note)text(r.note,{size:11,color:muted});space(thermal?5:7)});
- rule();text((missing?'Subtotal conhecido: ':'TOTAL: ')+formatCopper(total),{bold:true,size:thermal?17:20,align:'right',font:face});if(missing)text(missing+' linha(s) sem preço definido.',{size:12,align:'right',color:muted});}
+ const sum=summarizeLines(doc.lines,system),{rows,missing}=sum;
+ rows.forEach(r=>{text(r.qty+' × '+(r.name||'Item sem nome'),{bold:true,size:thermal?13:15});text((r.unit===null?'Preço a combinar':formatWorkshopAmount(r.unit,r.coin,system)+' / un.')+'  |  '+(r.subtotal===null?'—':formatWorkshopAmount(r.subtotal,r.coin,system)),{size:thermal?12:13,align:'right',color:muted});if(r.note)text(r.note,{size:11,color:muted});space(thermal?5:7)});
+ rule();text((missing?'Subtotal conhecido: ':'TOTAL: ')+formatWorkshopTotal(sum,system),{bold:true,size:thermal?17:20,align:'right',font:face});if(missing)text(missing+' linha(s) sem preço definido.',{size:12,align:'right',color:muted});}
  if(doc.footer){space(20);text(doc.footer,{size:13,align:thermal?'center':'left',color:muted});}
  if(doc.sealStyle&&doc.sealStyle!=='none'){space(16);const size=Math.round((thermal?93:86)*scale),at=y;const label=String(doc.sealText||'').slice(0,32);commands.push(ctx=>drawDocumentSeal(ctx,doc.sealStyle,doc.sealSymbol,label,thermal?W/2:W-pad-size/2,at+size/2,size,thermal));y+=size;space(5);}
  if(!thermal){space(40);const lineY=y;commands.push(ctx=>{ctx.strokeStyle=gold;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(W/2-165,lineY);ctx.lineTo(W/2+165,lineY);ctx.stroke()});space(6);text(doc.issuer||'Assinatura',{align:'center',size:13,color:muted});}
