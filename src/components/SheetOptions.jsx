@@ -20,7 +20,7 @@ export function SheetSystemIcon({data}){
   }else if(['dnd5e','dnd','dnd55','dnd2024'].includes(system)){
     src='/dnd-card-icons/'+normalizeDndTheme(data.dndTheme)+'.svg';
   }else{
-    src=({dragonbane:'/system-icons/dragonbane.webp',fabula:'/system-icons/fabula.webp','3det':'/system-icons/3det.webp',somdas6:'/system-icons/som6.webp'})[system];
+    src=({dragonbane:'/system-icons/dragonbane.webp',fabula:'/system-icons/fabula.webp','3det':'/system-icons/victory.png',skyfall:'/system-icons/skyfall.png',rotaZero:'/system-icons/rota-zero.svg',cyberpunkRed:'/system-icons/cyberpunk-red.svg',somdas6:'/system-icons/som6.webp'})[system];
   }
   return src?<img className="pjl-sheet-system-emblem" src={src} alt="" aria-hidden="true" onError={e=>{e.currentTarget.hidden=true}}/>:null;
 }

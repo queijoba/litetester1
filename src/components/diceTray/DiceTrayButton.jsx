@@ -4,7 +4,7 @@ import {DICE_SIDES,ROLL_MODES,MAX_DICE,MAX_MODIFIER,clampInt,rollDice,rollLabel,
 import {themes,W,H,MAX_VISUAL_TOKENS,renderDiceTray,renderDiceMark,trays} from './diceArt.js';
 import {useDiceAuto,FullAutoToggle} from './FullAuto.jsx';
 import FabulaCheckControls from './FabulaCheck.jsx';
-import {parseFormula,evaluateSpec,readLocal,writeLocal,PRESET_DEFAULTS} from './rollFormula.js';
+import {parseFormula,evaluateSpec,readLocal,writeLocal,PRESET_DEFAULTS,resolvePresetRule} from './rollFormula.js';
 import './dice-tray.css';
 
 function DieMark({sides,theme}){
@@ -131,13 +131,13 @@ export default function DiceTrayButton({system,ordemTheme,attributes}){
  function manualRoll(sides){
   if(lock.current)return;const roll=rollDice(sides,quantity,modifier,mode);setQuantity(roll.qty);setModifier(roll.mod);present(roll);
  }
- function runPreset(spec){if(lock.current||!parseFormula(spec.formula,spec.mode))return;if(system==='fabula'&&['default-0','default-1'].includes(spec.id)&&/^Teste\b/.test(spec.name))spec={...spec,rule:'fabula'};present(evaluateSpec(spec),spec)}
- function repeat(){if(lastSpec.current)runPreset(lastSpec.current);else if(record)manualRoll(record.sides)}
- const persist=next=>{setPresets(next);writeLocal(storeKey,next)};
+ function runPreset(spec){if(lock.current||!parseFormula(spec.formula,spec.mode))return;const resolved=resolvePresetRule(system,spec);present(evaluateSpec(resolved),resolved)}
+ function repeat(){if(lastSpec.current)runPreset(lastSpec.current);else if(record&&!lock.current)present(rollDice(record.sides,record.qty,record.mod,record.mode))}
+ const persist=next=>{if(!writeLocal(storeKey,next)){window.alert('Não foi possível salvar as rolagens neste dispositivo. Libere espaço e tente novamente.');return false}setPresets(next);return true};
  function savePreset(p){if(!p.name.trim()||!parseFormula(p.formula,p.mode))return;const item={...p,name:p.name.trim(),id:p.id||crypto.randomUUID()};
-  persist([...presets.filter(x=>x.id!==item.id&&(!item.targetKey||x.targetKey!==item.targetKey)),item]);setDraft(empty());
+  if(persist([...presets.filter(x=>x.id!==item.id&&(!item.targetKey||x.targetKey!==item.targetKey)),item]))setDraft(empty());
  }
- function deletePreset(id){persist(presets.filter(p=>p.id!==id));if(draft.id===id)setDraft(empty())}
+ function deletePreset(id){if(persist(presets.filter(p=>p.id!==id))&&draft.id===id)setDraft(empty())}
  useEffect(()=>{
   const req=auto?.request;if(!req||handled.current===req)return;handled.current=req;
   const bound=req.spec.targetKey&&presets.find(p=>p.targetKey===req.spec.targetKey);

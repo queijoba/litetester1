@@ -1,3 +1,4 @@
+import {materialLabel} from './materialSource.js';
 import {str,title,kind,norm} from './virtualLibraryDetails.js';
 
 const collate = new Intl.Collator('pt-BR',{numeric:true,sensitivity:'base'});
@@ -21,9 +22,10 @@ export function compareReferences(system,section){
 export function classValues(x){
  return [...new Set([x.classe,x.className,...(Array.isArray(x.classes)?x.classes:[])].filter(Boolean))];
 }
-const label={classe:'Classe',subclasse:'Subclasse',nivelMinimo:'Nível',nivel:'Círculo',escola:'Escola',elemento:'Elemento',circulo:'Círculo',camada:'Camada',grau:'Grau',categoria:'Categoria',disciplina:'Disciplina',grupo:'Grupo',fonte:'Fonte',tipo:'Categoria'};
+const label={classe:'Classe',subclasse:'Subclasse',nivelMinimo:'Nível',nivel:'Círculo',escola:'Escola',elemento:'Elemento',circulo:'Círculo',camada:'Camada',grau:'Grau',categoria:'Categoria',disciplina:'Disciplina',grupo:'Grupo',fonte:'Fonte',material:'Tipo de material',tipo:'Categoria'};
 export function facetValues(x,key){
  if(key==='classe')return classValues(x);
+ if(key==='material')return [x.material||materialLabel(x)];
  const v=str(x[key]).trim();
  return v?[v]:[];
 }
@@ -35,7 +37,7 @@ export function facetsFor(system,section,rows,criteria){
   section==='classe'?[]:section==='magias'?['classe','escola','nivel']:
   ['classe','elemento','circulo','escola','grau','categoria','camada','grupo','disciplina'];
  const result=[];
- for(const key of [...keys,'fonte']){
+ for(const key of [...keys,'material','fonte']){
   const scoped=key==='subclasse'&&criteria.classe?rows.filter(x=>matches(x,{classe:criteria.classe})):rows;
   const options=[...new Set(scoped.flatMap(x=>facetValues(x,key)))].sort(collate.compare);
   if(options.length>1 || (options.length===1 && scoped.some(x=>!facetValues(x,key).length) && key!=='fonte')){
@@ -52,3 +54,4 @@ export function visibleEntries(rows,criteria,query,index,system,section){
  const needle=norm(query.trim());
  return rows.filter(x=>matches(x,criteria)&&(!needle||index.get(x).includes(needle))).sort(compareReferences(system,section));
 }
+

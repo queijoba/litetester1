@@ -23,3 +23,17 @@
  .pjl-player-aid-dialog .pjl-ref-table-scroll :is(th,td){padding:6px 4px}
  .pjl-player-aid-dialog .pjl-ref-table-scroll td:last-child{overflow-wrap:break-word}
 }
+
+/* Keep abbreviated column titles and numeric values intact on compact screens;
+   scroll inside the table rather than forcing the entire dialog to overflow. */
+.pjl-player-aid-dialog .pjl-ref-table-scroll th{white-space:nowrap}
+.pjl-player-aid-dialog .pjl-ref-table-scroll td:first-child{white-space:nowrap}
+.pjl-player-aid-dialog .pjl-ref-table-scroll table{min-width:100%;width:auto}
+.pjl-player-aid-dialog .pjl-ref-table-scroll td:last-child{min-width:9rem}
+.pjl-player-aid-dialog button:focus-visible,.pjl-sheet-quick-aid button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:680px){
+ .pjl-sheet-quick-aid{flex-wrap:wrap}
+ .pjl-sheet-quick-aid>button,.pjl-player-aid-inner nav button{min-height:40px}
+ .pjl-player-aid-dialog .pjl-ref-table-scroll table{font-size:.8rem}
+ .pjl-player-aid-inner header button{min-width:40px;min-height:40px;text-align:center}
+}

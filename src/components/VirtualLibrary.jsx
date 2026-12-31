@@ -1,3 +1,5 @@
+import MaterialBadge from './MaterialBadge.jsx';
+import {materialLabel} from './materialSource.js';
 import React,{useEffect,useMemo,useState} from 'react';
 import {LIBRARY_SYSTEMS,LIBRARY_MENU,VICTORY_LIBRARIES,LIBRARY_ICONS,loadSystemLibrary} from './virtualLibraryData.js';
 import RPGIcon from '../systems/shared/RPGIcon.jsx';
@@ -44,7 +46,7 @@ function Catalog({system,onBack,onSelect}){
  useEffect(()=>{
   let active=true;
   loadSystemLibrary(system).then(data=>{
-   if(active){setEntries(data.filter(x=>x&&title(x)!=='Sem nome'));setBusy(false)}
+   if(active){setEntries(data.filter(x=>x&&title(x)!=='Sem nome').map(x=>({...x,material:materialLabel(x,system)})));setBusy(false)}
   }).catch(()=>{if(active){setBusy(false);setError(true)}});
   return ()=>{active=false};
  },[system]);
@@ -53,7 +55,7 @@ function Catalog({system,onBack,onSelect}){
  const {criteria={},query=''}=filters[type]||{};
  const rows=useMemo(()=>entries.filter(x=>sectionOf(system,x)===type),[entries,system,type]);
  const facets=useMemo(()=>facetsFor(system,type,rows,criteria),[system,type,rows,criteria]);
- const index=useMemo(()=>new Map(entries.map(x=>[x,searchText(x,entryLabel(x))])),[entries]);
+ const index=useMemo(()=>new Map(entries.map(x=>[x,searchText(x,entryLabel(x)+' '+x.material)])),[entries]);
  const filtered=useMemo(()=>visibleEntries(rows,criteria,query,index,system,type),[rows,criteria,query,index,system,type]);
  const selected=picked||filtered[0];
  const fields=selected?referenceFields(selected):[];
@@ -104,13 +106,13 @@ function Catalog({system,onBack,onSelect}){
   <div className="vl-columns" data-reading={!!picked}>
    <div className="vl-list" ref={list}>{filtered.slice(0,limit).map((x,i)=>
     <button type="button" key={String(x.id||title(x))+'-'+i} aria-pressed={selected===x} onClick={()=>setPicked(x)}>
-     <EntryIcon system={system} entry={x}/><span>{career&&levelLabel(x)&&<span className="vl-level">{levelLabel(x)}</span>}<strong>{title(x)}</strong><small>{entryLabel(x)}{cls(x)&&cls(x)!==title(x)?' · '+cls(x):''}{x.subclasse&&kind(x)!=='subclasse'?' · '+x.subclasse:''}{pageLabel(x)?' · '+pageLabel(x):''}</small></span>
+     <EntryIcon system={system} entry={x}/><span>{career&&levelLabel(x)&&<span className="vl-level">{levelLabel(x)}</span>}<strong>{title(x)}</strong><MaterialBadge entry={x} system={system}/><small>{entryLabel(x)}{cls(x)&&cls(x)!==title(x)?' · '+cls(x):''}{x.subclasse&&kind(x)!=='subclasse'?' · '+x.subclasse:''}{pageLabel(x)?' · '+pageLabel(x):''}</small></span>
     </button>)}
     {limit<filtered.length&&<button type="button" onClick={()=>setLimit(l=>l+40)}>Carregar mais referências</button>}
     {!busy&&!error&&!filtered.length&&<p>Nenhum resultado para estes filtros.</p>}
    </div>
    <article className="vl-detail" ref={detail} aria-live="polite">{selected?<><button className="vl-return" onClick={()=>setPicked(null)} type="button">‹ Voltar aos resultados</button>
-    <div className="vl-title"><EntryIcon system={system} entry={selected} large/><div><small>{entryLabel(selected)}</small><h2>{title(selected)}</h2></div></div>
+    <div className="vl-title"><EntryIcon system={system} entry={selected} large/><div><small>{entryLabel(selected)}</small><h2>{title(selected)}</h2><MaterialBadge entry={selected} system={system}/></div></div>
     <p>{desc(selected)||'Entrada de índice. Consulte a fonte para os efeitos e requisitos completos.'}</p>
     <dl>{fields.filter(([,v])=>v).map(([k,v])=><React.Fragment key={k}><dt>{k}</dt><dd style={{whiteSpace:'pre-line'}}>{v}</dd></React.Fragment>)}</dl>
     {related&&(!career||criteria.classe!==title(selected))&&<button type="button" onClick={()=>navigate(relatedType,{criteria:{classe:title(selected)}})}>{career?'Ver progressão e subclasses':system==='fabula'?'Ver poderes da classe':'Ver habilidades da classe'}</button>}
@@ -120,3 +122,4 @@ function Catalog({system,onBack,onSelect}){
   <footer>Catálogo de consulta do PJLite. Para as regras completas, consulte o livro indicado.</footer>
  </section>
 }
+

@@ -58,3 +58,15 @@ export function writeLocal(key,value){try{localStorage.setItem(key,JSON.stringif
 
 export function fabulaDie(attributes,key){const value=String(attributes?.[key]?.atual??'d8').toLowerCase().replace(/^d/,'');return [6,8,10,12].includes(Number(value))?Number(value):8;}
 export function fabulaCheckSpec(attributes,first='des',second='ast',modifier=0,target=''){const mod=Math.max(-MAX_MODIFIER,Math.min(MAX_MODIFIER,Math.trunc(Number(modifier)||0)));return {name:'Teste '+first.toUpperCase()+' + '+second.toUpperCase(),formula:formula(1,fabulaDie(attributes,first))+'+'+formula(1,fabulaDie(attributes,second),mod),mode:'sum',rule:'fabula',target:target===''?null:Number(target)};}
+
+
+// Older saved defaults lack a rule. Only the original named test inherits it;
+// damage/custom d10 rolls must not receive extra critical dice.
+export function resolvePresetRule(system,spec){
+ if(spec.rule!=null)return spec;
+ const p=parseFormula(spec.formula,spec.mode);
+ if(!p)return spec;
+ if(system==='cyberpunkRed'&&spec.id==='default-0'&&/^Teste\b/i.test(spec.name)&&p.mode==='sum'&&p.groups.length===1&&p.groups[0].sides===10&&p.groups[0].qty===1)return {...spec,rule:'cyberpunk'};
+ if(system==='fabula'&&['default-0','default-1'].includes(spec.id)&&/^Teste\b/.test(spec.name))return {...spec,rule:'fabula'};
+ return spec;
+}

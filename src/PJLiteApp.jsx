@@ -1,3 +1,4 @@
+import {planBackupRestore,commitBackupRestore,readBackupCurrent} from './components/backupRestore.js';
 import DiceTrayButton from './components/diceTray/DiceTrayButton.jsx';
 import {threatArtwork} from './cloud/threatArtPack.js';
 import ThreatArtImport from './components/ThreatArtImport.jsx';
@@ -1746,14 +1747,13 @@ const { useState, useEffect, useRef } = React;
                 r.onload = () => {
                     try {
                         const payload = JSON.parse(r.result);
-                        if (!payload?.pjLiteBackup || !Array.isArray(payload.characters) || !Array.isArray(payload.threats)) throw new Error('Backup inválido');
-                        if (!window.confirm('Restaurar este backup substituirá as fichas salvas atualmente. Continuar?')) return;
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload.characters.map(normalizeMetaItem)));
-                        localStorage.setItem(THREAT_STORAGE_KEY, JSON.stringify(payload.threats.map(normalizeMetaItem)));
-                        if (payload.history) localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(payload.history));
+                        const plan=planBackupRestore(payload,readBackupCurrent(localStorage,[STORAGE_KEY,THREAT_STORAGE_KEY,HISTORY_STORAGE_KEY]),normalizeMetaItem);
+                        if (!plan.newCharacters&&!plan.newThreats){showToast('Nenhuma ficha nova. As fichas existentes foram preservadas.');return;}
+                        if (!window.confirm(`Importar ${plan.newCharacters} ficha(s) e ${plan.newThreats} ameaça(s)? ${plan.conflicts} registro(s) com ID existente serão preservados, sem substituição.`)) return;
+                        commitBackupRestore(localStorage,[STORAGE_KEY,THREAT_STORAGE_KEY,HISTORY_STORAGE_KEY],plan);
                         setSavedChars(getSavedCharacters()); setSavedThreats(getSavedThreats());
-                        showToast('Backup restaurado com sucesso.');
-                    } catch { showToast('Não foi possível restaurar: arquivo de backup inválido.'); }
+                        showToast('Backup combinado com sucesso. Fichas existentes preservadas.');
+                    } catch(error) { showToast(error?.message||'Não foi possível restaurar o backup.'); }
                 };
                 r.readAsText(file);
             };
@@ -2552,7 +2552,7 @@ const { useState, useEffect, useRef } = React;
                                                 <p className="text-xs text-gray-600 mb-3">Exporte todas as fichas de uma vez ou restaure um backup completo. A restauração substitui os dados salvos atualmente no navegador.</p>
                                                 <div className="flex flex-wrap gap-2">
                                                     <button onClick={exportFullBackup} className="bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-2 rounded text-xs font-bold">💾 Exportar backup geral</button>
-                                                    <label className="cursor-pointer bg-blue-700 hover:bg-blue-800 text-white px-3 py-2 rounded text-xs font-bold">↩ Restaurar backup<input type="file" accept=".json" className="hidden" onChange={restoreFullBackup}/></label>
+                                                    <label className="cursor-pointer bg-blue-700 hover:bg-blue-800 text-white px-3 py-2 rounded text-xs font-bold">↩ Importar backup<input type="file" accept=".json" className="hidden" onChange={restoreFullBackup}/></label>
                                                 </div>
                                             </div>
                                         </details>

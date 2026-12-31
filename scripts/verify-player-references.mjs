@@ -62,7 +62,7 @@ for(const [system,entries] of Object.entries(data)){
  for(const entry of entries)for(const [label,value] of entry.marcos||[])assert(label&&value&&!String(label+value).includes('undefined'),entry.nome);
 }
 const rituals=data.ordemParanormal.filter(x=>x.tipo==='ritual');
-assert.deepEqual(facetsFor('ordemParanormal','ritual',rituals,{}).map(x=>x.key),['elemento','circulo','fonte']);
+assert.deepEqual(facetsFor('ordemParanormal','ritual',rituals,{}).map(x=>x.key),['elemento','circulo','material','fonte']);
 assert.deepEqual(data.ordemParanormal.find(x=>x.tipo==='classe'&&x.nome==='Especialista').marcos.at(-1)[0],'NEX 99%');
 const careers=data.dnd5e.filter(x=>sectionOf('dnd5e',x)==='classe');
 assert(careers.some(x=>x.tipo==='subclasse'));
@@ -118,3 +118,47 @@ for(const [id,file,keys] of [
  for(const key of keys)assert(css.includes(styles[id][key]),id+' '+key);
 }
 console.log('✓ Nove paletas da Biblioteca alinhadas às fichas-base e com contraste verificado.');
+
+
+import {materialType,MATERIAL_LABELS} from '../src/components/materialSource.js';
+const materialCounts={};
+for(const [system,entries] of Object.entries(data)){
+ const counts={};
+ for(const x of entries){const tag=materialType(x,system);assert(tag in MATERIAL_LABELS);counts[tag]=(counts[tag]||0)+1}
+ assert(!counts.unknown,system+' possui fonte sem classificação');
+ materialCounts[system]=counts;
+}
+assert.equal(materialType({fonte:'Rota Zero v0.5'}),'homebrew');
+assert.equal(materialType({fonte:'D&D SRD 5.2.1 · CC BY 4.0'}),'srd');
+assert.equal(materialType({fonte:'Arquivos Secretos #02'}),'supplement');
+assert.equal(materialType({fonte:'Codex Extra'}),'supplement');
+assert.equal(materialType({fonte:'Outro livro'}),'unknown');
+assert.equal(materialType({fonte:'Livro Básico'},'fabula',true),'personal');
+assert.equal(materialType({homebrew:true,fonte:'Livro Básico'}),'homebrew');
+assert(visibleEntries(rituals,{material:'Suplemento'},'',new Map(),'ordemParanormal','ritual').every(x=>materialType(x)==='supplement'));
+console.log('✓ Proveniência por sistema:',JSON.stringify(materialCounts));
+
+import {readBackupCurrent,planBackupRestore,commitBackupRestore} from '../src/components/backupRestore.js';
+const curr={characters:[{id:'1',bio:{nome:'Local'}}],threats:[],history:{'1':[{at:'antes',data:{id:'1'}}]}};
+const incoming={pjLiteBackup:true,characters:[{id:'1',bio:{nome:'Importado'}},{id:'2'}],threats:[{id:'3'}],history:{'1':[{at:'outra',data:{id:'1'}}],'2':[{at:'nova',data:{id:'2'}}]}};
+const plan=planBackupRestore(incoming,curr);
+assert.equal(plan.conflicts,1);assert.equal(plan.newCharacters,1);assert.equal(plan.newThreats,1);
+assert.deepEqual(plan.characters,[curr.characters[0],{id:'2'}]);assert.deepEqual(plan.history['1'],curr.history['1']);
+assert.throws(()=>planBackupRestore({...incoming,characters:[{id:'__proto__'}]},curr));
+assert.throws(()=>planBackupRestore({...incoming,characters:[{id:'3'}]},curr));
+const keys=['c','t','h'];const before=keys.map((k,i)=>JSON.stringify([curr.characters,curr.threats,curr.history][i]));const map=new Map(keys.map((k,i)=>[k,before[i]]));
+let failed=false;
+const storage={getItem:k=>map.get(k)??null,setItem(k,v){if(k==='t'&&!failed){failed=true;throw Error('quota')}map.set(k,v)},removeItem:k=>map.delete(k)};
+assert.deepEqual(readBackupCurrent(storage,keys),curr);
+assert.throws(()=>commitBackupRestore(storage,keys,plan));assert.deepEqual(keys.map(k=>map.get(k)),before);
+commitBackupRestore(storage,keys,plan);
+assert.deepEqual(readBackupCurrent(storage,keys).characters,plan.characters);
+console.log('✓ Importação de backup: fusão sem substituir fichas, validação e reversão em caso de falha.');
+
+import {resolvePresetRule} from '../src/components/diceTray/rollFormula.js';
+const cyberPreset={name:'Teste',id:'default-0',formula:'1d10+4',mode:'sum'};
+assert.equal(evaluateSpec(resolvePresetRule('cyberpunkRed',cyberPreset),seq(10,4)).total,18);
+assert.equal(evaluateSpec(resolvePresetRule('cyberpunkRed',cyberPreset),seq(1,4)).total,1);
+assert.equal(evaluateSpec(resolvePresetRule('cyberpunkRed',{...cyberPreset,id:'custom',name:'Dano'}),seq(10)).total,14);
+assert.equal(resolvePresetRule('fabula',{id:'default-0',name:'Teste de atributos',formula:'2d8',mode:'sum'}).rule,'fabula');
+console.log('✓ Presets críticos: Cyberpunk usa a regra no teste, não no dano.');
