@@ -1,3 +1,4 @@
+import {artificerLimits,ARTIFICER_URL,ARTIFICER_GUIDE_URL} from '../artificerReference.js';
 import {AutoRoll,ItemRolls} from '../../../components/diceTray/FullAuto.jsx';
 import {entrySpec} from '../../../components/diceTray/rollFormula.js';
 import RPGIcon from '../../shared/RPGIcon.jsx';
@@ -191,7 +192,7 @@ function ClassWorkspace({ scope, selectedClass }) {
             <div className="dnd-v6-class-heading">
               <small>Classe & Subclasse</small>
               <h2>{selectedClass.label}</h2>
-              <p>{selectedClass.summary} A classe é definida em “Ficha & Combate”; aqui você gerencia apenas seus recursos e a subclasse.</p>
+              <p>{selectedClass.summary} A classe é definida em “Ficha & Combate”; aqui você gerencia apenas seus recursos e a subclasse.</p>{selectedClass.id==='artifice'&&(()=>{const l=artificerLimits(characterLevel);return <div className="dnd-artifice-level"><strong>Referência do nível {characterLevel}</strong><span>Infusões: {l.known} conhecidas / {l.active} ativas · Truques: {l.cantrips} · Sintonia: {l.attuned}</span><span>Espaços: {l.slots} (1º círculo em diante)</span><small>Use os contadores manualmente; não altera automaticamente itens nem magias. Lista de magias: interseção com o SRD 2024.</small><a href={ARTIFICER_URL} target="_blank" rel="noreferrer">Classe e infusões (PDF)</a> · <a href={ARTIFICER_GUIDE_URL} target="_blank" rel="noreferrer">Guia de fabricação da mesa</a></div>})()}
             </div>
             <div className="dnd-v6-class-identity compact">
               <div className="dnd-v6-level-badge" title="O nível é alterado na aba Ficha & Combate">
@@ -439,3 +440,4 @@ function SpellWorkspace({ scope }) {
     </div>
   );
 }
+

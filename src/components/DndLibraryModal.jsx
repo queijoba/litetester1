@@ -2,7 +2,7 @@ import MaterialBadge from './MaterialBadge.jsx';
 import RPGIcon from '../systems/shared/RPGIcon.jsx';
 import React,{useEffect,useMemo,useState} from 'react';
 import {createPortal} from 'react-dom';
-import {DND_2024_CLASSES,getDndClassByLabel} from '../systems/dnd5e/classPanels.js';
+import {DND_AVAILABLE_CLASSES,getDndClassByLabel} from '../systems/dnd5e/classPanels.js';
 import {removeAbilityPreset} from './abilityPresetLibrary.js';
 import {getDndLibraryEntries,canUseDndEntry} from './dndLibraryFilters.js';
 import {featRequirementWarnings} from './dndSpeciesFeatActions.js';
@@ -11,7 +11,7 @@ import '../systems/dnd5e/dnd-sheet-themes.css';
 import { normalizeDndTheme } from '../systems/dnd5e/sheetThemes.js';
 
 const circle=value=>Math.max(0,Math.min(9,Number(String(value??'0').match(/\d+/)?.[0]||0)));
-const classNameFor=id=>DND_2024_CLASSES.find(entry=>entry.id===id)?.label||'';
+const classNameFor=id=>DND_AVAILABLE_CLASSES.find(entry=>entry.id===id)?.label||'';
 
 export default function DndLibraryModal({open,initialTab='classe',className='',subclass='',classLevel=1,attributes={},features=[],currentSpecies='',theme='classic',onChoose,onClose}){
  const [tab,setTab]=useState(initialTab);
@@ -202,3 +202,4 @@ export default function DndLibraryModal({open,initialTab='classe',className='',s
   </div>,document.body
  );
 }
+

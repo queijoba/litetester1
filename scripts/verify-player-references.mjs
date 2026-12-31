@@ -167,3 +167,6 @@ assert.equal(evaluateSpec(resolvePresetRule('cyberpunkRed',cyberPreset),seq(1,4)
 assert.equal(evaluateSpec(resolvePresetRule('cyberpunkRed',{...cyberPreset,id:'custom',name:'Dano'}),seq(10)).total,14);
 assert.equal(resolvePresetRule('fabula',{id:'default-0',name:'Teste de atributos',formula:'2d8',mode:'sum'}).rule,'fabula');
 console.log('✓ Presets críticos: Cyberpunk usa a regra no teste, não no dano.');
+
+
+await import("./verify-dnd-workshop.mjs");

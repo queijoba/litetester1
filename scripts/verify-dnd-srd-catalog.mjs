@@ -26,7 +26,7 @@ for(const entry of spells){
  for(const key of ['tempo','alcance','duracao','escola','verbal','somatico','material','concentracao','ritual'])
   assert.ok(x[key]!==undefined,x.nomeOriginal+' campo ausente '+key);
 }
-const validClasses=new Set(DND_2024_CLASSES.map(x=>x.id));
+const validClasses=new Set([...DND_2024_CLASSES.map(x=>x.id),"artifice"]);
 const srdf=features.filter(({entry})=>entry._srdId&&!entry._srdId.startsWith('outline:'));
 assert.equal(srdf.length,220);
 const srds=new Set(srdf.filter(x=>x.entry.origem==='subclasse').map(x=>x.entry.classId));
@@ -78,3 +78,4 @@ assert.ok(!modal.includes('Nome no SRD:'));
 const app=readFileSync('src/PJLiteApp.jsx','utf8');
 assert.ok(app.includes('classLevel={Number(data.bio?.nivel || 1)}'));
 console.log('✓ D&D SRD: 339 magias, 220 habilidades, 12 classes/subclasses, filtros de nível/classe e créditos verificados.');
+

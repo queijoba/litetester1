@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {COINS,FORMATS,parsePrice,priceCopper,summarizeLines,formatCopper,makeDocument,makeLine,copyDocument,readWorkshop,saveWorkshop} from '../src/cloud/dndShopDocuments.js';
+import {ARTIFICER_CLASS,ARTIFICER_FEATURES,ARTIFICER_PROFILES,artificerLimits} from '../src/systems/dnd5e/artificerReference.js';
+import {DND_AVAILABLE_CLASSES,DND_2024_CLASSES,getDndClassByLabel} from '../src/systems/dnd5e/classPanels.js';
+import {getDndLibraryEntries} from '../src/components/dndLibraryFilters.js';
+import {dndMilestones,dndSlots} from '../src/components/playerProgression.js';
+assert.equal(FORMATS.receipt57.width,384);assert.equal(FORMATS.receipt80.width,576);assert.equal(FORMATS.letter.width,1240);
+assert.equal(priceCopper('1.25','PO'),125);assert.equal(priceCopper('','PO'),null);assert.equal(priceCopper('0.01','PC'),null);
+assert.deepEqual(parsePrice('5 PP'),{price:5,coin:'PP'});assert.equal(parsePrice('Variável').price,'');
+const summary=summarizeLines([{qty:2,price:3,coin:'PO'},{qty:2,price:5,coin:'PP'},{qty:1,price:'',coin:'PO'}]);
+assert.equal(summary.total,700);assert.equal(summary.missing,1);assert.equal(formatCopper(summary.total),'7 PO');assert.equal(formatCopper(2525),'25 PO · 2 PP · 5 PC');
+const mem=new Map();const storage={getItem:k=>mem.get(k),setItem:(k,v)=>mem.set(k,v)};
+const a=readWorkshop(storage,'campaign-a');a.docs[0].establishment='Taverna';a.docs[0].lines=[makeLine({name:'Tocha',price:1,coin:'PC'})];assert(saveWorkshop(storage,'campaign-a',a));assert.equal(readWorkshop(storage,'campaign-a').docs[0].establishment,'Taverna');assert(!readWorkshop(storage,'campaign-b').docs[0].establishment);assert.notEqual(copyDocument(a.docs[0]).lines[0].id,a.docs[0].lines[0].id);
+assert.equal(DND_2024_CLASSES.length,12);assert.equal(DND_AVAILABLE_CLASSES.length,13);assert.equal(getDndClassByLabel('Artífice').edition,'5e legado');assert.equal(ARTIFICER_PROFILES.length,3);
+assert(ARTIFICER_FEATURES.every(x=>x.fonte&&x.paginaLivro&&x.nivelMinimo));for(const sub of ARTIFICER_CLASS.subclasses)assert(getDndLibraryEntries({tab:'subclasse',classId:'artifice',subclass:sub}).length>=4);
+assert(getDndLibraryEntries({tab:'magias',classId:'artifice'}).some(x=>x.entry.nomeOriginal==='Cure Wounds'));
+assert(!getDndLibraryEntries({tab:'magias',classId:'artifice'}).some(x=>x.entry.nomeOriginal==='Fireball'));
+assert.equal(artificerLimits(20).known,12);assert.equal(artificerLimits(20).active,6);assert.equal(dndSlots('artifice',5),'4 / 2');assert(dndMilestones('artifice',19)[0].includes('5e legado'));
+const css=readFileSync(new URL('../src/systems/dnd5e/dnd-sheet-themes.css',import.meta.url),'utf8');
+const lum=h=>h.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+for(const theme of ['classic','underdark','strahd','eberron','baldurs-gate']){const block=css.split('[data-dnd-theme="'+theme+'"]{')[1].split('}')[0],tokens=Object.fromEntries([...block.matchAll(/--dnd-t-([a-z-]+):(#[a-f0-9]{6});/gi)].map(m=>[m[1],m[2]]));for(const [a,b] of [['ink','paper'],['muted','paper'],['ink','soft'],['accent','soft'],['header-ink','header'],['on-accent','accent']]){const A=lum(tokens[a]),B=lum(tokens[b]);assert((Math.max(A,B)+.05)/(Math.min(A,B)+.05)>=4.5,theme+' '+a+'/'+b)}}
+console.log('✓ D&D: cinco temas com contraste, Artífice legado, infusões, progressão, moedas e isolamento dos documentos de campanha.');

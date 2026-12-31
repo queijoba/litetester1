@@ -1,3 +1,4 @@
+import {ARTIFICER_FEATURES,artificerSpellAllowed} from '../systems/dnd5e/artificerReference.js';
 import { DND_2024_CLASSES } from '../systems/dnd5e/classPanels.js';
 import srdSpells1 from '../systems/dnd5e/srd521-spells-1.js';
 import srdSpells2 from '../systems/dnd5e/srd521-spells-2.js';
@@ -110,6 +111,7 @@ const dndCatalog={
  })),
  talentos:[...srdFeats,...phbFeats],
  magias:[...srdSpells1,...srdSpells2,...srdSpells3,...srdSpells4].map(entry=>{
+  if(artificerSpellAllowed(entry))entry={...entry,classes:[...new Set([...(entry.classes||[]),"artifice"])]};
   const translated=(STARTERS.dnd5e.magias||[]).find(item=>item.nomeOriginal===entry.nomeOriginal||item.nome===entry.nome);
   if(!translated)return entry;
   return {
@@ -121,7 +123,7 @@ const dndCatalog={
    salvaguarda:translated.salvaguarda||entry.salvaguarda||''
   };
  }),
- caracteristicas:[...srdClassFeatures,...srdSubclassFeatures,...dndSubclassProfiles,...phbClassOptions]
+ caracteristicas:[...srdClassFeatures,...srdSubclassFeatures,...dndSubclassProfiles,...phbClassOptions,...ARTIFICER_FEATURES]
 };
 
 const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim();
@@ -181,3 +183,4 @@ export const abilityPresetKindName = kind => ({
   especies:'Espécies',
   talentos:'Talentos'
 }[kind] || 'Modelos');
+

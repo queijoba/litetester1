@@ -1,3 +1,4 @@
+import {ARTIFICER_PROFILES} from '../systems/dnd5e/artificerReference.js';
 const list=(items,tipo,fonte)=>items.map(x=>({...x,tipo:x.tipo||tipo,fonte:x.fonte||fonte}));
 // Livro de Regras Dragonbane v1.1, pp. 14–23. Os nomes anteriores continuam pesquisáveis.
 const professions=[
@@ -35,9 +36,9 @@ export async function loadSystemLibrary(system){
   });
   return [...classes,...ORDEM_LIBRARY_CATALOG.map(x=>x.tipo!=='trilha'||!x.progressao?x:{...x,marcos:x.progressao.map(m=>[m.estagio?m.estagio+'º estágio':'NEX '+m.nex+'%',[m.nome,m.desc].filter(Boolean).join(' — ')])})];
  }
- case 'dnd5e':{const [{DND_2024_CLASSES},{getDndLibraryEntries},{default:profiles}]=await Promise.all([import('../systems/dnd5e/classPanels.js'),import('./dndLibraryFilters.js'),import('../systems/dnd5e/phb2024-subclass-profiles.js')]);
- const classLabel=id=>DND_2024_CLASSES.find(c=>c.id===id)?.label||id;
- return [...DND_2024_CLASSES.flatMap(c=>[{nome:c.label,tipo:'classe',desc:c.summary,fonte:'D&D 2024',classe:c.label},...c.subclasses.map(n=>({fonte:'D&D 2024',...profiles.find(p=>p.classId===c.id&&p.subclasse===n),nome:n,tipo:'subclasse',classe:c.label}))]),...['classe','subclasse','magias','especies','talentos','antecedentes'].flatMap(tab=>getDndLibraryEntries({tab,allClasses:true}).map(({name,entry})=>({...entry,classes:entry.classes?.map(classLabel),nome:entry.nome||name,tipo:tab==='classe'?'característica':tab==='subclasse'?'habilidade de subclasse':tab,classe:entry.classe||DND_2024_CLASSES.find(c=>c.id===entry.classId)?.label,fonte:entry.fonte||'D&D 2024'})))];}
+ case 'dnd5e':{const [{DND_AVAILABLE_CLASSES},{getDndLibraryEntries},{default:profiles}]=await Promise.all([import('../systems/dnd5e/classPanels.js'),import('./dndLibraryFilters.js'),import('../systems/dnd5e/phb2024-subclass-profiles.js')]);
+ const classLabel=id=>DND_AVAILABLE_CLASSES.find(c=>c.id===id)?.label||id;
+ return [...DND_AVAILABLE_CLASSES.flatMap(c=>[{nome:c.label,tipo:'classe',desc:c.summary,fonte:c.fonte||'D&D 2024',paginaLivro:c.paginaLivro,classe:c.label},...c.subclasses.map(n=>({fonte:'D&D 2024',...[...profiles,...ARTIFICER_PROFILES].find(p=>p.classId===c.id&&p.subclasse===n),nome:n,tipo:'subclasse',classe:c.label}))]),...['classe','subclasse','magias','especies','talentos','antecedentes'].flatMap(tab=>getDndLibraryEntries({tab,allClasses:true}).map(({name,entry})=>({...entry,classes:entry.classes?.map(classLabel),nome:entry.nome||name,tipo:tab==='classe'?'característica':tab==='subclasse'?'habilidade de subclasse':tab,classe:entry.classe||DND_AVAILABLE_CLASSES.find(c=>c.id===entry.classId)?.label,fonte:entry.fonte||'D&D 2024'})))];}
  case 'fabula':return (await import('../systems/fabulaUltima/libraryCatalog.js')).FABULA_LIBRARY_CATALOG;
  case 'skyfall':{
   const [{SKYFALL_LIBRARY_CATALOG},{SKY_FEATURES}]=await Promise.all([import('../systems/skyfall/libraryCatalog.js'),import('./playerProgression.js')]);
@@ -50,3 +51,4 @@ export async function loadSystemLibrary(system){
  default:return [];
  }
 }
+

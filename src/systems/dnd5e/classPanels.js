@@ -1,3 +1,4 @@
+import {ARTIFICER_CLASS} from './artificerReference.js';
 export const DND_2024_CLASSES = [
   {
     id: 'barbaro',
@@ -141,7 +142,10 @@ export const DND_2024_CLASSES = [
   }
 ];
 
+export const DND_AVAILABLE_CLASSES=[...DND_2024_CLASSES,ARTIFICER_CLASS];
+
 export function getDndClassByLabel(label = '') {
   const normalized = String(label).trim().toLocaleLowerCase('pt-BR');
-  return DND_2024_CLASSES.find(item => item.label.toLocaleLowerCase('pt-BR') === normalized) || null;
+  return DND_AVAILABLE_CLASSES.find(item => item.label.toLocaleLowerCase('pt-BR') === normalized) || null;
 }
+

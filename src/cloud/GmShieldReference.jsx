@@ -4,6 +4,7 @@ import {GM_SHIELD_TABLES,shieldColumnCount,shieldSectionSpan,shieldRowSpan} from
 import {GM_SHIELDS,getGmShieldKey} from './gmShieldCatalog.js';
 import {GM_MODULES,enabledShieldModules,drivePreview} from './gmShieldModules.js';
 import {useCustomShieldTabs,CustomShieldEditor} from './ShieldCustomTabs.jsx';
+const DndShopWorkshop=React.lazy(()=>import('./DndShopWorkshop.jsx'));
 const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 export default function GmShieldReference({system,board={},campaignId,onPatch,onSave,busy=false}){
  const [chosen,setChosen]=React.useState(getGmShieldKey(system)||''),[source,setSource]=React.useState(''),[query,Q]=React.useState(''),[localPdf,LP]=React.useState(''),[opened,O]=React.useState(['base-0']),[manage,M]=React.useState(false),[moduleQuery,MQ]=React.useState('');
@@ -44,6 +45,7 @@ export default function GmShieldReference({system,board={},campaignId,onPatch,on
  <div className="gm-tab-actions"><button type="button" aria-expanded={manage} onClick={()=>M(v=>!v)}>⚙ Regras extras ({enabled.length})</button><button type="button" disabled={!store.ready||store.busy||store.tabs.length>=24} onClick={()=>{const id=store.add();if(id){open('custom-'+id);Q('')}}}>＋ Nova aba</button>{store.dirty&&<button type="button" disabled={store.busy} onClick={store.save}>Salvar abas privadas *</button>}</div>
  {store.notice&&<small role="status">{store.notice}</small>}{store.error&&<p role="alert">{store.error}</p>}
  {manage&&<section className="gm-optional-rules"><h4>Regras adicionais</h4><p>Selecione as referências que devem aparecer no escudo. As opções não alteram as regras das fichas automaticamente.</p><label>Buscar regra ou suplemento<input value={moduleQuery} onChange={e=>MQ(e.target.value)} placeholder="Ex.: grid, Atlas, investigação"/></label><small>{enabled.length} selecionadas · {shownModules.length} referências</small><div className="gm-module-grid">{shownModules.map(v=><label key={v.id} className="gm-module-toggle"><input type="checkbox" checked={enabled.includes(v.id)} disabled={!onPatch||busy} onChange={e=>change(v.id,e.target.checked)}/><span><strong>{v.title}</strong>{(v.source||v.page)&&<small>{v.source}{v.page?' · p. '+v.page:''}{v.kind?' · '+v.kind:''}</small>}</span></label>)}</div>{onSave&&<button type="button" disabled={busy} onClick={onSave}>Salvar seleção da campanha</button>}</section>}
+ {chosen==='dnd5e'&&<React.Suspense fallback={<small>Carregando oficina de documentos…</small>}><DndShopWorkshop key={campaignId||'local'} campaignId={campaignId}/></React.Suspense>}
  <label>Buscar regras rápidas<input value={query} onChange={e=>Q(e.target.value)} placeholder="Ex.: cobertura, descanso, investigação"/></label>
  <div className="gm-tab-actions gm-expand-actions"><button type="button" onClick={()=>O(tabs.filter(t=>t.id!=='pdf').map(t=>t.id))}>Abrir todas</button><button type="button" onClick={()=>{Q('');O([])}}>Recolher todas</button></div>
  <div className="gm-shield-tabs gm-multi-list gm-multi-columns" ref={gridRef} style={{"--gm-column-count":columnCount}} aria-label="Seções do escudo">{visible.filter(t=>t.id!=='pdf').map(section)}</div>
@@ -53,3 +55,4 @@ export default function GmShieldReference({system,board={},campaignId,onPatch,on
  <small>Tabelas nativas de consulta e documento integral. Consulte a fonte para entradas, exceções ou tabelas ainda não convertidas e confira a edição usada pela mesa.</small>
  </section>
 }
+

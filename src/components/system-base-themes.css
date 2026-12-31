@@ -19,11 +19,11 @@ body.theme-ordem:where(:has(.lite-site-header):not(:has(.vl-catalog[data-vl-syst
 [data-vl-system="dnd5e"],
 body:has(.vl-catalog[data-vl-system="dnd5e"]),
 body.theme-dnd:where(:has(.lite-site-header):not(:has(.vl-catalog[data-vl-system]))){
- --vl-bg:#f6ebd5;--vl-paper:#fff9ed;--vl-soft:#e8d7bb;--vl-field:#fff9ed;
- --vl-ink:#3d2a22;--vl-muted:#715443;--vl-line:#ad8965;--vl-accent:#8e2f24;
- --vl-head:#482421;--vl-head-ink:#fff1d6;--vl-action:#8e2f24;--vl-on:#fff8e8;--vl-edge:#e8d7bb;
- --vl-texture:linear-gradient(135deg,#ad89651a 25%,transparent 25%,transparent 75%,#ad89651a 75%);
- --vl-size:24px 24px;--vl-rule:#ad8965;--vl-radius:5px;
+ --vl-bg:#e4e4cf;--vl-paper:#fcf8ea;--vl-soft:#e7ead7;--vl-field:#fcf8ea;
+ --vl-ink:#28372c;--vl-muted:#52604b;--vl-line:#9a9b78;--vl-accent:#285747;
+ --vl-head:#233d30;--vl-head-ink:#f8efd7;--vl-action:#285747;--vl-on:#ffffff;--vl-edge:#e7ead7;
+ --vl-texture:radial-gradient(ellipse at 10% 0%,#a5b58b28,transparent 70%);
+ --vl-size:24px 24px;--vl-rule:#9a9b78;--vl-radius:5px;
 }
 
 [data-vl-system="fabula"],
@@ -129,3 +129,4 @@ body.theme-cyberpunk:where(:has(.lite-site-header):not(:has(.vl-catalog[data-vl-
   color:var(--vl-nav-focus)!important;background:#ffffff0c!important;border-bottom-color:currentColor!important;
  }
 }
+

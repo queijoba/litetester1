@@ -1,3 +1,4 @@
+import {ARTIFICER_SLOTS} from '../systems/dnd5e/artificerReference.js';
 export const DND_XP=[0,300,900,2700,6500,14000,23000,34000,48000,64000,85000,100000,120000,140000,165000,195000,225000,265000,305000,355000];
 export const SKY_XP=DND_XP.slice(0,12);
 export const proficiency=level=>2+Math.floor((level-1)/4);
@@ -11,6 +12,7 @@ export const FABULA_LEVELS=Array.from({length:46},(_,i)=>{const n=i+5;return [n,
 
 export const DND_SUBCLASS_LEVELS={barbaro:[3,6,10,14],bardo:[3,6,14],clerigo:[3,6,17],druida:[3,6,10,14],guerreiro:[3,7,10,15,18],monge:[3,6,11,17],paladino:[3,7,15,20],patrulheiro:[3,7,11,15],ladino:[3,9,13,17],feiticeiro:[3,6,14,18],bruxo:[3,6,10,14],mago:[3,6,10,14]};
 export function dndMilestones(id,level){
+ if(id==='artifice')return [4,8,12,16,19].includes(level)?['Melhoria de atributo (5e legado)']:[3,5,9,15].includes(level)?[level===3?'Escolha de especialidade':'Característica de especialidade']:[];
  const out=[];if([4,8,12,16].includes(level)||id==='guerreiro'&&[6,14].includes(level)||id==='ladino'&&level===10)out.push('Talento / melhoria de atributo');
  if(DND_SUBCLASS_LEVELS[id]?.includes(level))out.push(level===3?'Escolha de subclasse':'Característica de subclasse');
  if(level===19)out.push('Talento de Dádiva Épica');
@@ -18,4 +20,5 @@ export function dndMilestones(id,level){
  return out;
 }
 const FULL_SLOTS=[[2],[3],[4,2],[4,3],[4,3,2],[4,3,3],[4,3,3,1],[4,3,3,2],[4,3,3,3,1],[4,3,3,3,2],[4,3,3,3,2,1],[4,3,3,3,2,1],[4,3,3,3,2,1,1],[4,3,3,3,2,1,1],[4,3,3,3,2,1,1,1],[4,3,3,3,2,1,1,1],[4,3,3,3,2,1,1,1,1],[4,3,3,3,3,1,1,1,1],[4,3,3,3,3,2,1,1,1],[4,3,3,3,3,2,2,1,1]];
-export function dndSlots(id,level){if(['bardo','clerigo','druida','feiticeiro','mago'].includes(id))return FULL_SLOTS[level-1]?.join(' / ')||'—';if(['paladino','patrulheiro'].includes(id))return FULL_SLOTS[Math.ceil(level/2)-1]?.join(' / ')||'—';if(id==='bruxo')return (level===1?1:level<11?2:level<17?3:4)+' × '+Math.min(5,Math.ceil(level/2))+'º círculo (Pacto)';return '—';}
+export function dndSlots(id,level){if(id==='artifice')return ARTIFICER_SLOTS[level-1]||'—';if(['bardo','clerigo','druida','feiticeiro','mago'].includes(id))return FULL_SLOTS[level-1]?.join(' / ')||'—';if(['paladino','patrulheiro'].includes(id))return FULL_SLOTS[Math.ceil(level/2)-1]?.join(' / ')||'—';if(id==='bruxo')return (level===1?1:level<11?2:level<17?3:4)+' × '+Math.min(5,Math.ceil(level/2))+'º círculo (Pacto)';return '—';}
+

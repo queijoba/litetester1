@@ -2,58 +2,38 @@
 export const DND_SHEET_THEMES = [
   {
     "id": "classic",
-    "name": "D&D Clássico",
-    "subtitle": "Pergaminho e brasão",
+    "name": "Forgotten Realms",
+    "subtitle": "Faerûn · pergaminho e verde arcano",
     "symbol": "✦",
-    "swatches": [
-      "#f6ebd5",
-      "#fff9ed",
-      "#8e2f24"
-    ]
+    "swatches": ["#e4e4cf", "#fcf8ea", "#285747"]
   },
   {
     "id": "underdark",
     "name": "Umbraterra",
-    "subtitle": "Obsidiana e cristais",
+    "subtitle": "Cavernas · bioluminescência",
     "symbol": "◇",
-    "swatches": [
-      "#181724",
-      "#242334",
-      "#c8a4ff"
-    ]
+    "swatches": ["#0e1520", "#1a2532", "#79dddb"]
   },
   {
     "id": "strahd",
     "name": "Maldição de Strahd",
     "subtitle": "Gótico de Baróvia",
     "symbol": "♜",
-    "swatches": [
-      "#171318",
-      "#251e25",
-      "#f1a1a9"
-    ]
+    "swatches": ["#171317", "#271e25", "#f2a6ac"]
   },
   {
     "id": "eberron",
     "name": "Eberron",
     "subtitle": "Oficina arcana · latão e vapor",
     "symbol": "ϟ",
-    "swatches": [
-      "#182323",
-      "#28332f",
-      "#e2ba7d"
-    ]
+    "swatches": ["#1c2526", "#283331", "#f2cc91"]
   },
   {
     "id": "baldurs-gate",
     "name": "Baldur’s Gate",
-    "subtitle": "Códice da Costa da Espada",
+    "subtitle": "Costa da Espada · azul e âmbar",
     "symbol": "♜",
-    "swatches": [
-      "#161d27",
-      "#232b38",
-      "#f1ce86"
-    ]
+    "swatches": ["#111c2a", "#203043", "#f3cc84"]
   }
 ];
 export const normalizeDndTheme=value=>DND_SHEET_THEMES.some(t=>t.id===value)?value:'classic';
@@ -61,7 +41,7 @@ export const normalizeDndTheme=value=>DND_SHEET_THEMES.some(t=>t.id===value)?val
 // Os cinco modelos têm geometria e composição próprias, além da paleta.
 export const DND_SHEET_LAYOUTS = {
   "classic": {
-    "layout": "Brasões tradicionais",
+    "layout": "Brasões de Faerûn",
     "shape": "M8 7H112V64Q112 91 60 109Q8 91 8 64Z",
     "inner": "M14 13H106V64Q106 87 60 102Q14 87 14 64Z"
   },
@@ -86,3 +66,4 @@ export const DND_SHEET_LAYOUTS = {
     "inner": "M60 12L100 22V59Q100 85 60 99Q20 85 20 59V22Z"
   }
 };
+

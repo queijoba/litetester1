@@ -4,7 +4,7 @@ import InventoryPreview from './InventoryPreview.jsx';
 import { normalizeDndSkill,dndSkillBreakdown } from '../skillAdjustments.js';
 import '../dnd-sheet-v5.css';
 import { normalizeDndTheme, DND_SHEET_LAYOUTS } from '../sheetThemes.js';
-import { DND_2024_CLASSES, getDndClassByLabel } from '../classPanels.js';
+import { DND_AVAILABLE_CLASSES, getDndClassByLabel } from '../classPanels.js';
 
 // Editor modular de personagem D&D 5.5e / regras 2024.
 // A ficha prioriza leitura rápida em jogo, compatibilidade com dados antigos
@@ -325,7 +325,7 @@ export default function DndCharacterEditor({ scope }) {
                 <div className="dnd-v3-brand"><span>D&D 5.5E</span><small>Regras 2024</small></div>
                 <input className="dnd-v3-name" value={data.bio?.nome || ''} onChange={e => updateField('bio.nome', e.target.value)} placeholder="Nome do Personagem" />
                 <div className="dnd-v3-bio-grid">
-                  <label><span>Classe</span><select value={data.bio?.classe || ''} onChange={e => updateField('bio.classe', e.target.value)}><option value="">Selecione a classe...</option>{legacyClass && <option value={legacyClass}>{legacyClass} (legado)</option>}{DND_2024_CLASSES.map(item => <option key={item.id} value={item.label}>{item.label}</option>)}</select></label>
+                  <label><span>Classe</span><select value={data.bio?.classe || ''} onChange={e => updateField('bio.classe', e.target.value)}><option value="">Selecione a classe...</option>{legacyClass && <option value={legacyClass}>{legacyClass} (legado)</option>}{DND_AVAILABLE_CLASSES.map(item => <option key={item.id} value={item.label}>{item.label}{item.edition?' ('+item.edition+')':''}</option>)}</select></label>
                   <label><span>Subclasse</span><input value={data.bio?.subclasse || ''} onChange={e => updateField('bio.subclasse', e.target.value)} /></label>
                   <label><span>Nível</span><input type="number" min="1" value={data.bio?.nivel ?? 1} onChange={e => updateField('bio.nivel', Math.max(1, Number(e.target.value) || 1))} /></label>
                   <label><span>Espécie</span><input value={data.bio?.linhagem || ''} onChange={e => updateField('bio.linhagem', e.target.value)} /></label>
@@ -506,7 +506,7 @@ export default function DndCharacterEditor({ scope }) {
                 <p>{selectedClass.summary}</p>
               </div>
               <div className="dnd-v5-class-switcher">
-                <label><span>Classe</span><select value={data.bio?.classe || ''} onChange={e => updateField('bio.classe', e.target.value)}>{DND_2024_CLASSES.map(item => <option key={item.id} value={item.label}>{item.label}</option>)}</select></label>
+                <label><span>Classe</span><select value={data.bio?.classe || ''} onChange={e => updateField('bio.classe', e.target.value)}>{DND_AVAILABLE_CLASSES.map(item => <option key={item.id} value={item.label}>{item.label}{item.edition?' ('+item.edition+')':''}</option>)}</select></label>
                 <label><span>Subclasse</span><input value={data.bio?.subclasse || ''} onChange={e => updateField('bio.subclasse', e.target.value)} placeholder="Subclasse" /></label>
               </div>
             </section>
@@ -568,4 +568,5 @@ export default function DndCharacterEditor({ scope }) {
     </div>
   );
 }
+
 

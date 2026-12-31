@@ -1,9 +1,9 @@
-import { DND_2024_CLASSES } from '../systems/dnd5e/classPanels.js';
+import { DND_AVAILABLE_CLASSES } from '../systems/dnd5e/classPanels.js';
 import { findAbilityPresets } from './abilityPresetLibrary.js';
 
 const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const circle=value=>Math.max(0,Math.min(9,Number(String(value??'0').match(/\d+/)?.[0]||0)));
-const classNameFor=id=>DND_2024_CLASSES.find(entry=>entry.id===id)?.label||'';
+const classNameFor=id=>DND_AVAILABLE_CLASSES.find(entry=>entry.id===id)?.label||'';
 const eligibleSpellClass=(classId,subclass)=>{
   if(classId==='guerreiro'&&subclass==='Cavaleiro Arcano')return 'mago';
   if(classId==='ladino'&&subclass==='Trapaceiro Arcano')return 'mago';
@@ -51,3 +51,4 @@ export const canUseDndEntry=(entry,tab,classId,subclass)=>{
  if(tab==='subclasse'&&(!subclass||entry.subclasse&&entry.subclasse!==subclass))return false;
  return true;
 };
+
