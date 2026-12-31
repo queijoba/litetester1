@@ -38,11 +38,10 @@ body.theme-fabula:where(:has(.lite-site-header):not(:has(.vl-catalog[data-vl-sys
 [data-vl-system="skyfall"],
 body:has(.vl-catalog[data-vl-system="skyfall"]),
 body.theme-skyfall:where(:has(.lite-site-header):not(:has(.vl-catalog[data-vl-system]))){
- --vl-bg:#f6f2e8;--vl-paper:#f5f0e5;--vl-soft:#ece8df;--vl-field:#ffffff;
- --vl-ink:#30283a;--vl-muted:#594766;--vl-line:#b9914d;--vl-accent:#49335d;
- --vl-head:#2d173e;--vl-head-ink:#ffffff;--vl-action:#49335d;--vl-on:#ffffff;--vl-edge:#e5dac7;
- --vl-texture:linear-gradient(180deg,#f6f2e8,#ece8df);--vl-hero:linear-gradient(135deg,#2d173e,#49335d);
- --vl-rule:#b9914d;--vl-radius:10px 10px 4px 4px;
+ --vl-bg:#d8e0e7;--vl-paper:#f4f6f7;--vl-soft:#e0e6ec;--vl-field:#ffffff;
+ --vl-ink:#2f4057;--vl-muted:#506278;--vl-line:#8392a4;--vl-accent:#31445e;
+ --vl-head:#33465f;--vl-head-ink:#ffffff;--vl-action:#52657d;--vl-on:#ffffff;--vl-edge:#e0e6ec;
+ --vl-hero:#fbfcfd;--vl-hero-ink:#31445e;--vl-kicker:#506278;--vl-rule:#bcc8d3;--vl-radius:0;
 }
 
 [data-vl-system="dragonbane"],

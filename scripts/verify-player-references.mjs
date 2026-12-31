@@ -108,7 +108,7 @@ compareSheet('fabula','fabulaUltima/components/character-sheet.css','body .fu-pa
 compareSheet('3det','3det/components/victory-sheet-themes.css','.tresdet-custom{',
  {bg:'td-paper',ink:'td-ink',head:'td-head',action:'td-accent',on:'td-accent-ink'});
 for(const [id,file,keys] of [
- ['skyfall','systems/skyfall/skyfall-theme.css',['head','bg','ink']],
+ ['skyfall','../scripts/refine-skyfall-pdf-colors.mjs',['head','bg','ink','paper','action']],
  ['dragonbane','pjlite.css',['head','bg','ink']],
  ['somdas6','pjlite.css',['head','paper','ink']],
  ['rotaZero','systems/rotaZero/rota-zero.css',['paper','head','soft']],
