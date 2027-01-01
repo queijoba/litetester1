@@ -1,0 +1,27 @@
+{
+  "initialBytes": 3977696,
+  "initialGzipBytes": 1082791,
+  "initialChunks": [
+    "assets/index-60kq_eei.js",
+    "assets/artificerReference-DOCtSFb1.js",
+    "assets/classPanels-CJE1Et5o.js",
+    "assets/progression-CFN4HpIv.js",
+    "assets/rolldown-runtime-Dd_uD5pT.js"
+  ],
+  "deferredChunks": [
+    "assets/DndLibraryModal-eXJ2Nhft.js",
+    "assets/DndShopWorkshop-DrdgK1oz.js",
+    "assets/FabulaLibraryModal-D97m1xXj.js",
+    "assets/LibraryRules-CBUg3qHl.js",
+    "assets/OrdemLibraryModal-lv30krRI.js",
+    "assets/OtherSystemLibraryModal-DBRPgITY.js",
+    "assets/SkyfallLibraryModal-DyOT_LDJ.js",
+    "assets/SystemPlayerAid-CgDswVhL.js",
+    "assets/ThreatCatalog-CzOVGV1j.js",
+    "assets/libraryCatalog-eFI_K7V4.js",
+    "assets/libraryCatalog-vdXsMrhh.js",
+    "assets/otherSystemLibraryCatalog-CSunOcZl.js",
+    "assets/playerProgression-CKvSqtt8.js",
+    "assets/srd521-monsters-DXvRlkez.js"
+  ]
+}
