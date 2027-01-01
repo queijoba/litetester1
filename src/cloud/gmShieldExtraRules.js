@@ -14,18 +14,7 @@ export const GM_SHIELD_ADDITIONAL_GROUPS={
    ['Ataque e empurrão','Uma investida corporal adequada pode empurrar 2 m além de causar dano, respeitando o bônus de dano envolvido; monstros não participam dessa manobra.']
   ]}
  ],
- dnd5e:[
-  {title:'Dificuldade e cobertura',items:[
-   ['CDs usuais','5 muito fácil · 10 fácil · 15 média · 20 difícil · 25 muito difícil · 30 quase impossível.'],
-   ['Meia cobertura','Concede +2 à CA e às salvaguardas de Destreza contra efeitos relevantes.'],
-   ['Três quartos de cobertura','Concede +5 à CA e às salvaguardas de Destreza; cobertura total impede o ataque direto.']
-  ]},
-  {title:'Condições essenciais (2024)',items:[
-   ['Exaustão','Cada nível aplica –2 às jogadas de d20 e reduz o deslocamento em 1,5 m; no nível 6, a criatura morre.'],
-   ['Incapacitado','Não pode realizar ações, ações bônus ou reações, e perde concentração.'],
-   ['Amedrontado','Sofre restrições enquanto vê a fonte do medo; não se aproxima voluntariamente dela.']
-  ]}
- ],
+
  tormenta20:[
   {title:'CDs e recuperação',items:[
    ['Escala de dificuldade','CDs 0, 5, 10, 15, 20, 25, 30 e 40 indicam tarefas progressivamente mais difíceis.'],

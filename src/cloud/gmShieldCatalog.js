@@ -27,15 +27,31 @@ export const GM_SHIELDS={
   label:'D&D 5.5e (2024)',source:'Escudo do Mestre • D&D 2024',
   url:'https://drive.google.com/file/d/1JEdjKJ-lSZDxYP1NuwoSLqOVKjE4R8UG/view',
   groups:[
-   {title:'Testes e combate',items:[
-    ['Teste de d20','Role d20 + modificadores contra a CD. Vantagem e desvantagem mudam qual dos dois d20 é usado.'],
-    ['Rodada','Cada criatura joga seu turno segundo a iniciativa. Ações, ações bônus e reações são limitadas por suas próprias regras.'],
-    ['Concentração','Quando recebe dano, um conjurador concentrado geralmente precisa testar Constituição para mantê-la.']
+   {title:'Testes de d20',category:'testes',items:[
+    ['Teste de d20','Some os modificadores aplicáveis ao d20. Compare com a CD (teste de atributo ou salvaguarda) ou a CA do alvo (ataque).'],
+    ['Vantagem e desvantagem','Role dois d20; use o maior com vantagem ou o menor com desvantagem. Se ambas se aplicarem, role apenas um d20.'],
+    ['Uso de perícias','O mestre pode associar uma perícia a outro atributo quando a abordagem da criatura justificar.']
    ]},
-   {title:'Condições e exploração',items:[
-    ['Exaustão','Use os níveis acumulados; confira penalidades e recuperação no escudo atualizado.'],
-    ['Agarrado e incapacitado','Afetam movimento ou ações; consulte o texto específico de cada condição.'],
-    ['Descanso','Curto e longo recuperam recursos diferentes conforme a classe e as regras atuais.']
+   {title:'Turno e ações',category:'combate',items:[
+    ['Iniciativa e rodada','A iniciativa define a ordem dos turnos. Uma rodada representa aproximadamente 6 segundos.'],
+    ['Ações','Ataque, Magia, Esquivar, Desengajar, Ajudar, Preparar, Procurar, Estudar, Correr, Esconder, Influenciar e Usar. Consulte os requisitos de cada uma.'],
+    ['Ação bônus','Pode ser usada uma vez no turno somente quando uma regra disponibiliza uma opção de ação bônus.'],
+    ['Reação','Use quando o gatilho ocorrer. Depois de usá-la, aguarde o início do seu próximo turno para usar outra.'],
+    ['Movimento','É possível dividir seu deslocamento antes e depois de ações, respeitando o limite e as restrições de terreno.']
+   ]},
+   {title:'Saltos e deslocamento',category:'exploracao',items:[
+    ['Saltos','Distância e altura dependem da Força, do impulso e do deslocamento disponível. Consulte as regras para saltos em distância e altura.'],
+    ['Terreno difícil','Cada unidade de deslocamento em terreno difícil custa uma unidade adicional de movimento.']
+   ]},
+   {title:'Navegação e sobrevivência',category:'exploracao',items:[
+    ['Viagem','Terreno e ritmo interferem na navegação, forrageamento, busca e distância de encontro; consulte a situação aplicável.'],
+    ['Fome, sede e visibilidade','Consulte os quadros de suprimentos e visibilidade ao ar livre no documento completo.']
+   ]},
+   {title:'Dano improvisado',category:'objetos',items:[
+    ['Gravidade do dano','Consulte no documento de referência a tabela de gravidade do dano e o nível dos personagens antes de definir o dano de um perigo.']
+   ]},
+   {title:'Serviços e despesas',category:'objetos',items:[
+    ['Refeições, bebidas e hospedagem','Consulte a tabela de custos no documento completo; ajuste valores à economia da campanha.']
    ]}
   ]},
  tormenta20:{
